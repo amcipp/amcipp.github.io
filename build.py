@@ -238,6 +238,35 @@ def group_heading(lang, h):
         return P[h][lang]['label']
     return GROUPS[h][lang]
 
+def rub_title(lang, title, over):
+    return title[lang] if title else P[over.partition('#')[0]][lang]['title']
+
+def rub_groups(lang, frm, groups, head_tag):
+    """A rubric's groups of links. The drawer heads them with h3 under its h2; the bar's panels, inside the header, with p."""
+    gs = []
+    for h, targets in groups:
+        links = ''.join(f'<li><a href="{href(lang, frm, x)}">{label_of(lang, x)}</a></li>' for x in targets if live(x))
+        hh = group_heading(lang, h)
+        head = (f'<h3>{hh}</h3>' if head_tag == 'h3' else f'<p class="dr-gh">{hh}</p>') if hh else ''
+        gs.append(f'<div class="dr-group">{head}<ul>{links}</ul></div>')
+    one = ' one' if len(groups) == 1 else ''
+    return f'<div class="dr-groups{one}">{"".join(gs)}</div>'
+
+def rub_featured(lang, frm, featured):
+    """Two featured items: title, first sentence of the section or page; for news, the two latest items with their date."""
+    if featured == 'news':
+        items = [(n[lang][1], first_sentence(n[lang][2]), 'actualites#' + n['slug'], fmt_date(lang, n['date']))
+                 for n in sorted(NEWS, key=lambda n: n['date'], reverse=True)[:2]]
+    else:
+        items = []
+        for x in featured:
+            x, own = x if isinstance(x, tuple) else (x, None)
+            ti, de = blurb(lang, x)
+            items.append((own[lang] if own else ti, de, x, ''))
+    return '<ul>' + ''.join(f'<li><a class="dr-f" href="{href(lang, frm, x)}"><span class="dr-f-t">{ti}</span>'
+                            + (f'<span class="dr-f-m">{me}</span>' if me else '') + f'<span class="dr-f-d">{de}</span></a></li>'
+                            for ti, de, x, me in items) + '</ul>'
+
 def drawer(lang, frm, key, cur):
     """The menu that opens from the side: rubrics on a dark column, the chosen rubric's links, two featured items."""
     t, ui, a = T[lang], DRAWER_UI[lang], assets(frm)
@@ -247,30 +276,11 @@ def drawer(lang, frm, key, cur):
         on = rid == sel
         hid = '' if on else ' hidden'
         rubs.append(f'<li><button class="dr-rub" type="button" data-rubric="{rid}" aria-controls="dl-{rid}" aria-expanded="{"true" if on else "false"}"><span>{short[lang]}</span>{CHEV_R}</button></li>')
-        head_t = title[lang] if title else P[over.partition('#')[0]][lang]['title']
-        gs = []
-        for h, targets in groups:
-            links = ''.join(f'<li><a href="{href(lang, frm, x)}">{label_of(lang, x)}</a></li>' for x in targets if live(x))
-            hh = group_heading(lang, h)
-            gs.append('<div class="dr-group">' + (f'<h3>{hh}</h3>' if hh else '') + f'<ul>{links}</ul></div>')
-        one = ' one' if len(groups) == 1 else ''
         layers.append(f'<section class="dr-layer" id="dl-{rid}" aria-labelledby="dl-{rid}-h"{hid}>'
                       f'<button class="dr-back" type="button">{CHEV_R}{ui["back"]}</button>'
-                      f'<h2 class="dr-title" id="dl-{rid}-h"><a href="{href(lang, frm, over)}"><span>{head_t}</span>{ARROW}</a></h2>'
-                      f'<div class="dr-groups{one}">{"".join(gs)}</div></section>')
-        if featured == 'news':
-            items = [(n[lang][1], first_sentence(n[lang][2]), 'actualites#' + n['slug'], fmt_date(lang, n['date']))
-                     for n in sorted(NEWS, key=lambda n: n['date'], reverse=True)[:2]]
-        else:
-            items = []
-            for x in featured:
-                x, own = x if isinstance(x, tuple) else (x, None)
-                ti, de = blurb(lang, x)
-                items.append((own[lang] if own else ti, de, x, ''))
-        fi = ''.join(f'<li><a class="dr-f" href="{href(lang, frm, x)}"><span class="dr-f-t">{ti}</span>'
-                     + (f'<span class="dr-f-m">{me}</span>' if me else '') + f'<span class="dr-f-d">{de}</span></a></li>'
-                     for ti, de, x, me in items)
-        feats.append(f'<div class="dr-feat" data-for="{rid}"{hid}><p class="dr-feat-h">{ui["featured"]}</p><ul>{fi}</ul></div>')
+                      f'<h2 class="dr-title" id="dl-{rid}-h"><a href="{href(lang, frm, over)}"><span>{rub_title(lang, title, over)}</span>{ARROW}</a></h2>'
+                      f'{rub_groups(lang, frm, groups, "h3")}</section>')
+        feats.append(f'<div class="dr-feat" data-for="{rid}"{hid}><p class="dr-feat-h">{ui["featured"]}</p>{rub_featured(lang, frm, featured)}</div>')
     return f'''<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="{t["menu"]}" data-cur="{sel}" hidden>
  <div class="dr-side">
   <div class="dr-head"><button class="dr-close" type="button">{CROSS}<span class="sr-only">{t["close"]}</span></button><a class="dr-logo" href="{href(lang, frm, "home")}"><img src="{a}img/logo-white.png" alt="{t["logo_alt"]}" width="157" height="40"></a></div>
@@ -283,12 +293,22 @@ def drawer(lang, frm, key, cur):
 </div>
 '''
 
+def mega(lang, frm, rid, title, over, groups, featured):
+    """The panel a rubric of the bar drops down on hover or click: its links in groups, two featured items on grey."""
+    ui = DRAWER_UI[lang]
+    return (f'<div class="mega" id="mm-{rid}" hidden><div class="wrap mega-in">'
+            f'<div class="mega-main"><p class="mega-title"><a href="{href(lang, frm, over)}"><span>{rub_title(lang, title, over)}</span>{ARROW}</a></p>'
+            f'{rub_groups(lang, frm, groups, "p")}</div>'
+            f'<div class="mega-feat dr-feat"><p class="dr-feat-h">{ui["featured"]}</p>{rub_featured(lang, frm, featured)}</div>'
+            '</div></div>')
+
 def header(lang, frm, key, cur=None):
     t, a = T[lang], assets(frm)
     items = []
-    for rid, short, *_ in RUBRICS:
+    for rid, short, title, over, groups, featured in RUBRICS:
         here = ' aria-current="true"' if rid == cur else ''
-        items.append(f'<li><button class="nav-rub" type="button" data-rubric="{rid}" aria-haspopup="dialog" aria-controls="drawer" aria-expanded="false"{here}>{short[lang]}{CHEV_D}</button></li>')
+        items.append(f'<li class="nav-item"><button class="nav-rub" type="button" data-rubric="{rid}" aria-expanded="false" aria-controls="mm-{rid}"{here}>{short[lang]}{CHEV_D}</button>'
+                     f'{mega(lang, frm, rid, title, over, groups, featured)}</li>')
     return f'''<a class="skip" href="#main">{t["skip"]}</a>
 <header class="site-header">
  <div class="wrap bar">

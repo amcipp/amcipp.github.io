@@ -69,10 +69,54 @@
     document.addEventListener('click', function (e) { if (!header.contains(e.target)) closeSearch(); });
   }
 
-  // drawer: the menu button and the bar's rubrics open it, at the chosen rubric
+  // top bar: each rubric drops its panel down when the pointer rests on it, or on click (touch, keyboard)
+  var navItems = [].slice.call(header.querySelectorAll('.nav-item'));
+  var hoverable = window.matchMedia('(hover: hover) and (pointer: fine)');
+  var openItem = null, barOpen = null, barClose = null;
+  function setPanel(item, on) {
+    var btn = item.querySelector('.nav-rub'), panel = item.querySelector('.mega');
+    btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+    panel.hidden = !on;
+    if (on) { panel.classList.remove('enter'); void panel.offsetWidth; panel.classList.add('enter'); }
+  }
+  function openPanel(item) {
+    clearTimeout(barClose);
+    if (openItem === item) return;
+    if (openItem) setPanel(openItem, false);
+    closeSearch();
+    setPanel(item, true); openItem = item;
+  }
+  function closePanel(back) {
+    clearTimeout(barOpen); clearTimeout(barClose);
+    if (!openItem) return;
+    var item = openItem; openItem = null; setPanel(item, false);
+    if (back) item.querySelector('.nav-rub').focus();
+  }
+  navItems.forEach(function (item) {
+    var btn = item.querySelector('.nav-rub');
+    btn.addEventListener('click', function (e) {
+      // a pointer click never shuts a panel the pointer has just opened; Enter or Space toggles it
+      if (openItem === item && (e.detail === 0 || !hoverable.matches)) closePanel(false); else openPanel(item);
+    });
+    item.addEventListener('mouseenter', function () {
+      if (!hoverable.matches) return;
+      clearTimeout(barOpen); clearTimeout(barClose);
+      if (openItem) openPanel(item);
+      else barOpen = setTimeout(function () { openPanel(item); }, 120);
+    });
+    item.addEventListener('mouseleave', function () {
+      if (!hoverable.matches) return;
+      clearTimeout(barOpen);
+      barClose = setTimeout(function () { if (openItem === item) closePanel(false); }, 250);
+    });
+    item.addEventListener('focusout', function (e) { if (openItem === item && !item.contains(e.relatedTarget)) closePanel(false); });
+  });
+  document.addEventListener('click', function (e) { if (openItem && !openItem.contains(e.target)) closePanel(false); });
+
+  // drawer: the menu button opens it, at the rubric of the page
   var drawer = document.getElementById('drawer');
   if (drawer) {
-    var burger = header.querySelector('.burger'), openers = [burger].concat([].slice.call(header.querySelectorAll('.nav-rub')));
+    var burger = header.querySelector('.burger'), openers = [burger];
     var rubs = [].slice.call(drawer.querySelectorAll('.dr-rub')), layers = [].slice.call(drawer.querySelectorAll('.dr-layer'));
     var feats = [].slice.call(drawer.querySelectorAll('.dr-feat'));
     var dForm = drawer.querySelector('.dr-search'), dInput = dForm.querySelector('input');
@@ -102,7 +146,7 @@
       document.documentElement.classList.add('has-drawer');
       show(id || drawer.getAttribute('data-cur'), false);
       openers.forEach(function (b) { b.setAttribute('aria-expanded', b === opener ? 'true' : 'false'); });
-      closeSearch();
+      closeSearch(); closePanel(false);
       void drawer.offsetWidth;
       drawer.classList.add('is-open');
       var sel = drawer.querySelector('.dr-rub[aria-expanded=true]');
@@ -118,7 +162,6 @@
     };
 
     burger.addEventListener('click', function () { open(null, burger); });
-    openers.slice(1).forEach(function (b) { b.addEventListener('click', function () { open(b.getAttribute('data-rubric'), b); }); });
     drawer.querySelector('.dr-close').addEventListener('click', close);
     rubs.forEach(function (b) {
       b.addEventListener('click', function () {
@@ -175,7 +218,9 @@
   }
 
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && searchBtn && searchBtn.getAttribute('aria-expanded') === 'true') { closeSearch(); searchBtn.focus(); }
+    if (e.key !== 'Escape') return;
+    if (openItem) { closePanel(true); return; }
+    if (searchBtn && searchBtn.getAttribute('aria-expanded') === 'true') { closeSearch(); searchBtn.focus(); }
   });
 
   document.querySelectorAll('form.letter').forEach(function (f) {
