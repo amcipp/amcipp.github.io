@@ -161,25 +161,19 @@ P['commissions'] = {
 }
 
 P['activites'] = {
- 'fr': {'label': 'Activités', 'title': 'Activités', 'dek': 'Le colloque national, la formation et les rendez-vous scientifiques de l’association.', 'sections': [
+ 'fr': {'label': 'Activités', 'title': 'Activités', 'dek': 'Le colloque national et les rendez-vous scientifiques de l’association.', 'sections': [
   {'id': 'colloque', 'h2': 'Colloque national 2027', 'paras': [
     'L’AMCIPP organisera son colloque national en 2027. L’appel à contributions, le calendrier et le lieu seront publiés sur cette page et annoncés dans la rubrique Actualités.']},
-  {'id': 'formation', 'h2': 'Formation', 'paras': [
-    'La commission formation et développement des capacités a pour mission d’organiser des écoles d’été, des ateliers méthodologiques et des séminaires de formation, ainsi que des parcours de certification des compétences. Le programme sera publié sur cette page.']},
   {'id': 'agenda', 'h2': 'Agenda', 'events': True},
  ]},
- 'ar': {'label': 'الأنشطة', 'title': 'الأنشطة', 'dek': 'الندوة الوطنية والتكوين والمواعيد العلمية للجمعية.', 'sections': [
+ 'ar': {'label': 'الأنشطة', 'title': 'الأنشطة', 'dek': 'الندوة الوطنية والمواعيد العلمية للجمعية.', 'sections': [
   {'id': 'colloque', 'h2': 'الندوة الوطنية 2027', 'paras': [
     'تنظم الجمعية ندوتها الوطنية سنة 2027، وستُنشر الدعوة إلى تقديم المساهمات والجدول الزمني ومكان الانعقاد في هذه الصفحة، ويُعلن عنها في ركن المستجدات.']},
-  {'id': 'formation', 'h2': 'التكوين', 'paras': [
-    'تتولى لجنة التكوين وتنمية القدرات تنظيم المدارس الصيفية والورشات المنهجية وحلقات التكوين، وكذلك مسارات الإشهاد على الكفاءات. وسيُنشر البرنامج في هذه الصفحة.']},
   {'id': 'agenda', 'h2': 'المواعيد', 'events': True},
  ]},
- 'en': {'label': 'Events', 'title': 'Events', 'dek': 'The national conference, training and the association’s scientific meetings.', 'sections': [
+ 'en': {'label': 'Events', 'title': 'Events', 'dek': 'The national conference and the association’s scientific meetings.', 'sections': [
   {'id': 'colloque', 'h2': 'National conference 2027', 'paras': [
     'AMCIPP will hold its national conference in 2027. The call for papers, the timetable and the venue will be published on this page and announced on the News page.']},
-  {'id': 'formation', 'h2': 'Training', 'paras': [
-    'The training and capacity development committee is tasked with organising summer schools, methods workshops and training seminars, as well as skills certification tracks. The programme will be published on this page.']},
   {'id': 'agenda', 'h2': 'Calendar', 'events': True},
  ]},
 }
@@ -340,32 +334,21 @@ P['adhesion'] = {
  ]},
 }
 
-P['contact'] = {
- 'fr': {'label': 'À propos', 'title': 'Contact', 'dek': '', 'sections': [
-  {'id': 'ecrire', 'h2': 'Écrire à l’AMCIPP', 'paras': [], 'email': True},
- ]},
- 'ar': {'label': 'عن الجمعية', 'title': 'اتصل بنا', 'dek': '', 'sections': [
-  {'id': 'ecrire', 'h2': 'راسلوا الجمعية', 'paras': [], 'email': True},
- ]},
- 'en': {'label': 'About us', 'title': 'Contact', 'dek': '', 'sections': [
-  {'id': 'ecrire', 'h2': 'Write to AMCIPP', 'paras': [], 'email': True},
- ]},
-}
 
 # Mega-menu: for each top item, a one-line description and its links ("page" or "page#section").
 MENU = {
  'apropos': {'fr': 'Une association scientifique fondée en 2025 par une quarantaine de chercheurs.',
              'ar': 'جمعية علمية أسّسها سنة 2025 نحو أربعين باحثًا.',
              'en': 'A scientific association founded in 2025 by some forty researchers.',
-             'links': ['apropos#mot-du-president', 'apropos#presentation', 'mission', 'mission#valeurs', 'apropos#histoire', 'adhesion', 'contact']},
+             'links': ['apropos#mot-du-president', 'apropos#presentation', 'mission', 'apropos#histoire', 'adhesion', 'apropos#contact']},
  'commissions': {'fr': 'Trois commissions transversales et six commissions sectorielles.',
                  'ar': 'ثلاث لجان أفقية وست لجان قطاعية.',
                  'en': 'Three cross-cutting committees and six sectoral committees.',
                  'links': ['commissions#projets-partenariats', 'commissions#formation', 'commissions#evenements-publications',
                            'commissions#capital-humain', 'commissions#pauvrete-inegalites', 'commissions#climat-territoires',
                            'commissions#secteurs-productifs', 'commissions#gouvernance-institutions', 'commissions#digitalisation-ia']},
- 'activites': {'fr': 'Le colloque national et la formation.', 'ar': 'الندوة الوطنية والتكوين.', 'en': 'The national conference and training.',
-               'links': ['activites#colloque', 'activites#formation', 'activites#agenda']},
+ 'activites': {'fr': 'Le colloque national.', 'ar': 'الندوة الوطنية.', 'en': 'The national conference.',
+               'links': ['activites#colloque', 'activites#agenda']},
  'publications': {'fr': 'Les cahiers de recherche et les ressources pédagogiques.', 'ar': 'دفاتر البحث والموارد البيداغوجية.', 'en': 'Research papers and teaching resources.',
                   'links': ['publications#cahiers', 'publications#ressources']},
  'revue': {'fr': 'La revue scientifique de l’association, en préparation.', 'ar': 'المجلة العلمية للجمعية، قيد الإعداد.', 'en': 'The association’s scientific journal, in preparation.',
@@ -620,3 +603,7 @@ P['accessibilite'] = {
     'If some content is inaccessible to you, write to {email} and name the page concerned. The association will reply and send you the information in another form.']},
  ]},
 }
+
+# Contact is the last section of À propos until the association has an official address; it then becomes a page of its own again.
+for _lang, _h2 in (('fr', 'Contact'), ('ar', 'اتصل بنا'), ('en', 'Contact')):
+    P['apropos'][_lang]['sections'].append({'id': 'contact', 'h2': _h2, 'paras': [], 'email': True})

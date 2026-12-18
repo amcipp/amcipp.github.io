@@ -1,7 +1,7 @@
 """Build the AMCIPP site: python3 build.py  ->  dist/ (static files, any host)."""
 import datetime, html as H, json, os, re, shutil, urllib.parse
 from PIL import Image
-from content import (LANGS, DIR, CONTACT, SLUG, NAV, MONTHS, T, EXTRA_LABEL, NEWS, EVENTS, NEWSLETTER)
+from content import (LANGS, DIR, CONTACT, SLUG, NAV, MONTHS, T, EXTRA_LABEL, NEWS, EVENTS, NEWSLETTER, SITE_URL, OG_LOCALE, SHARE_ALT)
 from pages import P, MENU
 from veille import NOBEL, FOUNDERS, REFORMS, SEED_NEWS
 VEILLE = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'veille.json'), encoding='utf-8'))
@@ -150,6 +150,14 @@ def head(lang, title, desc, frm):
     pre = (['IBMPlexSansArabic-400', 'IBMPlexSansArabic-600'] if lang == 'ar' else ['SourceSans3-400', 'SourceSans3-500'])
     pre = ''.join(f'<link rel="preload" href="{a}fonts/{f}.woff2" as="font" type="font/woff2" crossorigin>' for f in pre)
     root = rel(frm, 'x')[:-1]
+    url = SITE_URL + '/' + (frm[:-len('index.html')] if frm.endswith('index.html') else frm)
+    og = (f'<link rel="canonical" href="{url}">\n'
+          f'<meta property="og:type" content="website">\n<meta property="og:site_name" content="AMCIPP">\n'
+          f'<meta property="og:title" content="{H.escape(title)}">\n<meta property="og:description" content="{H.escape(desc)}">\n'
+          f'<meta property="og:url" content="{url}">\n<meta property="og:locale" content="{OG_LOCALE[lang]}">\n'
+          f'<meta property="og:image" content="{SITE_URL}/assets/img/share.jpg">\n'
+          f'<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+          f'<meta property="og:image:alt" content="{SHARE_ALT[lang]}">\n<meta name="twitter:card" content="summary_large_image">')
     return f'''<!doctype html>
 <html lang="{lang}" dir="{DIR[lang]}" data-root="{root}" data-assets="{a}">
 <head>
@@ -157,6 +165,7 @@ def head(lang, title, desc, frm):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{H.escape(desc)}">
+{og}
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="{a}img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="{a}img/apple-touch-icon.png">
@@ -510,6 +519,10 @@ def build_assets():
     bg.alpha_composite(sym.resize((140, 140), Image.LANCZOS), (20, 20))
     bg.convert('RGB').save(os.path.join(dst, 'img/apple-touch-icon.png'))
     os.remove(os.path.join(dst, 'img/symbol.png'))
+    card = Image.new('RGBA', (1200, 630), (255, 255, 255, 255))
+    big = logo.resize((780, round(780 * logo.height / logo.width)), Image.LANCZOS)
+    card.alpha_composite(big, ((1200 - big.width) // 2, (630 - big.height) // 2))
+    card.convert('RGB').save(os.path.join(dst, 'img/share.jpg'), quality=90)
 
 
 def write(path, html, lang):

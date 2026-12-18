@@ -7,12 +7,17 @@ DIR = {'fr': 'ltr', 'ar': 'rtl', 'en': 'ltr'}
 CONTACT = 'abdelchatri76@gmail.com'
 
 # Page keys and their address in each language (the Arabic pages keep the French addresses).
+# Address of the published site, used for link previews and canonical addresses: change it here when the association has its own domain.
+SITE_URL = 'https://amcipp.github.io'
+OG_LOCALE = {'fr': 'fr_FR', 'ar': 'ar_AR', 'en': 'en_GB'}
+SHARE_ALT = {'fr': 'Logo de l’AMCIPP', 'ar': 'شعار الجمعية', 'en': 'AMCIPP logo'}
+
 SLUG = {
-    'fr': {'home': '', 'apropos': 'a-propos', 'contact': 'contact', 'veille': 'veille', 'mission': 'mission', 'commissions': 'commissions', 'activites': 'activites',
+    'fr': {'home': '', 'apropos': 'a-propos', 'veille': 'veille', 'mission': 'mission', 'commissions': 'commissions', 'activites': 'activites',
            'publications': 'publications', 'revue': 'revue', 'projets': 'projets',
            'commanditaires': 'commanditaires', 'actualites': 'actualites', 'adhesion': 'adhesion',
            'mentions': 'mentions-legales', 'confidentialite': 'confidentialite', 'accessibilite': 'accessibilite'},
-    'en': {'home': '', 'apropos': 'about', 'contact': 'contact', 'veille': 'evaluation-watch', 'mission': 'mission', 'commissions': 'committees', 'activites': 'events',
+    'en': {'home': '', 'apropos': 'about', 'veille': 'evaluation-watch', 'mission': 'mission', 'commissions': 'committees', 'activites': 'events',
            'publications': 'publications', 'revue': 'journal', 'projets': 'projects',
            'commanditaires': 'commissioning', 'actualites': 'news', 'adhesion': 'membership',
            'mentions': 'legal-notice', 'confidentialite': 'privacy', 'accessibilite': 'accessibility'},
@@ -83,12 +88,12 @@ T['fr'] = {
                'cols': [('L’association', ['apropos', 'mission', 'commissions', 'adhesion']),
                         ('Travaux', ['publications', 'revue', 'projets']),
                         ('Rendez-vous', ['activites', 'actualites', 'veille']),
-                        ('Confier une évaluation', ['commanditaires', 'contact'])],
+                        ('Confier une évaluation', ['commanditaires', 'apropos#contact'])],
                'legal': ['mentions', 'confidentialite', 'accessibilite']},
     'page': {
         'mission': ('Mission et valeurs', 'Mission et valeurs', ''),
         'commissions': ('Commissions', 'Les commissions', 'Six commissions sectorielles portent les travaux, en lien avec trois commissions transversales.'),
-        'activites': ('Activités', 'Activités', 'Le colloque national, les écoles d’été, les ateliers méthodologiques et les séminaires de formation.'),
+        'activites': ('Activités', 'Activités', 'Le colloque national et les rendez-vous scientifiques de l’association.'),
         'publications': ('Publications', 'Publications et ressources pédagogiques', ''),
         'revue': ('Revue', 'La revue scientifique de l’AMCIPP', 'La revue est en préparation. Son lancement sera annoncé dans la rubrique Actualités.'),
         'projets': ('Projets', 'Projets et partenariats', ''),
@@ -164,12 +169,12 @@ T['ar'] = {
                'cols': [('الجمعية', ['apropos', 'mission', 'commissions', 'adhesion']),
                         ('الأعمال', ['publications', 'revue', 'projets']),
                         ('المواعيد', ['activites', 'actualites', 'veille']),
-                        ('طلب تقييم', ['commanditaires', 'contact'])],
+                        ('طلب تقييم', ['commanditaires', 'apropos#contact'])],
                'legal': ['mentions', 'confidentialite', 'accessibilite']},
     'page': {
         'mission': ('الرسالة والقيم', 'الرسالة والقيم', ''),
         'commissions': ('اللجان', 'لجان الجمعية', 'تتولى ست لجان قطاعية أعمال الجمعية، بتنسيق مع ثلاث لجان أفقية.'),
-        'activites': ('الأنشطة', 'الأنشطة', 'الندوة الوطنية والمدارس الصيفية والورشات المنهجية وحلقات التكوين.'),
+        'activites': ('الأنشطة', 'الأنشطة', 'الندوة الوطنية والمواعيد العلمية للجمعية.'),
         'publications': ('المنشورات', 'المنشورات والموارد البيداغوجية', ''),
         'revue': ('المجلة', 'المجلة العلمية للجمعية', 'المجلة قيد الإعداد، وسيُعلن عن إطلاقها في ركن المستجدات.'),
         'projets': ('المشاريع', 'المشاريع والشراكات', ''),
@@ -245,12 +250,12 @@ T['en'] = {
                'cols': [('The association', ['apropos', 'mission', 'commissions', 'adhesion']),
                         ('Work', ['publications', 'revue', 'projets']),
                         ('Events', ['activites', 'actualites', 'veille']),
-                        ('Commissioning', ['commanditaires', 'contact'])],
+                        ('Commissioning', ['commanditaires', 'apropos#contact'])],
                'legal': ['mentions', 'confidentialite', 'accessibilite']},
     'page': {
         'mission': ('Mission and values', 'Mission and values', ''),
         'commissions': ('Committees', 'Committees', 'Six sectoral committees carry the work, in coordination with three cross-cutting committees.'),
-        'activites': ('Events', 'Events', 'The national conference, summer schools, methods workshops and training seminars.'),
+        'activites': ('Events', 'Events', 'The national conference and the association’s scientific meetings.'),
         'publications': ('Publications', 'Publications and teaching resources', ''),
         'revue': ('Journal', 'The AMCIPP journal', 'The journal is in preparation. Its launch will be announced on the News page.'),
         'projets': ('Projects', 'Projects and partnerships', ''),
