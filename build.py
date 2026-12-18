@@ -147,6 +147,12 @@ def nobel_rows(lang):
 
 
 # ---------- page parts ----------
+# Browsers keep site.css and site.js for ten minutes on GitHub Pages; a version tag drawn from their content makes a
+# change visible on the next page load instead.
+import hashlib
+ASSET_V = {f: hashlib.sha256(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'static', f), 'rb').read()).hexdigest()[:10]
+           for f in ('site.css', 'site.js')}
+
 def head(lang, title, desc, frm):
     a = assets(frm)
     pre = (['IBMPlexSansArabic-400', 'IBMPlexSansArabic-600'] if lang == 'ar' else ['SourceSans3-400', 'SourceSans3-500'])
@@ -174,8 +180,8 @@ def head(lang, title, desc, frm):
 <link rel="icon" href="{a}img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="{a}img/apple-touch-icon.png">
 {pre}
-<link rel="stylesheet" href="{a}site.css">
-<script src="{a}site.js" defer></script>{counter}
+<link rel="stylesheet" href="{a}site.css?v={ASSET_V["site.css"]}">
+<script src="{a}site.js?v={ASSET_V["site.js"]}" defer></script>{counter}
 </head>
 <body>
 '''
@@ -483,7 +489,7 @@ def bureau(lang, frm):
         return name if name else f'<span lang="fr" dir="ltr">{m["name"]["fr"]}</span>'
     def card(m, cls=''):
         return (f'<li class="member{cls}" id="m-{m["id"]}"><button class="m-open" type="button" aria-haspopup="dialog" aria-controls="bio-{m["id"]}">'
-                f'<span class="m-photo"><img src="{a}img/{m["img"]}" alt="" width="400" height="500" loading="lazy" decoding="async"></span>'
+                f'<img class="m-img" src="{a}img/{m["img"]}" alt="" width="400" height="500" loading="lazy" decoding="async">'
                 f'<span class="m-name">{name_html(m)}</span></button>'
                 f'<p class="m-role">{BUREAU_ROLES[m["role"]][lang]}</p><p class="m-inst">{ui["inst"]}</p></li>')
     def cite(w):
@@ -601,7 +607,7 @@ def not_found():
     return f'''<!doctype html>
 <html lang="fr">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page introuvable, AMCIPP</title>
-<meta name="robots" content="noindex"><link rel="icon" href="/assets/img/favicon-32.png"><link rel="stylesheet" href="/assets/site.css"></head>
+<meta name="robots" content="noindex"><link rel="icon" href="/assets/img/favicon-32.png"><link rel="stylesheet" href="/assets/site.css?v={ASSET_V["site.css"]}"></head>
 <body><main class="nf"><div class="wrap"><a href="/fr/index.html"><img src="/assets/img/logo.png" alt="AMCIPP" width="172" height="44"></a><div class="nf-grid">{blocks}</div></div></main></body>
 </html>
 '''
@@ -614,7 +620,7 @@ def root_index():
 <meta name="claude:search" content="Website of AMCIPP, a Moroccan association of researchers in impact evaluation, in French, Arabic and English. Visitors read about the association, its committees, events, publications and rules for commissioned evaluations, and search the site. White pages with large sans-serif headlines, drop-down section menus and photographs, in the manner of a consulting firm's site.">
 <script>(function(){{var p=navigator.languages||[navigator.language||'fr'];for(var i=0;i<p.length;i++){{var c=String(p[i]).slice(0,2).toLowerCase();if(c==='fr'||c==='ar'||c==='en'){{location.replace(c+'/index.html');return;}}}}location.replace('fr/index.html');}})();</script>
 <noscript><meta http-equiv="refresh" content="0; url=fr/index.html"></noscript>
-<link rel="stylesheet" href="assets/site.css"></head>
+<link rel="stylesheet" href="assets/site.css?v={ASSET_V["site.css"]}"></head>
 <body><main class="nf"><div class="wrap"><img src="assets/img/logo.png" alt="AMCIPP" width="172" height="44"><ul class="choose">{links}</ul></div></main></body>
 </html>
 '''
@@ -634,7 +640,7 @@ def moved(lang, key, anchor, frm):
 <html lang="{lang}" dir="{DIR[lang]}">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{h}{COMMA[lang]}AMCIPP</title>
 <meta name="robots" content="noindex"><link rel="canonical" href="{canon}"><meta http-equiv="refresh" content="0; url={to}">
-<link rel="icon" href="{up}assets/img/favicon-32.png"><link rel="stylesheet" href="{up}assets/site.css"></head>
+<link rel="icon" href="{up}assets/img/favicon-32.png"><link rel="stylesheet" href="{up}assets/site.css?v={ASSET_V["site.css"]}"></head>
 <body><main class="nf"><div class="wrap"><img src="{up}assets/img/logo.png" alt="AMCIPP" width="172" height="44"><p><a class="link" href="{to}">{h}</a></p></div></main></body>
 </html>
 '''

@@ -452,25 +452,24 @@ html.has-drawer{overflow:hidden}
 
 /* Executive board in the presentation: the president first, the four others on the row under him */
 .bureau{margin-top:44px;scroll-margin-top:24px}
-.bureau:last-child{margin-bottom:-36px}
-.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px;list-style:none;margin:22px 0 0;padding:0}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 24px;list-style:none;margin:22px 0 0;padding:0}
 /* the president sits alone in the first column of the first row; the next card is pinned to column 1, which pushes it
    to the row below, and the others follow it. No full-row span with a max-width: Firefox sized that row for the
    whole width and left a gap between the photo and the name */
 .board .chair{grid-column:1}
 .board .chair+.member{grid-column-start:1}
-/* each card shares its row's tracks, so a name on two lines pushes the whole row's roles down together */
-.member{display:grid;grid-template-rows:subgrid;grid-row:span 4}
-/* photo and name form one button that opens the briefing; it spans the card's first two row tracks */
-.m-open{display:grid;grid-template-rows:subgrid;grid-row:span 2;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:start;cursor:pointer}
-.m-photo{display:block;margin:0 0 14px;aspect-ratio:4/5;overflow:hidden;background:var(--mist)}
-.m-photo img{display:block;width:100%;height:100%;object-fit:cover;transition:filter .2s var(--ease)}
-.m-open:hover .m-photo img{filter:brightness(.9)}
+/* a card is a plain column; the role is pushed to the foot of the card, so when one name in a row runs to two lines the
+   roles of that row still line up. No subgrid and no ratio box: Firefox left a gap between photo and name with them */
+.member{display:flex;flex-direction:column}
+/* photo and name form one button that opens the briefing; the photo keeps its 4:5 shape from its own width and height */
+.m-open{display:block;width:100%;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:start;cursor:pointer}
+.m-img{display:block;width:100%;height:auto;margin:0 0 14px;background:var(--mist);transition:filter .2s var(--ease)}
+.m-open:hover .m-img{filter:brightness(.9)}
 .m-name{display:block;margin:0;font:600 18px/24px var(--display);color:var(--head)}
 .m-open:hover .m-name,.m-open:focus-visible .m-name{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 .m-open:focus-visible{outline:2px solid var(--head);outline-offset:4px}
-.m-role{margin:4px 0 0;font-size:15px;line-height:22px;color:var(--text)}
-.m-inst{margin:4px 0 36px;font-size:14px;line-height:20px;color:var(--muted)}
+.m-role{margin:auto 0 0;padding-top:4px;font-size:15px;line-height:22px;color:var(--text)}
+.m-inst{margin:4px 0 0;font-size:14px;line-height:20px;color:var(--muted)}
 @media (max-width:900px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* Briefing of a board member: a modal dialog, photo beside the text from 721 px, stacked below */
@@ -481,8 +480,8 @@ html:has(dialog.bio[open]){overflow:hidden}
 .bio-x{position:absolute;top:10px;inset-inline-end:10px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;color:var(--head);cursor:pointer}
 .bio-x:hover{background:var(--mist)}
 .bio-x:focus-visible{outline:2px solid var(--head);outline-offset:0}
-.bio-ph{align-self:start;aspect-ratio:4/5;overflow:hidden;background:var(--mist)}
-.bio-ph img{display:block;width:100%;height:100%;object-fit:cover}
+.bio-ph{align-self:start;background:var(--mist)}
+.bio-ph img{display:block;width:100%;height:auto}
 .bio-name{margin:0;font:500 32px/40px var(--display);color:var(--head)}
 [dir=rtl] .bio-name{font-size:28px;line-height:44px}
 .bio-role{margin:8px 0 24px;font-size:16px;line-height:24px;color:var(--muted)}

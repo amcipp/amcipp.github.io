@@ -711,8 +711,8 @@ P['ressources'] = {
 }
 
 # The executive board, shown in À propos > Présentation (his list of 18 Dec 2026: names, roles, order, photos).
-# Order on the page: the president, then the others under him in the order he gave. Arabic names: only the president's
-# is on file (statutes); the others stay in Latin letters until he gives their Arabic spelling (never transliterate).
+# Order on the page: the president, then the others under him in the order he gave. Arabic names: the president's from
+# the statutes; the four others written on 18 Dec 2026 at his request, with the statutes' joined "عبد".
 BUREAU_ROLES = {
  'president': {'fr': 'Président', 'ar': 'الرئيس', 'en': 'President'},
  'vp': {'fr': 'Vice-président', 'ar': 'نائب الرئيس', 'en': 'Vice-President'},
@@ -725,10 +725,10 @@ BUREAU_UI = {
 }
 BUREAU = [
  {'id': 'chatri', 'img': 'bureau/chatri.jpg', 'role': 'president', 'name': {'fr': 'Abdellatif Chatri', 'ar': 'عبداللطيف الشطري', 'en': 'Abdellatif Chatri'}},
- {'id': 'maarouf', 'img': 'bureau/maarouf.jpg', 'role': 'vp', 'name': {'fr': 'Abdelouahab Maarouf', 'ar': None, 'en': 'Abdelouahab Maarouf'}},
- {'id': 'abdenour', 'img': 'bureau/abdenour.jpg', 'role': 'vp', 'name': {'fr': 'Redouan Abdenour', 'ar': None, 'en': 'Redouan Abdenour'}},
- {'id': 'el-maataoui', 'img': 'bureau/el-maataoui.jpg', 'role': 'vp', 'name': {'fr': 'Rachid El Maataoui', 'ar': None, 'en': 'Rachid El Maataoui'}},
- {'id': 'bijou', 'img': 'bureau/bijou.jpg', 'role': 'sg', 'name': {'fr': 'Mohammed Bijou', 'ar': None, 'en': 'Mohammed Bijou'}},
+ {'id': 'maarouf', 'img': 'bureau/maarouf.jpg', 'role': 'vp', 'name': {'fr': 'Abdelouahab Maarouf', 'ar': 'عبدالوهاب معروف', 'en': 'Abdelouahab Maarouf'}},
+ {'id': 'abdenour', 'img': 'bureau/abdenour.jpg', 'role': 'vp', 'name': {'fr': 'Redouan Abdenour', 'ar': 'رضوان عبدالنور', 'en': 'Redouan Abdenour'}},
+ {'id': 'el-maataoui', 'img': 'bureau/el-maataoui.jpg', 'role': 'vp', 'name': {'fr': 'Rachid El Maataoui', 'ar': 'رشيد المعطاوي', 'en': 'Rachid El Maataoui'}},
+ {'id': 'bijou', 'img': 'bureau/bijou.jpg', 'role': 'sg', 'name': {'fr': 'Mohammed Bijou', 'ar': 'محمد بيجو', 'en': 'Mohammed Bijou'}},
 ]
 for _lang in ('fr', 'ar', 'en'):
     for _s in P['apropos'][_lang]['sections']:
@@ -736,8 +736,8 @@ for _lang in ('fr', 'ar', 'en'):
             _s['bureau'] = True
 
 # Briefings opened by each photo of the board (B2, 18 Dec 2026). Professional facts only, each from a source opened
-# that day (register: amcipp_programme/bureau_research.md). Arabic paragraphs open with "هو" because only the
-# president's name exists in Arabic; co-authors are named only in the citations, never transliterated.
+# that day (register: amcipp_programme/bureau_research.md). Co-authors are named only in the citations on the Arabic
+# page, never transliterated.
 BIO_UI = {
  'fr': {'works': 'Travaux choisis', 'close': 'Fermer', 'in': 'Dans', 'ed': 'dir.', 'and': 'et'},
  'ar': {'works': 'أعمال مختارة', 'close': 'إغلاق', 'in': 'Dans', 'ed': 'dir.', 'and': 'et'},
@@ -750,7 +750,7 @@ BIO = {
   'fr': ['Abdellatif Chatri est professeur d’économie à la Faculté des sciences juridiques, économiques et sociales de Rabat-Agdal, à l’Université Mohammed V, et membre du Laboratoire d’économie appliquée (LEA).',
          'Ses travaux portent sur la transformation structurelle et la productivité de l’économie marocaine, l’ouverture commerciale, la transmission du taux de change aux prix et l’évaluation des politiques d’emploi et d’éducation. Il a cosigné une évaluation du programme d’emploi subventionné Idmaj, qui en dresse un bilan mitigé sur l’employabilité des bénéficiaires, et une étude des déterminants des résultats des élèves marocains en mathématiques fondée sur l’enquête TIMSS et des modèles multiniveaux.',
          'Il a dirigé en 2019 l’ouvrage collectif <i>Ouverture, productivité et croissance économique au Maroc</i>, issu d’un projet de recherche du LEA et du Policy Center for the New South soutenu par le CNRST.'],
-  'ar': ['هو أستاذ الاقتصاد بكلية العلوم القانونية والاقتصادية والاجتماعية أكدال بجامعة محمد الخامس بالرباط، وعضو مختبر الاقتصاد التطبيقي.',
+  'ar': ['عبداللطيف الشطري أستاذ الاقتصاد بكلية العلوم القانونية والاقتصادية والاجتماعية أكدال بجامعة محمد الخامس بالرباط، وعضو مختبر الاقتصاد التطبيقي.',
          'تتناول أبحاثه التحول الهيكلي والإنتاجية في الاقتصاد المغربي، والانفتاح التجاري، وانتقال تقلبات سعر الصرف إلى الأسعار، وتقييم سياسات التشغيل والتعليم. وشارك في تأليف تقييم لبرنامج التشغيل المدعّم «إدماج» يخلص إلى حصيلة متباينة في ما يخص قابلية تشغيل المستفيدين منه، وفي دراسة لمحددات نتائج التلاميذ المغاربة في الرياضيات تعتمد على معطيات دراسة TIMSS ونماذج متعددة المستويات.',
          'وأشرف سنة 2019 على الكتاب الجماعي «<i lang="fr" dir="ltr">Ouverture, productivité et croissance économique au Maroc</i>»، الصادر عن مشروع بحث مشترك بين مختبر الاقتصاد التطبيقي ومركز السياسات من أجل الجنوب الجديد بدعم من المركز الوطني للبحث العلمي والتقني.'],
   'en': ['Abdellatif Chatri is a professor of economics at the Faculty of Law, Economics and Social Sciences of Rabat-Agdal, Mohammed V University, and a member of the Laboratoire d’Économie Appliquée (LEA).',
@@ -764,7 +764,7 @@ BIO = {
  'maarouf': {
   'fr': ['Abdelouahab Maarouf est professeur d’économie à l’Université Mohammed V de Rabat et membre du Laboratoire d’économie appliquée (LEA).',
          'Ses travaux portent sur la productivité, le commerce extérieur et la transformation structurelle de l’économie marocaine. Il a étudié la performance à l’export et la productivité des industries manufacturières, la transmission des variations du taux de change aux prix, ainsi que la place de l’agriculture dans la transformation structurelle à l’aide de l’analyse entrées-sorties. Il a aussi travaillé sur le capital humain, la croissance et la vitesse de convergence des économies africaines.'],
-  'ar': ['هو أستاذ الاقتصاد بجامعة محمد الخامس بالرباط، وعضو مختبر الاقتصاد التطبيقي.',
+  'ar': ['عبدالوهاب معروف أستاذ الاقتصاد بجامعة محمد الخامس بالرباط، وعضو مختبر الاقتصاد التطبيقي.',
          'تتناول أبحاثه الإنتاجية والتجارة الخارجية والتحول الهيكلي في الاقتصاد المغربي. وقد درس أداء الصناعات التحويلية في التصدير وإنتاجيتها، وانتقال تقلبات سعر الصرف إلى الأسعار، ودور الفلاحة في التحول الهيكلي باستعمال تحليل المدخلات والمخرجات. كما اشتغل على رأس المال البشري والنمو وسرعة تقارب الاقتصادات الإفريقية.'],
   'en': ['Abdelouahab Maarouf is a professor of economics at Mohammed V University in Rabat and a member of the Laboratoire d’Économie Appliquée (LEA).',
          'His research deals with productivity, foreign trade and structural change in the Moroccan economy. He has studied the export performance and productivity of manufacturing industries, the pass-through of exchange-rate movements to prices, and the part played by agriculture in structural change, using input-output analysis. He has also worked on human capital, growth and the speed of convergence of African economies.'],
@@ -777,7 +777,7 @@ BIO = {
   'fr': ['Redouan Abdenour enseigne depuis 2014 l’économétrie, la modélisation et les méthodes d’évaluation des politiques publiques à la Faculté des sciences juridiques, économiques et sociales de Rabat-Agdal, à l’Université Mohammed V, où il a obtenu son doctorat en économie en 2017.',
          'Ses travaux portent sur le suivi et l’évaluation des politiques publiques dans les domaines économique et social. Il a participé à l’évaluation du Régime d’assistance médicale (RAMED) pour l’Observatoire national du développement humain, de 2015 à 2017, puis à des évaluations de programmes d’alphabétisation, dans les mosquées en 2018 et dans la région de Rabat-Salé-Zemmour-Zaër en 2019. Il a également contribué à une étude du HCR sur l’intégration des réfugiés au Maroc.',
          'En macroéconomie, il étudie les effets de la politique budgétaire à l’aide de multiplicateurs, de modèles à effets de seuil et de modèles d’équilibre général. En 2022, il a analysé la résilience de l’économie marocaine pendant la crise du Covid-19 dans une note de politique publiée par l’Economic Research Forum.'],
-  'ar': ['يدرّس منذ سنة 2014 الاقتصاد القياسي والنمذجة وطرق تقييم السياسات العمومية بكلية العلوم القانونية والاقتصادية والاجتماعية أكدال بجامعة محمد الخامس بالرباط، حيث حصل على الدكتوراه في الاقتصاد سنة 2017.',
+  'ar': ['يدرّس رضوان عبدالنور منذ سنة 2014 الاقتصاد القياسي والنمذجة وطرق تقييم السياسات العمومية بكلية العلوم القانونية والاقتصادية والاجتماعية أكدال بجامعة محمد الخامس بالرباط، حيث حصل على الدكتوراه في الاقتصاد سنة 2017.',
          'تنصبّ أعماله على تتبع السياسات العمومية وتقييمها في المجالين الاقتصادي والاجتماعي. شارك بين 2015 و2017 في تقييم نظام المساعدة الطبية (راميد) لفائدة المرصد الوطني للتنمية البشرية، ثم في تقييم برامج محو الأمية، في المساجد سنة 2018 وفي جهة الرباط سلا زمور زعير سنة 2019. كما ساهم في دراسة للمفوضية السامية للأمم المتحدة لشؤون اللاجئين حول اندماج اللاجئين في المغرب.',
          'وفي الاقتصاد الكلي، يدرس آثار السياسة المالية باستعمال المضاعفات ونماذج العتبة ونماذج التوازن العام. وفي سنة 2022 حلّل صمود الاقتصاد المغربي خلال أزمة كوفيد-19 في ورقة سياسات نشرها منتدى البحوث الاقتصادية.'],
   'en': ['Redouan Abdenour has taught econometrics, modelling and public policy evaluation methods since 2014 at the Faculty of Law, Economics and Social Sciences of Rabat-Agdal, Mohammed V University, where he earned his doctorate in economics in 2017.',
@@ -788,7 +788,7 @@ BIO = {
  'el-maataoui': {
   'fr': ['Rachid El Maataoui est professeur à l’Université Mohammed V de Rabat et membre du Laboratoire d’économie appliquée (LEA).',
          'Avec Meriem Abail et Fadoua Lahjouji, il a étudié l’intégration du secteur automobile dans le tissu productif marocain au moyen d’une analyse entrées-sorties. Ce travail a paru en 2019 dans l’ouvrage collectif du LEA consacré à l’ouverture, à la productivité et à la croissance au Maroc.'],
-  'ar': ['هو أستاذ بجامعة محمد الخامس بالرباط، وعضو مختبر الاقتصاد التطبيقي.',
+  'ar': ['رشيد المعطاوي أستاذ بجامعة محمد الخامس بالرباط، وعضو مختبر الاقتصاد التطبيقي.',
          'درس اندماج قطاع السيارات في النسيج الإنتاجي المغربي باستعمال تحليل المدخلات والمخرجات، في عمل مشترك نُشر سنة 2019 ضمن الكتاب الجماعي لمختبر الاقتصاد التطبيقي حول الانفتاح والإنتاجية والنمو في المغرب.'],
   'en': ['Rachid El Maataoui is a professor at Mohammed V University in Rabat and a member of the Laboratoire d’Économie Appliquée (LEA).',
          'With Meriem Abail and Fadoua Lahjouji, he has studied how the automotive sector is integrated into Morocco’s productive system, using input-output analysis. The study appeared in 2019 in the LEA’s collective volume on openness, productivity and growth in Morocco.'],
@@ -798,7 +798,7 @@ BIO = {
   'fr': ['Mohammed Bijou est professeur à la Faculté des sciences juridiques, économiques et sociales de Rabat-Agdal, à l’Université Mohammed V, et docteur en économie de l’Université de Toulon. Il est membre de plusieurs laboratoires de recherche et de comités de rédaction de revues.',
          'Ses travaux appliquent les méthodes économétriques à l’économie de l’éducation, à la formation professionnelle, au marché du travail et au développement. Sa thèse porte sur la qualité de l’éducation, les effets de la taille des classes et la mixité sociale, qu’elle étudie avec des méthodes non paramétriques et semi-paramétriques dans une perspective de comparaison internationale. Elle a reçu en 2022 le prix de la meilleure thèse en économie et gestion au Maroc.',
          'Il a également étudié les déterminants des acquis des élèves marocains à partir des enquêtes TIMSS et PIRLS et de modèles multiniveaux, ainsi que l’attractivité de l’industrie manufacturière marocaine pour les investissements directs étrangers.'],
-  'ar': ['هو أستاذ بكلية العلوم القانونية والاقتصادية والاجتماعية أكدال بجامعة محمد الخامس بالرباط، وحاصل على الدكتوراه في الاقتصاد من جامعة تولون بفرنسا. وهو عضو في عدة مختبرات بحث وهيئات تحرير مجلات علمية.',
+  'ar': ['محمد بيجو أستاذ بكلية العلوم القانونية والاقتصادية والاجتماعية أكدال بجامعة محمد الخامس بالرباط، وحاصل على الدكتوراه في الاقتصاد من جامعة تولون بفرنسا. وهو عضو في عدة مختبرات بحث وهيئات تحرير مجلات علمية.',
          'تطبّق أبحاثه طرق الاقتصاد القياسي على اقتصاد التعليم والتكوين المهني وسوق الشغل والتنمية. تتناول أطروحته جودة التعليم وآثار حجم الأقسام والتنوع الاجتماعي، وتعتمد مناهج غير معلمية وشبه معلمية من منظور المقارنة الدولية، وقد نالت سنة 2022 جائزة أفضل أطروحة في الاقتصاد والتدبير بالمغرب.',
          'كما درس محددات التحصيل الدراسي للتلاميذ المغاربة اعتمادا على معطيات دراستي TIMSS وPIRLS ونماذج متعددة المستويات، وجاذبية الصناعة التحويلية المغربية للاستثمارات الأجنبية المباشرة.'],
   'en': ['Mohammed Bijou is a professor at the Faculty of Law, Economics and Social Sciences of Rabat-Agdal, Mohammed V University, and holds a doctorate in economics from the University of Toulon. He belongs to several research laboratories and sits on the editorial boards of journals.',
