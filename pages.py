@@ -511,7 +511,7 @@ P['mentions'] = {
 P['confidentialite'] = {
  'fr': {'label': 'Informations légales', 'title': 'Confidentialité', 'review': True, 'dek': 'Les données personnelles que le site recueille, et l’usage qui en est fait.', 'sections': [
   {'id': 'responsable', 'h2': 'Responsable du traitement', 'paras': [
-    'L’AMCIPP, dont le siège figure dans les mentions légales. Pour toute question sur vos données, écrivez à {email}.']},
+    'L’AMCIPP, l’association qui édite ce site. Pour toute question sur vos données, écrivez à {email}.']},
   {'id': 'donnees', 'h2': 'Données recueillies', 'items': [
     ('adhesion', 'Demandes d’adhésion', 'Le formulaire d’adhésion et ses pièces (copie de la carte nationale d’identité ou du passeport, CV court, consentement au traitement des données) sont adressés au secrétaire général (règlement intérieur, article 6). Ils servent à l’examen de la demande et à la tenue du registre des membres.'),
     ('messages', 'Messages', 'Les courriels envoyés à l’adresse de contact servent seulement à vous répondre.'),
@@ -526,7 +526,7 @@ P['confidentialite'] = {
  ]},
  'ar': {'label': 'معلومات قانونية', 'title': 'حماية المعطيات الشخصية', 'review': True, 'dek': 'المعطيات الشخصية التي يجمعها الموقع، وكيفية استعمالها.', 'sections': [
   {'id': 'responsable', 'h2': 'المسؤول عن المعالجة', 'paras': [
-    'الجمعية، ومقرها مبيّن في البيانات القانونية. لكل سؤال يتعلق بمعطياتكم، راسلونا على {email}.']},
+    'الجمعية التي تنشر هذا الموقع. لكل سؤال يتعلق بمعطياتكم، راسلونا على {email}.']},
   {'id': 'donnees', 'h2': 'المعطيات المجمعة', 'items': [
     ('adhesion', 'طلبات الانخراط', 'تُوجَّه استمارة الانخراط ومرفقاتها (نسخة من البطاقة الوطنية للتعريف أو جواز السفر، وسيرة ذاتية مختصرة، والموافقة على معالجة المعطيات) إلى الكاتب العام (النظام الداخلي، المادة 6)، وتُستعمل لدراسة الطلب ومسك سجل الأعضاء.'),
     ('messages', 'الرسائل', 'تُستعمل الرسائل الموجهة إلى عنوان الاتصال للرد عليكم فقط.'),
@@ -541,7 +541,7 @@ P['confidentialite'] = {
  ]},
  'en': {'label': 'Legal information', 'title': 'Privacy', 'review': True, 'dek': 'The personal data this site collects, and what is done with it.', 'sections': [
   {'id': 'responsable', 'h2': 'Data controller', 'paras': [
-    'AMCIPP, whose registered office is given in the legal notice. For any question about your data, write to {email}.']},
+    'AMCIPP, the association that publishes this site. For any question about your data, write to {email}.']},
   {'id': 'donnees', 'h2': 'Data collected', 'items': [
     ('adhesion', 'Membership applications', 'The application form and its attachments (a copy of a national identity card or passport, a short CV and consent to data processing) go to the secretary general (internal rules, article 6). They are used to examine the application and to keep the register of members.'),
     ('messages', 'Messages', 'Emails sent to the contact address are used only to reply to you.'),
@@ -629,9 +629,9 @@ DESC = {
 from content import GOATCOUNTER as _GC
 if _GC:
     for _lang, _text in (
-        ('fr', 'Le site ne dépose aucun cookie. Il compte ses visites avec GoatCounter, un service qui ne conserve aucune donnée personnelle : ni adresse IP, ni identifiant, ni cookie. L’association n’en reçoit que des totaux anonymes : pages consultées, pays, navigateur, taille d’écran et site de provenance. Les polices de caractères sont servies par le site lui-même, et la recherche fonctionne dans votre navigateur, sans transmettre les mots que vous saisissez.'),
-        ('ar', 'لا يضع الموقع أي ملف لتعريف الارتباط. ويُحصي زياراته بواسطة خدمة GoatCounter التي لا تحتفظ بأي معطى شخصي، فلا عنوان IP ولا معرّف ولا ملف لتعريف الارتباط. ولا تتلقى الجمعية منها إلا مجاميع مجهولة الهوية: الصفحات المطّلع عليها، والبلد، والمتصفح، وحجم الشاشة، والموقع الذي قدم منه الزائر. وتُحمَّل خطوط الموقع منه مباشرة، ويعمل البحث داخل متصفحكم دون إرسال الكلمات التي تكتبونها.'),
-        ('en', 'The site sets no cookies. It counts its visits with GoatCounter, a service that keeps no personal data: no IP address, no identifier and no cookie. The association receives only anonymous totals: pages viewed, country, browser, screen size and referring site. The typefaces are served by the site itself, and the search runs in your browser without sending the words you type.')):
+        ('fr', 'Le site ne dépose aucun cookie. Il compte ses visites avec GoatCounter, un service qui ne stocke rien dans votre navigateur et n’enregistre ni votre adresse IP ni aucun identifiant. Pour ne pas compter deux fois la même visite, ce service garde en mémoire, huit heures au plus, le lien entre votre adresse IP, votre navigateur et un numéro tiré au hasard, sans jamais l’enregistrer. L’association n’en reçoit que des totaux anonymes, limités aux pages consultées, au site de provenance, au navigateur, au système d’exploitation, à la langue, à la taille d’écran et à la localisation approximative. Exploité depuis l’Irlande, GoatCounter conserve ces totaux sur des serveurs situés en Finlande et en Allemagne, et il ne les communique à aucun tiers, comme l’indique sa <a href="https://goatcounter.com/privacy">politique de confidentialité</a>. Les polices de caractères sont servies par le site lui-même, et la recherche fonctionne dans votre navigateur, sans transmettre les mots que vous saisissez.'),
+        ('ar', 'لا يضع الموقع أي ملف لتعريف الارتباط. ويُحصي زياراته بواسطة خدمة GoatCounter التي لا تخزّن شيئًا في متصفحكم، ولا تسجّل عنوان IP الخاص بكم ولا أي معرّف. ولكي لا تُحتسب الزيارة نفسها مرتين، تحتفظ هذه الخدمة في الذاكرة، ثماني ساعات على الأكثر، بالربط بين عنوان IP ومتصفحكم ورقم عشوائي، دون أن تسجّله أبدًا. ولا تتلقى الجمعية منها إلا مجاميع مجهولة الهوية، تقتصر على الصفحات المطّلع عليها، والموقع الذي قدم منه الزائر، والمتصفح، ونظام التشغيل، واللغة، وحجم الشاشة، والمكان التقريبي للزائر. وتُدار خدمة GoatCounter من إيرلندا، وتحفظ هذه المجاميع على خوادم في فنلندا وألمانيا، ولا تُطلع عليها أي طرف ثالث، كما تنص على ذلك <a href="https://goatcounter.com/privacy">سياسة الخصوصية</a> الخاصة بها. وتُحمَّل خطوط الموقع منه مباشرة، ويعمل البحث داخل متصفحكم دون إرسال الكلمات التي تكتبونها.'),
+        ('en', 'The site sets no cookies. It counts its visits with GoatCounter, a service that stores nothing in your browser and records neither your IP address nor any identifier. To avoid counting the same visit twice, the service holds in memory, for eight hours at most, the link between your IP address, your browser and a random number, without ever recording it. The association receives only anonymous totals, limited to the pages viewed, the referring site, the browser, the operating system, the language, the screen size and the approximate location. Operated from Ireland, GoatCounter keeps these totals on servers in Finland and Germany and shares them with no third party, as its <a href="https://goatcounter.com/privacy">privacy policy</a> states. The typefaces are served by the site itself, and the search runs in your browser without sending the words you type.')):
         for _s in P['confidentialite'][_lang]['sections']:
             if _s['id'] == 'cookies':
                 _s['paras'] = [_text]
