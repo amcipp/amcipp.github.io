@@ -54,7 +54,9 @@ T['fr'] = {
             'revue': 'Revue', 'projets': 'Projets', 'commanditaires': 'Commanditaires', 'actualites': 'Actualités'},
     'hero': {'title': 'Que changent vraiment les politiques publiques ?',
              'dek': 'L’AMCIPP réunit des chercheurs de plusieurs universités marocaines qui mesurent l’effet des politiques et des programmes de développement.',
-             'link': 'Notre mission', 'href': 'mission', 'img': 'group'},
+             'link': 'Notre mission', 'href': 'mission',
+             'fork': {'prog': 'le programme', 'with': 'avec', 'without': 'sans', 'impact': 'l’impact',
+                      'cap': 'L’impact d’un programme est l’écart entre ce que l’on observe avec lui et ce qui se serait passé sans lui.'}},
     'featured_h': 'Travailler avec l’AMCIPP',
     'featured': [
         {'title': 'Confier une évaluation d’impact à l’AMCIPP',
@@ -67,6 +69,7 @@ T['fr'] = {
          'href': 'adhesion', 'list': ['Chercheurs et praticiens de l’évaluation', 'Une demande avec une pièce d’identité et un CV court', 'La réponse du bureau sous soixante jours']},
     ],
     'assoc_h': 'L’association',
+    'assoc_img': 'group',
     'assoc': [
         {'eyebrow': 'Mission et valeurs', 'title': 'Des évaluations au service du bien commun',
          'dek': 'Fondée en 2025 par une quarantaine de chercheurs, l’association défend une évaluation rigoureuse et indépendante.', 'href': 'mission'},
@@ -135,7 +138,9 @@ T['ar'] = {
             'revue': 'المجلة', 'projets': 'المشاريع', 'commanditaires': 'طلب تقييم', 'actualites': 'المستجدات'},
     'hero': {'title': 'ما الذي تغيّره السياسات العمومية فعلًا؟',
              'dek': 'تجمع الجمعية باحثين من عدة جامعات مغربية يقيسون أثر السياسات وبرامج التنمية.',
-             'link': 'رسالتنا', 'href': 'mission', 'img': 'group'},
+             'link': 'رسالتنا', 'href': 'mission',
+             'fork': {'prog': 'البرنامج', 'with': 'مع', 'without': 'بدون', 'impact': 'الأثر',
+                      'cap': 'أثر البرنامج هو الفرق بين ما نلاحظه بوجوده وما كان سيحدث بدونه.'}},
     'featured_h': 'العمل مع الجمعية',
     'featured': [
         {'title': 'تكليف الجمعية بتقييم الأثر',
@@ -148,6 +153,7 @@ T['ar'] = {
          'href': 'adhesion', 'list': ['الباحثون والممارسون في مجال التقييم', 'طلب مرفق بوثيقة هوية وسيرة ذاتية مختصرة', 'يبتّ المكتب في الطلب داخل ستين يومًا']},
     ],
     'assoc_h': 'الجمعية',
+    'assoc_img': 'group',
     'assoc': [
         {'eyebrow': 'الرسالة والقيم', 'title': 'تقييمات في خدمة الصالح العام',
          'dek': 'أسّسها نحو أربعين باحثًا سنة 2025، وهي تعمل من أجل تقييم صارم ومستقل.', 'href': 'mission'},
@@ -216,7 +222,9 @@ T['en'] = {
             'revue': 'Journal', 'projets': 'Projects', 'commanditaires': 'Commissioning', 'actualites': 'News'},
     'hero': {'title': 'What do public policies really change?',
              'dek': 'AMCIPP brings together researchers from several Moroccan universities who measure the effects of public policies and development programmes.',
-             'link': 'Our mission', 'href': 'mission', 'img': 'group'},
+             'link': 'Our mission', 'href': 'mission',
+             'fork': {'prog': 'the programme', 'with': 'with', 'without': 'without', 'impact': 'impact',
+                      'cap': 'A programme’s impact is the gap between what we observe with it and what would have happened without it.'}},
     'featured_h': 'Working with AMCIPP',
     'featured': [
         {'title': 'Commission an impact evaluation from AMCIPP',
@@ -229,6 +237,7 @@ T['en'] = {
          'href': 'adhesion', 'list': ['Researchers and evaluation practitioners', 'An application with an identity document and a short CV', 'The executive board’s answer within sixty days']},
     ],
     'assoc_h': 'The association',
+    'assoc_img': 'group',
     'assoc': [
         {'eyebrow': 'Mission and values', 'title': 'Evaluations that serve the public good',
          'dek': 'Founded in 2025 by some forty researchers, the association stands for rigorous and independent evaluation.', 'href': 'mission'},

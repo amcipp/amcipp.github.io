@@ -300,6 +300,73 @@
     Array.prototype.forEach.call(arts, function (a) { io.observe(a); });
   })();
 
+  // Home figure: the pen draws what happened (the trunk, then the path after the programme), marks when the programme
+  // started, draws in dashes the path that would have been kept without it, then measures the gap between the two
+  // ends; each label comes in when its stroke is done, and the pen leaves at the end. Under four seconds, once, when
+  // the drawing comes into view. With reduced motion, without this script, or once the stylesheet has shown it
+  // finished (a script that came very late), the drawing stays as served.
+  (function () {
+    var fig = document.querySelector('.fork'), svg = fig && fig.querySelector('.fork-art');
+    if (!svg || !Element.prototype.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var segs = Array.prototype.slice.call(svg.querySelectorAll('[data-seg]'));
+    if (!segs.length || !(parseFloat(getComputedStyle(segs[0]).strokeDashoffset) > 0)) return;
+    fig.classList.add('armed');
+    var SPEED = { o: 520, k: 300, c: 420, r: 700 }, MIN = { o: 120, k: 150, c: 0, r: 90 }, LIFT = 200, LEAD = 200;
+    var tr = function (p) { return 'translate(' + p.x.toFixed(1) + 'px,' + p.y.toFixed(1) + 'px)'; };
+    function points(el) {
+      if (el.tagName.toLowerCase() === 'line') {
+        return [{ x: +el.getAttribute('x1'), y: +el.getAttribute('y1') }, { x: +el.getAttribute('x2'), y: +el.getAttribute('y2') }];
+      }
+      var len = el.getTotalLength(), n = Math.max(2, Math.ceil(len / 10)), out = [];
+      for (var i = 0; i <= n; i++) { var q = el.getPointAtLength(len * i / n); out.push({ x: q.x, y: q.y }); }
+      return out;
+    }
+    function play() {
+      var t = LEAD, plan = [];
+      segs.forEach(function (el, i) {
+        var k = el.getAttribute('data-k'), lift = el.hasAttribute('data-lift'), p = points(el);
+        if (i) {
+          var a = plan[i - 1].p[plan[i - 1].p.length - 1], b = p[0];
+          t += lift ? LIFT : Math.sqrt((b.x - a.x) * (b.x - a.x) + (b.y - a.y) * (b.y - a.y)) / SPEED[k] * 1000;
+        }
+        var len = parseFloat(el.style.getPropertyValue('--len')), dur = Math.max(MIN[k], len / SPEED[k] * 1000);
+        plan.push({ el: el, len: len, p: p, start: t, dur: dur, lift: lift });
+        t += dur;
+      });
+      var total = t + 320, at = function (ms) { return Math.max(0, Math.min(1, ms / total)); };
+      plan.forEach(function (s) {
+        s.el.animate([{ strokeDashoffset: s.len }, { strokeDashoffset: 0 }], { duration: s.dur, delay: s.start, easing: 'linear', fill: 'both' });
+      });
+      Array.prototype.forEach.call(fig.querySelectorAll('.f-lab'), function (l) {
+        var s = plan[+l.getAttribute('data-after')];
+        l.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, delay: s.start + s.dur, easing: 'ease-out', fill: 'both' });
+      });
+      var wedge = svg.querySelector('.f-w');  // the gap between the two ends fills in once it is measured
+      if (wedge) wedge.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 520, delay: t - 60, easing: 'ease-out', fill: 'both' });
+      var pen = svg.querySelector('.f-pen');
+      if (!pen) return;
+      var kf = [];
+      plan.forEach(function (s, i) {
+        var first = s.p[0], last = s.p[s.p.length - 1], next = plan[i + 1];
+        if (!i) kf.push({ offset: 0, transform: tr(first), opacity: 0 });
+        if (!i || s.lift) {  // the pen comes down at the start of this stroke
+          kf.push({ offset: at(s.start - 70), transform: tr(first), opacity: 0 });
+          kf.push({ offset: at(s.start), transform: tr(first), opacity: 1 });
+        }
+        s.p.forEach(function (q, j) { kf.push({ offset: at(s.start + s.dur * j / (s.p.length - 1)), transform: tr(q), opacity: 1 }); });
+        if (!next || next.lift) kf.push({ offset: at(s.start + s.dur + (next ? 70 : 300)), transform: tr(last), opacity: 0 });  // and lifts
+      });
+      kf.push({ offset: 1, transform: kf[kf.length - 1].transform, opacity: 0 });
+      for (var j = 1; j < kf.length; j++) if (kf[j].offset < kf[j - 1].offset) kf[j].offset = kf[j - 1].offset;
+      pen.animate(kf, { duration: total, fill: 'both' });
+    }
+    if (!('IntersectionObserver' in window)) { play(); return; }
+    var io = new IntersectionObserver(function (entries) {
+      if (entries.some(function (e) { return e.isIntersecting; })) { io.disconnect(); play(); }
+    }, { threshold: 0.5 });
+    io.observe(svg);
+  })();
+
   // À propos sub-navigation: on a narrow screen, bring the current page's link into the visible part of the row,
   // without moving the page itself (only when the row is on screen and no section anchor was asked for)
   (function () {
@@ -309,5 +376,38 @@
     if (row.scrollWidth <= row.clientWidth || r.top < 0 || r.bottom > window.innerHeight) return;
     var c = cur.getBoundingClientRect();
     row.scrollLeft += (c.left + c.width / 2) - (r.left + r.width / 2);
+  })();
+
+  // Values on Mission et valeurs: the stylesheet draws them in on load, which a value below the fold (on a phone, or
+  // a low laptop screen) would do unseen. Here each value still waiting to start is held at its first frame and
+  // plays when it comes into view, in page order, 0.55 s after the one before it in the same batch, so a page that
+  // opens at the top looks as served. Without this script the stylesheet alone plays them on load.
+  (function () {
+    var vals = Array.prototype.slice.call(document.querySelectorAll('.val'));
+    if (!vals.length || !Element.prototype.getAnimations || !('IntersectionObserver' in window)) return;
+    var held = vals.filter(function (v) {
+      var an = v.getAnimations({ subtree: true });
+      if (!an.length || an.some(function (a) { return a.playState !== 'running' || (a.currentTime || 0) >= a.effect.getTiming().delay; })) return false;
+      v.anims = an;
+      v.base = (parseFloat(v.style.getPropertyValue('--d')) || 0) * 1000;
+      an.forEach(function (a) { a.pause(); });
+      return true;
+    });
+    if (!held.length) return;
+    var io = new IntersectionObserver(function (entries) {
+      var k = 0;
+      entries.filter(function (e) { return e.isIntersecting; })
+        .sort(function (a, b) { return vals.indexOf(a.target) - vals.indexOf(b.target); })
+        .forEach(function (e) {
+          var v = e.target, at = 250 + 550 * k++;
+          io.unobserve(v);
+          v.anims.forEach(function (a) {
+            a.effect.updateTiming({ delay: a.effect.getTiming().delay - v.base + at });
+            a.currentTime = 0;
+            a.play();
+          });
+        });
+    }, { threshold: 0.35 });
+    held.forEach(function (v) { io.observe(v); });
   })();
 })();

@@ -227,25 +227,53 @@ html.has-drawer{overflow:hidden}
  .dr-group+.dr-group{margin-top:30px}
 }
 
-/* Hero: one strategic question, one photograph */
+/* Hero: one strategic question beside the fork of the logo, drawn as what an impact evaluation measures (build.py
+   fork_figure; site.js draws it once). Finished at once without scripts, with reduced motion and in print; if the
+   script never comes, the stylesheet shows the finished drawing after three seconds. */
 .hero .grid{display:grid;grid-template-columns:7fr 5fr;min-height:600px}
 .hero .txt{display:flex;flex-direction:column;justify-content:center;padding-inline-start:max(60px,calc(50vw - 600px));padding-inline-end:72px;padding-block:64px 72px}
 .hero h1{margin:0 0 26px;font:500 64px/74px var(--display);letter-spacing:-.01em;text-wrap:balance}
 [dir=rtl] .hero h1{font-weight:600;font-size:54px;line-height:86px;letter-spacing:0}
 .hero .dek{margin:0 0 34px;max-width:31em;color:#43474b;font-size:20px;line-height:32px}
 [dir=rtl] .hero .dek{font-size:21px;line-height:38px}
-.hero figure{margin:0;position:relative;overflow:hidden;background:var(--mist)}
-.hero figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:drift 28s ease-in-out infinite alternate}
-@keyframes drift{from{transform:scale(1)}to{transform:scale(1.08) translate(-1.5%,-1%)}}
+.hero .fork{display:flex;flex-direction:column;justify-content:center;margin:0;padding-block:48px;padding-inline:48px max(48px,calc(50vw - 660px));background:var(--mist)}
+.fork-draw{position:relative;width:100%;max-width:560px;container-type:inline-size}
+.fork-art{display:block;width:100%;height:auto;overflow:visible}
+.fork-art path,.fork-art line{fill:none;stroke:var(--head);stroke-linecap:round}
+.fork-art .f-o{stroke-width:3}
+.fork-art .f-w{fill:#fff;stroke:none}
+.fork-art .f-c{stroke-width:2.4}
+.fork-art .f-k,.fork-art .f-r{stroke-width:1.5}
+.fork-art .f-pen{fill:var(--head);opacity:0}
+.f-lab{position:absolute;white-space:nowrap;color:var(--head);font:500 16px/1.25 var(--sans);font-size:clamp(14px,3.5cqi,18px)}
+[dir=rtl] .f-lab{font-size:clamp(15px,3.7cqi,19px);line-height:1.5}
+.fork figcaption{max-width:560px;margin:24px 0 0;font-size:16px;line-height:26px;color:var(--muted);text-wrap:pretty}
+[dir=rtl] .fork figcaption{font-size:17px;line-height:30px}
+@media (scripting:enabled) and (prefers-reduced-motion:no-preference){
+ .fork-art [data-seg]{stroke-dasharray:var(--len);stroke-dashoffset:var(--len)}
+ .fork .f-lab,.fork-art .f-w{opacity:0}
+ .fork:not(.armed) [data-seg]{animation:fork-show 1ms 3s forwards}
+ .fork:not(.armed) .f-lab,.fork:not(.armed) .f-w{animation:fork-lab 1ms 3s forwards}
+}
+@keyframes fork-show{to{stroke-dashoffset:0}}
+@keyframes fork-lab{to{opacity:1}}
+@media print{.fork-art [data-seg]{stroke-dashoffset:0!important}.fork .f-lab,.fork-art .f-w{opacity:1!important}.fork .f-pen{opacity:0!important}}
 @media (max-width:1180px){.hero h1{font-size:54px;line-height:64px}[dir=rtl] .hero h1{font-size:46px;line-height:74px}}
 @media (max-width:900px){
  .hero .grid{grid-template-columns:1fr;min-height:0}
- .hero figure{order:-1;aspect-ratio:4/3}
- .hero .txt{padding:32px 20px 48px}
+ .hero .txt{padding:32px 20px 40px}
+ .hero .fork{padding:30px 20px 32px}
  .hero h1{font-size:42px;line-height:50px}
  [dir=rtl] .hero h1{font-size:38px;line-height:62px}
  .hero .dek{font-size:18px;line-height:29px}
 }
+
+/* L'association on the home page: the founding group's photograph beside its two items, stacked */
+.assoc{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px 48px;align-items:start}
+.assoc-ph{margin:0;background:var(--mist)}
+.assoc-ph img{width:100%;height:auto}
+.items.stack{grid-template-columns:1fr;gap:36px}
+@media (max-width:900px){.assoc{grid-template-columns:1fr;gap:32px}}
 
 /* Sections */
 .section{padding:96px 0}
@@ -445,7 +473,6 @@ html.has-drawer{overflow:hidden}
  .search-panel,.dr-side,.dr-main,.dr-aside{transition:none}
  .dr-layer.enter .dr-title,.dr-layer.enter .dr-group,.mega.enter .mega-in{animation:none}
  .nav-rub .chev-d{transition:none}
- .hero figure img{animation:none}
  .card figure img{transition:none}
  .card:hover figure img{transform:none}
 }

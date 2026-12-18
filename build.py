@@ -359,13 +359,86 @@ def footer(lang, frm):
 </html>
 '''
 
+# ---------- home figure ----------
+# The fork of the logo, drawn as what an impact evaluation measures: one observed path that bends when the programme
+# starts, the path it would have kept without the programme (dashed: never observed, only estimated; it carries on
+# the trend before the programme), and the gap between their ends, measured. A 600 x 380 box. The drawing is the same
+# in the three languages: it is a time line, and time runs left to right in it, as in the logo. The site says nothing
+# about what the logo was meant to show; the caption only defines an impact.
+FORK_W, FORK_H = 600, 520
+FORK_TRUNK = ((12, 470), (88, 448), (164, 402), (236, 366))
+FORK_OBS = ((236, 366), (308, 330), (430, 100), (456, 34))  # leaves the fork along the trunk's own tangent
+FORK_DASH, FORK_GAP = 8, 7
+
+
+def bez(p, t):
+    (x0, y0), (x1, y1), (x2, y2), (x3, y3) = p
+    u = 1 - t
+    return (u**3 * x0 + 3 * u * u * t * x1 + 3 * u * t * t * x2 + t**3 * x3,
+            u**3 * y0 + 3 * u * u * t * y1 + 3 * u * t * t * y2 + t**3 * y3)
+
+
+def bez_len(p, n=600):
+    pts = [bez(p, i / n) for i in range(n + 1)]
+    return sum(((b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2) ** .5 for a, b in zip(pts, pts[1:]))
+
+
+def fork_figure(lang):
+    f = T[lang]['hero']['fork']
+    F, U = FORK_TRUNK[3], FORK_OBS[3]
+    tx, ty = F[0] - FORK_TRUNK[2][0], F[1] - FORK_TRUNK[2][1]           # the trunk's direction at the fork
+    L = (U[0], F[1] + ty * (U[0] - F[0]) / tx)                          # that direction carried on to the end
+    segs, n = [], 0
+
+    # --len is each stroke's length rounded up: a hidden stroke rounded down leaves the next dash of its pattern a
+    # hair before the end, and the round cap shows there as a dot
+    def path(p, k, extra=''):
+        nonlocal n
+        d = 'M{} {} C{} {} {} {} {} {}'.format(*[c for pt in p for c in pt])
+        segs.append(f'<path class="f-{k}" data-seg="{n}" data-k="{k}"{extra} d="{d}" style="--len:{int(bez_len(p)) + 2}"/>')
+        n += 1
+
+    def line(a, b, k, extra=''):
+        nonlocal n
+        ln = ((b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2) ** .5
+        segs.append(f'<line class="f-{k}" data-seg="{n}" data-k="{k}"{extra} x1="{a[0]:.1f}" y1="{a[1]:.1f}" x2="{b[0]:.1f}" y2="{b[1]:.1f}" style="--len:{int(ln) + 2}"/>')
+        n += 1
+
+    wedge = ('<path class="f-w" d="M{} {} C{} {} {} {} {} {} L{:.1f} {:.1f} Z"/>'.format(*[c for pt in FORK_OBS for c in pt], U[0], L[1]))
+    path(FORK_TRUNK, 'o')
+    path(FORK_OBS, 'o'); after_obs = n - 1
+    line((F[0], F[1] - 24), (F[0], F[1] + 24), 'k', ' data-lift=""'); after_tick = n - 1
+    D = ((L[0] - F[0]) ** 2 + (L[1] - F[1]) ** 2) ** .5
+    m = int((D + FORK_GAP) // (FORK_DASH + FORK_GAP))
+    dash = (D - (m - 1) * FORK_GAP) / m                                  # dashes end exactly at both ends
+    ux, uy = (L[0] - F[0]) / D, (L[1] - F[1]) / D
+    for i in range(m):
+        s0 = i * (dash + FORK_GAP)
+        line((F[0] + ux * s0, F[1] + uy * s0), (F[0] + ux * (s0 + dash), F[1] + uy * (s0 + dash)), 'c', ' data-lift=""' if i == 0 else '')
+    after_cf = n - 1
+    X = U[0]                                                            # the measure closes the gap at both ends
+    line((X - 6, U[1]), (X + 6, U[1]), 'r', ' data-lift=""')
+    line((X, U[1]), (X, L[1]), 'r')
+    line((X - 6, L[1]), (X + 6, L[1]), 'r'); after_dim = n - 1
+
+    def lab(text, x, y, after, how):
+        return (f'<span class="f-lab" aria-hidden="true" data-after="{after}" '
+                f'style="left:{x / FORK_W * 100:.2f}%;top:{y / FORK_H * 100:.2f}%;transform:{how}">{text}</span>')
+    labels = (lab(f['with'], X + 14, U[1], after_obs, 'translateY(-50%)')
+              + lab(f['prog'], F[0] + 8, F[1] + 30, after_tick, 'none')
+              + lab(f['without'], X + 14, L[1], after_cf, 'translateY(-50%)')
+              + lab(f['impact'], X + 14, (U[1] + L[1]) / 2, after_dim, 'translateY(-50%)'))
+    return (f'<figure class="fork"><div class="fork-draw"><svg class="fork-art" viewBox="0 0 {FORK_W} {FORK_H}" aria-hidden="true" focusable="false">'
+            + wedge + ''.join(segs) + '<circle class="f-pen" r="4.6"/></svg>' + labels + '</div>'
+            f'<figcaption>{f["cap"]}</figcaption></figure>')
+
+
 def hero(lang, frm):
-    h, a = T[lang]['hero'], assets(frm)
-    w, ht = Image.open(os.path.join(ROOT, 'static/img', h['img'] + '.jpg')).size
+    h = T[lang]['hero']
     return f'''<section class="hero" aria-labelledby="hero-h">
  <div class="grid">
   <div class="txt"><h1 id="hero-h">{h["title"]}</h1><p class="dek">{h["dek"]}</p><p><a class="btn" href="{href(lang, frm, h["href"])}">{h["link"]}</a></p></div>
-  <figure><img src="{a}img/{h["img"]}.jpg" alt="" width="{w}" height="{ht}"></figure>
+  {fork_figure(lang)}
  </div>
 </section>
 '''
@@ -391,12 +464,17 @@ def featured(lang, frm):
 '''
 
 def assoc(lang, frm):
-    t = T[lang]
+    t, a = T[lang], assets(frm)
     out = ''.join(f'<article class="it"><p class="eyebrow">{c["eyebrow"]}</p><h3 class="ttl"><a href="{href(lang, frm, c["href"])}">{c["title"]}</a></h3><p class="d">{c["dek"]}</p></article>' for c in t['assoc'])
+    # the founding group's photograph, beside the sentence about the founders (it opened the home page until step 5)
+    w, ht = Image.open(os.path.join(ROOT, 'static/img', t['assoc_img'] + '.jpg')).size
     return f'''<section class="section flush" aria-labelledby="assoc-h">
  <div class="wrap">
   <div class="sec-head"><h2 id="assoc-h">{t["assoc_h"]}</h2></div>
-  <div class="items{" two" if len(t["assoc"]) == 2 else ""}">{out}</div>
+  <div class="assoc">
+   <figure class="assoc-ph"><img src="{a}img/{t["assoc_img"]}.jpg" alt="" width="{w}" height="{ht}" loading="lazy" decoding="async"></figure>
+   <div class="items stack">{out}</div>
+  </div>
  </div>
 </section>
 '''
