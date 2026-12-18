@@ -247,6 +247,7 @@ html.has-drawer{overflow:hidden}
 .fork-art .f-pen{fill:var(--head);opacity:0}
 .f-lab{position:absolute;white-space:nowrap;color:var(--head);font:500 16px/1.25 var(--sans);font-size:clamp(14px,3.5cqi,18px)}
 [dir=rtl] .f-lab{font-size:clamp(15px,3.7cqi,19px);line-height:1.5}
+.f-lab::before{content:attr(data-l)}
 .fork figcaption{max-width:560px;margin:24px 0 0;font-size:16px;line-height:26px;color:var(--muted);text-wrap:pretty}
 [dir=rtl] .fork figcaption{font-size:17px;line-height:30px}
 @media (scripting:enabled) and (prefers-reduced-motion:no-preference){

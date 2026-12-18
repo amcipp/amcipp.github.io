@@ -421,9 +421,11 @@ def fork_figure(lang):
     line((X, U[1]), (X, L[1]), 'r')
     line((X - 6, L[1]), (X + 6, L[1]), 'r'); after_dim = n - 1
 
+    # the four words are drawn by the stylesheet (data-l), so they stay on the drawing and out of the page's text: in a
+    # reader view, a search snippet or a text-only fetch they would run together; the caption says the same in words
     def lab(text, x, y, after, how):
-        return (f'<span class="f-lab" aria-hidden="true" data-after="{after}" '
-                f'style="left:{x / FORK_W * 100:.2f}%;top:{y / FORK_H * 100:.2f}%;transform:{how}">{text}</span>')
+        return (f'<span class="f-lab" aria-hidden="true" data-after="{after}" data-l="{H.escape(text, quote=True)}" '
+                f'style="left:{x / FORK_W * 100:.2f}%;top:{y / FORK_H * 100:.2f}%;transform:{how}"></span>')
     labels = (lab(f['with'], X + 14, U[1], after_obs, 'translateY(-50%)')
               + lab(f['prog'], F[0] + 8, F[1] + 30, after_tick, 'none')
               + lab(f['without'], X + 14, L[1], after_cf, 'translateY(-50%)')
