@@ -300,72 +300,13 @@
     Array.prototype.forEach.call(arts, function (a) { io.observe(a); });
   })();
 
-  // The board drawing (the fork of the logo): the pen draws what happened (the trunk, then the path after the
-  // programme), marks when the programme started, draws in dashes the path that would have been kept without it,
-  // then measures the gap between the two ends; each label comes in when its stroke is done, the gap fills in, and
-  // the pen leaves. Returns how long it takes (ms); 0 if the stylesheet has already shown it finished.
-  function drawFork(fig, anims) {
-    var svg = fig && fig.querySelector('.fork-art');
-    if (!svg || !Element.prototype.animate) return 0;
-    var segs = Array.prototype.slice.call(svg.querySelectorAll('[data-seg]'));
-    if (!segs.length || !(parseFloat(getComputedStyle(segs[0]).strokeDashoffset) > 0)) return 0;
-    fig.classList.add('armed');
-    var SPEED = { o: 520, k: 300, c: 420, r: 700 }, MIN = { o: 120, k: 150, c: 0, r: 90 }, LIFT = 200, LEAD = 200;
-    var tr = function (p) { return 'translate(' + p.x.toFixed(1) + 'px,' + p.y.toFixed(1) + 'px)'; };
-    var keep = function (a) { anims.push(a); return a; };
-    function points(el) {
-      if (el.tagName.toLowerCase() === 'line') {
-        return [{ x: +el.getAttribute('x1'), y: +el.getAttribute('y1') }, { x: +el.getAttribute('x2'), y: +el.getAttribute('y2') }];
-      }
-      var len = el.getTotalLength(), n = Math.max(2, Math.ceil(len / 10)), out = [];
-      for (var i = 0; i <= n; i++) { var q = el.getPointAtLength(len * i / n); out.push({ x: q.x, y: q.y }); }
-      return out;
-    }
-    var t = LEAD, plan = [];
-    segs.forEach(function (el, i) {
-      var k = el.getAttribute('data-k'), lift = el.hasAttribute('data-lift'), p = points(el);
-      if (i) {
-        var a = plan[i - 1].p[plan[i - 1].p.length - 1], b = p[0];
-        t += lift ? LIFT : Math.sqrt((b.x - a.x) * (b.x - a.x) + (b.y - a.y) * (b.y - a.y)) / SPEED[k] * 1000;
-      }
-      var len = parseFloat(el.style.getPropertyValue('--len')), dur = Math.max(MIN[k], len / SPEED[k] * 1000);
-      plan.push({ el: el, len: len, p: p, start: t, dur: dur, lift: lift });
-      t += dur;
-    });
-    var total = t + 320, at = function (ms) { return Math.max(0, Math.min(1, ms / total)); };
-    plan.forEach(function (s) {
-      keep(s.el.animate([{ strokeDashoffset: s.len }, { strokeDashoffset: 0 }], { duration: s.dur, delay: s.start, easing: 'linear', fill: 'both' }));
-    });
-    Array.prototype.forEach.call(fig.querySelectorAll('.f-lab'), function (l) {
-      var s = plan[+l.getAttribute('data-after')];
-      keep(l.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, delay: s.start + s.dur, easing: 'ease-out', fill: 'both' }));
-    });
-    var wedge = svg.querySelector('.f-w');
-    if (wedge) keep(wedge.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 520, delay: t - 60, easing: 'ease-out', fill: 'both' }));
-    var pen = svg.querySelector('.f-pen');
-    if (pen) {
-      var kf = [];
-      plan.forEach(function (s, i) {
-        var first = s.p[0], last = s.p[s.p.length - 1], next = plan[i + 1];
-        if (!i) kf.push({ offset: 0, transform: tr(first), opacity: 0 });
-        if (!i || s.lift) {  // the pen comes down at the start of this stroke
-          kf.push({ offset: at(s.start - 70), transform: tr(first), opacity: 0 });
-          kf.push({ offset: at(s.start), transform: tr(first), opacity: 1 });
-        }
-        s.p.forEach(function (q, j) { kf.push({ offset: at(s.start + s.dur * j / (s.p.length - 1)), transform: tr(q), opacity: 1 }); });
-        if (!next || next.lift) kf.push({ offset: at(s.start + s.dur + (next ? 70 : 300)), transform: tr(last), opacity: 0 });  // and lifts
-      });
-      kf.push({ offset: 1, transform: kf[kf.length - 1].transform, opacity: 0 });
-      for (var j = 1; j < kf.length; j++) if (kf[j].offset < kf[j - 1].offset) kf[j].offset = kf[j - 1].offset;
-      keep(pen.animate(kf, { duration: total, fill: 'both' }));
-    }
-    return Math.max(total, t - 60 + 520);
-  }
-
-  // Home opening, once a session (the head script decided and marked html.intro): the board drawing full screen,
-  // then the four values written in by the pen, then the page rises into view. The Skip button, Escape, a click, the
-  // mouse wheel or a key that would scroll end it at once. The page behind is inert meanwhile. A script that arrives
-  // late (slow connection) does not start it: the page shows at once.
+  // Home opening, once a session (the head script decided and marked html.intro): the logo's own drawing. A pen
+  // draws the line until the programme starts and the path that rises after it; a scan uncovers the path that would
+  // have been kept without it, never observed (dashed); the gap between them is hatched and measured. Then the lines
+  // thicken into the mark's bands, the square turns navy and the gap orange, the real logo takes over and opens out,
+  // the four values come in, and the logo flies to its place in the header as the page appears. Three sentences carry
+  // the meaning. Skip, Escape, a click, the wheel or a scrolling key end it at once; the page behind is inert. A
+  // script that arrives late (slow connection) does not start it, and nothing can leave the page hidden.
   (function () {
     var html = document.documentElement, layer = document.querySelector('.intro-layer');
     if (!layer || !html.classList.contains('intro')) return;
@@ -384,6 +325,7 @@
       ended = true;
       timers.forEach(clearTimeout);
       document.removeEventListener('keydown', onKey, true);
+      window.removeEventListener('resize', onResize);
       var hadFocus = layer.contains(document.activeElement);
       function done() {
         anims.forEach(function (a) { try { a.cancel(); } catch (e) {} });
@@ -394,13 +336,13 @@
         window.dispatchEvent(new Event('amcipp:intro-end'));
       }
       layer.classList.add('on');
+      if (!fast) { done(); return; }
       window.dispatchEvent(new Event('amcipp:intro-lift'));
-      var out = fast
-        ? layer.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: 'ease-out', fill: 'forwards' })
-        : layer.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-100%)' }], { duration: 780, easing: 'cubic-bezier(.76,0,.24,1)', fill: 'forwards' });
+      var out = layer.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: 'ease-out', fill: 'forwards' });
       out.onfinish = done;
       out.oncancel = done;
     }
+    function onResize() { finish(true); }
     if (performance.now() > 2500) { finish(true); return; }
     layer.querySelector('.intro-skip').addEventListener('click', function (e) { e.stopPropagation(); finish(true); });
     layer.addEventListener('click', function () { finish(true); });
@@ -408,43 +350,126 @@
     document.addEventListener('keydown', onKey, true);
     window.addEventListener('pageshow', function (e) { if (e.persisted) finish(true); });
 
-    function writeValues(box) {
-      var rtl = html.dir === 'rtl', eye = box.querySelector('.intro-eyebrow'), STEP = 300, T0 = 150;
-      box.style.visibility = 'visible';
-      anims.push(eye.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'ease-out', fill: 'both' }));
-      var from = rtl ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)', end = 0;
-      Array.prototype.forEach.call(box.querySelectorAll('.iv li'), function (li, i) {
-        var d = T0 + STEP * i, w = li.getBoundingClientRect().width, ease = 'cubic-bezier(.45,0,.25,1)';
-        anims.push(li.querySelector('.iv-rule').animate([{ clipPath: from }, { clipPath: 'inset(0)' }], { duration: 520, delay: d, easing: ease, fill: 'both' }));
-        anims.push(li.querySelector('.iv-pen').animate([  // hidden while it waits for its turn
-          { offset: 0, opacity: 0, transform: 'translateX(0)' },
-          { offset: 0.02, opacity: 1, transform: 'translateX(0)' },
-          { offset: 0.86, opacity: 1, transform: 'translateX(' + (rtl ? -w : w) + 'px)' },
-          { offset: 1, opacity: 0, transform: 'translateX(' + (rtl ? -w : w) + 'px)' }], { duration: 600, delay: d, easing: ease, fill: 'both' }));
-        anims.push(li.querySelector('.iv-t').animate([
-          { clipPath: from, transform: 'translateY(6px)' }, { clipPath: 'inset(0)', transform: 'none' }], { duration: 640, delay: d + 110, easing: ease, fill: 'both' }));
-        end = Math.max(end, d + 110 + 640);
-      });
-      return end;
+    var q = function (s) { return layer.querySelector(s); };
+    var qa = function (s) { return Array.prototype.slice.call(layer.querySelectorAll(s)); };
+    var A = function (el, kf, o) { var a = el.animate(kf, o); anims.push(a); return a; };
+    var at = function (ms, fn) { timers.push(setTimeout(function () { if (ended) return; try { fn(); } catch (e) { finish(true); } }, ms)); };
+    var EASE = 'cubic-bezier(.45,0,.25,1)', OUT = 'cubic-bezier(.16,.84,.24,1)';
+    var fig = q('.ifig'), cam = q('.icam'), svg = q('.im'), logo = q('.ilogo'), vals = q('.ivals');
+    var lines = qa('.iq-l'), lab = {}, lead = {};
+    qa('.im-l').forEach(function (l) { lab[l.getAttribute('data-k')] = l; });
+    qa('.im-r').forEach(function (l) { lead[l.getAttribute('data-r')] = l; });
+    var len = function (el) { return parseFloat(el.style.getPropertyValue('--len')); };
+    function draw(el, start, dur, ease) {
+      return A(el, [{ strokeDashoffset: len(el) }, { strokeDashoffset: 0 }], { duration: dur, delay: start, easing: ease || EASE, fill: 'both' });
     }
+    // a fade-in holds its first frame while it waits; a fade-out must not, or it would show the element from the start
+    function fade(el, start, dur, a, b) { return A(el, [{ opacity: a }, { opacity: b }], { duration: dur, delay: start, easing: 'ease-out', fill: a < b ? 'both' : 'forwards' }); }
+    function lineIn(i, t) {
+      A(lines[i], [{ opacity: 0, transform: 'translateY(28px)', clipPath: 'inset(0 0 100% 0)' }, { opacity: 1, transform: 'none', clipPath: 'inset(0)' }],
+        { duration: 780, delay: t, easing: OUT, fill: 'both' });
+    }
+    function lineOut(i, t) { A(lines[i], [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-18px)' }], { duration: 380, delay: t, easing: 'ease-in', fill: 'forwards' }); }
+    function points(el, from, to) {
+      var n = el.getTotalLength(), k = Math.max(2, Math.ceil(n / 12)), out = [];
+      for (var i = 0; i <= k; i++) { var p = el.getPointAtLength(n * i / k); out.push({ x: p.x, y: p.y, t: from + (to - from) * i / k }); }
+      return out;
+    }
+    var tr = function (p) { return 'translate(' + p.x.toFixed(1) + 'px,' + p.y.toFixed(1) + 'px)'; };
+
     function start() {
       layer.classList.add('on');
-      var board = layer.querySelector('.intro-board');
-      var tA = drawFork(layer.querySelector('.fork'), anims) + 550;
-      timers.push(setTimeout(function () {
-        anims.push(board.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-12px)' }], { duration: 360, easing: 'ease-in', fill: 'forwards' }));
-      }, tA));
-      timers.push(setTimeout(function () {
-        try {
-          var tB = writeValues(layer.querySelector('.intro-vals'));
-          timers.push(setTimeout(function () { finish(false); }, tB + 750));
-        } catch (e) { finish(true); }
-      }, tA + 360));
+      window.addEventListener('resize', onResize);
+      var trunk = q('.im-trunk'), up = q('.im-up'), F = trunk.getPointAtLength(trunk.getTotalLength());
+      // 1. the question; the pen draws the line until the programme starts, the camera pulling back
+      lineIn(0, 150);
+      A(cam, [{ transform: 'scale(1.5)' }, { transform: 'none' }], { duration: 2100, delay: 150, easing: 'cubic-bezier(.55,0,.2,1)', fill: 'both' });
+      draw(trunk, 300, 760);
+      draw(q('.im-k'), 1080, 220);
+      fade(lab.prog, 1220, 360, 0, 1);
+      draw(up, 1280, 900);
+      draw(lead.up, 2180, 200, 'linear');
+      fade(lab.up, 2230, 360, 0, 1);
+      var p1 = points(trunk, 300, 1060), p2 = points(up, 1280, 2180), kf = [], total = 2380;
+      kf.push({ offset: 0, transform: tr(p1[0]), opacity: 0 }, { offset: 280 / total, transform: tr(p1[0]), opacity: 0 });
+      p1.concat(p2).forEach(function (p) { kf.push({ offset: p.t / total, transform: tr(p), opacity: 1 }); });
+      kf.push({ offset: 1, transform: tr(p2[p2.length - 1]), opacity: 0 });
+      A(q('.im-pen'), kf, { duration: total, fill: 'both' });
+      // 2. what would have happened without it cannot be seen: a scan uncovers the dashed path
+      lineOut(0, 2500);
+      lineIn(1, 2660);
+      var scan = q('.im-scan'), cfm = q('.im-cfm'), end = q('.im-low').getPointAtLength(q('.im-low').getTotalLength());
+      fade(scan, 2820, 200, 0, 1);
+      A(scan, [{ transform: 'translateX(' + F.x.toFixed(1) + 'px)' }, { transform: 'translateX(' + Math.min(end.x, 1000).toFixed(1) + 'px)' }],
+        { duration: 900, delay: 2860, easing: 'cubic-bezier(.4,0,.55,1)', fill: 'both' });
+      A(cfm, [{ strokeDashoffset: len(cfm) }, { strokeDashoffset: len(cfm) * 0.06 }], { duration: 900, delay: 2860, easing: 'cubic-bezier(.4,0,.55,1)', fill: 'both' });
+      at(3760, function () { A(cfm, [{ strokeDashoffset: len(cfm) * 0.06 }, { strokeDashoffset: 0 }], { duration: 120, fill: 'forwards' }); });
+      fade(scan, 3760, 240, 1, 0);
+      draw(lead.low, 3780, 200, 'linear');
+      fade(lab.low, 3830, 360, 0, 1);
+      // 3. the gap between the two is their impact: hatched from the fork outward, then measured
+      lineOut(1, 4300);
+      lineIn(2, 4460);
+      qa('.im-h').forEach(function (h, i) { draw(h, 4500 + i * 16, 240, 'cubic-bezier(.3,0,.3,1)'); });
+      var m = qa('.im-m');
+      draw(m[0], 5250, 100, 'linear');
+      draw(m[1], 5330, 280);
+      draw(m[2], 5590, 100, 'linear');
+      draw(lead.mid, 5660, 200, 'linear');
+      fade(lab.mid, 5700, 360, 0, 1);
+      // 4. the drawing becomes the mark: navy, white bands and the orange gap open out from the fork, where the
+      //    programme starts, and cover the lines; then the real logo takes over
+      lineOut(2, 6150);
+      qa('.im-l, .im-r, .im-k, .im-m').forEach(function (el) { fade(el, 6150, 300, 1, 0); });
+      A(q('.im-rvc'), [{ transform: 'scale(0)' }, { transform: 'scale(1300)' }], { duration: 820, delay: 6250, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' });
+      var mk = (logo.getAttribute('data-mark') || '0 0 0 0').split(' ');
+      var markClip = 'inset(' + mk[0] + '% ' + mk[1] + '% ' + mk[2] + '% ' + mk[3] + '%)';
+      logo.style.clipPath = markClip;
+      fade(logo, 7060, 300, 0, 1);
+      fade(svg, 7120, 300, 1, 0);
+      // 5. the logo opens out, centred, and the four values come in under it
+      var r0 = fig.getBoundingClientRect(), s = r0.width, vw = window.innerWidth, vh = window.innerHeight;
+      var Wt = Math.min(820, vw * 0.86), f = Wt / logo.offsetWidth, Ht = Wt * 419 / 1640;
+      var ox = logo.offsetLeft, oy = logo.offsetTop, L0 = (vw - Wt) / 2, T0 = vh * 0.42 - Ht / 2;
+      // the move and the unfolding name are computed together, frame by frame, so that the visible width grows evenly
+      // from the mark alone to the whole logo and never runs past the edge of a small screen
+      var tx = L0 - r0.left - f * ox, ty = T0 - r0.top - f * oy, ins = mk.map(parseFloat), a0 = 1 - (ins[1] + ins[3]) / 100;
+      var easeIO = function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+      var kfT = [], kfC = [], N = 24, unfold = '';
+      for (var i = 0; i <= N; i++) {
+        var t = i / N, e = easeIO(t), sc = 1 + (f - 1) * e, vis = Math.min(1 - ins[3] / 100, (a0 + (f - a0) * e) / sc);
+        unfold = 'translate(' + (tx * e).toFixed(2) + 'px,' + (ty * e).toFixed(2) + 'px) scale(' + sc.toFixed(5) + ')';
+        kfT.push({ offset: t, transform: unfold });
+        kfC.push({ offset: t, clipPath: 'inset(' + (ins[0] * (1 - e)).toFixed(3) + '% ' + Math.max(0, (1 - ins[3] / 100 - vis) * 100).toFixed(3) + '% '
+                   + (ins[2] * (1 - e)).toFixed(3) + '% ' + (ins[3] * (1 - e)).toFixed(3) + '%)' });
+      }
+      A(fig, kfT, { duration: 950, delay: 7380, fill: 'forwards' });
+      A(logo, kfC, { duration: 950, delay: 7380, fill: 'forwards' });
+      at(8150, function () {
+        vals.style.top = (T0 + Ht + 46).toFixed(0) + 'px';
+        vals.style.visibility = 'visible';
+        fade(q('.ivals-h'), 0, 320, 0, 1);
+        qa('.ivals li').forEach(function (li, i) {
+          A(li, [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 560, delay: 90 + i * 90, easing: OUT, fill: 'both' });
+        });
+      });
+      // 6. the logo flies to its place in the header as the page appears
+      at(9250, function () {
+        var hd = document.querySelector('.site-header .logo img'), lr = logo.getBoundingClientRect();
+        fade(vals, 0, 260, 1, 0);
+        fade(q('.intro-skip'), 0, 200, 1, 0);
+        window.dispatchEvent(new Event('amcipp:intro-lift'));
+        A(q('.ibg'), [{ opacity: 1 }, { opacity: 0 }], { duration: 700, delay: 120, easing: 'ease-in-out', fill: 'forwards' });
+        if (!hd || !lr.width) { timers.push(setTimeout(function () { finish(true); }, 300)); return; }
+        var h = hd.getBoundingClientRect(), g = f * h.width / lr.width;
+        var fly = 'translate(' + (h.left - r0.left - g * ox).toFixed(1) + 'px,' + (h.top - r0.top - g * oy).toFixed(1) + 'px) scale(' + g.toFixed(5) + ')';
+        var a = A(fig, [{ transform: unfold }, { transform: fly }], { duration: 820, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' });
+        a.onfinish = function () { finish(false); };
+      });
     }
-    // whatever happens, the page is never left behind the layer: an error ends it at once, and so does a watch of 15 s
     function safeStart() {
       try { start(); } catch (e) { finish(true); return; }
-      timers.push(setTimeout(function () { finish(true); }, 15000));
+      timers.push(setTimeout(function () { finish(true); }, 18000));
     }
     if (document.hidden) {
       document.addEventListener('visibilitychange', function go() {

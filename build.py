@@ -359,16 +359,19 @@ def footer(lang, frm):
 </html>
 '''
 
-# ---------- home figure ----------
-# The fork of the logo, drawn as what an impact evaluation measures: one observed path that bends when the programme
-# starts, the path it would have kept without the programme (dashed: never observed, only estimated; it carries on
-# the trend before the programme), and the gap between their ends, measured. A 600 x 380 box. The drawing is the same
-# in the three languages: it is a time line, and time runs left to right in it, as in the logo. The site says nothing
-# about what the logo was meant to show; the caption only defines an impact.
-FORK_W, FORK_H = 600, 520
-FORK_TRUNK = ((12, 470), (88, 448), (164, 402), (236, 366))
-FORK_OBS = ((236, 366), (308, 330), (430, 100), (456, 34))  # leaves the fork along the trunk's own tangent
-FORK_DASH, FORK_GAP = 8, 7
+# ---------- the home page's opening: the logo's own drawing ----------
+# The opening draws the fork of the AMCIPP mark as what an impact evaluation measures. Its lines are the centre lines
+# of the mark's three bands, traced from the HD logo (sources/amcipp_logo_full.png; the mark is its 749 x 748 px square
+# at x 4-752, y 40-787) and fitted with one cubic each, in a 1000 x 1000 box: the trunk until the programme starts,
+# the branch that rises (with it) and the one that flattens (without it, dashed: never observed). The gap between them
+# is the mark's orange wedge. At the end the lines thicken into the bands, the square turns navy and the wedge orange,
+# and the real logo takes over (static/img/logo-hd.png). Band widths are the bands' perpendicular widths.
+MARK_TRUNK = ((-50.0, 788.9), (89.9, 709.8), (230.3, 631.0), (370.0, 551.7))
+MARK_UP = ((370.0, 551.7), (536.2, 336.9), (789.3, 199.0), (905.0, -60.0))
+MARK_LOW = ((370.0, 551.7), (579.7, 569.4), (838.0, 480.9), (1060.0, 492.5))
+MARK_W = {'trunk': 98, 'up': 89, 'low': 90}
+MARK_IN_LOGO = (4, 40, 752, 787, 3145, 804)      # the mark's box inside the HD logo, and the logo's size
+MEASURE_X = 860
 
 
 def bez(p, t):
@@ -383,56 +386,66 @@ def bez_len(p, n=600):
     return sum(((b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2) ** .5 for a, b in zip(pts, pts[1:]))
 
 
-def fork_figure(lang):
-    f = T[lang]['hero']['fork']
-    F, U = FORK_TRUNK[3], FORK_OBS[3]
-    tx, ty = F[0] - FORK_TRUNK[2][0], F[1] - FORK_TRUNK[2][1]           # the trunk's direction at the fork
-    L = (U[0], F[1] + ty * (U[0] - F[0]) / tx)                          # that direction carried on to the end
-    segs, n = [], 0
+def bez_x(p, x):
+    """The point of a cubic whose x is x (the curves used here run left to right)."""
+    lo, hi = 0.0, 1.0
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        if bez(p, mid)[0] < x: lo = mid
+        else: hi = mid
+    return bez(p, (lo + hi) / 2)
 
-    # --len is each stroke's length rounded up: a hidden stroke rounded down leaves the next dash of its pattern a
-    # hair before the end, and the round cap shows there as a dot
-    def path(p, k, extra=''):
-        nonlocal n
-        d = 'M{} {} C{} {} {} {} {} {}'.format(*[c for pt in p for c in pt])
-        segs.append(f'<path class="f-{k}" data-seg="{n}" data-k="{k}"{extra} d="{d}" style="--len:{int(bez_len(p)) + 2}"/>')
-        n += 1
 
-    def line(a, b, k, extra=''):
-        nonlocal n
-        ln = ((b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2) ** .5
-        segs.append(f'<line class="f-{k}" data-seg="{n}" data-k="{k}"{extra} x1="{a[0]:.1f}" y1="{a[1]:.1f}" x2="{b[0]:.1f}" y2="{b[1]:.1f}" style="--len:{int(ln) + 2}"/>')
-        n += 1
-
-    wedge = ('<path class="f-w" d="M{} {} C{} {} {} {} {} {} L{:.1f} {:.1f} Z"/>'.format(*[c for pt in FORK_OBS for c in pt], U[0], L[1]))
-    path(FORK_TRUNK, 'o')
-    path(FORK_OBS, 'o'); after_obs = n - 1
-    line((F[0], F[1] - 24), (F[0], F[1] + 24), 'k', ' data-lift=""'); after_tick = n - 1
-    D = ((L[0] - F[0]) ** 2 + (L[1] - F[1]) ** 2) ** .5
-    m = int((D + FORK_GAP) // (FORK_DASH + FORK_GAP))
-    dash = (D - (m - 1) * FORK_GAP) / m                                  # dashes end exactly at both ends
-    ux, uy = (L[0] - F[0]) / D, (L[1] - F[1]) / D
-    for i in range(m):
-        s0 = i * (dash + FORK_GAP)
-        line((F[0] + ux * s0, F[1] + uy * s0), (F[0] + ux * (s0 + dash), F[1] + uy * (s0 + dash)), 'c', ' data-lift=""' if i == 0 else '')
-    after_cf = n - 1
-    X = U[0]                                                            # the measure closes the gap at both ends
-    line((X - 6, U[1]), (X + 6, U[1]), 'r', ' data-lift=""')
-    line((X, U[1]), (X, L[1]), 'r')
-    line((X - 6, L[1]), (X + 6, L[1]), 'r'); after_dim = n - 1
-
-    # the four words are drawn by the stylesheet (data-l), so they stay on the drawing and out of the page's text: in a
-    # reader view, a search snippet or a text-only fetch they would run together; the caption says the same in words
-    def lab(text, x, y, after, how):
-        return (f'<span class="f-lab" aria-hidden="true" data-after="{after}" data-l="{H.escape(text, quote=True)}" '
-                f'style="left:{x / FORK_W * 100:.2f}%;top:{y / FORK_H * 100:.2f}%;transform:{how}"></span>')
-    labels = (lab(f['with'], X + 14, U[1], after_obs, 'translateY(-50%)')
-              + lab(f['prog'], F[0] + 8, F[1] + 30, after_tick, 'none')
-              + lab(f['without'], X + 14, L[1], after_cf, 'translateY(-50%)')
-              + lab(f['impact'], X + 14, (U[1] + L[1]) / 2, after_dim, 'translateY(-50%)'))
-    return (f'<figure class="fork"><div class="fork-draw"><svg class="fork-art" viewBox="0 0 {FORK_W} {FORK_H}" aria-hidden="true" focusable="false">'
-            + wedge + ''.join(segs) + '<circle class="f-pen" r="4.6"/></svg>' + labels + '</div>'
-            f'<figcaption>{f["cap"]}</figcaption></figure>')
+def intro_art(lang):
+    """The opening's drawing: SVG in the mark's 1000 box, the labels beside it, and the logo that takes over."""
+    f, a = T[lang]['hero']['fork'], ''
+    d = lambda p: 'M{:.1f} {:.1f} C{:.1f} {:.1f} {:.1f} {:.1f} {:.1f} {:.1f}'.format(*[c for pt in p for c in pt])
+    L = lambda p: int(bez_len(p)) + 2                       # rounded up: no round-cap dot at a hidden end
+    F = MARK_TRUNK[3]
+    wedge = (d(MARK_UP) + ' L1080 -60 L1080 {:.1f} L{:.1f} {:.1f} '.format(MARK_LOW[3][1], *MARK_LOW[3])
+             + 'C{:.1f} {:.1f} {:.1f} {:.1f} {:.1f} {:.1f} Z'.format(*MARK_LOW[2], *MARK_LOW[1], *F))
+    # hatching: hairlines at 45 degrees across the wedge, drawn from the fork outward
+    hatch, k = [], 0
+    for c in range(176, 1080, 26):
+        x0, y0, x1, y1 = c, 640, c + 700, -60
+        hatch.append(f'<line class="im-h" data-h="{k}" x1="{x0}" y1="{y0}" x2="{x1}" y2="{y1}" style="--len:992"/>')
+        k += 1
+    up_m, low_m = bez_x(MARK_UP, MEASURE_X), bez_x(MARK_LOW, MEASURE_X)
+    mid = (up_m[1] + low_m[1]) / 2
+    X = MEASURE_X
+    def ln(cls, x1, y1, x2, y2, extra=''):
+        n = int(((x2 - x1) ** 2 + (y2 - y1) ** 2) ** .5) + 2
+        return f'<line class="{cls}"{extra} x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" style="--len:{n}"/>'
+    # the mark itself, drawn over the lines and uncovered from the fork outward by a growing circle (mask im-rv)
+    bands = ''.join(f'<path class="im-band" d="{d(p)}" style="stroke-width:{MARK_W[k]}"/>' for k, p in (('trunk', MARK_TRUNK), ('up', MARK_UP), ('low', MARK_LOW)))
+    svg = (f'<svg class="im" viewBox="0 0 1000 1000" aria-hidden="true" focusable="false"><defs>'
+           f'<clipPath id="im-sq"><rect width="1000" height="1000"/></clipPath><clipPath id="im-wc"><path d="{wedge}"/></clipPath>'
+           f'<mask id="im-cf" maskUnits="userSpaceOnUse" x="-100" y="-100" width="1300" height="1300">'
+           f'<path class="im-cfm" d="{d(MARK_LOW)}" style="--len:{L(MARK_LOW)}"/></mask>'
+           f'<mask id="im-rv" maskUnits="userSpaceOnUse" x="-100" y="-100" width="1300" height="1300">'
+           f'<circle class="im-rvc" cx="{F[0]:.1f}" cy="{F[1]:.1f}" r="1"/></mask></defs>'
+           f'<g clip-path="url(#im-sq)"><g class="im-hatch" clip-path="url(#im-wc)">{"".join(hatch)}</g>'
+           f'<path class="im-b im-trunk" d="{d(MARK_TRUNK)}" style="--len:{L(MARK_TRUNK)}"/>'
+           f'<path class="im-b im-up" d="{d(MARK_UP)}" style="--len:{L(MARK_UP)}"/>'
+           f'<path class="im-b im-low" d="{d(MARK_LOW)}" mask="url(#im-cf)"/><circle class="im-pen" r="9"/>'
+           f'<g class="im-mark" mask="url(#im-rv)"><rect class="im-navy" width="1000" height="1000"/><path class="im-orange" d="{wedge}"/>{bands}</g></g>'
+           + ln('im-k', F[0], F[1] - 46, F[0], F[1] + 46)
+           + ln('im-m', X - 15, up_m[1], X + 15, up_m[1]) + ln('im-m', X, up_m[1], X, low_m[1]) + ln('im-m', X - 15, low_m[1], X + 15, low_m[1])
+           + ln('im-r', X + 24, up_m[1], 1032, up_m[1], ' data-r="up"') + ln('im-r', X + 24, mid, 1032, mid, ' data-r="mid"')
+           + ln('im-r', X + 24, low_m[1], 1032, low_m[1], ' data-r="low"')
+           + f'<g class="im-scan"><rect class="im-wake" x="-150" y="{F[1] - 150:.1f}" width="150" height="300"/><line class="im-beam" x1="0" y1="{F[1] - 170:.1f}" x2="0" y2="{F[1] + 150:.1f}"/></g>'
+           + '</svg>')
+    def lab(text, x, y, how, key):
+        return (f'<span class="im-l" data-l="{H.escape(text, quote=True)}" data-k="{key}" aria-hidden="true" '
+                f'style="left:{x / 10:.2f}%;top:{y / 10:.2f}%;transform:{how}"></span>')
+    labels = (lab(f['prog'], F[0] + 16, F[1] + 52, 'none', 'prog') + lab(f['with'], 1046, up_m[1], 'translateY(-50%)', 'up')
+              + lab(f['without'], 1046, low_m[1], 'translateY(-50%)', 'low') + lab(f['impact'], 1046, mid, 'translateY(-50%)', 'mid'))
+    x0, y0, x1, y1, lw, lh = MARK_IN_LOGO
+    s = x1 - x0 + 1
+    logo = (f'<img class="ilogo" src="{{A}}img/logo-hd.png" alt="" width="1640" height="419" loading="lazy" decoding="async" '
+            f'style="width:{lw / s * 100:.3f}%;left:{-x0 / s * 100:.3f}%;top:{-y0 / (y1 - y0 + 1) * 100:.3f}%" '
+            f'data-mark="{y0 / lh * 100:.3f} {(lw - x1 - 1) / lw * 100:.3f} {(lh - y1 - 1) / lh * 100:.3f} {x0 / lw * 100:.3f}">')
+    return svg + labels + logo
 
 
 ICON_PREV = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M15 5 8 12l7 7"/></svg>'
@@ -492,13 +505,14 @@ INTRO_HEAD = ("<script>try{if(!sessionStorage.getItem('amcipp-intro')&&matchMedi
               "&&document.documentElement.animate){sessionStorage.setItem('amcipp-intro','1');document.documentElement.classList.add('intro')}}catch(e){}</script>\n")
 
 
-def intro_layer(lang):
+def intro_layer(lang, frm):
     it = T[lang]['intro']
-    vals = next(x for x in P['mission'][lang]['sections'] if x['id'] == 'valeurs')['items']
-    items = ''.join(f'<li><span class="iv-rule" aria-hidden="true"></span><span class="iv-pen" aria-hidden="true"></span><span class="iv-t">{t}</span></li>' for _, t, _ in vals)
+    lines = ''.join(f'<p class="iq-l">{x}</p>' for x in it['lines'])
+    words = ''.join(f'<li>{w}</li>' for w in it['words'])
+    art = intro_art(lang).replace('{A}', assets(frm))
     return (f'<div class="intro-layer" role="region" aria-label="{it["label"]}"><button class="intro-skip" type="button">{it["skip"]}</button>'
-            f'<div class="intro-stage"><div class="intro-board">{fork_figure(lang)}</div>'
-            f'<div class="intro-vals"><p class="intro-eyebrow">{it["values"]}</p><ul class="iv">{items}</ul></div></div></div>\n')
+            f'<div class="ibg"></div><div class="ist"><div class="iq">{lines}</div><div class="ifig"><div class="icam">{art}</div></div>'
+            f'<div class="ivals"><p class="ivals-h">{it["values"]}</p><ul>{words}</ul></div></div></div>\n')
 
 
 def featured(lang, frm):
@@ -607,7 +621,7 @@ def event_list(lang):
 # ---------- pages ----------
 def home(lang):
     frm, t = page_path(lang, 'home'), T[lang]
-    doc = (head(lang, t['home_title'], t['home_desc'], frm, INTRO_HEAD) + intro_layer(lang) + header(lang, frm, 'home')
+    doc = (head(lang, t['home_title'], t['home_desc'], frm, INTRO_HEAD) + intro_layer(lang, frm) + header(lang, frm, 'home')
            + '<main id="main">\n' + une(lang, frm) + claim(lang, frm) + news(lang, frm) + featured(lang, frm) + assoc(lang, frm) + veille_band(lang, frm)
            + (letter_band(lang, frm) if NEWSLETTER else '') + '</main>\n'
            + footer(lang, frm))

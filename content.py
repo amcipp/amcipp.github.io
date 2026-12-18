@@ -62,7 +62,10 @@ T['fr'] = {
             'play': 'Lancer le défilement', 'go': 'Aller à l’actualité', 'of': 'sur',
             'alt': {'group': 'Photo de groupe de l’AMCIPP', 'meeting': 'Réunion de l’AMCIPP autour d’une table'}},
     # the home page's opening, once a session: the board drawing, then the values
-    'intro': {'label': 'Introduction', 'skip': 'Passer', 'values': 'Nos valeurs'},
+    'intro': {'label': 'Introduction', 'skip': 'Passer', 'values': 'Nos valeurs',
+              'lines': ['Que changent vraiment les politiques publiques ?', 'Ce qui se serait passé sans elles ne se voit pas.',
+                        'L’écart entre les deux est leur impact.'],
+              'words': ['Rigueur', 'Indépendance', 'Respect', 'Équité']},
     'featured_h': 'Travailler avec l’AMCIPP',
     'featured': [
         {'title': 'Confier une évaluation d’impact à l’AMCIPP',
@@ -149,7 +152,9 @@ T['ar'] = {
     'une': {'label': 'في الواجهة', 'prev': 'الخبر السابق', 'next': 'الخبر التالي', 'stop': 'إيقاف التمرير',
             'play': 'تشغيل التمرير', 'go': 'الانتقال إلى الخبر', 'of': 'من',
             'alt': {'group': 'صورة جماعية للجمعية', 'meeting': 'اجتماع للجمعية حول طاولة'}},
-    'intro': {'label': 'مقدمة', 'skip': 'تخطّي', 'values': 'قيمنا'},
+    'intro': {'label': 'مقدمة', 'skip': 'تخطّي', 'values': 'قيمنا',
+              'lines': ['ما الذي تغيّره السياسات العمومية فعلًا؟', 'ما كان سيحدث بدونها لا يُرى.', 'والفرق بين المسارين هو أثرها.'],
+              'words': ['الصرامة', 'الاستقلالية', 'الاحترام', 'الإنصاف']},
     'featured_h': 'العمل مع الجمعية',
     'featured': [
         {'title': 'تكليف الجمعية بتقييم الأثر',
@@ -236,7 +241,10 @@ T['en'] = {
     'une': {'label': 'Featured', 'prev': 'Previous story', 'next': 'Next story', 'stop': 'Stop the slideshow',
             'play': 'Play the slideshow', 'go': 'Go to story', 'of': 'of',
             'alt': {'group': 'AMCIPP group photo', 'meeting': 'AMCIPP meeting around a table'}},
-    'intro': {'label': 'Introduction', 'skip': 'Skip', 'values': 'Our values'},
+    'intro': {'label': 'Introduction', 'skip': 'Skip', 'values': 'Our values',
+              'lines': ['What do public policies really change?', 'What would have happened without them cannot be seen.',
+                        'The gap between the two is their impact.'],
+              'words': ['Rigour', 'Independence', 'Respect', 'Equity']},
     'featured_h': 'Working with AMCIPP',
     'featured': [
         {'title': 'Commission an impact evaluation from AMCIPP',
