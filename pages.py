@@ -1,0 +1,639 @@
+# Section pages of the AMCIPP site, French, Arabic and English.
+# Sources: note de présentation (note.txt), statuts (statuts.txt), règlement intérieur (ri.txt), the president's text.
+# A section is a dict: id, h2, and any of paras, items (id, name, text), steps.
+
+P = {}
+
+P['apropos'] = {
+ 'fr': {'label': 'À propos', 'title': 'Une association de chercheurs en évaluation d’impact',
+        'dek': 'L’AMCIPP est une association scientifique à but non lucratif, créée en 2025 par une quarantaine de chercheurs issus de plusieurs universités marocaines.',
+        'sections': [
+  {'id': 'mot-du-president', 'h2': 'Le mot du président', 'word': [
+    'Depuis 2011, la Constitution confie au Parlement l’évaluation des politiques publiques. Dix ans plus tard, le Nouveau Modèle de Développement a demandé que cette évaluation devienne systématique et qu’elle fasse plus de place à l’expérimentation. Nos universités ont, de leur côté, ouvert des formations et des programmes de recherche consacrés à ces méthodes.',
+    'La demande est là, les compétences aussi. Nous avons fondé l’AMCIPP en 2025, à une quarantaine de chercheurs venus de plusieurs universités marocaines, pour les réunir. Nous partons d’une règle : une politique publique se juge sur ses effets mesurés, par des méthodes que d’autres peuvent refaire, et l’évaluateur reste seul maître de ses conclusions.',
+    'L’association ne défend aucune politique et n’appartient à aucun parti. Elle répond aux institutions qui veulent savoir ce que leurs programmes changent, et elle défend la publication de ses résultats, même quand ils déçoivent.',
+    'L’AMCIPP est ouverte aux chercheurs comme aux praticiens de l’évaluation, et elle réserve une place à celles et ceux qui préparent une thèse ou un master dans ce domaine.'],
+   'sign': ('Pr Abdellatif Chatri', 'Président de l’AMCIPP'),
+   'review': 'Projet de texte soumis au président, à valider avant la mise en ligne.',
+   'img': ('president.jpg', 512, 400, 'Pr Abdellatif Chatri lors d’une intervention publique')},
+  {'id': 'presentation', 'h2': 'Présentation', 'paras': [
+    'Ouverte au-delà du monde académique, l’AMCIPP accueille les chercheurs comme les praticiens de l’évaluation, ainsi que des membres institutionnels liés par convention.',
+    'Pour former la relève, elle a institué une catégorie de membres juniors, ouverte aux doctorants et aux titulaires de master dans ses domaines, qu’elle associe à ses projets.']},
+  {'id': 'objet', 'h2': 'Objet', 'paras': [
+    'Selon l’article 3 de ses statuts, l’association promeut la recherche en économie du développement et en évaluation des impacts des politiques, programmes et projets de développement. Elle contribue à diffuser la culture des politiques fondées sur des preuves.',
+    'Elle assure des formations, apporte son expertise et réalise des études sur le suivi et l’évaluation des politiques publiques, sectorielles et territoriales. Elle organise des manifestations scientifiques et entretient le dialogue entre chercheurs, décideurs et praticiens.']},
+  {'id': 'histoire', 'h2': 'Histoire', 'paras': [
+    'L’assemblée générale constitutive, réunie à Rabat le 3 septembre 2025, adopte les statuts de l’association, qui seront modifiés le 14 mai 2026.',
+    'Le 28 novembre 2026, le bureau adopte le règlement intérieur, qui organise l’adhésion, la gouvernance, la conduite des projets d’évaluation et la déontologie.']},
+ ]},
+ 'ar': {'label': 'عن الجمعية', 'title': 'جمعية باحثين في تقييم الأثر',
+        'dek': 'الجمعية المغربية للباحثين في تقييم آثار السياسات وبرامج التنمية جمعية علمية لا تسعى إلى الربح، أسّسها سنة 2025 نحو أربعين باحثًا من عدة جامعات مغربية.',
+        'sections': [
+  {'id': 'mot-du-president', 'h2': 'كلمة الرئيس', 'word': [
+    'منذ سنة 2011، يُسند الدستور إلى البرلمان تقييم السياسات العمومية. وبعد عشر سنوات، طالب النموذج التنموي الجديد بأن يصبح هذا التقييم ممارسة منتظمة وأن يفسح مجالًا أوسع للتجريب. وفتحت جامعاتنا من جهتها تكوينات وبرامج بحث مخصصة لهذه المناهج.',
+    'فالطلب قائم، والكفاءات كذلك. وقد أسّسنا الجمعية سنة 2025، نحو أربعين باحثًا من عدة جامعات مغربية، للجمع بينهما. وننطلق من قاعدة واحدة: يُحكم على السياسة العمومية بآثارها المقيسة، وبمناهج يستطيع غيرنا إعادة تطبيقها، ويبقى المقيِّم وحده صاحب استنتاجاته.',
+    'لا تدافع الجمعية عن أي سياسة ولا تنتمي إلى أي حزب. وهي تستجيب للمؤسسات التي تريد أن تعرف ما تغيّره برامجها، وتدافع عن نشر نتائجها حتى حين تأتي مخيِّبة.',
+    'والجمعية مفتوحة للباحثين ولممارسي التقييم، وتخصص مكانًا لمن يُعدّون أطروحة أو ماستر في هذا المجال.'],
+   'sign': ('الأستاذ عبداللطيف الشطري', 'رئيس الجمعية'),
+   'review': 'مشروع نص معروض على الرئيس للمصادقة قبل النشر.',
+   'img': ('president.jpg', 512, 400, 'الأستاذ عبداللطيف الشطري خلال مداخلة في لقاء عمومي')},
+  {'id': 'presentation', 'h2': 'تقديم', 'paras': [
+    'تنفتح الجمعية على ما هو أبعد من الوسط الأكاديمي، فهي تستقبل الباحثين وممارسي التقييم، وكذلك أعضاء مؤسساتيين تربطهم بها اتفاقيات.',
+    'ومن أجل تكوين الخلف، أحدثت الجمعية فئة الأعضاء الشباب المفتوحة لطلبة الدكتوراه وحاملي الماستر في مجالات اشتغالها، وتشركهم في مشاريعها.']},
+  {'id': 'objet', 'h2': 'أهداف الجمعية', 'paras': [
+    'تنص المادة الثالثة من القانون الأساسي على أن الجمعية تنهض بالبحث في اقتصاد التنمية وفي تقييم آثار السياسات والبرامج والمشاريع التنموية، وتساهم في نشر ثقافة السياسات المبنية على الأدلة.',
+    'وتقوم الجمعية بالتكوين وتقديم الخبرة وإنجاز الدراسات حول تتبع وتقييم السياسات العمومية والقطاعية والترابية، كما تنظم التظاهرات العلمية وتفتح باب الحوار بين الباحثين وصناع القرار والممارسين.']},
+  {'id': 'histoire', 'h2': 'تاريخ الجمعية', 'paras': [
+    'صادق الجمع العام التأسيسي المنعقد بالرباط يوم 3 شتنبر 2025 على القانون الأساسي للجمعية، وقد عُدِّل هذا القانون يوم 14 ماي 2026.',
+    'وفي 28 نونبر 2026 صادق المكتب على النظام الداخلي الذي ينظم الانخراط والحكامة وتدبير مشاريع التقييم وأخلاقيات العمل.']},
+ ]},
+ 'en': {'label': 'About us', 'title': 'An association of impact evaluation researchers',
+        'dek': 'AMCIPP is a non-profit scientific association, founded in 2025 by some forty researchers from several Moroccan universities.',
+        'sections': [
+  {'id': 'mot-du-president', 'h2': 'A word from the president', 'word': [
+    'Since 2011, Morocco’s Constitution has given Parliament the task of evaluating public policies. Ten years later, the New Development Model called for that evaluation to become systematic and to make more room for experimentation. Our universities, for their part, have opened courses and research programmes devoted to these methods.',
+    'The demand is there, and so are the skills. In 2025, some forty of us, researchers from several Moroccan universities, founded AMCIPP to bring the two together. We start from one rule: a public policy is judged by its measured effects, using methods that others can reproduce, and the evaluator alone owns the conclusions.',
+    'The association defends no policy and belongs to no party. It answers institutions that want to know what their programmes change, and it argues for publishing its results, even when they disappoint.',
+    'AMCIPP is open to researchers and evaluation practitioners alike, and it keeps a place for those preparing a doctorate or a master’s degree in the field.'],
+   'sign': ('Professor Abdellatif Chatri', 'President of AMCIPP'),
+   'review': 'Draft submitted to the president for approval before going live.',
+   'img': ('president.jpg', 512, 400, 'Professor Abdellatif Chatri speaking at a public event')},
+  {'id': 'presentation', 'h2': 'Who we are', 'paras': [
+    'AMCIPP reaches beyond academia. It welcomes researchers and evaluation practitioners alike, as well as institutional members bound to it by agreement.',
+    'To train the next generation, it has created a category of junior members, open to doctoral students and master’s graduates in its fields, whom it involves in its projects.']},
+  {'id': 'objet', 'h2': 'Purpose', 'paras': [
+    'Under article 3 of its statutes, the association promotes research in development economics and in the evaluation of the impacts of development policies, programmes and projects. It helps to spread a culture of evidence-based policy.',
+    'It provides training and expert advice and carries out studies on the monitoring and evaluation of public, sectoral and territorial policies. It organises scientific events and brings researchers, decision-makers and practitioners together.']},
+  {'id': 'histoire', 'h2': 'History', 'paras': [
+    'The constituent general assembly, held in Rabat on 3 September 2025, adopted the association’s statutes, which were amended on 14 May 2026.',
+    'On 28 November 2026, the executive board adopted the internal rules, which govern membership, governance, the conduct of evaluation projects and professional ethics.']},
+ ]},
+}
+
+P['mission'] = {
+ 'fr': {'label': 'À propos', 'title': 'Mission et valeurs', 'dek': '', 'sections': [
+  {'id': 'mission', 'h2': 'Mission', 'paras': 'MISSION_TEXT'},
+  {'id': 'valeurs', 'h2': 'Valeurs', 'paras': [
+    'Inscrite dans les standards internationaux de l’évaluation, qu’elle adapte au contexte marocain, l’association fonde son action sur quatre valeurs.'],
+   'items': [('rigueur', 'Rigueur et intégrité scientifique', 'Des démarches documentées et reproductibles, et le refus de toute manipulation des résultats.'),
+             ('independance', 'Indépendance, neutralité et transparence', 'Les conclusions relèvent des seuls évaluateurs. L’association n’a aucune allégeance à une organisation politique ou syndicale, et chaque intervenant déclare ses intérêts au préalable.'),
+             ('respect', 'Respect des personnes', 'Consentement éclairé, confidentialité et protection des données.'),
+             ('equite', 'Utilité publique et équité', 'Des évaluations au service du bien commun, attentives aux effets distributifs et à la réduction des inégalités.')]},
+ ]},
+ 'ar': {'label': 'عن الجمعية', 'title': 'الرسالة والقيم', 'dek': '', 'sections': [
+  {'id': 'mission', 'h2': 'الرسالة', 'paras': 'MISSION_TEXT'},
+  {'id': 'valeurs', 'h2': 'القيم', 'paras': [
+    'تستند الجمعية في عملها إلى المعايير الدولية للتقييم، وتكيّفها مع السياق المغربي، وتقوم على أربع قيم.'],
+   'items': [('rigueur', 'الصرامة والنزاهة العلمية', 'مقاربات موثقة وقابلة للإعادة، ورفض أي تلاعب بالنتائج.'),
+             ('independance', 'الاستقلالية والحياد والشفافية', 'تعود الاستنتاجات إلى المقيّمين وحدهم. ولا تدين الجمعية بالولاء لأي تنظيم سياسي أو نقابي، ويصرّح كل متدخل بمصالحه مسبقًا.'),
+             ('respect', 'احترام الأشخاص', 'الموافقة المستنيرة والسرية وحماية المعطيات.'),
+             ('equite', 'المنفعة العامة والإنصاف', 'تقييمات في خدمة الصالح العام، تولي عناية للآثار التوزيعية وللحد من الفوارق.')]},
+ ]},
+ 'en': {'label': 'About us', 'title': 'Mission and values', 'dek': '', 'sections': [
+  {'id': 'mission', 'h2': 'Mission', 'paras': 'MISSION_TEXT'},
+  {'id': 'valeurs', 'h2': 'Values', 'paras': [
+    'Rooted in international evaluation standards, which it adapts to the Moroccan context, the association bases its work on four values.'],
+   'items': [('rigueur', 'Rigour and scientific integrity', 'Documented, reproducible methods and the refusal of any manipulation of results.'),
+             ('independance', 'Independence, neutrality and transparency', 'Conclusions belong to the evaluators alone. The association owes no allegiance to any political party or trade union, and every contributor declares their interests in advance.'),
+             ('respect', 'Respect for people', 'Informed consent, confidentiality and data protection.'),
+             ('equite', 'Public benefit and equity', 'Evaluations that serve the common good, with attention to distributional effects and to reducing inequality.')]},
+ ]},
+}
+
+P['commissions'] = {
+ 'fr': {'label': 'Commissions', 'title': 'Les commissions',
+        'dek': 'Les activités de l’AMCIPP sont portées par trois commissions transversales et six commissions sectorielles.', 'sections': [
+  {'id': 'transversales', 'h2': 'Commissions transversales', 'paras': [
+    'Les commissions transversales sont permanentes. Elles sont créées dès l’adoption du règlement intérieur, dont l’article 21 fixe leurs attributions.'],
+   'items': [('projets-partenariats', 'Projets et partenariats', 'Veille sur les appels d’offres, montage des réponses, relations avec les commanditaires et les bailleurs.'),
+             ('formation', 'Formation et développement des capacités', 'Écoles d’été, ateliers méthodologiques, séminaires de formation, parcours de développement et de certification des compétences.'),
+             ('evenements-publications', 'Événements scientifiques, publications et communication', 'Colloques et conférences, cahiers de recherche, notes de politique, site internet, lettres d’information et communication institutionnelle.')]},
+  {'id': 'sectorielles', 'h2': 'Commissions sectorielles', 'paras': [
+    'Les commissions sectorielles reflètent les compétences et les domaines d’intérêt des membres. Elles développent les activités scientifiques et les travaux de recherche de leur domaine, en complémentarité avec les commissions transversales.'],
+   'items': [('capital-humain', 'Capital humain et marché du travail', ''),
+             ('pauvrete-inegalites', 'Pauvreté, inégalités et inclusion', ''),
+             ('climat-territoires', 'Climat, énergie et développement territorial', ''),
+             ('secteurs-productifs', 'Secteurs productifs, investissements et politiques économiques', ''),
+             ('gouvernance-institutions', 'Gouvernance et institutions', ''),
+             ('digitalisation-ia', 'Digitalisation et intelligence artificielle', '')]},
+  {'id': 'fonctionnement', 'h2': 'Fonctionnement', 'paras': [
+    'Le coordinateur de chaque commission est un membre actif ou un membre junior désigné par le bureau. Des experts extérieurs peuvent participer aux travaux, sans voix délibérative.',
+    'Chaque commission adresse un rapport d’activité au bureau au moins tous les six mois. Lorsqu’une activité mobilise plusieurs commissions, le bureau coordonne leur collaboration.']},
+ ]},
+ 'ar': {'label': 'اللجان', 'title': 'لجان الجمعية',
+        'dek': 'تتولى ثلاث لجان أفقية وست لجان قطاعية أنشطة الجمعية.', 'sections': [
+  {'id': 'transversales', 'h2': 'اللجان الأفقية', 'paras': [
+    'اللجان الأفقية لجان دائمة، أُحدثت بمجرد المصادقة على النظام الداخلي الذي تحدد مادته الحادية والعشرون اختصاصاتها.'],
+   'items': [('projets-partenariats', 'المشاريع والشراكات', 'رصد طلبات العروض، وإعداد الأجوبة عنها، والعلاقات مع الجهات صاحبة الطلب والجهات المانحة.'),
+             ('formation', 'التكوين وتنمية القدرات', 'المدارس الصيفية والورشات المنهجية وحلقات التكوين ومسارات تطوير الكفاءات والإشهاد عليها.'),
+             ('evenements-publications', 'التظاهرات العلمية والنشر والتواصل', 'الندوات والمؤتمرات، ودفاتر البحث، ومذكرات السياسات، والموقع الإلكتروني، والنشرات الإخبارية، والتواصل المؤسساتي.')]},
+  {'id': 'sectorielles', 'h2': 'اللجان القطاعية', 'paras': [
+    'تعكس اللجان القطاعية كفاءات الأعضاء ومجالات اهتمامهم، وتطوّر الأنشطة العلمية وأعمال البحث في مجالاتها، في تكامل مع اللجان الأفقية.'],
+   'items': [('capital-humain', 'الرأسمال البشري وسوق الشغل', ''),
+             ('pauvrete-inegalites', 'الفقر والفوارق والإدماج', ''),
+             ('climat-territoires', 'المناخ والطاقة والتنمية الترابية', ''),
+             ('secteurs-productifs', 'القطاعات الإنتاجية والاستثمار والسياسات الاقتصادية', ''),
+             ('gouvernance-institutions', 'الحكامة والمؤسسات', ''),
+             ('digitalisation-ia', 'الرقمنة والذكاء الاصطناعي', '')]},
+  {'id': 'fonctionnement', 'h2': 'سير عمل اللجان', 'paras': [
+    'ينسق كل لجنة عضو عامل أو عضو شاب يعيّنه المكتب، ويمكن لخبراء من خارج الجمعية المشاركة في أشغالها دون صوت تقريري.',
+    'ترفع كل لجنة تقرير نشاط إلى المكتب مرة كل ستة أشهر على الأقل، وحين يتطلب نشاط ما تدخّل عدة لجان، يتولى المكتب تنسيق عملها المشترك.']},
+ ]},
+ 'en': {'label': 'Committees', 'title': 'Committees',
+        'dek': 'AMCIPP’s work is carried by three cross-cutting committees and six sectoral committees.', 'sections': [
+  {'id': 'transversales', 'h2': 'Cross-cutting committees', 'paras': [
+    'The cross-cutting committees are permanent. They were created on the adoption of the internal rules, whose article 21 sets out their remit.'],
+   'items': [('projets-partenariats', 'Projects and partnerships', 'Monitoring calls for tenders, preparing bids, and relations with commissioning bodies and funders.'),
+             ('formation', 'Training and capacity development', 'Summer schools, methods workshops, training seminars, and skills development and certification tracks.'),
+             ('evenements-publications', 'Scientific events, publications and communication', 'Conferences, research papers, policy briefs, the website, newsletters and institutional communication.')]},
+  {'id': 'sectorielles', 'h2': 'Sectoral committees', 'paras': [
+    'The sectoral committees reflect the members’ expertise and interests. They develop scientific activities and research in their fields, in step with the cross-cutting committees.'],
+   'items': [('capital-humain', 'Human capital and the labour market', ''),
+             ('pauvrete-inegalites', 'Poverty, inequality and inclusion', ''),
+             ('climat-territoires', 'Climate, energy and territorial development', ''),
+             ('secteurs-productifs', 'Productive sectors, investment and economic policy', ''),
+             ('gouvernance-institutions', 'Governance and institutions', ''),
+             ('digitalisation-ia', 'Digitalisation and artificial intelligence', '')]},
+  {'id': 'fonctionnement', 'h2': 'How committees work', 'paras': [
+    'Each committee is coordinated by an active or junior member appointed by the executive board. Outside experts may take part in its work without a vote.',
+    'Each committee reports to the executive board at least every six months. When an activity involves several committees, the board coordinates their work together.']},
+ ]},
+}
+
+P['activites'] = {
+ 'fr': {'label': 'Activités', 'title': 'Activités', 'dek': 'Le colloque national, la formation et les rendez-vous scientifiques de l’association.', 'sections': [
+  {'id': 'colloque', 'h2': 'Colloque national 2027', 'paras': [
+    'L’AMCIPP organisera son colloque national en 2027. L’appel à contributions, le calendrier et le lieu seront publiés sur cette page et annoncés dans la lettre d’information.']},
+  {'id': 'formation', 'h2': 'Formation', 'paras': [
+    'La commission formation et développement des capacités a pour mission d’organiser des écoles d’été, des ateliers méthodologiques et des séminaires de formation, ainsi que des parcours de certification des compétences. Le programme sera publié sur cette page.']},
+  {'id': 'agenda', 'h2': 'Agenda', 'events': True},
+ ]},
+ 'ar': {'label': 'الأنشطة', 'title': 'الأنشطة', 'dek': 'الندوة الوطنية والتكوين والمواعيد العلمية للجمعية.', 'sections': [
+  {'id': 'colloque', 'h2': 'الندوة الوطنية 2027', 'paras': [
+    'تنظم الجمعية ندوتها الوطنية سنة 2027، وستُنشر الدعوة إلى تقديم المساهمات والجدول الزمني ومكان الانعقاد في هذه الصفحة، ويُعلن عنها في النشرة الإخبارية.']},
+  {'id': 'formation', 'h2': 'التكوين', 'paras': [
+    'تتولى لجنة التكوين وتنمية القدرات تنظيم المدارس الصيفية والورشات المنهجية وحلقات التكوين، وكذلك مسارات الإشهاد على الكفاءات. وسيُنشر البرنامج في هذه الصفحة.']},
+  {'id': 'agenda', 'h2': 'المواعيد', 'events': True},
+ ]},
+ 'en': {'label': 'Events', 'title': 'Events', 'dek': 'The national conference, training and the association’s scientific meetings.', 'sections': [
+  {'id': 'colloque', 'h2': 'National conference 2027', 'paras': [
+    'AMCIPP will hold its national conference in 2027. The call for papers, the timetable and the venue will be published on this page and announced in the newsletter.']},
+  {'id': 'formation', 'h2': 'Training', 'paras': [
+    'The training and capacity development committee is tasked with organising summer schools, methods workshops and training seminars, as well as skills certification tracks. The programme will be published on this page.']},
+  {'id': 'agenda', 'h2': 'Calendar', 'events': True},
+ ]},
+}
+
+P['publications'] = {
+ 'fr': {'label': 'Publications', 'title': 'Publications et ressources pédagogiques', 'dek': '', 'sections': [
+  {'id': 'cahiers', 'h2': 'Cahiers de recherche et notes de politique', 'paras': [
+    'Les cahiers de recherche, les notes de politique et les rapports publiés au nom de l’association sont validés par le conseil scientifique et d’éthique ou, à défaut, par un comité désigné par le président.',
+    'L’association encourage la publication de tous les résultats, y compris non concluants, afin de limiter les biais de publication.']},
+  {'id': 'ressources', 'h2': 'Ressources pédagogiques', 'paras': [
+    'Les supports des écoles d’été et des ateliers méthodologiques de l’association seront réunis sur cette page.']},
+  {'id': 'revue', 'h2': 'Revue scientifique', 'paras': ['La revue de l’AMCIPP, en préparation, dispose de sa propre page.'], 'more': ('revue', 'La revue scientifique')},
+ ]},
+ 'ar': {'label': 'المنشورات', 'title': 'المنشورات والموارد البيداغوجية', 'dek': '', 'sections': [
+  {'id': 'cahiers', 'h2': 'دفاتر البحث ومذكرات السياسات', 'paras': [
+    'تُعرض دفاتر البحث ومذكرات السياسات والتقارير التي تصدر باسم الجمعية على المجلس العلمي والأخلاقي للمصادقة، أو على لجنة يعيّنها الرئيس عند الاقتضاء.',
+    'وتشجع الجمعية على نشر جميع النتائج، بما فيها غير الحاسمة، للحد من تحيز النشر.']},
+  {'id': 'ressources', 'h2': 'الموارد البيداغوجية', 'paras': [
+    'ستُجمع في هذه الصفحة دعامات المدارس الصيفية والورشات المنهجية التي تنظمها الجمعية.']},
+  {'id': 'revue', 'h2': 'المجلة العلمية', 'paras': ['لمجلة الجمعية، وهي قيد الإعداد، صفحة خاصة بها.'], 'more': ('revue', 'المجلة العلمية')},
+ ]},
+ 'en': {'label': 'Publications', 'title': 'Publications and teaching resources', 'dek': '', 'sections': [
+  {'id': 'cahiers', 'h2': 'Research papers and policy briefs', 'paras': [
+    'Research papers, policy briefs and reports published in the association’s name are approved by the scientific and ethics council or, failing that, by a committee appointed by the president.',
+    'The association encourages the publication of all results, including inconclusive ones, to limit publication bias.']},
+  {'id': 'ressources', 'h2': 'Teaching resources', 'paras': [
+    'Materials from the association’s summer schools and methods workshops will be gathered on this page.']},
+  {'id': 'revue', 'h2': 'Scientific journal', 'paras': ['The AMCIPP journal, now in preparation, has its own page.'], 'more': ('revue', 'The journal')},
+ ]},
+}
+
+P['projets'] = {
+ 'fr': {'label': 'Projets', 'title': 'Projets et partenariats', 'dek': '', 'sections': [
+  {'id': 'projets', 'h2': 'Projets', 'paras': [
+    'Tout membre peut proposer un projet, de sa propre initiative ou à la suite d’une sollicitation ou d’un appel d’offres. Le président décide de l’engagement de l’association dans un délai de quinze jours, après avis, le cas échéant, du conseil scientifique et d’éthique.',
+    'Lorsque le projet le permet, l’équipe associe au moins un membre junior, afin de renforcer les capacités nationales en évaluation.']},
+  {'id': 'partenariats', 'h2': 'Partenariats', 'paras': [
+    'Les laboratoires, les universités, les organisations non gouvernementales, les bureaux d’études et les organismes publics peuvent devenir membres institutionnels de l’association par convention.',
+    'Les statuts prévoient la conclusion de conventions de partenariat avec des institutions et des organisations nationales et internationales.']},
+ ]},
+ 'ar': {'label': 'المشاريع', 'title': 'المشاريع والشراكات', 'dek': '', 'sections': [
+  {'id': 'projets', 'h2': 'المشاريع', 'paras': [
+    'يمكن لكل عضو أن يقترح مشروعًا بمبادرة منه أو بناءً على طلب أو طلب عروض. ويقرر الرئيس التزام الجمعية بالمشروع داخل أجل خمسة عشر يومًا، بعد استشارة المجلس العلمي والأخلاقي عند الاقتضاء.',
+    'وحين يسمح المشروع بذلك، يضم الفريق عضوًا شابًا على الأقل، تعزيزًا للقدرات الوطنية في مجال التقييم.']},
+  {'id': 'partenariats', 'h2': 'الشراكات', 'paras': [
+    'يمكن للمختبرات والجامعات والمنظمات غير الحكومية ومكاتب الدراسات والهيئات العمومية أن تصبح أعضاء مؤسساتيين في الجمعية بموجب اتفاقية.',
+    'وينص القانون الأساسي على إبرام اتفاقيات شراكة مع المؤسسات والمنظمات الوطنية والدولية.']},
+ ]},
+ 'en': {'label': 'Projects', 'title': 'Projects and partnerships', 'dek': '', 'sections': [
+  {'id': 'projets', 'h2': 'Projects', 'paras': [
+    'Any member may propose a project, on their own initiative or in response to a request or a call for tenders. The president decides within fifteen days whether the association takes it on, after consulting the scientific and ethics council where appropriate.',
+    'Where the project allows, the team includes at least one junior member, to build national evaluation capacity.']},
+  {'id': 'partenariats', 'h2': 'Partnerships', 'paras': [
+    'Laboratories, universities, non-governmental organisations, consultancies and public bodies may become institutional members of the association by agreement.',
+    'The statutes provide for partnership agreements with national and international institutions and organisations.']},
+ ]},
+}
+
+P['commanditaires'] = {
+ 'fr': {'label': 'Espace commanditaires', 'title': 'Confier une évaluation d’impact à l’AMCIPP',
+        'dek': 'Un ministère, une collectivité territoriale ou un bailleur de fonds peut commander une évaluation à l’AMCIPP. Le règlement intérieur fixe les règles de chaque mission.', 'sections': [
+  {'id': 'independance', 'h2': 'Indépendance', 'paras': [
+    'Les conclusions et les recommandations relèvent de la seule responsabilité de l’équipe d’évaluation. L’association ne s’engage que si le commanditaire n’exerce aucune influence sur les conclusions.',
+    'Un membre ne peut évaluer ni un programme qu’il a conçu, mis en œuvre ou dirigé, ni un organisme dont il a été salarié ou administrateur au cours des trois dernières années. Chaque intervenant remplit une déclaration d’intérêts avant chaque projet.']},
+  {'id': 'deroulement', 'h2': 'Déroulement d’une mission', 'steps': [
+    'Une fiche d’opportunité précise l’objet, le commanditaire, le montant estimé, le délai, l’équipe pressentie et les risques.',
+    'Le président décide de l’engagement de l’association dans un délai de quinze jours.',
+    'Le bureau désigne un chef de projet. Chaque membre de l’équipe signe une convention de participation et une déclaration d’absence de conflit d’intérêts.',
+    'Le chef de projet établit une note méthodologique, un budget et un chronogramme.',
+    'La convention avec le commanditaire comporte une clause d’indépendance, les droits de publication, le régime des données, les obligations de confidentialité et le calendrier de paiement.',
+    'La mission s’ouvre par une réunion de lancement, et un rapport d’étape accompagne chaque échéance contractuelle.']},
+  {'id': 'donnees', 'h2': 'Données et éthique', 'paras': [
+    'Les collectes respectent le consentement éclairé, la protection des personnes vulnérables et la loi n° 09-08, et les formalités auprès de la CNDP sont accomplies avant toute collecte.',
+    'Les données sont pseudonymisées dès que possible, et les fichiers d’identification sont conservés séparément et chiffrés. Les données anonymisées et le code sont archivés pendant au moins cinq ans et peuvent servir à la réplication lorsque le contrat le permet.']},
+  {'id': 'publication', 'h2': 'Publication des résultats', 'paras': [
+    'Toute publication issue d’un projet mentionne l’association et le soutien du commanditaire, sauf stipulation contraire du contrat. L’association encourage la publication des résultats, y compris non concluants.']},
+  {'id': 'contact-commanditaires', 'h2': 'Prendre contact', 'paras': ['Les demandes d’évaluation sont adressées à l’association par courriel.'], 'email': True},
+ ]},
+ 'ar': {'label': 'طلب تقييم', 'title': 'تكليف الجمعية بتقييم الأثر',
+        'dek': 'يمكن لوزارة أو جماعة ترابية أو جهة مانحة أن تطلب من الجمعية إنجاز تقييم. ويحدد النظام الداخلي قواعد كل مهمة.', 'sections': [
+  {'id': 'independance', 'h2': 'الاستقلالية', 'paras': [
+    'تقع الاستنتاجات والتوصيات على المسؤولية الحصرية لفريق التقييم، ولا تلتزم الجمعية بأي مهمة إلا إذا كانت الجهة صاحبة الطلب لا تمارس أي تأثير على الاستنتاجات.',
+    'لا يجوز لعضو أن يقيّم برنامجًا صممه أو نفذه أو أداره، ولا هيئة كان أجيرًا فيها أو متصرفًا خلال السنوات الثلاث الأخيرة. ويملأ كل متدخل تصريحًا بالمصالح قبل كل مشروع.']},
+  {'id': 'deroulement', 'h2': 'مراحل المهمة', 'steps': [
+    'تحدد بطاقة فرصة موضوع المهمة والجهة صاحبة الطلب والمبلغ التقديري والأجل والفريق المقترح والمخاطر.',
+    'يقرر الرئيس التزام الجمعية داخل أجل خمسة عشر يومًا.',
+    'يعيّن المكتب رئيسًا للمشروع، ويوقع كل عضو في الفريق اتفاقية مشاركة وتصريحًا بانعدام تضارب المصالح.',
+    'يعدّ رئيس المشروع مذكرة منهجية وميزانية وجدولًا زمنيًا.',
+    'تتضمن الاتفاقية مع الجهة صاحبة الطلب بندًا للاستقلالية، وحقوق النشر، ونظام المعطيات، والتزامات السرية، وجدول الأداء.',
+    'تنطلق المهمة باجتماع افتتاحي، ويرافق تقرير مرحلي كل أجل تعاقدي.']},
+  {'id': 'donnees', 'h2': 'المعطيات والأخلاقيات', 'paras': [
+    'تحترم عمليات جمع المعطيات الموافقة المستنيرة وحماية الأشخاص في وضعية هشاشة والقانون رقم 09-08، وتُستكمل الإجراءات لدى اللجنة الوطنية لمراقبة حماية المعطيات ذات الطابع الشخصي قبل أي جمع.',
+    'تُعالج المعطيات بأسماء مستعارة في أقرب وقت، وتُحفظ ملفات التعريف منفصلة ومشفرة. وتُؤرشف المعطيات المجهولة الهوية والشيفرة البرمجية خمس سنوات على الأقل، ويمكن استعمالها لإعادة التحليل حين يسمح العقد بذلك.']},
+  {'id': 'publication', 'h2': 'نشر النتائج', 'paras': [
+    'يذكر كل منشور ناتج عن مشروع اسم الجمعية ودعم الجهة صاحبة الطلب، ما لم ينص العقد على خلاف ذلك. وتشجع الجمعية على نشر النتائج، بما فيها غير الحاسمة.']},
+  {'id': 'contact-commanditaires', 'h2': 'التواصل', 'paras': ['تُوجَّه طلبات التقييم إلى الجمعية عبر البريد الإلكتروني.'], 'email': True},
+ ]},
+ 'en': {'label': 'Commissioning', 'title': 'Commission an impact evaluation from AMCIPP',
+        'dek': 'A ministry, a local authority or a funder can commission an evaluation from AMCIPP. The internal rules set out the terms of every assignment.', 'sections': [
+  {'id': 'independance', 'h2': 'Independence', 'paras': [
+    'Conclusions and recommendations are the sole responsibility of the evaluation team. The association takes on an assignment only if the commissioning body exerts no influence over the conclusions.',
+    'No member may evaluate a programme they designed, implemented or directed, or an organisation that employed them or had them on its board in the previous three years. Every contributor completes a declaration of interests before each project.']},
+  {'id': 'deroulement', 'h2': 'How an assignment runs', 'steps': [
+    'An opportunity sheet sets out the subject, the commissioning body, the estimated budget, the deadline, the proposed team and the risks.',
+    'The president decides within fifteen days whether the association takes the assignment on.',
+    'The executive board appoints a project lead. Every team member signs a participation agreement and a declaration of no conflict of interest.',
+    'The project lead prepares a methodological note, a budget and a timetable.',
+    'The agreement with the commissioning body includes an independence clause, publication rights, the data regime, confidentiality obligations and the payment schedule.',
+    'The assignment opens with a kick-off meeting, and a progress report accompanies each contractual milestone.']},
+  {'id': 'donnees', 'h2': 'Data and ethics', 'paras': [
+    'Data collection respects informed consent, the protection of vulnerable people and Moroccan Law 09-08, and the formalities with the national data protection authority (CNDP) are completed before any collection.',
+    'Data are pseudonymised as early as possible, and identification files are kept separately and encrypted. Anonymised data and code are archived for at least five years and may be used for replication where the contract allows.']},
+  {'id': 'publication', 'h2': 'Publishing results', 'paras': [
+    'Every publication arising from a project acknowledges the association and the support of the commissioning body, unless the contract states otherwise. The association encourages the publication of results, including inconclusive ones.']},
+  {'id': 'contact-commanditaires', 'h2': 'Get in touch', 'paras': ['Requests for evaluations can be sent to the association by email.'], 'email': True},
+ ]},
+}
+
+P['adhesion'] = {
+ 'fr': {'label': 'Adhésion', 'title': 'Devenir membre de l’AMCIPP',
+        'dek': 'L’adhésion est ouverte aux chercheurs et aux praticiens de l’évaluation, sur dossier examiné par le bureau.', 'sections': [
+  {'id': 'categories', 'h2': 'Catégories de membres', 'items': [
+    ('actifs', 'Membres actifs', 'Enseignants-chercheurs, chercheurs, docteurs et professionnels justifiant d’une expérience en suivi-évaluation ou en économie du développement. Ils votent à l’assemblée générale et deviennent éligibles au bureau après un an d’ancienneté.'),
+    ('juniors', 'Membres juniors', 'Doctorants, titulaires d’un master et étudiants de master dans les disciplines de l’association. Ils votent à l’assemblée générale. Les doctorants sont éligibles au bureau, et les étudiants de master peuvent siéger dans les commissions. Un membre junior devient membre actif, sur simple demande, à l’obtention de son doctorat ou de son premier emploi qualifié.'),
+    ('institutionnels', 'Membres institutionnels', 'Laboratoires, universités, organisations non gouvernementales, bureaux d’études et organismes publics liés par convention. Chacun dispose d’une voix à l’assemblée générale, exprimée par un représentant désigné.'),
+    ('honoraires', 'Membres honoraires', 'Personnalités ayant rendu des services éminents à l’évaluation ou à l’association. Ils siègent avec voix consultative.')]},
+  {'id': 'procedure', 'h2': 'Procédure', 'paras': [
+    'La demande est adressée au secrétaire général, accompagnée d’une copie de la carte nationale d’identité ou du passeport, d’un CV court et d’un consentement au traitement des données personnelles. Le parrainage par un membre est possible, sans être obligatoire.',
+    'Le bureau statue dans un délai de soixante jours. L’adhésion devient effective au paiement du droit d’entrée et de la première cotisation.']},
+  {'id': 'donnees-adhesion', 'h2': 'Données personnelles', 'paras': [
+    'Les données transmises avec une demande d’adhésion sont traitées conformément à la loi n° 09-08 relative à la protection des personnes physiques à l’égard du traitement des données à caractère personnel.']},
+  {'id': 'contact-adhesion', 'h2': 'Prendre contact', 'paras': ['Les questions sur l’adhésion peuvent être adressées à l’association par courriel.'], 'email': True},
+ ]},
+ 'ar': {'label': 'الانخراط', 'title': 'الانخراط في الجمعية',
+        'dek': 'الانخراط مفتوح للباحثين وممارسي التقييم، بناءً على ملف يدرسه المكتب المسير.', 'sections': [
+  {'id': 'categories', 'h2': 'فئات الأعضاء', 'items': [
+    ('actifs', 'الأعضاء العاملون', 'الأساتذة الباحثون والباحثون والدكاترة والمهنيون الذين يثبتون تجربة في التتبع والتقييم أو في اقتصاد التنمية. يصوّتون في الجمع العام، ويصبحون مؤهلين لعضوية المكتب بعد سنة من الأقدمية.'),
+    ('juniors', 'الأعضاء الشباب', 'طلبة الدكتوراه وحاملو الماستر وطلبة الماستر في تخصصات الجمعية. يصوّتون في الجمع العام، ويحق لطلبة الدكتوراه الترشح لعضوية المكتب، ولطلبة الماستر العضوية في اللجان. ويصبح العضو الشاب عضوًا عاملًا بمجرد طلب عند حصوله على الدكتوراه أو على أول عمل مؤهل.'),
+    ('institutionnels', 'الأعضاء المؤسساتيون', 'المختبرات والجامعات والمنظمات غير الحكومية ومكاتب الدراسات والهيئات العمومية المرتبطة باتفاقية. لكل منها صوت واحد في الجمع العام يعبّر عنه ممثل معيّن.'),
+    ('honoraires', 'الأعضاء الشرفيون', 'شخصيات قدمت خدمات جليلة للتقييم أو للجمعية، ولها صوت استشاري.')]},
+  {'id': 'procedure', 'h2': 'المسطرة', 'paras': [
+    'يُوجَّه الطلب إلى الكاتب العام مرفقًا بنسخة من البطاقة الوطنية أو جواز السفر وسيرة ذاتية مختصرة وموافقة على معالجة المعطيات الشخصية. ويمكن أن يزكّي الطلبَ عضوٌ في الجمعية دون أن يكون ذلك إلزاميًا.',
+    'يبتّ المكتب في الطلب داخل أجل ستين يومًا، ويصبح الانخراط نافذًا بعد أداء واجب الانخراط والاشتراك الأول.']},
+  {'id': 'donnees-adhesion', 'h2': 'المعطيات الشخصية', 'paras': [
+    'تُعالج المعطيات المرفقة بطلب الانخراط وفق القانون رقم 09-08 المتعلق بحماية الأشخاص الذاتيين تجاه معالجة المعطيات ذات الطابع الشخصي.']},
+  {'id': 'contact-adhesion', 'h2': 'التواصل', 'paras': ['يمكن توجيه الأسئلة المتعلقة بالانخراط إلى الجمعية عبر البريد الإلكتروني.'], 'email': True},
+ ]},
+ 'en': {'label': 'Membership', 'title': 'Become a member of AMCIPP',
+        'dek': 'Membership is open to researchers and evaluation practitioners, on an application reviewed by the executive board.', 'sections': [
+  {'id': 'categories', 'h2': 'Membership categories', 'items': [
+    ('actifs', 'Active members', 'Academics, researchers, PhD holders and professionals with experience in monitoring and evaluation or in development economics. They vote at the general assembly and may stand for the executive board after one year of membership.'),
+    ('juniors', 'Junior members', 'Doctoral students, master’s graduates and master’s students in the association’s disciplines. They vote at the general assembly. Doctoral students may stand for the executive board, and master’s students may sit on committees. A junior member becomes an active member on request on obtaining a doctorate or a first qualified job.'),
+    ('institutionnels', 'Institutional members', 'Laboratories, universities, non-governmental organisations, consultancies and public bodies bound by agreement. Each has one vote at the general assembly, cast by an appointed representative.'),
+    ('honoraires', 'Honorary members', 'People who have rendered outstanding service to evaluation or to the association. They take part in an advisory capacity.')]},
+  {'id': 'procedure', 'h2': 'How to apply', 'paras': [
+    'Applications are sent to the secretary general with a copy of a national identity card or passport, a short CV and consent to the processing of personal data. Sponsorship by a member is possible but not required.',
+    'The executive board decides within sixty days. Membership takes effect on payment of the entry fee and the first annual subscription.']},
+  {'id': 'donnees-adhesion', 'h2': 'Personal data', 'paras': [
+    'Data sent with a membership application are processed in accordance with Moroccan Law 09-08 on the protection of individuals with regard to the processing of personal data.']},
+  {'id': 'contact-adhesion', 'h2': 'Get in touch', 'paras': ['Questions about membership can be sent to the association by email.'], 'email': True},
+ ]},
+}
+
+P['contact'] = {
+ 'fr': {'label': 'À propos', 'title': 'Contact', 'dek': '', 'sections': [
+  {'id': 'ecrire', 'h2': 'Écrire à l’AMCIPP', 'paras': [], 'email': True},
+  {'id': 'siege', 'h2': 'Siège', 'paras': [
+    'Association pour la Protection de la Famille Marocaine, Fondation Zhour Zarkaa, avenue Arrahma, rue Al Baraka, Hay Raja Fi Allah, CYM, Rabat, BP 105.']},
+ ]},
+ 'ar': {'label': 'عن الجمعية', 'title': 'اتصل بنا', 'dek': '', 'sections': [
+  {'id': 'ecrire', 'h2': 'راسلوا الجمعية', 'paras': [], 'email': True},
+  {'id': 'siege', 'h2': 'المقر', 'paras': [
+    'جمعية حماية الأسرة المغربية، مؤسسة زهور زرقاء، شارع الرحمة، زنقة البركة، حي الرجاء في الله، حي يعقوب المنصور، الرباط، ص.ب 105.']},
+ ]},
+ 'en': {'label': 'About us', 'title': 'Contact', 'dek': '', 'sections': [
+  {'id': 'ecrire', 'h2': 'Write to AMCIPP', 'paras': [], 'email': True},
+  {'id': 'siege', 'h2': 'Registered office', 'paras': [
+    'Association pour la Protection de la Famille Marocaine, Fondation Zhour Zarkaa, avenue Arrahma, rue Al Baraka, Hay Raja Fi Allah, CYM, Rabat, BP 105.']},
+ ]},
+}
+
+# Mega-menu: for each top item, a one-line description and its links ("page" or "page#section").
+MENU = {
+ 'apropos': {'fr': 'Une association scientifique fondée en 2025 par une quarantaine de chercheurs.',
+             'ar': 'جمعية علمية أسّسها سنة 2025 نحو أربعين باحثًا.',
+             'en': 'A scientific association founded in 2025 by some forty researchers.',
+             'links': ['apropos#mot-du-president', 'apropos#presentation', 'mission', 'mission#valeurs', 'apropos#histoire', 'adhesion', 'contact']},
+ 'commissions': {'fr': 'Trois commissions transversales et six commissions sectorielles.',
+                 'ar': 'ثلاث لجان أفقية وست لجان قطاعية.',
+                 'en': 'Three cross-cutting committees and six sectoral committees.',
+                 'links': ['commissions#projets-partenariats', 'commissions#formation', 'commissions#evenements-publications',
+                           'commissions#capital-humain', 'commissions#pauvrete-inegalites', 'commissions#climat-territoires',
+                           'commissions#secteurs-productifs', 'commissions#gouvernance-institutions', 'commissions#digitalisation-ia']},
+ 'activites': {'fr': 'Le colloque national, la formation et l’agenda.', 'ar': 'الندوة الوطنية والتكوين والمواعيد.', 'en': 'The national conference, training and the calendar.',
+               'links': ['activites#colloque', 'activites#formation', 'activites#agenda']},
+ 'publications': {'fr': 'Les cahiers de recherche, les ressources pédagogiques et la revue.', 'ar': 'دفاتر البحث والموارد البيداغوجية والمجلة.', 'en': 'Research papers, teaching resources and the journal.',
+                  'links': ['publications#cahiers', 'publications#ressources', 'revue']},
+ 'projets': {'fr': 'Les projets de recherche et d’évaluation et les partenariats.', 'ar': 'مشاريع البحث والتقييم والشراكات.', 'en': 'Research and evaluation projects and partnerships.',
+             'links': ['projets#projets', 'projets#partenariats']},
+ 'commanditaires': {'fr': 'Les règles qui encadrent chaque évaluation commandée.', 'ar': 'القواعد التي تؤطر كل تقييم مطلوب.', 'en': 'The rules that govern every commissioned evaluation.',
+                    'links': ['commanditaires#independance', 'commanditaires#deroulement', 'commanditaires#donnees', 'commanditaires#publication', 'commanditaires#contact-commanditaires']},
+ 'actualites': {'fr': 'Les nouvelles de l’association, la veille sur l’évaluation et la lettre d’information.', 'ar': 'أخبار الجمعية ورصد التقييم والنشرة الإخبارية.', 'en': 'News from the association, the evaluation watch and the newsletter.',
+                'links': ['actualites', 'veille#nouvelles', 'veille#publications', 'veille#nobel', 'veille#fondateurs', 'veille#reformes', '#lettre']},
+}
+
+P['veille'] = {
+ # The publications note says "eight journals": build.py stops if veille.JOURNALS no longer has eight entries.
+ 'fr': {'label': 'Veille', 'title': 'Veille sur l’évaluation des politiques publiques',
+        'dek': 'Ce qui paraît sur l’évaluation, actualisé chaque jour, avec les prix Nobel d’économie, les textes fondateurs de la discipline et les réformes engagées au Maroc.', 'sections': [
+  {'id': 'nouvelles', 'h2': 'Actualité', 'feed': 'news'},
+  {'id': 'publications', 'h2': 'Publications récentes', 'feed': 'papers', 'subs': ('Sur le Maroc', 'Dans les revues de l’évaluation'),
+   'note': 'Sélection automatique, actualisée chaque jour à partir des notices Crossref de huit revues et d’une recherche consacrée au Maroc. Dernière mise à jour le {date}.'},
+  {'id': 'nobel', 'h2': 'Prix Nobel d’économie', 'nobel': True},
+  {'id': 'fondateurs', 'h2': 'Les fondateurs', 'founders': True},
+  {'id': 'reformes', 'h2': 'Réformes au Maroc', 'reforms': True},
+ ]},
+ 'ar': {'label': 'الرصد', 'title': 'رصد تقييم السياسات العمومية',
+        'dek': 'ما يُنشر عن التقييم، محيَّنًا كل يوم، إلى جانب جوائز نوبل في الاقتصاد، والنصوص المؤسِّسة لهذا الحقل، والإصلاحات الجارية في المغرب.', 'sections': [
+  {'id': 'nouvelles', 'h2': 'المستجدات', 'feed': 'news'},
+  {'id': 'publications', 'h2': 'أحدث المنشورات العلمية', 'feed': 'papers', 'subs': ('عن المغرب', 'في مجلات التقييم'),
+   'note': 'اختيار آلي يُحيَّن كل يوم انطلاقًا من بيانات Crossref الخاصة بثماني مجلات علمية وببحث مخصص للمغرب. آخر تحيين: {date}.'},
+  {'id': 'nobel', 'h2': 'جوائز نوبل في الاقتصاد', 'nobel': True},
+  {'id': 'fondateurs', 'h2': 'المؤسسون', 'founders': True},
+  {'id': 'reformes', 'h2': 'الإصلاحات في المغرب', 'reforms': True},
+ ]},
+ 'en': {'label': 'Evaluation watch', 'title': 'Policy evaluation watch',
+        'dek': 'What is being published on evaluation, refreshed daily, alongside the Nobel prizes in economics, the founding texts of the field and Morocco’s reforms.', 'sections': [
+  {'id': 'nouvelles', 'h2': 'News', 'feed': 'news'},
+  {'id': 'publications', 'h2': 'Recent research', 'feed': 'papers', 'subs': ('On Morocco', 'In evaluation journals'),
+   'note': 'Selected automatically and refreshed daily from the Crossref records of eight journals and a search focused on Morocco. Last updated {date}.'},
+  {'id': 'nobel', 'h2': 'Nobel prizes in economics', 'nobel': True},
+  {'id': 'fondateurs', 'h2': 'Founders', 'founders': True},
+  {'id': 'reformes', 'h2': 'Reforms in Morocco', 'reforms': True},
+ ]},
+}
+
+# ---------------------------------------------------------------- S14: journal and legal pages (review: True shows the
+# "to be approved by the board" note until the bureau validates the text)
+_DOMAINS = ['commissions#capital-humain', 'commissions#pauvrete-inegalites', 'commissions#climat-territoires',
+            'commissions#secteurs-productifs', 'commissions#gouvernance-institutions', 'commissions#digitalisation-ia']
+
+P['revue'] = {
+ 'fr': {'label': 'Revue', 'title': 'La revue scientifique de l’AMCIPP', 'review': True,
+        'dek': 'La revue est en préparation. Son lancement et son appel à articles seront annoncés dans la lettre d’information.',
+        'sections': [
+  {'id': 'projet', 'h2': 'Le projet', 'paras': [
+    'Les statuts de l’association prévoient la publication de certains travaux universitaires, d’études, de rapports et de périodiques (article 4). La revue sera le périodique scientifique de l’AMCIPP.',
+    'Elle servira la mission de l’association : promouvoir et valoriser la recherche en économie du développement et en évaluation d’impact, et diffuser la culture des politiques fondées sur les preuves.']},
+  {'id': 'domaines', 'h2': 'Domaines', 'paras': [
+    'Les domaines envisagés sont ceux des six commissions sectorielles de l’association, avec toutes les méthodes de l’évaluation d’impact.'],
+   'links': _DOMAINS},
+  {'id': 'regles', 'h2': 'Règles de publication', 'paras': [
+    'La charte éditoriale de la revue reste à adopter. Voici les règles qui encadrent déjà les publications de l’association.'],
+   'items': [
+    ('pairs', 'Relecture par les pairs', 'Le conseil scientifique et d’éthique organise la relecture des livrables par les pairs (règlement intérieur, article 24). Il valide les publications faites au nom de l’association, ou à défaut un comité désigné par le président (article 52).'),
+    ('resultats', 'Résultats non concluants', 'L’association encourage la publication des résultats, y compris non concluants, afin de limiter les biais de publication (article 52).'),
+    ('integrite', 'Intégrité', 'La fabrication ou la falsification de données, le plagiat et la manipulation de résultats constituent des fautes graves (article 49).'),
+    ('replication', 'Réplication', 'Les données anonymisées et le code des projets sont archivés pendant au moins cinq ans après leur clôture et peuvent être partagés à des fins de réplication lorsque le contrat le permet (article 51).'),
+    ('auteurs', 'Auteurs', 'L’ordre des auteurs reflète la contribution scientifique effective de chacun (article 52).'),
+    ('interets', 'Conflits d’intérêts', 'Le conseil scientifique et d’éthique instruit les déclarations de conflit d’intérêts (article 24).')]},
+  {'id': 'soumissions', 'h2': 'Soumissions', 'paras': [
+    'Les soumissions ne sont pas encore ouvertes. Les consignes aux auteurs et l’appel à articles seront publiés sur cette page et annoncés dans la lettre d’information.'],
+   'more': ('#lettre', 'S’abonner à la lettre d’information')},
+ ]},
+ 'ar': {'label': 'المجلة', 'title': 'المجلة العلمية للجمعية', 'review': True,
+        'dek': 'المجلة قيد الإعداد، وسيُعلن في النشرة الإخبارية عن إطلاقها وعن الدعوة إلى تقديم المقالات.',
+        'sections': [
+  {'id': 'projet', 'h2': 'المشروع', 'paras': [
+    'ينص القانون الأساسي للجمعية على نشر بعض البحوث والدراسات الجامعية والتقارير والدوريات (المادة 4). وستكون المجلة الدورية العلمية للجمعية.',
+    'وستخدم رسالة الجمعية: النهوض بالبحث في اقتصاد التنمية وتقييم الأثر وتثمينه، ونشر ثقافة السياسات المبنية على الأدلة.']},
+  {'id': 'domaines', 'h2': 'المجالات', 'paras': [
+    'المجالات المتوخاة هي مجالات اللجان القطاعية الست للجمعية، مع كل مناهج تقييم الأثر.'],
+   'links': _DOMAINS},
+  {'id': 'regles', 'h2': 'قواعد النشر', 'paras': [
+    'لم يُعتمد بعدُ الميثاق التحريري للمجلة. وفيما يلي القواعد التي تؤطر حاليًا منشورات الجمعية.'],
+   'items': [
+    ('pairs', 'التحكيم العلمي', 'ينظم المجلس العلمي والأخلاقي تحكيم الأعمال المنجزة من طرف النظراء (النظام الداخلي، المادة 24)، ويصادق على المنشورات الصادرة باسم الجمعية، وإلا تولت ذلك لجنة خاصة يعيّنها الرئيس (المادة 52).'),
+    ('resultats', 'النتائج غير الحاسمة', 'تشجع الجمعية نشر النتائج، بما فيها النتائج غير الحاسمة، للحد من تحيز النشر (المادة 52).'),
+    ('integrite', 'النزاهة العلمية', 'تُعتبر أخطاءً جسيمة اختلاقُ المعطيات أو تزويرها، والسرقة العلمية، والتلاعب بالنتائج (المادة 49).'),
+    ('replication', 'إعادة الإنتاج', 'تُحفظ المعطيات مجهولة الهوية وشفرة البرمجة الخاصة بالمشاريع خمس سنوات على الأقل بعد اختتامها، ويمكن تقاسمها لأغراض إعادة الإنتاج إذا سمح العقد بذلك (المادة 51).'),
+    ('auteurs', 'المؤلفون', 'يعكس ترتيب المؤلفين المساهمة العلمية الفعلية لكل منهم (المادة 52).'),
+    ('interets', 'تضارب المصالح', 'يدرس المجلس العلمي والأخلاقي التصريحات بتضارب المصالح (المادة 24).')]},
+  {'id': 'soumissions', 'h2': 'تقديم المقالات', 'paras': [
+    'لم يُفتح بعدُ باب تقديم المقالات. وستُنشر توجيهات المؤلفين والدعوة إلى تقديم المقالات في هذه الصفحة، ويُعلن عنها في النشرة الإخبارية.'],
+   'more': ('#lettre', 'الاشتراك في النشرة الإخبارية')},
+ ]},
+ 'en': {'label': 'Journal', 'title': 'The AMCIPP journal', 'review': True,
+        'dek': 'The journal is in preparation. Its launch and its call for papers will be announced in the newsletter.',
+        'sections': [
+  {'id': 'projet', 'h2': 'The project', 'paras': [
+    'The association’s statutes provide for the publication of selected academic work, studies, reports and periodicals (article 4). The journal will be AMCIPP’s scientific periodical.',
+    'It will serve the association’s mission: to promote research in development economics and impact evaluation, and to spread a culture of evidence-based policy.']},
+  {'id': 'domaines', 'h2': 'Fields', 'paras': [
+    'The fields under consideration are those of the association’s six sectoral committees, with every method of impact evaluation.'],
+   'links': _DOMAINS},
+  {'id': 'regles', 'h2': 'Publication rules', 'paras': [
+    'The journal’s editorial charter has yet to be adopted. These are the rules that already govern the association’s publications.'],
+   'items': [
+    ('pairs', 'Peer review', 'The scientific and ethics council organises peer review of deliverables (internal rules, article 24). It approves publications issued in the association’s name, or failing that an ad hoc committee appointed by the president does (article 52).'),
+    ('resultats', 'Inconclusive results', 'The association encourages the publication of results, inconclusive ones included, to limit publication bias (article 52).'),
+    ('integrite', 'Integrity', 'Fabricating or falsifying data, plagiarism and manipulating results are serious misconduct (article 49).'),
+    ('replication', 'Replication', 'Anonymised data and project code are archived for at least five years after the project closes and may be shared for replication where the contract allows (article 51).'),
+    ('auteurs', 'Authorship', 'The order of authors reflects each author’s actual scientific contribution (article 52).'),
+    ('interets', 'Conflicts of interest', 'The scientific and ethics council examines declarations of conflicts of interest (article 24).')]},
+  {'id': 'soumissions', 'h2': 'Submissions', 'paras': [
+    'Submissions are not open yet. Guidelines for authors and the call for papers will be posted on this page and announced in the newsletter.'],
+   'more': ('#lettre', 'Subscribe to the newsletter')},
+ ]},
+}
+
+_SIEGE = {'fr': 'Association pour la Protection de la Famille Marocaine, Fondation Zhour Zarkaa, avenue Arrahma, rue Al Baraka, Hay Raja Fi Allah, CYM, Rabat, BP 105.',
+          'ar': 'جمعية حماية الأسرة المغربية، مؤسسة زهور زرقاء، شارع الرحمة، زنقة البركة، حي الرجاء في الله، حي يعقوب المنصور، الرباط، ص.ب 105.',
+          'en': 'Association pour la Protection de la Famille Marocaine, Fondation Zhour Zarkaa, avenue Arrahma, rue Al Baraka, Hay Raja Fi Allah, CYM, Rabat, BP 105.'}
+
+P['mentions'] = {
+ 'fr': {'label': 'Informations légales', 'title': 'Mentions légales', 'review': True, 'dek': 'L’éditeur et l’hébergeur de ce site.', 'sections': [
+  {'id': 'editeur', 'h2': 'Éditeur', 'items': [
+    ('association', 'Association', 'Association marocaine des chercheurs en évaluation d’impact des politiques et programmes de développement (AMCIPP), association à but non lucratif constituée conformément au dahir n° 1-58-376 du 15 novembre 1958 relatif au droit d’association, tel que modifié et complété par la loi n° 75-00.'),
+    ('siege', 'Siège', _SIEGE['fr']),
+    ('contact', 'Contact', '{email}'),
+    ('responsable', 'Responsable de la publication', 'Pr Abdellatif Chatri, président de l’association.')]},
+  {'id': 'hebergement', 'h2': 'Hébergement', 'paras': [
+    'GitHub, Inc. (service GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.']},
+  {'id': 'propriete', 'h2': 'Propriété intellectuelle', 'paras': [
+    'Les textes et les photographies publiés sur ce site appartiennent à l’AMCIPP ou à leurs auteurs. Le nom, le sigle et le logo de l’association ne peuvent être utilisés qu’avec l’autorisation du président (règlement intérieur, article 53).',
+    'Les polices Noto Serif Display, Noto Naskh Arabic, IBM Plex Sans et IBM Plex Sans Arabic sont distribuées sous la licence SIL Open Font License 1.1.']},
+  {'id': 'liens', 'h2': 'Liens externes', 'paras': [
+    'La page Veille renvoie vers des articles et des documents publiés par d’autres. Sa liste de publications récentes est établie automatiquement, et l’association ne répond pas du contenu des sites vers lesquels elle renvoie.']},
+ ]},
+ 'ar': {'label': 'معلومات قانونية', 'title': 'البيانات القانونية', 'review': True, 'dek': 'ناشر هذا الموقع والجهة التي تستضيفه.', 'sections': [
+  {'id': 'editeur', 'h2': 'الناشر', 'items': [
+    ('association', 'الجمعية', 'الجمعية المغربية للباحثين في تقييم آثار السياسات وبرامج التنمية (AMCIPP)، جمعية لا تسعى إلى الربح، أُسست طبقًا لمقتضيات الظهير الشريف رقم 1.58.376 الصادر بتاريخ 3 جمادى الأولى 1378 (15 نونبر 1958) المتعلق بتنظيم حق تأسيس الجمعيات، كما تم تعديله وتتميمه بموجب القانون رقم 75.00.'),
+    ('siege', 'المقر', _SIEGE['ar']),
+    ('contact', 'الاتصال', '{email}'),
+    ('responsable', 'مسؤول النشر', 'الأستاذ عبداللطيف الشطري، رئيس الجمعية.')]},
+  {'id': 'hebergement', 'h2': 'الاستضافة', 'paras': [
+    'شركة GitHub, Inc.‎ (خدمة GitHub Pages)، 88 Colin P. Kelly Jr. Street، سان فرانسيسكو، كاليفورنيا 94107، الولايات المتحدة الأمريكية.']},
+  {'id': 'propriete', 'h2': 'الملكية الفكرية', 'paras': [
+    'النصوص والصور المنشورة في هذا الموقع ملك للجمعية أو لأصحابها. ولا يجوز استعمال اسم الجمعية أو مختصرها أو شعارها إلا بإذن من الرئيس (النظام الداخلي، المادة 53).',
+    'تُوزَّع الخطوط Noto Serif Display وNoto Naskh Arabic وIBM Plex Sans وIBM Plex Sans Arabic برخصة SIL Open Font License 1.1.']},
+  {'id': 'liens', 'h2': 'الروابط الخارجية', 'paras': [
+    'تحيل صفحة الرصد على مقالات ووثائق نشرها آخرون. ويجري اختيار أحدث المنشورات العلمية فيها آليًا، ولا تتحمل الجمعية مسؤولية محتوى المواقع التي تحيل عليها.']},
+ ]},
+ 'en': {'label': 'Legal information', 'title': 'Legal notice', 'review': True, 'dek': 'The publisher and the host of this site.', 'sections': [
+  {'id': 'editeur', 'h2': 'Publisher', 'items': [
+    ('association', 'Association', 'Association marocaine des chercheurs en évaluation d’impact des politiques et programmes de développement (AMCIPP), a non-profit association formed under dahir no. 1-58-376 of 15 November 1958 on the right of association, as amended and supplemented by Law 75-00.'),
+    ('siege', 'Registered office', _SIEGE['en']),
+    ('contact', 'Contact', '{email}'),
+    ('responsable', 'Responsible for publication', 'Professor Abdellatif Chatri, president of the association.')]},
+  {'id': 'hebergement', 'h2': 'Hosting', 'paras': [
+    'GitHub, Inc. (GitHub Pages service), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States.']},
+  {'id': 'propriete', 'h2': 'Intellectual property', 'paras': [
+    'The texts and photographs published on this site belong to AMCIPP or to their authors. The association’s name, acronym and logo may be used only with the president’s permission (internal rules, article 53).',
+    'The typefaces Noto Serif Display, Noto Naskh Arabic, IBM Plex Sans and IBM Plex Sans Arabic are distributed under the SIL Open Font License 1.1.']},
+  {'id': 'liens', 'h2': 'External links', 'paras': [
+    'The evaluation watch links to articles and documents published by others. Its list of recent research is selected automatically, and the association is not responsible for the content of the sites it links to.']},
+ ]},
+}
+
+P['confidentialite'] = {
+ 'fr': {'label': 'Informations légales', 'title': 'Confidentialité', 'review': True, 'dek': 'Les données personnelles que le site recueille, et l’usage qui en est fait.', 'sections': [
+  {'id': 'responsable', 'h2': 'Responsable du traitement', 'paras': [
+    'L’AMCIPP, dont le siège figure dans les mentions légales. Pour toute question sur vos données, écrivez à {email}.']},
+  {'id': 'donnees', 'h2': 'Données recueillies', 'items': [
+    ('lettre', 'Lettre d’information', 'Votre adresse électronique et la langue de la page, avec votre consentement, pour vous envoyer la lettre. L’adresse est conservée jusqu’à votre désabonnement.'),
+    ('adhesion', 'Demandes d’adhésion', 'Le formulaire d’adhésion et ses pièces (copie de la carte nationale d’identité ou du passeport, CV court, consentement au traitement des données) sont adressés au secrétaire général (règlement intérieur, article 6). Ils servent à l’examen de la demande et à la tenue du registre des membres.'),
+    ('messages', 'Messages', 'Les courriels envoyés à l’adresse de contact servent seulement à vous répondre.'),
+    ('journaux', 'Journaux de l’hébergeur', 'L’hébergeur, GitHub, enregistre l’adresse IP des visiteurs à des fins de sécurité, qu’ils aient ou non un compte GitHub.')]},
+  {'id': 'cookies', 'h2': 'Cookies et mesure d’audience', 'paras': [
+    'Le site ne dépose aucun cookie et ne mesure pas son audience. Ses polices de caractères sont servies par le site lui-même, et la recherche fonctionne dans votre navigateur, sans transmettre les mots que vous saisissez.']},
+  {'id': 'droits', 'h2': 'Vos droits', 'paras': [
+    'La loi n° 09-08 relative à la protection des personnes physiques à l’égard du traitement des données à caractère personnel vous donne un droit d’accès, de rectification et d’opposition. Pour l’exercer, écrivez à {email}.',
+    'Vous pouvez aussi saisir la Commission nationale de contrôle de la protection des données à caractère personnel (CNDP), www.cndp.ma.']},
+  {'id': 'declaration', 'h2': 'Déclaration à la CNDP', 'paras': [
+    'Conformément à l’article 50 du règlement intérieur, l’association accomplit les formalités préalables auprès de la CNDP avant toute collecte. Numéro de déclaration : à renseigner.']},
+ ]},
+ 'ar': {'label': 'معلومات قانونية', 'title': 'حماية المعطيات الشخصية', 'review': True, 'dek': 'المعطيات الشخصية التي يجمعها الموقع، وكيفية استعمالها.', 'sections': [
+  {'id': 'responsable', 'h2': 'المسؤول عن المعالجة', 'paras': [
+    'الجمعية، ومقرها مبيّن في البيانات القانونية. لكل سؤال يتعلق بمعطياتكم، راسلونا على {email}.']},
+  {'id': 'donnees', 'h2': 'المعطيات المجمعة', 'items': [
+    ('lettre', 'النشرة الإخبارية', 'عنوان بريدكم الإلكتروني ولغة الصفحة، بموافقتكم، لإرسال النشرة إليكم. ويُحتفظ بالعنوان إلى حين إلغاء اشتراككم.'),
+    ('adhesion', 'طلبات الانخراط', 'تُوجَّه استمارة الانخراط ومرفقاتها (نسخة من البطاقة الوطنية للتعريف أو جواز السفر، وسيرة ذاتية مختصرة، والموافقة على معالجة المعطيات) إلى الكاتب العام (النظام الداخلي، المادة 6)، وتُستعمل لدراسة الطلب ومسك سجل الأعضاء.'),
+    ('messages', 'الرسائل', 'تُستعمل الرسائل الموجهة إلى عنوان الاتصال للرد عليكم فقط.'),
+    ('journaux', 'سجلات المستضيف', 'تسجل الجهة المستضيفة، GitHub، عنوان IP للزوار لأغراض أمنية، سواء كان لهم حساب في GitHub أم لا.')]},
+  {'id': 'cookies', 'h2': 'ملفات تعريف الارتباط وقياس الزيارات', 'paras': [
+    'لا يضع الموقع أي ملف لتعريف الارتباط ولا يقيس عدد زواره. وتُحمَّل خطوطه من الموقع نفسه، ويعمل البحث داخل متصفحكم دون إرسال الكلمات التي تكتبونها.']},
+  {'id': 'droits', 'h2': 'حقوقكم', 'paras': [
+    'يخولكم القانون رقم 09.08 المتعلق بحماية الأشخاص الذاتيين تجاه معالجة المعطيات ذات الطابع الشخصي حق الولوج والتصحيح والتعرض. ولممارسته، راسلونا على {email}.',
+    'ويمكنكم أيضًا اللجوء إلى اللجنة الوطنية لمراقبة حماية المعطيات ذات الطابع الشخصي، www.cndp.ma.']},
+  {'id': 'declaration', 'h2': 'التصريح لدى اللجنة الوطنية', 'paras': [
+    'طبقًا للمادة 50 من النظام الداخلي، تستوفي الجمعية الإجراءات المسبقة لدى اللجنة الوطنية قبل أي جمع للمعطيات. رقم التصريح: يُحدَّد لاحقًا.']},
+ ]},
+ 'en': {'label': 'Legal information', 'title': 'Privacy', 'review': True, 'dek': 'The personal data this site collects, and what is done with it.', 'sections': [
+  {'id': 'responsable', 'h2': 'Data controller', 'paras': [
+    'AMCIPP, whose registered office is given in the legal notice. For any question about your data, write to {email}.']},
+  {'id': 'donnees', 'h2': 'Data collected', 'items': [
+    ('lettre', 'Newsletter', 'Your email address and the language of the page, with your consent, to send you the newsletter. The address is kept until you unsubscribe.'),
+    ('adhesion', 'Membership applications', 'The application form and its attachments (a copy of a national identity card or passport, a short CV and consent to data processing) go to the secretary general (internal rules, article 6). They are used to examine the application and to keep the register of members.'),
+    ('messages', 'Messages', 'Emails sent to the contact address are used only to reply to you.'),
+    ('journaux', 'Host’s logs', 'The host, GitHub, records visitors’ IP addresses for security purposes, whether or not they have a GitHub account.')]},
+  {'id': 'cookies', 'h2': 'Cookies and audience measurement', 'paras': [
+    'The site sets no cookies and does not measure its audience. Its typefaces are served by the site itself, and the search runs in your browser without sending the words you type.']},
+  {'id': 'droits', 'h2': 'Your rights', 'paras': [
+    'Law 09-08 on the protection of individuals with regard to the processing of personal data gives you a right of access, rectification and objection. To exercise it, write to {email}.',
+    'You may also refer the matter to the National Commission for the Control of Personal Data Protection (CNDP), www.cndp.ma.']},
+  {'id': 'declaration', 'h2': 'Declaration to the CNDP', 'paras': [
+    'Under article 50 of the internal rules, the association completes the prior formalities with the CNDP before any collection of data. Declaration number: to be completed.']},
+ ]},
+}
+
+P['accessibilite'] = {
+ 'fr': {'label': 'Informations légales', 'title': 'Accessibilité', 'review': True, 'dek': 'Ce que le site fait pour être utilisable par tous, et ce qui reste à vérifier.', 'sections': [
+  {'id': 'objectif', 'h2': 'Objectif', 'paras': [
+    'Le site vise le niveau AA des Règles pour l’accessibilité des contenus web (WCAG 2.2).']},
+  {'id': 'verifications', 'h2': 'Vérifications', 'paras': [
+    'Le 18 décembre 2026, dix-sept pages types, en français, en arabe et en anglais, ont été testées sur écran d’ordinateur et de téléphone avec l’outil axe-core (règles WCAG 2.2 A et AA) : aucune non-conformité n’a été relevée. Ces tests automatiques ne couvrent qu’une partie des critères, et un audit manuel complet reste à faire.']},
+  {'id': 'mesures', 'h2': 'Ce que le site prévoit', 'items': [
+    ('clavier', 'Clavier', 'Toutes les pages se parcourent au clavier. Les menus s’ouvrent avec Entrée et se ferment avec Échap.'),
+    ('langues', 'Langues', 'La langue et le sens d’écriture sont déclarés pour chaque page et pour chaque titre cité dans une autre langue.'),
+    ('mouvement', 'Mouvement', 'Les animations s’arrêtent lorsque le système demande de réduire les mouvements.'),
+    ('contraste', 'Contrastes', 'Les couleurs du texte respectent les rapports de contraste minimaux.')]},
+  {'id': 'limites', 'h2': 'Limites connues', 'paras': [
+    'Les documents externes vers lesquels renvoie la page Veille, dont des fichiers PDF, ne relèvent pas de l’association et peuvent ne pas être accessibles.']},
+  {'id': 'signaler', 'h2': 'Signaler un problème', 'paras': [
+    'Si un contenu vous est inaccessible, écrivez à {email} en indiquant la page concernée. L’association vous répondra et vous transmettra l’information sous une autre forme.']},
+ ]},
+ 'ar': {'label': 'معلومات قانونية', 'title': 'إمكانية الولوج', 'review': True, 'dek': 'ما يقوم به الموقع ليكون في متناول الجميع، وما يبقى التحقق منه.', 'sections': [
+  {'id': 'objectif', 'h2': 'الهدف', 'paras': [
+    'يستهدف الموقع المستوى AA من إرشادات إمكانية الولوج إلى محتوى الويب (WCAG 2.2).']},
+  {'id': 'verifications', 'h2': 'الاختبارات', 'paras': [
+    'يوم 18 دجنبر 2026، اختُبرت سبع عشرة صفحة نموذجية بالعربية والفرنسية والإنجليزية، على شاشة الحاسوب والهاتف، بأداة axe-core (قواعد WCAG 2.2 من المستويين A وAA)، ولم يُرصد أي إخلال. ولا تغطي هذه الاختبارات الآلية إلا جزءًا من المعايير، ويبقى تدقيق يدوي شامل لم يُنجز بعد.']},
+  {'id': 'mesures', 'h2': 'ما يوفره الموقع', 'items': [
+    ('clavier', 'لوحة المفاتيح', 'يمكن تصفح كل الصفحات بلوحة المفاتيح. وتُفتح القوائم بمفتاح الإدخال وتُغلق بمفتاح الخروج (Esc).'),
+    ('langues', 'اللغات', 'تُحدَّد لغة كل صفحة واتجاه كتابتها، وكذلك لغة كل عنوان مقتبس بلغة أخرى.'),
+    ('mouvement', 'الحركة', 'تتوقف الحركات المتحركة حين يطلب النظام تقليص الحركة.'),
+    ('contraste', 'التباين', 'تحترم ألوان النصوص الحد الأدنى من نسب التباين.')]},
+  {'id': 'limites', 'h2': 'حدود معروفة', 'paras': [
+    'الوثائق الخارجية التي تحيل عليها صفحة الرصد، ومنها ملفات PDF، لا تخضع للجمعية، وقد لا تكون في متناول الجميع.']},
+  {'id': 'signaler', 'h2': 'الإبلاغ عن مشكل', 'paras': [
+    'إذا تعذر عليكم الولوج إلى محتوى ما، راسلونا على {email} مع ذكر الصفحة المعنية، وستجيبكم الجمعية وترسل إليكم المعلومة بصيغة أخرى.']},
+ ]},
+ 'en': {'label': 'Legal information', 'title': 'Accessibility', 'review': True, 'dek': 'What the site does to be usable by everyone, and what remains to be checked.', 'sections': [
+  {'id': 'objectif', 'h2': 'Target', 'paras': [
+    'The site aims for level AA of the Web Content Accessibility Guidelines (WCAG 2.2).']},
+  {'id': 'verifications', 'h2': 'Tests', 'paras': [
+    'On 18 December 2026, seventeen representative pages in French, Arabic and English were tested at desktop and phone widths with the axe-core tool (WCAG 2.2 A and AA rules), and no failure was found. Automated tests cover only part of the criteria, and a full manual audit has yet to be done.']},
+  {'id': 'mesures', 'h2': 'What the site provides', 'items': [
+    ('clavier', 'Keyboard', 'Every page can be used with a keyboard. Menus open with Enter and close with Escape.'),
+    ('langues', 'Languages', 'The language and writing direction are declared for each page and for each title quoted in another language.'),
+    ('mouvement', 'Motion', 'Animations stop when the system asks for reduced motion.'),
+    ('contraste', 'Contrast', 'Text colours meet the minimum contrast ratios.')]},
+  {'id': 'limites', 'h2': 'Known limitations', 'paras': [
+    'External documents linked from the evaluation watch, PDF files among them, do not belong to the association and may not be accessible.']},
+  {'id': 'signaler', 'h2': 'Report a problem', 'paras': [
+    'If some content is inaccessible to you, write to {email} and name the page concerned. The association will reply and send you the information in another form.']},
+ ]},
+}

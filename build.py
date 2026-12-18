@@ -1,0 +1,520 @@
+"""Build the AMCIPP site: python3 build.py  ->  dist/ (static files, any host)."""
+import datetime, html as H, json, os, re, shutil, urllib.parse
+from PIL import Image
+from content import (LANGS, DIR, CONTACT, SLUG, NAV, MONTHS, T, EXTRA_LABEL, NEWS, EVENTS)
+from pages import P, MENU
+from veille import NOBEL, FOUNDERS, REFORMS, SEED_NEWS
+VEILLE = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'veille.json'), encoding='utf-8'))
+BUILD_DAY = datetime.date.today()
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+DIST = os.path.join(ROOT, 'dist')
+YEAR = datetime.date.today().year
+SEARCH_DOCS = {l: [] for l in LANGS}
+
+
+# ---------- paths ----------
+def page_path(lang, key):
+    s = SLUG[lang][key]
+    return f'{lang}/index.html' if not s else f'{lang}/{s}/index.html'
+
+def rel(frm, to):
+    return os.path.relpath(to, os.path.dirname(frm)).replace(os.sep, '/')
+
+def assets(frm):
+    return rel(frm, 'assets/x')[:-1]
+
+def href(lang, frm, target):
+    """target: 'page', 'page#section' or '#anchor-on-home'."""
+    if target.startswith('#'):
+        home = page_path(lang, 'home')
+        return target if frm == home else rel(frm, home) + target
+    key, _, anchor = target.partition('#')
+    if key == 'home':
+        url = rel(frm, page_path(lang, 'home'))
+    else:
+        url = rel(frm, page_path(lang, key))
+    if anchor:
+        return (anchor and '#' + anchor) if page_path(lang, key) == frm else url + '#' + anchor
+    return url
+
+def label_of(lang, target):
+    key, _, anchor = target.partition('#')
+    if target.startswith('#'):
+        return EXTRA_LABEL[lang][target]
+    if anchor and key in P:
+        for sec in P[key][lang]['sections']:
+            if sec['id'] == anchor:
+                return sec['h2']
+            for it in sec.get('items', []):
+                if it[0] == anchor:
+                    return it[1]
+    if key in EXTRA_LABEL[lang]:
+        return EXTRA_LABEL[lang][key]
+    if key in P:
+        return P[key][lang]['title'] if key != 'apropos' else T[lang]['nav']['apropos']
+    return T[lang]['nav'].get(key) or EXTRA_LABEL[lang][key]
+
+def fmt_date(lang, iso):
+    parts = [int(x) for x in iso.split('-')]
+    if len(parts) == 2:
+        return f'{MONTHS[lang][parts[1] - 1]} {parts[0]}'
+    y, m, d = parts
+    return f'{d} {MONTHS[lang][m - 1]} {y}'
+
+def pick(lang, text):
+    """'fr|ar|en' variants in one string."""
+    if '|' not in text:
+        return text
+    return text.split('|')[LANGS.index(lang)]
+
+def qurl(u):
+    """Spaces and non-ASCII letters percent-encoded, reserved characters kept, then escaped for an attribute."""
+    return H.escape(urllib.parse.quote(u, safe=":/?#[]@!$&'()*+,;=%~"))
+
+def within(items, days):
+    limit = (BUILD_DAY - datetime.timedelta(days=days)).isoformat()
+    return [i for i in items if i['date'] >= limit[:len(i['date'])]]
+
+def news_items():
+    """Hand-picked news (veille.SEED_NEWS) and what the feeds brought, newest first, for two years."""
+    seen, out = set(), []
+    for i in sorted(SEED_NEWS + VEILLE.get('news', []), key=lambda i: i['date'], reverse=True):
+        if i['url'] not in seen:
+            seen.add(i['url'])
+            out.append(i)
+    return within(out, 730)
+
+def morocco_items(n=6):
+    return within(VEILLE.get('morocco', []), 365)[:n]
+
+def journal_items(n=12, per=3):
+    """Newest articles of the journal list, at most `per` from one journal, none already shown under Morocco."""
+    taken, count, out = {p['doi'] for p in morocco_items()}, {}, []
+    for p in within(VEILLE.get('papers', []), 120):
+        if p['doi'] in taken or count.get(p['source'], 0) >= per:
+            continue
+        count[p['source']] = count.get(p['source'], 0) + 1
+        out.append(p)
+        if len(out) == n:
+            break
+    return out
+
+def band_items(n=4):
+    """Home band: a recent study on Morocco and a recent news item when there are some, then other journals, one each."""
+    picks = within(morocco_items(1), 120) + within(news_items()[:1], 60)
+    used = {i['source'] for i in picks}
+    for p in journal_items(40, 1) + news_items():
+        if len(picks) == n:
+            break
+        if p['source'] not in used and p not in picks:
+            picks.append(p)
+            used.add(p['source'])
+    return sorted(picks, key=lambda i: i['date'], reverse=True)
+
+def ref_list(lang, items, heading='h3'):
+    """External news and articles: source in italics as in a reference list, then the date, then the linked title."""
+    out = []
+    for i in items:
+        la = f' lang="{i["lang"]}" dir="{"rtl" if i["lang"] == "ar" else "ltr"}"'
+        cls = ' class="ar"' if re.search('[\u0600-\u06ff]', i['source']) else ''
+        out.append(f'<li><p class="meta cite-line"><cite dir="auto"{cls}>{H.escape(i["source"])}</cite><time datetime="{i["date"]}">{fmt_date(lang, i["date"])}</time></p>'
+                   f'<{heading}{la}><a href="{qurl(i["url"])}" rel="noopener">{H.escape(i["title"])}</a></{heading}></li>')
+    return f'<ul class="tease feed">{"".join(out)}</ul>' if out else ''
+
+def join_names(lang, names):
+    if len(names) == 1:
+        return names[0]
+    return ', '.join(names[:-1]) + {'fr': ' et ', 'ar': ' و', 'en': ' and '}[lang] + names[-1]
+
+def nobel_rows(lang):
+    """Prizes added by fetch_veille.py from the Nobel API (official English wording until someone adds a translation
+    to veille.NOBEL), then the prizes written by hand."""
+    rows = []
+    known = {n['year'] for n in NOBEL}
+    for n in VEILLE.get('nobel', []):
+        if n['year'] in known:
+            continue
+        parts = [f'<span lang="en" dir="ltr">{H.escape(join_names("en" if lang == "ar" else lang, g["names"]))}</span>, '
+                 f'<q lang="en" dir="ltr">{H.escape(g["motivation"])}</q>' for g in n['groups']]
+        rows.append((n['year'], {'fr': ' ; ', 'ar': '؛ ', 'en': '; '}[lang].join(parts) + '.', n['url']))
+    rows += [(n['year'], n[lang], n['url']) for n in NOBEL]
+    return rows
+
+
+
+# ---------- page parts ----------
+def head(lang, title, desc, frm):
+    a = assets(frm)
+    pre = (['NotoNaskhArabic-600', 'IBMPlexSansArabic-400'] if lang == 'ar' else ['NotoSerifDisplay-500', 'IBMPlexSans-400'])
+    pre = ''.join(f'<link rel="preload" href="{a}fonts/{f}.woff2" as="font" type="font/woff2" crossorigin>' for f in pre)
+    root = rel(frm, 'x')[:-1]
+    return f'''<!doctype html>
+<html lang="{lang}" dir="{DIR[lang]}" data-root="{root}" data-assets="{a}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{H.escape(desc)}">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="{a}img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="{a}img/apple-touch-icon.png">
+{pre}
+<link rel="stylesheet" href="{a}site.css">
+<script src="{a}site.js" defer></script>
+</head>
+<body>
+'''
+
+SHORT = {'fr': 'FR', 'ar': 'ع', 'en': 'EN'}
+SEARCH_ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>'
+
+def langs(lang, frm, key):
+    out = []
+    for l in LANGS:
+        if l == lang:
+            out.append(f'<span class="cur" lang="{l}">{SHORT[l]}</span>')
+        else:
+            out.append(f'<a href="{rel(frm, page_path(l, key))}" lang="{l}" hreflang="{l}">{SHORT[l]}<span class="sr-only"> {T[lang]["lang_names"][l]}</span></a>')
+    return ''.join(out)
+
+def mega(lang, frm, k):
+    m = MENU[k]
+    links = ''.join(f'<li><a href="{href(lang, frm, t)}">{label_of(lang, t)}</a></li>' for t in m['links'])
+    top = k if k in P or k == 'actualites' else m['links'][0].partition('#')[0]
+    return (f'<div class="mega" id="mm-{k}" hidden><div class="wrap mega-in">'
+            f'<div class="mega-intro"><p class="mega-title">{T[lang]["nav"][k]}</p><p>{m[lang]}</p>'
+            f'<a class="link" href="{href(lang, frm, top)}">{T[lang]["section_all"]}</a></div>'
+            f'<ul class="mega-links">{links}</ul></div></div>')
+
+def header(lang, frm, key, cur=None):
+    t, a = T[lang], assets(frm)
+    items = []
+    for k in NAV:
+        here = ' aria-current="true"' if k == cur else ''
+        items.append(f'<li><button class="nav-btn" type="button" aria-expanded="false" aria-controls="mm-{k}"{here}>{t["nav"][k]}</button>{mega(lang, frm, k)}</li>')
+    return f'''<a class="skip" href="#main">{t["skip"]}</a>
+<header class="site-header">
+ <div class="wrap bar">
+  <a class="logo" href="{href(lang, frm, "home")}"><img src="{a}img/logo.png" alt="{t["logo_alt"]}" width="172" height="44"></a>
+  <nav class="site-nav" aria-label="{t["nav_label"]}"><ul id="nav-list">{"".join(items)}<li class="langs-m">{langs(lang, frm, key)}</li></ul></nav>
+  <div class="tools">
+   <button class="search-btn" type="button" aria-expanded="false" aria-controls="search-panel">{SEARCH_ICON}<span class="sr-only">{t["search"]}</span></button>
+   <span class="langs">{langs(lang, frm, key)}</span>
+   <button class="menu" type="button" aria-expanded="false" aria-controls="nav-list">{t["menu"]}</button>
+   <a class="btn" href="{href(lang, frm, "adhesion")}">{t["join"]}</a>
+  </div>
+ </div>
+ <div class="search-panel" id="search-panel" hidden>
+  <div class="wrap"><form class="search-form" role="search" action="#" data-none="{t["search_none"]}" data-lang="{lang}">
+   <label class="sr-only" for="q-{lang}">{t["search_label"]}</label>
+   <input id="q-{lang}" type="search" name="q" placeholder="{t["search_label"]}" autocomplete="off">
+   <button class="search-go" type="submit">{t["search"]}</button>
+   <button class="search-close" type="button">{t["close"]}</button>
+  </form><ul class="search-results" aria-live="polite"></ul></div>
+ </div>
+</header>
+'''
+
+def footer(lang, frm):
+    t, a, f = T[lang], assets(frm), T[lang]['footer']
+    short = lambda k: t['nav'].get(k) or (EXTRA_LABEL[lang].get(k) if k != 'actualites' else None) or label_of(lang, k)
+    cols = ''.join(f'<div><h2>{h}</h2><ul>' + ''.join(f'<li><a href="{href(lang, frm, k)}">{short(k)}</a></li>' for k in ks) + '</ul></div>' for h, ks in f['cols'])
+    legal = ''.join(f'<li><a href="{href(lang, frm, k)}">{label_of(lang, k)}</a></li>' for k in f['legal'])
+    return f'''<footer class="site-footer dark">
+ <div class="wrap">
+  <div class="top">
+   <div><img src="{a}img/logo-white.png" alt="AMCIPP" width="157" height="40"><p class="name">{t["fullname"]}</p><p class="addr">{f["city"]}<br><a href="mailto:{CONTACT}">{CONTACT}</a></p></div>
+   {cols}
+  </div>
+  <div class="bot"><span>© {YEAR} AMCIPP</span><ul>{legal}</ul></div>
+ </div>
+</footer>
+</body>
+</html>
+'''
+
+def hero(lang, frm):
+    h, a = T[lang]['hero'], assets(frm)
+    w, ht = Image.open(os.path.join(ROOT, 'static/img', h['img'] + '.jpg')).size
+    return f'''<section class="hero" aria-labelledby="hero-h">
+ <div class="grid">
+  <div class="txt"><h1 id="hero-h">{h["title"]}</h1><p class="dek">{h["dek"]}</p><p><a class="btn" href="{href(lang, frm, h["href"])}">{h["link"]}</a></p></div>
+  <figure><img src="{a}img/{h["img"]}.jpg" alt="" width="{w}" height="{ht}"></figure>
+ </div>
+</section>
+'''
+
+def featured(lang, frm):
+    t, a = T[lang], assets(frm)
+    out = []
+    for c in t['featured']:
+        if c.get('quote'):
+            fig = f'<figure class="quote"><blockquote>{c["quote"]}</blockquote><figcaption>{c["cite"]}</figcaption></figure>'
+        elif c.get('list'):
+            fig = '<figure class="typeset"><ul>' + ''.join(f'<li>{x}</li>' for x in c['list']) + '</ul></figure>'
+        else:
+            fig = f'<figure><img src="{a}img/{c["img"]}.jpg" alt="" width="600" height="600" loading="lazy" decoding="async"></figure>'
+        out.append(f'<article class="card">{fig}<p class="eyebrow">{c["eyebrow"]}</p><h3 class="ttl"><a href="{href(lang, frm, c["href"])}">{c["title"]}</a></h3><p class="d">{c["dek"]}</p></article>')
+    return f'''<section class="section" aria-labelledby="feat-h">
+ <div class="wrap">
+  <div class="sec-head"><h2 id="feat-h">{t["featured_h"]}</h2></div>
+  <div class="cards">{"".join(out)}</div>
+ </div>
+</section>
+'''
+
+def assoc(lang, frm):
+    t = T[lang]
+    out = ''.join(f'<article class="it"><p class="eyebrow">{c["eyebrow"]}</p><h3 class="ttl"><a href="{href(lang, frm, c["href"])}">{c["title"]}</a></h3><p class="d">{c["dek"]}</p></article>' for c in t['assoc'])
+    return f'''<section class="section flush" aria-labelledby="assoc-h">
+ <div class="wrap">
+  <div class="sec-head"><h2 id="assoc-h">{t["assoc_h"]}</h2></div>
+  <div class="items">{out}</div>
+ </div>
+</section>
+'''
+
+def veille_band(lang, frm):
+    t = T[lang]
+    items = band_items()
+    if not items:
+        return ''
+    return f'''<section class="section flush" aria-labelledby="veille-h">
+ <div class="wrap">
+  <div class="sec-head"><h2 id="veille-h">{t["veille_h"]}</h2><a class="link" href="{href(lang, frm, "veille")}">{t["veille_all"]}</a></div>
+  <div class="news">
+   <div class="side"><p>{P["veille"][lang]["dek"]}</p><p class="updated">{t["veille_updated"]} {fmt_date(lang, VEILLE["updated"])}</p></div>
+   <div>{ref_list(lang, items)}</div>
+  </div>
+ </div>
+</section>
+'''
+
+def news(lang, frm):
+    t = T[lang]
+    items = sorted(NEWS, key=lambda n: n['date'], reverse=True)
+    if not items:
+        return ''
+    first, rest = items[0], items[1:4]
+    cat, title, text = first[lang]
+    lead = (f'<article class="lead"><p class="meta eyebrow"><span>{cat}</span><time datetime="{first["date"]}">{fmt_date(lang, first["date"])}</time></p>'
+            f'<h3><a href="{href(lang, frm, "actualites#" + first["slug"])}">{title}</a></h3><p class="d">{text}</p></article>')
+    tease = ''.join(f'<li><p class="meta eyebrow"><span>{n[lang][0]}</span><time datetime="{n["date"]}">{fmt_date(lang, n["date"])}</time></p>'
+                    f'<h3><a href="{href(lang, frm, "actualites#" + n["slug"])}">{n[lang][1]}</a></h3></li>' for n in rest)
+    tease = f'<ul class="tease">{tease}</ul>' if tease else ''
+    return f'''<section class="section flush" aria-labelledby="news-h">
+ <div class="wrap">
+  <div class="sec-head"><h2 id="news-h">{t["news_h"]}</h2><a class="link" href="{href(lang, frm, "actualites")}">{t["news_all"]}</a></div>
+  <div class="news-body">{lead}{tease}</div>
+ </div>
+</section>
+'''
+
+def letter(lang, frm):
+    t = T[lang]
+    return f'''<section class="letter-row" id="lettre" aria-labelledby="letter-h">
+  <div><h2 id="letter-h" class="h2">{t["letter_h"]}</h2><p class="letter-intro">{t["letter_intro"]}</p></div>
+  <form class="letter" name="lettre" method="post" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate
+   data-ok="{t["letter_ok"]}" data-err-email="{t["letter_err_email"]}" data-err-consent="{t["letter_err_consent"]}"
+   data-fallback="{t["letter_fallback"]}" data-mailto="{CONTACT}" data-subject="{t["letter_subject"]}">
+   <input type="hidden" name="form-name" value="lettre"><input type="hidden" name="langue" value="{lang}">
+   <p class="hp"><label>bot-field <input type="text" name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+   <div><label class="f" for="email-{lang}">{t["letter_email"]}</label><input id="email-{lang}" type="email" name="email" autocomplete="email" required></div>
+   <button class="btn" type="submit">{t["letter_btn"]}</button>
+   <div class="consent"><input id="consent-{lang}" type="checkbox" name="consent" value="1" required><label for="consent-{lang}">{t["letter_consent"]} <a href="{href(lang, frm, "confidentialite")}">{t["letter_privacy"]}</a></label></div>
+   <p class="msg" role="status"></p>
+  </form>
+</section>
+'''
+
+def letter_band(lang, frm):
+    return f'<div class="section mist">\n <div class="wrap">{letter(lang, frm)}</div>\n</div>\n'
+
+def news_list(lang, frm):
+    out = []
+    for n in sorted(NEWS, key=lambda n: n['date'], reverse=True):
+        cat, title, text = n[lang]
+        out.append(f'<article class="item" id="{n["slug"]}"><p class="meta eyebrow"><span>{cat}</span><time datetime="{n["date"]}">{fmt_date(lang, n["date"])}</time></p><h2>{title}</h2><p>{text}</p></article>')
+    return '<div class="list">' + ''.join(out) + '</div>'
+
+def event_list(lang):
+    out = []
+    for e in EVENTS:
+        cat, title, text = e[lang]
+        out.append(f'<article class="item"><p class="meta eyebrow"><span>{cat}</span><span>{e["when"][lang]}</span></p><h3>{title}</h3><p>{text}</p></article>')
+    return '<div class="list">' + ''.join(out) + '</div>'
+
+
+# ---------- pages ----------
+def home(lang):
+    frm, t = page_path(lang, 'home'), T[lang]
+    doc = (head(lang, t['home_title'], t['home_desc'], frm) + header(lang, frm, 'home')
+           + '<main id="main">\n' + hero(lang, frm) + featured(lang, frm) + assoc(lang, frm) + veille_band(lang, frm) + news(lang, frm) + letter_band(lang, frm) + '</main>\n'
+           + footer(lang, frm))
+    SEARCH_DOCS[lang].append({'u': frm, 't': t['home_title'], 's': '', 'x': strip(doc)})
+    return doc
+
+def render_sections(lang, frm, key, secs):
+    t = T[lang]
+    out = []
+    mail = f'<a href="mailto:{CONTACT}">{CONTACT}</a>'
+    for s in secs:
+        body = ''
+        paras = t['mission_text'] if s.get('paras') == 'MISSION_TEXT' else s.get('paras', [])
+        body += ''.join(f'<p>{x.replace("{email}", mail)}</p>' for x in paras)
+        if s.get('word'):
+            name, role = s['sign']
+            body += ('<div class="word">' + ''.join(f'<p>{x}</p>' for x in s['word'])
+                     + f'<p class="sign"><span class="name">{name}</span><span class="role">{role}</span></p></div>')
+        if s.get('items'):
+            body += '<dl class="defs">' + ''.join(f'<div id="{i}"><dt>{n}</dt>{"<dd>" + x.replace("{email}", mail) + "</dd>" if x else ""}</div>' for i, n, x in s['items']) + '</dl>'
+        if s.get('links'):
+            body += '<ul class="link-list">' + ''.join(f'<li><a href="{href(lang, frm, x)}">{label_of(lang, x)}</a></li>' for x in s['links']) + '</ul>'
+        if s.get('steps'):
+            body += '<ol class="steps">' + ''.join(f'<li>{x}</li>' for x in s['steps']) + '</ol>'
+        if s.get('events'):
+            body += event_list(lang)
+        if s.get('feed') == 'news':
+            body += ref_list(lang, news_items()[:10])
+        if s.get('feed') == 'papers':
+            body += f'<p class="note">{s["note"].format(date=fmt_date(lang, VEILLE.get("daily") or VEILLE["updated"]))}</p>'
+            for sub, items in ((s['subs'][0], morocco_items()), (s['subs'][1], journal_items())):
+                if items:
+                    body += f'<h3 class="sub">{sub}</h3>' + ref_list(lang, items, 'h4')
+        if s.get('nobel'):
+            body += '<ol class="years">' + ''.join(f'<li><span class="yr">{y}</span><div><p>{text}</p><p class="src"><a href="{qurl(u)}" rel="noopener">nobelprize.org</a></p></div></li>' for y, text, u in nobel_rows(lang)) + '</ol>'
+        if s.get('founders'):
+            body += '<ol class="years">' + ''.join(
+                f'<li><span class="yr">{x["year"]}</span><div><p class="who">{pick(lang, x["name"])}{" <span class=" + chr(34) + "life" + chr(34) + ">" + pick(lang, x["life"]) + "</span>" if x["life"] else ""}</p>'
+                f'<p class="work" lang="en" dir="ltr">{"<a href=" + chr(34) + x["url"] + chr(34) + " rel=" + chr(34) + "noopener" + chr(34) + ">" + x["work"] + "</a>" if x["url"] else "<cite>" + x["work"] + "</cite>"}</p><p>{x[lang]}</p></div></li>' for x in FOUNDERS) + '</ol>'
+        if s.get('reforms'):
+            body += '<ol class="years">' + ''.join(f'<li><span class="yr small">{x["when"][lang]}</span><div><p class="who">{x[lang][0]}</p><p>{x[lang][1]}</p><p class="src"><a href="{qurl(x["url"])}" rel="noopener">{t["source_link"]}</a></p></div></li>' for x in REFORMS) + '</ol>'
+        if s.get('email'):
+            body += f'<p class="mail"><a class="link" href="mailto:{CONTACT}">{CONTACT}</a></p>'
+        if s.get('more'):
+            body += f'<p><a class="link" href="{href(lang, frm, s["more"][0])}">{s["more"][1]}</a></p>'
+        if s.get('review'):
+            body += f'<p class="draft-note">{s["review"]}</p>'
+        h2 = f'<h2 id="{s["id"]}-h">{s["h2"]}</h2>'
+        if s.get('img'):
+            src, w, ht, alt = s['img']
+            h2 = (f'<div class="psec-side">{h2}<figure class="side-fig"><img src="{assets(frm)}img/{src}" alt="{alt}" width="{w}" height="{ht}"'
+                  f' loading="lazy" decoding="async"></figure></div>')
+        out.append(f'<section class="psec" id="{s["id"]}" aria-labelledby="{s["id"]}-h">{h2}<div class="psec-body">{body}</div></section>')
+    return ''.join(out)
+
+def page(lang, key):
+    frm, t = page_path(lang, key), T[lang]
+    if key in P:
+        d = P[key][lang]
+        label, title, dek = d['label'], d['title'], d['dek']
+        body, draft = '<div class="prose-page">' + render_sections(lang, frm, key, d['sections']) + '</div>', False
+    else:
+        label, title, dek = t['page'][key]
+        body, draft = '', True
+        if key == 'actualites':
+            body, draft = news_list(lang, frm), False
+    head_html = (f'<div class="page-head"><div class="wrap">{"<p class=" + chr(34) + "eyebrow" + chr(34) + ">" + label + "</p>" if label != title else ""}'
+                 f'<h1>{title}</h1>{"<p class=" + chr(34) + "dek" + chr(34) + ">" + dek + "</p>" if dek else ""}</div></div>')
+    note = f'<p class="draft-note">{t["draft"]}</p>' if draft else ''
+    if key in P and P[key][lang].get('review'):
+        note = f'<p class="draft-note">{t["review"]}</p>'
+    cur = key if key in NAV else {'mission': 'apropos', 'adhesion': 'apropos', 'contact': 'apropos', 'revue': 'publications', 'veille': 'actualites'}.get(key)
+    doc = (head(lang, f'{title}, AMCIPP', dek or t['home_desc'], frm) + header(lang, frm, key, cur)
+           + f'<main id="main">\n{head_html}\n<div class="page-body"><div class="wrap">{body}{note}</div></div>\n</main>\n'
+           + footer(lang, frm))
+    SEARCH_DOCS[lang].append({'u': frm, 't': title, 's': label, 'x': strip(doc)})
+    return doc
+
+def strip(doc):
+    m = re.search(r'<main id="main">(.*)</main>', doc, flags=re.S)
+    text = re.sub(r'<(script|style)\b.*?</\1>', ' ', m.group(1) if m else '', flags=re.S)
+    text = re.sub(r'<form\b.*?</form>', ' ', text, flags=re.S)
+    text = H.unescape(re.sub(r'<[^>]+>', ' ', text))
+    return re.sub(r'\s+', ' ', text).strip()[:6000]
+
+def not_found():
+    blocks = ''.join(f'<div lang="{l}" dir="{DIR[l]}"><h1>{T[l]["nf_title"]}</h1><p>{T[l]["nf_text"]}</p><p><a class="link" href="/{page_path(l, "home")}">{T[l]["nf_home"]}</a></p></div>' for l in LANGS)
+    return f'''<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page introuvable, AMCIPP</title>
+<meta name="robots" content="noindex"><link rel="icon" href="/assets/img/favicon-32.png"><link rel="stylesheet" href="/assets/site.css"></head>
+<body><main class="nf"><div class="wrap"><a href="/fr/index.html"><img src="/assets/img/logo.png" alt="AMCIPP" width="172" height="44"></a><div class="nf-grid">{blocks}</div></div></main></body>
+</html>
+'''
+
+def root_index():
+    links = ''.join(f'<li><a href="{page_path(l, "home")}" lang="{l}" hreflang="{l}">{T[l]["lang_names"][l]}</a></li>' for l in LANGS)
+    return f'''<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AMCIPP</title>
+<meta name="claude:search" content="Website of AMCIPP, a Moroccan association of researchers in impact evaluation, in French, Arabic and English. Visitors read about the association, its committees, events, publications and rules for commissioned evaluations, search the site and subscribe to its newsletter. White pages with large serif headlines, drop-down section menus and photographs, in the manner of a consulting firm's site.">
+<script>(function(){{var p=navigator.languages||[navigator.language||'fr'];for(var i=0;i<p.length;i++){{var c=String(p[i]).slice(0,2).toLowerCase();if(c==='fr'||c==='ar'||c==='en'){{location.replace(c+'/index.html');return;}}}}location.replace('fr/index.html');}})();</script>
+<noscript><meta http-equiv="refresh" content="0; url=fr/index.html"></noscript>
+<link rel="stylesheet" href="assets/site.css"></head>
+<body><main class="nf"><div class="wrap"><img src="assets/img/logo.png" alt="AMCIPP" width="172" height="44"><ul class="choose">{links}</ul></div></main></body>
+</html>
+'''
+
+
+# ---------- typography ----------
+def fr_typo(html):
+    parts = re.split(r'(<script\b.*?</script>|<style\b.*?</style>|<[^>]+>)', html, flags=re.S)
+    out = []
+    for p in parts:
+        if not p.startswith('<'):
+            p = re.sub(r' ([?!;:»])', '\u202f\\1', p).replace('« ', '«\u202f').replace('n° ', 'n°\u00a0')
+        out.append(p)
+    return ''.join(out)
+
+
+# ---------- assets ----------
+def build_assets():
+    dst = os.path.join(DIST, 'assets')
+    shutil.copytree(os.path.join(ROOT, 'static'), dst)
+    logo = Image.open(os.path.join(ROOT, 'static/img/logo.png')).convert('RGBA')
+    logo.resize((344, 88), Image.LANCZOS).save(os.path.join(dst, 'img/logo.png'))
+    Image.open(os.path.join(ROOT, 'static/img/logo-white.png')).resize((314, 80), Image.LANCZOS).save(os.path.join(dst, 'img/logo-white.png'))
+    sym = Image.open(os.path.join(ROOT, 'static/img/symbol.png')).convert('RGBA')
+    sym.resize((32, 32), Image.LANCZOS).save(os.path.join(dst, 'img/favicon-32.png'))
+    bg = Image.new('RGBA', (180, 180), (255, 255, 255, 255))
+    bg.alpha_composite(sym.resize((140, 140), Image.LANCZOS), (20, 20))
+    bg.convert('RGB').save(os.path.join(dst, 'img/apple-touch-icon.png'))
+    os.remove(os.path.join(dst, 'img/symbol.png'))
+
+
+def write(path, html, lang):
+    if lang == 'fr':
+        html = fr_typo(html)
+    full = os.path.join(DIST, path)
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    with open(full, 'w', encoding='utf-8') as f:
+        f.write(html)
+
+
+def main():
+    from veille import JOURNALS
+    assert len(JOURNALS) == 8, 'veille.JOURNALS changed: update "eight journals" in the publications note (pages.py)'
+    shutil.rmtree(DIST, ignore_errors=True)
+    os.makedirs(DIST)
+    build_assets()
+    n = 0
+    for lang in LANGS:
+        write(page_path(lang, 'home'), home(lang), lang); n += 1
+        for key in SLUG[lang]:
+            if key != 'home':
+                write(page_path(lang, key), page(lang, key), lang); n += 1
+        docs = SEARCH_DOCS[lang]
+        if lang == 'fr':
+            for d in docs:
+                d['t'], d['x'] = fr_typo(d['t']), fr_typo(d['x'])
+        with open(os.path.join(DIST, f'assets/search-{lang}.json'), 'w', encoding='utf-8') as f:
+            json.dump(docs, f, ensure_ascii=False, separators=(',', ':'))
+    write('index.html', root_index(), 'en')
+    write('404.html', fr_typo(not_found()), 'en')
+    print('built', n + 2, 'pages into', DIST)
+
+
+if __name__ == '__main__':
+    main()

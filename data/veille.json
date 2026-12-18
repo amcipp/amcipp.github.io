@@ -1,0 +1,562 @@
+{
+ "updated": "2026-12-18",
+ "news": [],
+ "papers": [
+  {
+   "title": "From Classification to Mechanism: Using Nonlinear Program Theory to Understand Evaluation Theory",
+   "url": "https://doi.org/10.1177/10982140261516098",
+   "doi": "10.1177/10982140261516098",
+   "source": "American Journal of Evaluation",
+   "date": "2026-12-17",
+   "lang": "en"
+  },
+  {
+   "title": "Causal evaluation of the Tayssir programme’s impact on academic success in Morocco: a propensity score matching and multinomial logit analysis",
+   "url": "https://doi.org/10.1080/19439342.2026.2771584",
+   "doi": "10.1080/19439342.2026.2771584",
+   "source": "Journal of Development Effectiveness",
+   "date": "2026-12-16",
+   "lang": "en"
+  },
+  {
+   "title": "Reducing Community Violence: A Meta-Review of What Works",
+   "url": "https://doi.org/10.1177/18911803261510978",
+   "doi": "10.1177/18911803261510978",
+   "source": "Campbell Systematic Reviews",
+   "date": "2026-12-16",
+   "lang": "en"
+  },
+  {
+   "title": "The Effects of Disorder Policing on Crime: Updated Systematic Review and Meta-Analysis",
+   "url": "https://doi.org/10.1177/18911803261503256",
+   "doi": "10.1177/18911803261503256",
+   "source": "Campbell Systematic Reviews",
+   "date": "2026-12-16",
+   "lang": "en"
+  },
+  {
+   "title": "Closing the Gaps: The Role of Screening Questions and Self-Reporting in Measuring Women’s and Youths’ Employment and Work",
+   "url": "https://doi.org/10.1093/wber/lhag044",
+   "doi": "10.1093/wber/lhag044",
+   "source": "The World Bank Economic Review",
+   "date": "2026-12-15",
+   "lang": "en"
+  },
+  {
+   "title": "Navigating paradigms: The possibilities and pitfalls of bricolage",
+   "url": "https://doi.org/10.1177/13563890261509180",
+   "doi": "10.1177/13563890261509180",
+   "source": "Evaluation",
+   "date": "2026-12-14",
+   "lang": "en"
+  },
+  {
+   "title": "Principled bricolage in complexity-responsive evaluation: The case of Outcome Mapping and Outcome Harvesting",
+   "url": "https://doi.org/10.1177/13563890261505469",
+   "doi": "10.1177/13563890261505469",
+   "source": "Evaluation",
+   "date": "2026-12-14",
+   "lang": "en"
+  },
+  {
+   "title": "Improvisation and methodological bricolage in multi-year evaluations of complex systems: Insights from jazz",
+   "url": "https://doi.org/10.1177/13563890261505468",
+   "doi": "10.1177/13563890261505468",
+   "source": "Evaluation",
+   "date": "2026-12-14",
+   "lang": "en"
+  },
+  {
+   "title": "Visible Is Not Valid: Online Feedback, AI Summaries, and Attention Drift in Evaluation",
+   "url": "https://doi.org/10.1177/10982140261514400",
+   "doi": "10.1177/10982140261514400",
+   "source": "American Journal of Evaluation",
+   "date": "2026-12-09",
+   "lang": "en"
+  },
+  {
+   "title": "Reminders Are Effective When Informative, but Not Overwhelming: an Application to Bednets and Malaria",
+   "url": "https://doi.org/10.1093/wber/lhag041",
+   "doi": "10.1093/wber/lhag041",
+   "source": "The World Bank Economic Review",
+   "date": "2026-12-09",
+   "lang": "en"
+  },
+  {
+   "title": "Impacts of Cash, Food, and Nutrition Behavior Change Communication on Long-Run Child Development: Experimental Evidence from Bangladesh",
+   "url": "https://doi.org/10.1093/wber/lhag035",
+   "doi": "10.1093/wber/lhag035",
+   "source": "The World Bank Economic Review",
+   "date": "2026-12-07",
+   "lang": "en"
+  },
+  {
+   "title": "Evaluation of a Gender Based and Family Violence Community of Practice: Insights for Evaluation, Implementation, and Collective Impact",
+   "url": "https://doi.org/10.1177/10982140261507047",
+   "doi": "10.1177/10982140261507047",
+   "source": "American Journal of Evaluation",
+   "date": "2026-12-05",
+   "lang": "en"
+  },
+  {
+   "title": "Tracking the Leakage of Development Goods Using iBeacon Technology",
+   "url": "https://doi.org/10.1093/wber/lhag042",
+   "doi": "10.1093/wber/lhag042",
+   "source": "The World Bank Economic Review",
+   "date": "2026-12-04",
+   "lang": "en"
+  },
+  {
+   "title": "A Policy-Scale, Global Effect Size Database (ESDB) on Interventions Targeting Children and Youth Violence",
+   "url": "https://doi.org/10.1177/18911803261507679",
+   "doi": "10.1177/18911803261507679",
+   "source": "Campbell Systematic Reviews",
+   "date": "2026-12-04",
+   "lang": "en"
+  },
+  {
+   "title": "A Human-In-The-Loop Framework for Evaluating LLM Generated Long-form Summaries",
+   "url": "https://doi.org/10.1177/18911803261510024",
+   "doi": "10.1177/18911803261510024",
+   "source": "Campbell Systematic Reviews",
+   "date": "2026-12-04",
+   "lang": "en"
+  },
+  {
+   "title": "Exploring Methodological Adaptations in Three Rapid Evidence Syntheses: Reflections From Practical Experience",
+   "url": "https://doi.org/10.1177/18911803261508070",
+   "doi": "10.1177/18911803261508070",
+   "source": "Campbell Systematic Reviews",
+   "date": "2026-12-03",
+   "lang": "en"
+  },
+  {
+   "title": "The Role of Evaluator's Positionality in Client Engagement: A Practitioner's Guide",
+   "url": "https://doi.org/10.1177/10982140261512287",
+   "doi": "10.1177/10982140261512287",
+   "source": "American Journal of Evaluation",
+   "date": "2026-12-02",
+   "lang": "en"
+  },
+  {
+   "title": "Of benchmarks and bricolage: Reflections on the use and adaptation of the Qualitative Impact Protocol in impact evaluation",
+   "url": "https://doi.org/10.1177/13563890261509179",
+   "doi": "10.1177/13563890261509179",
+   "source": "Evaluation",
+   "date": "2026-11-30",
+   "lang": "en"
+  },
+  {
+   "title": "Technical Barriers to Trade, Sourcing Decisions, and Innovation: Evidence from India",
+   "url": "https://doi.org/10.1093/wber/lhag040",
+   "doi": "10.1093/wber/lhag040",
+   "source": "The World Bank Economic Review",
+   "date": "2026-11-25",
+   "lang": "en"
+  },
+  {
+   "title": "Burdens or Builders? Housing Market Effects of Afghan Refugees in Iran",
+   "url": "https://doi.org/10.1093/wber/lhag047",
+   "doi": "10.1093/wber/lhag047",
+   "source": "The World Bank Economic Review",
+   "date": "2026-11-23",
+   "lang": "en"
+  },
+  {
+   "title": "When Work Displaces the Cradle: Foreign Direct Investment, Labor Demand, and Fertility in China",
+   "url": "https://doi.org/10.1093/wber/lhag037",
+   "doi": "10.1093/wber/lhag037",
+   "source": "The World Bank Economic Review",
+   "date": "2026-11-19",
+   "lang": "en"
+  },
+  {
+   "title": "The Unsituated Interlocutor: Artificial Intelligence and Evaluative Dialogue in Impact Investing",
+   "url": "https://doi.org/10.1177/10982140261507034",
+   "doi": "10.1177/10982140261507034",
+   "source": "American Journal of Evaluation",
+   "date": "2026-11-18",
+   "lang": "en"
+  },
+  {
+   "title": "Making Randomized Controlled Trials Culturally Responsive: A Practical Framework",
+   "url": "https://doi.org/10.1177/10982140261491734",
+   "doi": "10.1177/10982140261491734",
+   "source": "American Journal of Evaluation",
+   "date": "2026-11-17",
+   "lang": "en"
+  },
+  {
+   "title": "Structural and policy barriers to private sector development: evidence from firm-level data in Qatar",
+   "url": "https://doi.org/10.1080/17938120.2026.2760730",
+   "doi": "10.1080/17938120.2026.2760730",
+   "source": "Middle East Development Journal",
+   "date": "2026-11-17",
+   "lang": "en"
+  },
+  {
+   "title": "Conflict of Interest Issues when Engaging Interest-Holders in Health Guideline Development: A Scoping Review",
+   "url": "https://doi.org/10.1177/18911803261492338",
+   "doi": "10.1177/18911803261492338",
+   "source": "Campbell Systematic Reviews",
+   "date": "2026-11-13",
+   "lang": "en"
+  },
+  {
+   "title": "Designing for emergence: A bricolage approach to causal inference in systems change",
+   "url": "https://doi.org/10.1177/13563890261491353",
+   "doi": "10.1177/13563890261491353",
+   "source": "Evaluation",
+   "date": "2026-11-08",
+   "lang": "en"
+  },
+  {
+   "title": "Whose Evidence, Whose Judgment? The Cultural Constitution of Evaluation's Core Concepts",
+   "url": "https://doi.org/10.1177/10982140261478539",
+   "doi": "10.1177/10982140261478539",
+   "source": "American Journal of Evaluation",
+   "date": "2026-11-04",
+   "lang": "en"
+  },
+  {
+   "title": "Reflection on “Lessons from Hawai‘i in Building an Ecology of Knowledge”",
+   "url": "https://doi.org/10.1177/10982140261469809",
+   "doi": "10.1177/10982140261469809",
+   "source": "American Journal of Evaluation",
+   "date": "2026-11-04",
+   "lang": "en"
+  },
+  {
+   "title": "Rethinking Realist Evaluation of Complex Social Interventions: From Causal Snapshots to Adaptive Causal Learning",
+   "url": "https://doi.org/10.1177/10982140261502408",
+   "doi": "10.1177/10982140261502408",
+   "source": "American Journal of Evaluation",
+   "date": "2026-11-01",
+   "lang": "en"
+  },
+  {
+   "title": "Patchworking rigour through Tori Dey: An African bricolage for complex evaluations",
+   "url": "https://doi.org/10.1177/13563890261491348",
+   "doi": "10.1177/13563890261491348",
+   "source": "Evaluation",
+   "date": "2026-10-30",
+   "lang": "en"
+  },
+  {
+   "title": "Centering Historical Legacy: The Role of Positionality in the Practice of Culturally Responsive Evaluation",
+   "url": "https://doi.org/10.1177/10982140261501161",
+   "doi": "10.1177/10982140261501161",
+   "source": "American Journal of Evaluation",
+   "date": "2026-10-29",
+   "lang": "en"
+  },
+  {
+   "title": "From participation to evaluative authority: Hybrid monitoring and evaluation systems as negotiated architectures in Mauritania",
+   "url": "https://doi.org/10.1177/13563890261493515",
+   "doi": "10.1177/13563890261493515",
+   "source": "Evaluation",
+   "date": "2026-10-29",
+   "lang": "en"
+  },
+  {
+   "title": "Migration and Social Connections: Evidence from 145 Senegalese Villages",
+   "url": "https://doi.org/10.1093/wber/lhag036",
+   "doi": "10.1093/wber/lhag036",
+   "source": "The World Bank Economic Review",
+   "date": "2026-10-29",
+   "lang": "en"
+  },
+  {
+   "title": "Causal inference in panel data with a continuous treatment",
+   "url": "https://doi.org/10.1515/jci-2025-0070",
+   "doi": "10.1515/jci-2025-0070",
+   "source": "Journal of Causal Inference",
+   "date": "2026-10-29",
+   "lang": "en"
+  },
+  {
+   "title": "Universal evaluation ethics? A comparative study of ethical guidelines from an Aristotelian perspective",
+   "url": "https://doi.org/10.1177/13563890261486831",
+   "doi": "10.1177/13563890261486831",
+   "source": "Evaluation",
+   "date": "2026-10-28",
+   "lang": "en"
+  },
+  {
+   "title": "Billing Education and Electricity Consumption under Increasing Block Tariffs: Experimental and Machine-Learning Evidence",
+   "url": "https://doi.org/10.1093/wber/lhag038",
+   "doi": "10.1093/wber/lhag038",
+   "source": "The World Bank Economic Review",
+   "date": "2026-10-28",
+   "lang": "en"
+  },
+  {
+   "title": "Relational contexts, generative mechanisms: How social network analysis can strengthen realist evaluation practice",
+   "url": "https://doi.org/10.1177/13563890261491349",
+   "doi": "10.1177/13563890261491349",
+   "source": "Evaluation",
+   "date": "2026-10-21",
+   "lang": "en"
+  },
+  {
+   "title": "Whose transition is being evaluated? How should the evaluator position themselves in practice?",
+   "url": "https://doi.org/10.1177/13563890261491345",
+   "doi": "10.1177/13563890261491345",
+   "source": "Evaluation",
+   "date": "2026-10-17",
+   "lang": "en"
+  },
+  {
+   "title": "Factored space models: towards causality between levels of abstraction",
+   "url": "https://doi.org/10.1515/jci-2025-0027",
+   "doi": "10.1515/jci-2025-0027",
+   "source": "Journal of Causal Inference",
+   "date": "2026-10-13",
+   "lang": "en"
+  },
+  {
+   "title": "Distinguishability of causal structures under latent confounding and selection",
+   "url": "https://doi.org/10.1515/jci-2025-0067",
+   "doi": "10.1515/jci-2025-0067",
+   "source": "Journal of Causal Inference",
+   "date": "2026-10-09",
+   "lang": "en"
+  },
+  {
+   "title": "On interpreting the causal effects of race",
+   "url": "https://doi.org/10.1515/jci-2025-0062",
+   "doi": "10.1515/jci-2025-0062",
+   "source": "Journal of Causal Inference",
+   "date": "2026-10-08",
+   "lang": "en"
+  },
+  {
+   "title": "Ethnoveterinary medicine adoption and household food security among small ruminant farmers in Northern Ghana",
+   "url": "https://doi.org/10.1080/19439342.2026.2742225",
+   "doi": "10.1080/19439342.2026.2742225",
+   "source": "Journal of Development Effectiveness",
+   "date": "2026-10-05",
+   "lang": "en"
+  },
+  {
+   "title": "From Access to Achievement: The Primary School-Age Impacts of an At-Scale Preschool Construction Program in Highly Deprived Communities",
+   "url": "https://doi.org/10.1257/app.20240364",
+   "doi": "10.1257/app.20240364",
+   "source": "American Economic Journal: Applied Economics",
+   "date": "2026-10-01",
+   "lang": "en"
+  },
+  {
+   "title": "Innovation through Inventor Mobility: Evidence from Noncompete Agreements",
+   "url": "https://doi.org/10.1257/app.20240804",
+   "doi": "10.1257/app.20240804",
+   "source": "American Economic Journal: Applied Economics",
+   "date": "2026-10-01",
+   "lang": "en"
+  },
+  {
+   "title": "Globalization, Capital Taxation, and Development: Evidence from a Macrohistorical Database",
+   "url": "https://doi.org/10.1257/app.20240746",
+   "doi": "10.1257/app.20240746",
+   "source": "American Economic Journal: Applied Economics",
+   "date": "2026-10-01",
+   "lang": "en"
+  },
+  {
+   "title": "Early Grade Retention Harms Adult Earnings",
+   "url": "https://doi.org/10.1257/app.20230121",
+   "doi": "10.1257/app.20230121",
+   "source": "American Economic Journal: Applied Economics",
+   "date": "2026-10-01",
+   "lang": "en"
+  },
+  {
+   "title": "The Long-Term Effects of Cash Assistance",
+   "url": "https://doi.org/10.1257/app.20210064",
+   "doi": "10.1257/app.20210064",
+   "source": "American Economic Journal: Applied Economics",
+   "date": "2026-10-01",
+   "lang": "en"
+  },
+  {
+   "title": "Who Gets a Family? The Consequences of Family and Congregate Care Allocation for Child Outcomes",
+   "url": "https://doi.org/10.1257/app.20210798",
+   "doi": "10.1257/app.20210798",
+   "source": "American Economic Journal: Applied Economics",
+   "date": "2026-10-01",
+   "lang": "en"
+  },
+  {
+   "title": "All Roads Lead to Rome: Global Air Connectivity and Bilateral Trade",
+   "url": "https://doi.org/10.1257/app.20240370",
+   "doi": "10.1257/app.20240370",
+   "source": "American Economic Journal: Applied Economics",
+   "date": "2026-10-01",
+   "lang": "en"
+  },
+  {
+   "title": "Designing Incentives for Impatient People: An RCT Promoting Exercise to Manage Diabetes",
+   "url": "https://doi.org/10.1257/app.20240564",
+   "doi": "10.1257/app.20240564",
+   "source": "American Economic Journal: Applied Economics",
+   "date": "2026-10-01",
+   "lang": "en"
+  },
+  {
+   "title": "Who Profits from Amateurism? Rent Sharing in Modern College Sports",
+   "url": "https://doi.org/10.1257/app.20220595",
+   "doi": "10.1257/app.20220595",
+   "source": "American Economic Journal: Applied Economics",
+   "date": "2026-10-01",
+   "lang": "en"
+  },
+  {
+   "title": "University as a Melting Pot: Long-Term Effects of Internationalization",
+   "url": "https://doi.org/10.1257/app.20250329",
+   "doi": "10.1257/app.20250329",
+   "source": "American Economic Journal: Applied Economics",
+   "date": "2026-10-01",
+   "lang": "en"
+  },
+  {
+   "title": "Do Workfare Programs Live Up to Their Promises? Experimental Evidence from Côte d'Ivoire",
+   "url": "https://doi.org/10.1257/app.20240586",
+   "doi": "10.1257/app.20240586",
+   "source": "American Economic Journal: Applied Economics",
+   "date": "2026-10-01",
+   "lang": "en"
+  },
+  {
+   "title": "Detection of Collusive Networks in Multistage Auctions",
+   "url": "https://doi.org/10.1257/app.20240232",
+   "doi": "10.1257/app.20240232",
+   "source": "American Economic Journal: Applied Economics",
+   "date": "2026-10-01",
+   "lang": "en"
+  },
+  {
+   "title": "Harmony on the airwaves? Evidence from peace radio at the Mali / Niger border",
+   "url": "https://doi.org/10.1080/19439342.2026.2720015",
+   "doi": "10.1080/19439342.2026.2720015",
+   "source": "Journal of Development Effectiveness",
+   "date": "2026-09-29",
+   "lang": "en"
+  },
+  {
+   "title": "Effects of promoting conflict management: evidence from Guatemala’s Polochic Valley",
+   "url": "https://doi.org/10.1080/19439342.2026.2712305",
+   "doi": "10.1080/19439342.2026.2712305",
+   "source": "Journal of Development Effectiveness",
+   "date": "2026-09-29",
+   "lang": "en"
+  },
+  {
+   "title": "Rigorously evaluating peacebuilding interventions: a brief review and introduction to the special issue",
+   "url": "https://doi.org/10.1080/19439342.2026.2715933",
+   "doi": "10.1080/19439342.2026.2715933",
+   "source": "Journal of Development Effectiveness",
+   "date": "2026-09-29",
+   "lang": "en"
+  },
+  {
+   "title": "Multilateral peacebuilding in practice: addressing farmer-herder disputes along the border of Sierra Leone and Guinea",
+   "url": "https://doi.org/10.1080/19439342.2026.2713143",
+   "doi": "10.1080/19439342.2026.2713143",
+   "source": "Journal of Development Effectiveness",
+   "date": "2026-09-29",
+   "lang": "en"
+  },
+  {
+   "title": "Strategies to prevent violent conflict and atrocities: findings from a policy-scale evidence synthesis",
+   "url": "https://doi.org/10.1080/19439342.2026.2720013",
+   "doi": "10.1080/19439342.2026.2720013",
+   "source": "Journal of Development Effectiveness",
+   "date": "2026-09-29",
+   "lang": "en"
+  },
+  {
+   "title": "Development of the resistance to recruitment (R2R) scale: a novel measure for children at risk of recruitment by armed forces and armed groups",
+   "url": "https://doi.org/10.1080/19439342.2026.2720017",
+   "doi": "10.1080/19439342.2026.2720017",
+   "source": "Journal of Development Effectiveness",
+   "date": "2026-09-29",
+   "lang": "en"
+  }
+ ],
+ "morocco": [
+  {
+   "title": "Causal evaluation of the Tayssir programme’s impact on academic success in Morocco: a propensity score matching and multinomial logit analysis",
+   "url": "https://doi.org/10.1080/19439342.2026.2771584",
+   "doi": "10.1080/19439342.2026.2771584",
+   "source": "Journal of Development Effectiveness",
+   "date": "2026-12-16",
+   "lang": "en"
+  },
+  {
+   "title": "Evaluation of the impact of energy policy and zero-export regulations on the economic viability and energy production performance of grid connected photovoltaic power plants in Morocco",
+   "url": "https://doi.org/10.1016/j.rineng.2026.113868",
+   "doi": "10.1016/j.rineng.2026.113868",
+   "source": "Results in Engineering",
+   "date": "2026-12",
+   "lang": "en"
+  },
+  {
+   "title": "Entrepreneurship and youth employment in the context of Morocco: an empirical evaluation of the FORSA program",
+   "url": "https://doi.org/10.1080/23311975.2026.2747444",
+   "doi": "10.1080/23311975.2026.2747444",
+   "source": "Cogent Business & Management",
+   "date": "2026-11-09",
+   "lang": "en"
+  },
+  {
+   "title": "Analysis of the impact of wage subsidies in Morocco: A mixed‐methods approach with employers and young beneficiaries",
+   "url": "https://doi.org/10.1111/dpr.70080",
+   "doi": "10.1111/dpr.70080",
+   "source": "Development Policy Review",
+   "date": "2026-07-24",
+   "lang": "en"
+  },
+  {
+   "title": "Urban planning with informality in mind: Evidence from Casablanca, Morocco",
+   "url": "https://doi.org/10.1016/j.landusepol.2026.108030",
+   "doi": "10.1016/j.landusepol.2026.108030",
+   "source": "Land Use Policy",
+   "date": "2026-07",
+   "lang": "en"
+  },
+  {
+   "title": "Performance et résilience d'un système d'immunisation urbain: évaluation intégrée du Programme national d'immunisation (PNI) dans la délégation de Hay Hassani, Maroc, 2020-2025",
+   "url": "https://doi.org/10.1016/j.jeph.2026.203624",
+   "doi": "10.1016/j.jeph.2026.203624",
+   "source": "Journal of Epidemiology and Population Health",
+   "date": "2026-07",
+   "lang": "fr"
+  },
+  {
+   "title": "A microeconometric evaluation of the one million school bags program in rural Morocco using quasi-experimental approach",
+   "url": "https://doi.org/10.1007/s44217-026-01406-z",
+   "doi": "10.1007/s44217-026-01406-z",
+   "source": "Discover Education",
+   "date": "2026-03-20",
+   "lang": "en"
+  },
+  {
+   "title": "Assessing the economic and environmental impacts of improved accessibility: A spatial CGE approach to the Marrakech-Fès highway project in Morocco",
+   "url": "https://doi.org/10.1016/j.rspp.2025.100277",
+   "doi": "10.1016/j.rspp.2025.100277",
+   "source": "Regional Science Policy & Practice",
+   "date": "2026-03",
+   "lang": "en"
+  },
+  {
+   "title": "Social remittances versus money remittances-impact of international migration on fertility in Morocco",
+   "url": "https://doi.org/10.1007/s42495-026-00166-w",
+   "doi": "10.1007/s42495-026-00166-w",
+   "source": "International Journal of Economic Policy Studies",
+   "date": "2026-02-04",
+   "lang": "en"
+  }
+ ],
+ "nobel": [],
+ "daily": "2026-12-18"
+}
