@@ -163,21 +163,21 @@ P['commissions'] = {
 P['activites'] = {
  'fr': {'label': 'Activités', 'title': 'Activités', 'dek': 'Le colloque national, la formation et les rendez-vous scientifiques de l’association.', 'sections': [
   {'id': 'colloque', 'h2': 'Colloque national 2027', 'paras': [
-    'L’AMCIPP organisera son colloque national en 2027. L’appel à contributions, le calendrier et le lieu seront publiés sur cette page et annoncés dans la lettre d’information.']},
+    'L’AMCIPP organisera son colloque national en 2027. L’appel à contributions, le calendrier et le lieu seront publiés sur cette page et annoncés dans les actualités.']},
   {'id': 'formation', 'h2': 'Formation', 'paras': [
     'La commission formation et développement des capacités a pour mission d’organiser des écoles d’été, des ateliers méthodologiques et des séminaires de formation, ainsi que des parcours de certification des compétences. Le programme sera publié sur cette page.']},
   {'id': 'agenda', 'h2': 'Agenda', 'events': True},
  ]},
  'ar': {'label': 'الأنشطة', 'title': 'الأنشطة', 'dek': 'الندوة الوطنية والتكوين والمواعيد العلمية للجمعية.', 'sections': [
   {'id': 'colloque', 'h2': 'الندوة الوطنية 2027', 'paras': [
-    'تنظم الجمعية ندوتها الوطنية سنة 2027، وستُنشر الدعوة إلى تقديم المساهمات والجدول الزمني ومكان الانعقاد في هذه الصفحة، ويُعلن عنها في النشرة الإخبارية.']},
+    'تنظم الجمعية ندوتها الوطنية سنة 2027، وستُنشر الدعوة إلى تقديم المساهمات والجدول الزمني ومكان الانعقاد في هذه الصفحة، ويُعلن عنها في المستجدات.']},
   {'id': 'formation', 'h2': 'التكوين', 'paras': [
     'تتولى لجنة التكوين وتنمية القدرات تنظيم المدارس الصيفية والورشات المنهجية وحلقات التكوين، وكذلك مسارات الإشهاد على الكفاءات. وسيُنشر البرنامج في هذه الصفحة.']},
   {'id': 'agenda', 'h2': 'المواعيد', 'events': True},
  ]},
  'en': {'label': 'Events', 'title': 'Events', 'dek': 'The national conference, training and the association’s scientific meetings.', 'sections': [
   {'id': 'colloque', 'h2': 'National conference 2027', 'paras': [
-    'AMCIPP will hold its national conference in 2027. The call for papers, the timetable and the venue will be published on this page and announced in the newsletter.']},
+    'AMCIPP will hold its national conference in 2027. The call for papers, the timetable and the venue will be published on this page and announced in the news.']},
   {'id': 'formation', 'h2': 'Training', 'paras': [
     'The training and capacity development committee is tasked with organising summer schools, methods workshops and training seminars, as well as skills certification tracks. The programme will be published on this page.']},
   {'id': 'agenda', 'h2': 'Calendar', 'events': True},
@@ -191,7 +191,6 @@ P['publications'] = {
     'L’association encourage la publication de tous les résultats, y compris non concluants, afin de limiter les biais de publication.']},
   {'id': 'ressources', 'h2': 'Ressources pédagogiques', 'paras': [
     'Les supports des écoles d’été et des ateliers méthodologiques de l’association seront réunis sur cette page.']},
-  {'id': 'revue', 'h2': 'Revue scientifique', 'paras': ['La revue de l’AMCIPP, en préparation, dispose de sa propre page.'], 'more': ('revue', 'La revue scientifique')},
  ]},
  'ar': {'label': 'المنشورات', 'title': 'المنشورات والموارد البيداغوجية', 'dek': '', 'sections': [
   {'id': 'cahiers', 'h2': 'دفاتر البحث ومذكرات السياسات', 'paras': [
@@ -199,7 +198,6 @@ P['publications'] = {
     'وتشجع الجمعية على نشر جميع النتائج، بما فيها غير الحاسمة، للحد من تحيز النشر.']},
   {'id': 'ressources', 'h2': 'الموارد البيداغوجية', 'paras': [
     'ستُجمع في هذه الصفحة دعامات المدارس الصيفية والورشات المنهجية التي تنظمها الجمعية.']},
-  {'id': 'revue', 'h2': 'المجلة العلمية', 'paras': ['لمجلة الجمعية، وهي قيد الإعداد، صفحة خاصة بها.'], 'more': ('revue', 'المجلة العلمية')},
  ]},
  'en': {'label': 'Publications', 'title': 'Publications and teaching resources', 'dek': '', 'sections': [
   {'id': 'cahiers', 'h2': 'Research papers and policy briefs', 'paras': [
@@ -207,7 +205,6 @@ P['publications'] = {
     'The association encourages the publication of all results, including inconclusive ones, to limit publication bias.']},
   {'id': 'ressources', 'h2': 'Teaching resources', 'paras': [
     'Materials from the association’s summer schools and methods workshops will be gathered on this page.']},
-  {'id': 'revue', 'h2': 'Scientific journal', 'paras': ['The AMCIPP journal, now in preparation, has its own page.'], 'more': ('revue', 'The journal')},
  ]},
 }
 
@@ -367,7 +364,7 @@ MENU = {
                  'links': ['commissions#projets-partenariats', 'commissions#formation', 'commissions#evenements-publications',
                            'commissions#capital-humain', 'commissions#pauvrete-inegalites', 'commissions#climat-territoires',
                            'commissions#secteurs-productifs', 'commissions#gouvernance-institutions', 'commissions#digitalisation-ia']},
- 'activites': {'fr': 'Le colloque national, la formation et l’agenda.', 'ar': 'الندوة الوطنية والتكوين والمواعيد.', 'en': 'The national conference, training and the calendar.',
+ 'activites': {'fr': 'Le colloque national et la formation.', 'ar': 'الندوة الوطنية والتكوين.', 'en': 'The national conference and training.',
                'links': ['activites#colloque', 'activites#formation', 'activites#agenda']},
  'publications': {'fr': 'Les cahiers de recherche et les ressources pédagogiques.', 'ar': 'دفاتر البحث والموارد البيداغوجية.', 'en': 'Research papers and teaching resources.',
                   'links': ['publications#cahiers', 'publications#ressources']},
@@ -377,7 +374,7 @@ MENU = {
              'links': ['projets#projets', 'projets#partenariats']},
  'commanditaires': {'fr': 'Les règles qui encadrent chaque évaluation commandée.', 'ar': 'القواعد التي تؤطر كل تقييم مطلوب.', 'en': 'The rules that govern every commissioned evaluation.',
                     'links': ['commanditaires#independance', 'commanditaires#deroulement', 'commanditaires#donnees', 'commanditaires#publication', 'commanditaires#contact-commanditaires']},
- 'actualites': {'fr': 'Les nouvelles de l’association, la veille sur l’évaluation et la lettre d’information.', 'ar': 'أخبار الجمعية ورصد التقييم والنشرة الإخبارية.', 'en': 'News from the association, the evaluation watch and the newsletter.',
+ 'actualites': {'fr': 'Les nouvelles de l’association et la veille sur l’évaluation.', 'ar': 'أخبار الجمعية ورصد التقييم.', 'en': 'News from the association and the evaluation watch.',
                 'links': ['actualites', 'veille#nouvelles', 'veille#publications', 'veille#nobel', 'veille#fondateurs', 'veille#reformes', '#lettre']},
 }
 
@@ -419,7 +416,7 @@ _DOMAINS = ['commissions#capital-humain', 'commissions#pauvrete-inegalites', 'co
 
 P['revue'] = {
  'fr': {'label': 'Revue', 'title': 'La revue scientifique de l’AMCIPP', 'review': True,
-        'dek': 'La revue est en préparation. Son lancement et son appel à articles seront annoncés dans la lettre d’information.',
+        'dek': 'La revue est en préparation. Son lancement et son appel à articles seront annoncés dans les actualités.',
         'sections': [
   {'id': 'projet', 'h2': 'Le projet', 'paras': [
     'Les statuts de l’association prévoient la publication de certains travaux universitaires, d’études, de rapports et de périodiques (article 4). La revue sera le périodique scientifique de l’AMCIPP.',
@@ -437,11 +434,11 @@ P['revue'] = {
     ('auteurs', 'Auteurs', 'L’ordre des auteurs reflète la contribution scientifique effective de chacun (article 52).'),
     ('interets', 'Conflits d’intérêts', 'Le conseil scientifique et d’éthique instruit les déclarations de conflit d’intérêts (article 24).')]},
   {'id': 'soumissions', 'h2': 'Soumissions', 'paras': [
-    'Les soumissions ne sont pas encore ouvertes. Les consignes aux auteurs et l’appel à articles seront publiés sur cette page et annoncés dans la lettre d’information.'],
-   'more': ('#lettre', 'S’abonner à la lettre d’information')},
+    'Les soumissions ne sont pas encore ouvertes. Les consignes aux auteurs et l’appel à articles seront publiés sur cette page et annoncés dans les actualités.'],
+   'more': ('actualites', 'Toutes les actualités')},
  ]},
  'ar': {'label': 'المجلة', 'title': 'المجلة العلمية للجمعية', 'review': True,
-        'dek': 'المجلة قيد الإعداد، وسيُعلن في النشرة الإخبارية عن إطلاقها وعن الدعوة إلى تقديم المقالات.',
+        'dek': 'المجلة قيد الإعداد، وسيُعلن في المستجدات عن إطلاقها وعن الدعوة إلى تقديم المقالات.',
         'sections': [
   {'id': 'projet', 'h2': 'المشروع', 'paras': [
     'ينص القانون الأساسي للجمعية على نشر بعض البحوث والدراسات الجامعية والتقارير والدوريات (المادة 4). وستكون المجلة الدورية العلمية للجمعية.',
@@ -459,11 +456,11 @@ P['revue'] = {
     ('auteurs', 'المؤلفون', 'يعكس ترتيب المؤلفين المساهمة العلمية الفعلية لكل منهم (المادة 52).'),
     ('interets', 'تضارب المصالح', 'يدرس المجلس العلمي والأخلاقي التصريحات بتضارب المصالح (المادة 24).')]},
   {'id': 'soumissions', 'h2': 'تقديم المقالات', 'paras': [
-    'لم يُفتح بعدُ باب تقديم المقالات. وستُنشر توجيهات المؤلفين والدعوة إلى تقديم المقالات في هذه الصفحة، ويُعلن عنها في النشرة الإخبارية.'],
-   'more': ('#lettre', 'الاشتراك في النشرة الإخبارية')},
+    'لم يُفتح بعدُ باب تقديم المقالات. وستُنشر توجيهات المؤلفين والدعوة إلى تقديم المقالات في هذه الصفحة، ويُعلن عنها في المستجدات.'],
+   'more': ('actualites', 'كل المستجدات')},
  ]},
  'en': {'label': 'Journal', 'title': 'The AMCIPP journal', 'review': True,
-        'dek': 'The journal is in preparation. Its launch and its call for papers will be announced in the newsletter.',
+        'dek': 'The journal is in preparation. Its launch and its call for papers will be announced in the news.',
         'sections': [
   {'id': 'projet', 'h2': 'The project', 'paras': [
     'The association’s statutes provide for the publication of selected academic work, studies, reports and periodicals (article 4). The journal will be AMCIPP’s scientific periodical.',
@@ -481,8 +478,8 @@ P['revue'] = {
     ('auteurs', 'Authorship', 'The order of authors reflects each author’s actual scientific contribution (article 52).'),
     ('interets', 'Conflicts of interest', 'The scientific and ethics council examines declarations of conflicts of interest (article 24).')]},
   {'id': 'soumissions', 'h2': 'Submissions', 'paras': [
-    'Submissions are not open yet. Guidelines for authors and the call for papers will be posted on this page and announced in the newsletter.'],
-   'more': ('#lettre', 'Subscribe to the newsletter')},
+    'Submissions are not open yet. Guidelines for authors and the call for papers will be posted on this page and announced in the news.'],
+   'more': ('actualites', 'All news')},
  ]},
 }
 
@@ -533,7 +530,6 @@ P['confidentialite'] = {
   {'id': 'responsable', 'h2': 'Responsable du traitement', 'paras': [
     'L’AMCIPP, dont le siège figure dans les mentions légales. Pour toute question sur vos données, écrivez à {email}.']},
   {'id': 'donnees', 'h2': 'Données recueillies', 'items': [
-    ('lettre', 'Lettre d’information', 'Votre adresse électronique et la langue de la page, avec votre consentement, pour vous envoyer la lettre. L’adresse est conservée jusqu’à votre désabonnement.'),
     ('adhesion', 'Demandes d’adhésion', 'Le formulaire d’adhésion et ses pièces (copie de la carte nationale d’identité ou du passeport, CV court, consentement au traitement des données) sont adressés au secrétaire général (règlement intérieur, article 6). Ils servent à l’examen de la demande et à la tenue du registre des membres.'),
     ('messages', 'Messages', 'Les courriels envoyés à l’adresse de contact servent seulement à vous répondre.'),
     ('journaux', 'Journaux de l’hébergeur', 'L’hébergeur, GitHub, enregistre l’adresse IP des visiteurs à des fins de sécurité, qu’ils aient ou non un compte GitHub.')]},
@@ -543,13 +539,12 @@ P['confidentialite'] = {
     'La loi n° 09-08 relative à la protection des personnes physiques à l’égard du traitement des données à caractère personnel vous donne un droit d’accès, de rectification et d’opposition. Pour l’exercer, écrivez à {email}.',
     'Vous pouvez aussi saisir la Commission nationale de contrôle de la protection des données à caractère personnel (CNDP), www.cndp.ma.']},
   {'id': 'declaration', 'h2': 'Déclaration à la CNDP', 'paras': [
-    'Conformément à l’article 50 du règlement intérieur, l’association accomplit les formalités préalables auprès de la CNDP avant toute collecte. Numéro de déclaration : à renseigner.']},
+    'Conformément à l’article 50 du règlement intérieur, l’association accomplit les formalités préalables auprès de la CNDP avant toute collecte. Le numéro de déclaration sera publié sur cette page dès son obtention.']},
  ]},
  'ar': {'label': 'معلومات قانونية', 'title': 'حماية المعطيات الشخصية', 'review': True, 'dek': 'المعطيات الشخصية التي يجمعها الموقع، وكيفية استعمالها.', 'sections': [
   {'id': 'responsable', 'h2': 'المسؤول عن المعالجة', 'paras': [
     'الجمعية، ومقرها مبيّن في البيانات القانونية. لكل سؤال يتعلق بمعطياتكم، راسلونا على {email}.']},
   {'id': 'donnees', 'h2': 'المعطيات المجمعة', 'items': [
-    ('lettre', 'النشرة الإخبارية', 'عنوان بريدكم الإلكتروني ولغة الصفحة، بموافقتكم، لإرسال النشرة إليكم. ويُحتفظ بالعنوان إلى حين إلغاء اشتراككم.'),
     ('adhesion', 'طلبات الانخراط', 'تُوجَّه استمارة الانخراط ومرفقاتها (نسخة من البطاقة الوطنية للتعريف أو جواز السفر، وسيرة ذاتية مختصرة، والموافقة على معالجة المعطيات) إلى الكاتب العام (النظام الداخلي، المادة 6)، وتُستعمل لدراسة الطلب ومسك سجل الأعضاء.'),
     ('messages', 'الرسائل', 'تُستعمل الرسائل الموجهة إلى عنوان الاتصال للرد عليكم فقط.'),
     ('journaux', 'سجلات المستضيف', 'تسجل الجهة المستضيفة، GitHub، عنوان IP للزوار لأغراض أمنية، سواء كان لهم حساب في GitHub أم لا.')]},
@@ -559,13 +554,12 @@ P['confidentialite'] = {
     'يخولكم القانون رقم 09.08 المتعلق بحماية الأشخاص الذاتيين تجاه معالجة المعطيات ذات الطابع الشخصي حق الولوج والتصحيح والتعرض. ولممارسته، راسلونا على {email}.',
     'ويمكنكم أيضًا اللجوء إلى اللجنة الوطنية لمراقبة حماية المعطيات ذات الطابع الشخصي، www.cndp.ma.']},
   {'id': 'declaration', 'h2': 'التصريح لدى اللجنة الوطنية', 'paras': [
-    'طبقًا للمادة 50 من النظام الداخلي، تستوفي الجمعية الإجراءات المسبقة لدى اللجنة الوطنية قبل أي جمع للمعطيات. رقم التصريح: يُحدَّد لاحقًا.']},
+    'طبقًا للمادة 50 من النظام الداخلي، تستوفي الجمعية الإجراءات المسبقة لدى اللجنة الوطنية قبل أي جمع للمعطيات. وسيُنشر رقم التصريح في هذه الصفحة فور الحصول عليه.']},
  ]},
  'en': {'label': 'Legal information', 'title': 'Privacy', 'review': True, 'dek': 'The personal data this site collects, and what is done with it.', 'sections': [
   {'id': 'responsable', 'h2': 'Data controller', 'paras': [
     'AMCIPP, whose registered office is given in the legal notice. For any question about your data, write to {email}.']},
   {'id': 'donnees', 'h2': 'Data collected', 'items': [
-    ('lettre', 'Newsletter', 'Your email address and the language of the page, with your consent, to send you the newsletter. The address is kept until you unsubscribe.'),
     ('adhesion', 'Membership applications', 'The application form and its attachments (a copy of a national identity card or passport, a short CV and consent to data processing) go to the secretary general (internal rules, article 6). They are used to examine the application and to keep the register of members.'),
     ('messages', 'Messages', 'Emails sent to the contact address are used only to reply to you.'),
     ('journaux', 'Host’s logs', 'The host, GitHub, records visitors’ IP addresses for security purposes, whether or not they have a GitHub account.')]},
@@ -575,7 +569,7 @@ P['confidentialite'] = {
     'Law 09-08 on the protection of individuals with regard to the processing of personal data gives you a right of access, rectification and objection. To exercise it, write to {email}.',
     'You may also refer the matter to the National Commission for the Control of Personal Data Protection (CNDP), www.cndp.ma.']},
   {'id': 'declaration', 'h2': 'Declaration to the CNDP', 'paras': [
-    'Under article 50 of the internal rules, the association completes the prior formalities with the CNDP before any collection of data. Declaration number: to be completed.']},
+    'Under article 50 of the internal rules, the association completes the prior formalities with the CNDP before any collection of data. The declaration number will be published on this page once it is issued.']},
  ]},
 }
 

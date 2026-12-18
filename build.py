@@ -1,7 +1,7 @@
 """Build the AMCIPP site: python3 build.py  ->  dist/ (static files, any host)."""
 import datetime, html as H, json, os, re, shutil, urllib.parse
 from PIL import Image
-from content import (LANGS, DIR, CONTACT, SLUG, NAV, MONTHS, T, EXTRA_LABEL, NEWS, EVENTS)
+from content import (LANGS, DIR, CONTACT, SLUG, NAV, MONTHS, T, EXTRA_LABEL, NEWS, EVENTS, NEWSLETTER)
 from pages import P, MENU
 from veille import NOBEL, FOUNDERS, REFORMS, SEED_NEWS
 VEILLE = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'veille.json'), encoding='utf-8'))
@@ -100,17 +100,18 @@ def journal_items(n=12, per=3):
             break
     return out
 
-def band_items(n=4):
-    """Home band: a recent study on Morocco and a recent news item when there are some, then other journals, one each."""
-    picks = within(morocco_items(1), 120) + within(news_items()[:1], 60)
-    used = {i['source'] for i in picks}
+def band_items(n=3):
+    """Home band: a recent study on Morocco first when there is one, then a recent news item and other journals, one each, newest first."""
+    first = within(morocco_items(1), 120)
+    picks = within(news_items()[:1], 60)
+    used = {i['source'] for i in first + picks}
     for p in journal_items(40, 1) + news_items():
-        if len(picks) == n:
+        if len(first) + len(picks) >= n:
             break
-        if p['source'] not in used and p not in picks:
+        if p['source'] not in used and p not in picks and p not in first:
             picks.append(p)
             used.add(p['source'])
-    return sorted(picks, key=lambda i: i['date'], reverse=True)
+    return first + sorted(picks, key=lambda i: i['date'], reverse=True)[:n - len(first)]
 
 def ref_list(lang, items, heading='h3'):
     """External news and articles: source in italics as in a reference list, then the date, then the linked title."""
@@ -166,7 +167,7 @@ def head(lang, title, desc, frm):
 <body>
 '''
 
-SHORT = {'fr': 'FR', 'ar': 'ع', 'en': 'EN'}
+SHORT = {'fr': 'FR', 'ar': 'عربي', 'en': 'EN'}
 SEARCH_ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>'
 
 def langs(lang, frm, key):
@@ -178,9 +179,17 @@ def langs(lang, frm, key):
             out.append(f'<a href="{rel(frm, page_path(l, key))}" lang="{l}" hreflang="{l}">{SHORT[l]}<span class="sr-only"> {T[lang]["lang_names"][l]}</span></a>')
     return ''.join(out)
 
+def live(target):
+    """False for a link whose destination is switched off: the newsletter, or the agenda while no event is listed."""
+    if target == '#lettre':
+        return NEWSLETTER
+    if target.endswith('#agenda'):
+        return bool(EVENTS)
+    return True
+
 def mega(lang, frm, k):
     m = MENU[k]
-    links = ''.join(f'<li><a href="{href(lang, frm, t)}">{label_of(lang, t)}</a></li>' for t in m['links'])
+    links = ''.join(f'<li><a href="{href(lang, frm, t)}">{label_of(lang, t)}</a></li>' for t in m['links'] if live(t))
     top = k if k in P or k == 'actualites' else m['links'][0].partition('#')[0]
     return (f'<div class="mega" id="mm-{k}" hidden><div class="wrap mega-in">'
             f'<div class="mega-intro"><p class="mega-title">{T[lang]["nav"][k]}</p><p>{m[lang]}</p>'
@@ -256,10 +265,10 @@ def featured(lang, frm):
         else:
             fig = f'<figure><img src="{a}img/{c["img"]}.jpg" alt="" width="600" height="600" loading="lazy" decoding="async"></figure>'
         out.append(f'<article class="card">{fig}<p class="eyebrow">{c["eyebrow"]}</p><h3 class="ttl"><a href="{href(lang, frm, c["href"])}">{c["title"]}</a></h3><p class="d">{c["dek"]}</p></article>')
-    return f'''<section class="section" aria-labelledby="feat-h">
+    return f'''<section class="section flush" aria-labelledby="feat-h">
  <div class="wrap">
   <div class="sec-head"><h2 id="feat-h">{t["featured_h"]}</h2></div>
-  <div class="cards">{"".join(out)}</div>
+  <div class="cards{" two" if len(out) == 2 else ""}">{"".join(out)}</div>
  </div>
 </section>
 '''
@@ -270,7 +279,7 @@ def assoc(lang, frm):
     return f'''<section class="section flush" aria-labelledby="assoc-h">
  <div class="wrap">
   <div class="sec-head"><h2 id="assoc-h">{t["assoc_h"]}</h2></div>
-  <div class="items">{out}</div>
+  <div class="items{" two" if len(t["assoc"]) == 2 else ""}">{out}</div>
  </div>
 </section>
 '''
@@ -296,14 +305,14 @@ def news(lang, frm):
     items = sorted(NEWS, key=lambda n: n['date'], reverse=True)
     if not items:
         return ''
-    first, rest = items[0], items[1:4]
+    first, rest = items[0], items[1:3]
     cat, title, text = first[lang]
     lead = (f'<article class="lead"><p class="meta eyebrow"><span>{cat}</span><time datetime="{first["date"]}">{fmt_date(lang, first["date"])}</time></p>'
             f'<h3><a href="{href(lang, frm, "actualites#" + first["slug"])}">{title}</a></h3><p class="d">{text}</p></article>')
     tease = ''.join(f'<li><p class="meta eyebrow"><span>{n[lang][0]}</span><time datetime="{n["date"]}">{fmt_date(lang, n["date"])}</time></p>'
-                    f'<h3><a href="{href(lang, frm, "actualites#" + n["slug"])}">{n[lang][1]}</a></h3></li>' for n in rest)
+                    f'<h3><a href="{href(lang, frm, "actualites#" + n["slug"])}">{n[lang][1]}</a></h3><p class="d">{n[lang][2]}</p></li>' for n in rest)
     tease = f'<ul class="tease">{tease}</ul>' if tease else ''
-    return f'''<section class="section flush" aria-labelledby="news-h">
+    return f'''<section class="section" aria-labelledby="news-h">
  <div class="wrap">
   <div class="sec-head"><h2 id="news-h">{t["news_h"]}</h2><a class="link" href="{href(lang, frm, "actualites")}">{t["news_all"]}</a></div>
   <div class="news-body">{lead}{tease}</div>
@@ -350,7 +359,8 @@ def event_list(lang):
 def home(lang):
     frm, t = page_path(lang, 'home'), T[lang]
     doc = (head(lang, t['home_title'], t['home_desc'], frm) + header(lang, frm, 'home')
-           + '<main id="main">\n' + hero(lang, frm) + featured(lang, frm) + assoc(lang, frm) + veille_band(lang, frm) + news(lang, frm) + letter_band(lang, frm) + '</main>\n'
+           + '<main id="main">\n' + hero(lang, frm) + news(lang, frm) + featured(lang, frm) + assoc(lang, frm) + veille_band(lang, frm)
+           + (letter_band(lang, frm) if NEWSLETTER else '') + '</main>\n'
            + footer(lang, frm))
     SEARCH_DOCS[lang].append({'u': frm, 't': t['home_title'], 's': '', 'x': strip(doc)})
     return doc
@@ -360,6 +370,8 @@ def render_sections(lang, frm, key, secs):
     out = []
     mail = f'<a href="mailto:{CONTACT}">{CONTACT}</a>'
     for s in secs:
+        if s.get('events') and not EVENTS:
+            continue
         body = ''
         paras = t['mission_text'] if s.get('paras') == 'MISSION_TEXT' else s.get('paras', [])
         body += ''.join(f'<p>{x.replace("{email}", mail)}</p>' for x in paras)
@@ -449,7 +461,7 @@ def root_index():
     return f'''<!doctype html>
 <html lang="fr">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AMCIPP</title>
-<meta name="claude:search" content="Website of AMCIPP, a Moroccan association of researchers in impact evaluation, in French, Arabic and English. Visitors read about the association, its committees, events, publications and rules for commissioned evaluations, search the site and subscribe to its newsletter. White pages with large serif headlines, drop-down section menus and photographs, in the manner of a consulting firm's site.">
+<meta name="claude:search" content="Website of AMCIPP, a Moroccan association of researchers in impact evaluation, in French, Arabic and English. Visitors read about the association, its committees, events, publications and rules for commissioned evaluations, and search the site. White pages with large sans-serif headlines, drop-down section menus and photographs, in the manner of a consulting firm's site.">
 <script>(function(){{var p=navigator.languages||[navigator.language||'fr'];for(var i=0;i<p.length;i++){{var c=String(p[i]).slice(0,2).toLowerCase();if(c==='fr'||c==='ar'||c==='en'){{location.replace(c+'/index.html');return;}}}}location.replace('fr/index.html');}})();</script>
 <noscript><meta http-equiv="refresh" content="0; url=fr/index.html"></noscript>
 <link rel="stylesheet" href="assets/site.css"></head>

@@ -47,19 +47,16 @@ T['fr'] = {
     'hero': {'title': 'Que changent vraiment les politiques publiques ?',
              'dek': 'L’AMCIPP réunit des chercheurs de plusieurs universités marocaines qui mesurent l’effet des politiques et des programmes de développement.',
              'link': 'Notre mission', 'href': 'mission', 'img': 'group'},
-    'featured_h': 'À la une',
+    'featured_h': 'Travailler avec l’AMCIPP',
     'featured': [
-        {'eyebrow': 'Colloque, 2027', 'title': 'Colloque national de l’AMCIPP',
-         'dek': 'L’appel à contributions et le calendrier seront annoncés dans la lettre d’information.',
-         'href': 'activites#colloque', 'img': 'meeting-sq'},
-        {'eyebrow': 'Adhésion', 'title': 'Devenir membre de l’AMCIPP',
-         'dek': 'L’adhésion est ouverte aux chercheurs et aux praticiens de l’évaluation, sur dossier examiné par le bureau.',
-         'href': 'adhesion', 'list': ['Membres actifs', 'Membres juniors', 'Membres institutionnels', 'Membres honoraires']},
         {'eyebrow': 'Espace commanditaires', 'title': 'Confier une évaluation d’impact à l’AMCIPP',
          'dek': 'Un ministère, une collectivité territoriale ou un bailleur de fonds peut commander une évaluation. Le règlement intérieur en fixe les règles d’indépendance et de publication.',
          'href': 'commanditaires',
          'quote': '« Les conclusions et les recommandations relèvent de la seule responsabilité de l’équipe d’évaluation. »',
          'cite': 'Règlement intérieur, article 46'},
+        {'eyebrow': 'Adhésion', 'title': 'Devenir membre de l’AMCIPP',
+         'dek': 'L’adhésion est ouverte aux chercheurs et aux praticiens de l’évaluation, sur dossier examiné par le bureau.',
+         'href': 'adhesion', 'list': ['Chercheurs et praticiens de l’évaluation', 'Une demande avec une pièce d’identité et un CV court', 'La réponse du bureau sous soixante jours']},
     ],
     'assoc_h': 'L’association',
     'assoc': [
@@ -67,8 +64,6 @@ T['fr'] = {
          'dek': 'Fondée en 2025 par une quarantaine de chercheurs, l’association défend une évaluation rigoureuse et indépendante.', 'href': 'mission'},
         {'eyebrow': 'Commissions', 'title': 'Du marché du travail à l’intelligence artificielle',
          'dek': 'Six commissions sectorielles portent les travaux, en lien avec trois commissions transversales.', 'href': 'commissions'},
-        {'eyebrow': 'Revue', 'title': 'Une revue scientifique en préparation',
-         'dek': 'L’AMCIPP prépare sa propre revue. Son lancement sera annoncé dans la lettre d’information.', 'href': 'revue'},
     ],
     'news_h': 'Actualités', 'news_all': 'Toutes les actualités',
     'agenda_h': 'Agenda',
@@ -86,15 +81,15 @@ T['fr'] = {
     'footer': {'city': 'Rabat, Maroc',
                'cols': [('L’association', ['apropos', 'mission', 'commissions', 'adhesion']),
                         ('Travaux', ['publications', 'revue', 'projets']),
-                        ('Rendez-vous', ['activites', 'actualites', '#lettre']),
-                        ('Commander', ['commanditaires', 'contact'])],
+                        ('Rendez-vous', ['activites', 'actualites', 'veille']),
+                        ('Confier une évaluation', ['commanditaires', 'contact'])],
                'legal': ['mentions', 'confidentialite', 'accessibilite']},
     'page': {
         'mission': ('Mission et valeurs', 'Mission et valeurs', ''),
         'commissions': ('Commissions', 'Les commissions', 'Six commissions sectorielles portent les travaux, en lien avec trois commissions transversales.'),
         'activites': ('Activités', 'Activités', 'Le colloque national, les écoles d’été, les ateliers méthodologiques et les séminaires de formation.'),
         'publications': ('Publications', 'Publications et ressources pédagogiques', ''),
-        'revue': ('Revue', 'La revue scientifique de l’AMCIPP', 'La revue est en préparation. Son lancement sera annoncé dans la lettre d’information.'),
+        'revue': ('Revue', 'La revue scientifique de l’AMCIPP', 'La revue est en préparation. Son lancement sera annoncé dans les actualités.'),
         'projets': ('Projets', 'Projets et partenariats', ''),
         'commanditaires': ('Espace commanditaires', 'Confier une évaluation d’impact à l’AMCIPP', ''),
         'actualites': ('Actualités', 'Actualités', ''),
@@ -133,19 +128,16 @@ T['ar'] = {
     'hero': {'title': 'ما الذي تغيّره السياسات العمومية فعلًا؟',
              'dek': 'تجمع الجمعية باحثين من عدة جامعات مغربية يقيسون أثر السياسات وبرامج التنمية.',
              'link': 'رسالتنا', 'href': 'mission', 'img': 'group'},
-    'featured_h': 'في الواجهة',
+    'featured_h': 'العمل مع الجمعية',
     'featured': [
-        {'eyebrow': 'ندوة، 2027', 'title': 'الندوة الوطنية للجمعية',
-         'dek': 'سيُعلن عن الدعوة إلى تقديم المساهمات وعن الجدول الزمني في النشرة الإخبارية.',
-         'href': 'activites#colloque', 'img': 'meeting-sq'},
-        {'eyebrow': 'الانخراط', 'title': 'الانخراط في الجمعية',
-         'dek': 'الانخراط مفتوح للباحثين وممارسي التقييم، بناءً على ملف يدرسه المكتب المسير.',
-         'href': 'adhesion', 'list': ['الأعضاء العاملون', 'الأعضاء الشباب', 'الأعضاء المؤسساتيون', 'الأعضاء الشرفيون']},
         {'eyebrow': 'طلب تقييم', 'title': 'تكليف الجمعية بتقييم الأثر',
          'dek': 'يمكن لوزارة أو جماعة ترابية أو جهة مانحة أن تطلب إنجاز تقييم. ويحدد النظام الداخلي قواعد الاستقلالية والنشر.',
          'href': 'commanditaires',
          'quote': 'تقع الاستنتاجات والتوصيات على المسؤولية الحصرية لفريق التقييم.',
          'cite': 'النظام الداخلي، المادة 46'},
+        {'eyebrow': 'الانخراط', 'title': 'الانخراط في الجمعية',
+         'dek': 'الانخراط مفتوح للباحثين وممارسي التقييم، بناءً على ملف يدرسه المكتب المسير.',
+         'href': 'adhesion', 'list': ['الباحثون والممارسون في مجال التقييم', 'طلب مرفق بوثيقة هوية وسيرة ذاتية مختصرة', 'يبتّ المكتب في الطلب داخل ستين يومًا']},
     ],
     'assoc_h': 'الجمعية',
     'assoc': [
@@ -153,8 +145,6 @@ T['ar'] = {
          'dek': 'أسّسها نحو أربعين باحثًا سنة 2025، وهي تعمل من أجل تقييم صارم ومستقل.', 'href': 'mission'},
         {'eyebrow': 'اللجان', 'title': 'من سوق الشغل إلى الذكاء الاصطناعي',
          'dek': 'تتولى ست لجان قطاعية أعمال الجمعية، بتنسيق مع ثلاث لجان أفقية.', 'href': 'commissions'},
-        {'eyebrow': 'المجلة', 'title': 'مجلة علمية قيد الإعداد',
-         'dek': 'تُعدّ الجمعية مجلتها العلمية، وسيُعلن عن إطلاقها في النشرة الإخبارية.', 'href': 'revue'},
     ],
     'news_h': 'المستجدات', 'news_all': 'كل المستجدات',
     'agenda_h': 'المواعيد',
@@ -172,7 +162,7 @@ T['ar'] = {
     'footer': {'city': 'الرباط، المغرب',
                'cols': [('الجمعية', ['apropos', 'mission', 'commissions', 'adhesion']),
                         ('الأعمال', ['publications', 'revue', 'projets']),
-                        ('المواعيد', ['activites', 'actualites', '#lettre']),
+                        ('المواعيد', ['activites', 'actualites', 'veille']),
                         ('طلب تقييم', ['commanditaires', 'contact'])],
                'legal': ['mentions', 'confidentialite', 'accessibilite']},
     'page': {
@@ -180,7 +170,7 @@ T['ar'] = {
         'commissions': ('اللجان', 'لجان الجمعية', 'تتولى ست لجان قطاعية أعمال الجمعية، بتنسيق مع ثلاث لجان أفقية.'),
         'activites': ('الأنشطة', 'الأنشطة', 'الندوة الوطنية والمدارس الصيفية والورشات المنهجية وحلقات التكوين.'),
         'publications': ('المنشورات', 'المنشورات والموارد البيداغوجية', ''),
-        'revue': ('المجلة', 'المجلة العلمية للجمعية', 'المجلة قيد الإعداد، وسيُعلن عن إطلاقها في النشرة الإخبارية.'),
+        'revue': ('المجلة', 'المجلة العلمية للجمعية', 'المجلة قيد الإعداد، وسيُعلن عن إطلاقها في المستجدات.'),
         'projets': ('المشاريع', 'المشاريع والشراكات', ''),
         'commanditaires': ('طلب تقييم', 'تكليف الجمعية بتقييم الأثر', ''),
         'actualites': ('المستجدات', 'المستجدات', ''),
@@ -219,19 +209,16 @@ T['en'] = {
     'hero': {'title': 'What do public policies really change?',
              'dek': 'AMCIPP brings together researchers from several Moroccan universities who measure the effects of public policies and development programmes.',
              'link': 'Our mission', 'href': 'mission', 'img': 'group'},
-    'featured_h': 'Featured',
+    'featured_h': 'Working with AMCIPP',
     'featured': [
-        {'eyebrow': 'Conference, 2027', 'title': 'AMCIPP national conference',
-         'dek': 'The call for papers and the timetable will be announced in the newsletter.',
-         'href': 'activites#colloque', 'img': 'meeting-sq'},
-        {'eyebrow': 'Membership', 'title': 'Become a member of AMCIPP',
-         'dek': 'Membership is open to researchers and evaluation practitioners, on an application reviewed by the executive board.',
-         'href': 'adhesion', 'list': ['Active members', 'Junior members', 'Institutional members', 'Honorary members']},
         {'eyebrow': 'Commissioning', 'title': 'Commission an impact evaluation from AMCIPP',
          'dek': 'A ministry, a local authority or a funder can commission an evaluation. The association’s internal rules set out how independence and publication work.',
          'href': 'commanditaires',
          'quote': 'Conclusions and recommendations are the sole responsibility of the evaluation team.',
          'cite': 'Internal rules, article 46'},
+        {'eyebrow': 'Membership', 'title': 'Become a member of AMCIPP',
+         'dek': 'Membership is open to researchers and evaluation practitioners, on an application reviewed by the executive board.',
+         'href': 'adhesion', 'list': ['Researchers and evaluation practitioners', 'An application with an identity document and a short CV', 'The executive board’s answer within sixty days']},
     ],
     'assoc_h': 'The association',
     'assoc': [
@@ -239,8 +226,6 @@ T['en'] = {
          'dek': 'Founded in 2025 by some forty researchers, the association stands for rigorous and independent evaluation.', 'href': 'mission'},
         {'eyebrow': 'Committees', 'title': 'From the labour market to artificial intelligence',
          'dek': 'Six sectoral committees carry the work, in coordination with three cross-cutting committees.', 'href': 'commissions'},
-        {'eyebrow': 'Journal', 'title': 'A scientific journal in preparation',
-         'dek': 'AMCIPP is preparing its own journal. Its launch will be announced in the newsletter.', 'href': 'revue'},
     ],
     'news_h': 'News', 'news_all': 'All news',
     'agenda_h': 'Events',
@@ -258,7 +243,7 @@ T['en'] = {
     'footer': {'city': 'Rabat, Morocco',
                'cols': [('The association', ['apropos', 'mission', 'commissions', 'adhesion']),
                         ('Work', ['publications', 'revue', 'projets']),
-                        ('Events', ['activites', 'actualites', '#lettre']),
+                        ('Events', ['activites', 'actualites', 'veille']),
                         ('Commissioning', ['commanditaires', 'contact'])],
                'legal': ['mentions', 'confidentialite', 'accessibilite']},
     'page': {
@@ -266,7 +251,7 @@ T['en'] = {
         'commissions': ('Committees', 'Committees', 'Six sectoral committees carry the work, in coordination with three cross-cutting committees.'),
         'activites': ('Events', 'Events', 'The national conference, summer schools, methods workshops and training seminars.'),
         'publications': ('Publications', 'Publications and teaching resources', ''),
-        'revue': ('Journal', 'The AMCIPP journal', 'The journal is in preparation. Its launch will be announced in the newsletter.'),
+        'revue': ('Journal', 'The AMCIPP journal', 'The journal is in preparation. Its launch will be announced in the news.'),
         'projets': ('Projects', 'Projects and partnerships', ''),
         'commanditaires': ('Commissioning', 'Commission an impact evaluation from AMCIPP', ''),
         'actualites': ('News', 'News', ''),
@@ -317,15 +302,14 @@ NEWS = [
 ]
 
 # Upcoming events. 'when' is shown as written until exact dates exist; 'deadline' (YYYY-MM-DD) turns on the countdown.
-EVENTS = [
-    {'when': {'fr': '2027', 'ar': '2027', 'en': '2027'}, 'deadline': None, 'href': '#lettre',
-     'fr': ('Colloque national', 'Colloque national de l’AMCIPP',
-            'L’appel à contributions et le calendrier seront annoncés dans la lettre d’information.'),
-     'ar': ('ندوة وطنية', 'الندوة الوطنية للجمعية',
-            'سيُعلن عن الدعوة إلى تقديم المساهمات وعن الجدول الزمني في النشرة الإخبارية.'),
-     'en': ('National conference', 'AMCIPP national conference',
-            'The call for papers and the timetable will be announced in the newsletter.')},
-]
+# The agenda section and its menu link appear only when this list holds an event. An entry looks like:
+# {'when': {'fr': '12 mai 2027', 'ar': '12 ماي 2027', 'en': '12 May 2027'}, 'deadline': '2027-05-12', 'href': 'activites#colloque',
+#  'fr': (category, title, one line), 'ar': (...), 'en': (...)}
+EVENTS = []
+
+# The newsletter form, its menu and footer links and its privacy item return when this is True:
+# set it only once the sending service (Brevo) and the CNDP declaration are in place.
+NEWSLETTER = False
 
 # Modules that stay off the home page until they have real content.
 PUBLICATIONS = []      # Cahiers AMCIPP, once published
