@@ -119,7 +119,7 @@ SEED_NEWS = [
  {'date': '2026-03', 'lang': 'fr', 'source': 'Ministère de l’Économie et des Finances',
   'title': 'Cadre stratégique de réforme de la gestion des finances publiques (CSR-GFP)',
   'url': 'https://www.finances.gov.ma/Publication/db/2026/CSR_GFP.pdf'},
- {'date': '2025-12-19', 'lang': 'en', 'source': 'OECD',
+ {'date': '2025-12-10', 'lang': 'en', 'source': 'OECD',
   'title': 'Unleashing the policy potential of rigorous impact evaluation and randomised trials',
   'url': 'https://www.oecd.org/en/publications/unleashing-the-policy-potential-of-rigorous-impact-evaluation-and-randomised-trials_5c135873-en.html'},
 ]

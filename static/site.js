@@ -634,3 +634,64 @@
     held.forEach(function (v) { io.observe(v); });
   })();
 })();
+
+// Actualités: filter the posts by topic and year. The choice is kept in the address (?topic=maroc&year=2026), so a
+// filtered list can be bookmarked or shared; without scripts every post shows and the filters stay hidden.
+(function () {
+  var blog = document.querySelector('.blog');
+  if (!blog) return;
+  var bar = blog.querySelector('.blog-bar'), none = blog.querySelector('.blog-none'), count = blog.querySelector('.bf-count');
+  var selT = bar.querySelector('#bf-topic'), selY = bar.querySelector('#bf-year');
+  var cards = [].slice.call(blog.querySelectorAll('.post-card'));
+  var forms = JSON.parse(count.getAttribute('data-forms'));
+  var plural = window.Intl && Intl.PluralRules ? new Intl.PluralRules(document.documentElement.lang) : null;
+  function words(n) {
+    var k = n === 0 && forms.zero ? 'zero' : (plural ? plural.select(n) : (n === 1 ? 'one' : 'other'));
+    return (forms[k] || forms.other).replace('{n}', String(n));
+  }
+  function pick(sel, v) {
+    for (var i = 0; i < sel.options.length; i++) if (sel.options[i].value === v) { sel.value = v; return; }
+  }
+  function apply(keep) {
+    var t = selT.value, y = selY.value, n = 0;
+    cards.forEach(function (c) {
+      var on = (!t || c.getAttribute('data-topic') === t) && (!y || c.getAttribute('data-year') === y);
+      c.hidden = !on;
+      if (on) n++;
+    });
+    none.hidden = n > 0;
+    count.textContent = words(n);
+    if (keep === true) return;
+    var q = new URLSearchParams(location.search);
+    if (t) q.set('topic', t); else q.delete('topic');
+    if (y) q.set('year', y); else q.delete('year');
+    var s = q.toString();
+    history.replaceState(history.state, '', location.pathname + (s ? '?' + s : '') + location.hash);
+  }
+  var q = new URLSearchParams(location.search);
+  pick(selT, q.get('topic') || '');
+  pick(selY, q.get('year') || '');
+  bar.hidden = false;
+  apply(true);
+  selT.addEventListener('change', apply);
+  selY.addEventListener('change', apply);
+  bar.addEventListener('submit', function (e) { e.preventDefault(); });
+  none.querySelector('button').addEventListener('click', function () {
+    selT.value = ''; selY.value = ''; apply(); selT.focus();
+  });
+})();
+
+// A post's "copy the link" button, shown only where the browser lets the page write to the clipboard
+(function () {
+  var b = document.querySelector('.sh-copy');
+  if (!b || !navigator.clipboard || !window.isSecureContext) return;
+  var msg = document.querySelector('.sh-msg'), timer;
+  b.hidden = false;
+  b.addEventListener('click', function () {
+    navigator.clipboard.writeText(b.getAttribute('data-url')).then(function () {
+      msg.textContent = b.getAttribute('data-done');
+      clearTimeout(timer);
+      timer = setTimeout(function () { msg.textContent = ''; }, 4000);
+    });
+  });
+})();

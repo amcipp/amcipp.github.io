@@ -2,8 +2,9 @@
 import datetime, html as H, json, os, re, shutil, urllib.parse
 from PIL import Image
 from content import (LANGS, DIR, CONTACT, SLUG, MONTHS, T, EXTRA_LABEL, NEWS, UNE, EVENTS, NEWSLETTER, SITE_URL, OG_LOCALE, SHARE_ALT, GOATCOUNTER)
-from pages import DESC, P, RUBRICS, PAGE_RUBRIC, GROUPS, DRAWER_UI, BUREAU, BUREAU_ROLES, BUREAU_UI, BIO, BIO_UI, SUBNAV, LOGO_ALT
+from pages import DESC, P, RUBRICS, PAGE_RUBRIC, GROUPS, DRAWER_UI, BUREAU, BUREAU_ROLES, BUREAU_UI, BIO, BIO_UI, SUBNAVS, LOGO_ALT
 from veille import NOBEL, FOUNDERS, REFORMS, SEED_NEWS
+from blog import TOPICS, UI as BLOG_UI, IMAGES as BLOG_IMAGES, POSTS, NETWORKS, commons_page
 VEILLE = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'veille.json'), encoding='utf-8'))
 BUILD_DAY = datetime.date.today()
 
@@ -153,7 +154,7 @@ import hashlib
 ASSET_V = {f: hashlib.sha256(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'static', f), 'rb').read()).hexdigest()[:10]
            for f in ('site.css', 'site.js')}
 
-def head(lang, title, desc, frm, early=''):
+def head(lang, title, desc, frm, early='', og=None):
     a = assets(frm)
     pre = (['IBMPlexSansArabic-400', 'IBMPlexSansArabic-600'] if lang == 'ar' else ['SourceSans3-400', 'SourceSans3-500'])
     pre = ''.join(f'<link rel="preload" href="{a}fonts/{f}.woff2" as="font" type="font/woff2" crossorigin>' for f in pre)
@@ -162,12 +163,13 @@ def head(lang, title, desc, frm, early=''):
     counter = (f'\n<script data-goatcounter="https://{GOATCOUNTER}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>'
                if GOATCOUNTER else '')
     og = (f'<link rel="canonical" href="{url}">\n'
-          f'<meta property="og:type" content="website">\n<meta property="og:site_name" content="AMCIPP">\n'
+          f'<meta property="og:type" content="{og["type"] if og else "website"}">\n<meta property="og:site_name" content="AMCIPP">\n'
           f'<meta property="og:title" content="{H.escape(title)}">\n<meta property="og:description" content="{H.escape(desc)}">\n'
           f'<meta property="og:url" content="{url}">\n<meta property="og:locale" content="{OG_LOCALE[lang]}">\n'
-          f'<meta property="og:image" content="{SITE_URL}/assets/img/share.jpg">\n'
-          f'<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
-          f'<meta property="og:image:alt" content="{SHARE_ALT[lang]}">\n<meta name="twitter:card" content="summary_large_image">')
+          f'<meta property="og:image" content="{og["image"] if og else SITE_URL + "/assets/img/share.jpg"}">\n'
+          f'<meta property="og:image:width" content="{og["w"] if og else 1200}">\n<meta property="og:image:height" content="{og["h"] if og else 630}">\n'
+          f'<meta property="og:image:alt" content="{H.escape(og["alt"]) if og else SHARE_ALT[lang]}">\n<meta name="twitter:card" content="summary_large_image">'
+          + (f'\n<meta property="article:published_time" content="{og["published"]}">' if og else ''))
     return f'''<!doctype html>
 <html lang="{lang}" dir="{DIR[lang]}" data-root="{root}" data-assets="{a}">
 <head>
@@ -189,13 +191,13 @@ def head(lang, title, desc, frm, early=''):
 SHORT = {'fr': 'FR', 'ar': 'عربي', 'en': 'EN'}
 SEARCH_ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>'
 
-def langs(lang, frm, key):
+def langs(lang, frm, key, alt=None):
     out = []
     for l in LANGS:
         if l == lang:
             out.append(f'<span class="cur" lang="{l}">{SHORT[l]}</span>')
         else:
-            out.append(f'<a href="{rel(frm, page_path(l, key))}" lang="{l}" hreflang="{l}">{SHORT[l]}<span class="sr-only"> {T[lang]["lang_names"][l]}</span></a>')
+            out.append(f'<a href="{rel(frm, alt[l] if alt else page_path(l, key))}" lang="{l}" hreflang="{l}">{SHORT[l]}<span class="sr-only"> {T[lang]["lang_names"][l]}</span></a>')
     return ''.join(out)
 
 def same_label(a, b):
@@ -264,19 +266,19 @@ def rub_groups(lang, frm, groups, head_tag):
 def rub_featured(lang, frm, featured):
     """Two featured items: title, first sentence of the section or page; for news, the two latest items with their date."""
     if featured == 'news':
-        items = [(n[lang][1], first_sentence(n[lang][2]), 'actualites#' + n['slug'], fmt_date(lang, n['date']))
-                 for n in sorted(NEWS, key=lambda n: n['date'], reverse=True)[:2]]
+        items = [(q[lang]['title'], first_sentence(q[lang]['dek']), rel(frm, post_path(lang, q)), fmt_date(lang, q['date']))
+                 for q in live_posts()[:2]]
     else:
         items = []
         for x in featured:
             x, own = x if isinstance(x, tuple) else (x, None)
             ti, de = blurb(lang, x)
-            items.append((own[lang] if own else ti, de, x, ''))
-    return '<ul>' + ''.join(f'<li><a class="dr-f" href="{href(lang, frm, x)}"><span class="dr-f-t">{ti}</span>'
+            items.append((own[lang] if own else ti, de, href(lang, frm, x), ''))
+    return '<ul>' + ''.join(f'<li><a class="dr-f" href="{x}"><span class="dr-f-t">{ti}</span>'
                             + (f'<span class="dr-f-m">{me}</span>' if me else '') + f'<span class="dr-f-d">{de}</span></a></li>'
                             for ti, de, x, me in items) + '</ul>'
 
-def drawer(lang, frm, key, cur):
+def drawer(lang, frm, key, cur, alt=None):
     """The menu that opens from the side: rubrics on a dark column, the chosen rubric's links, two featured items."""
     t, ui, a = T[lang], DRAWER_UI[lang], assets(frm)
     sel = cur or RUBRICS[0][0]
@@ -296,7 +298,7 @@ def drawer(lang, frm, key, cur):
   <form class="dr-search" role="search" action="#" data-none="{t["search_none"]}"><label class="sr-only" for="dq-{lang}">{t["search_label"]}</label><input id="dq-{lang}" type="search" placeholder="{t["search_label"]}" autocomplete="off">{SEARCH_ICON}</form>
   <ul class="dr-rubs">{"".join(rubs)}</ul>
   <a class="dr-join" href="{href(lang, frm, "adhesion")}"{' aria-current="page"' if key == 'adhesion' else ''}>{P["adhesion"][lang]["label"]}</a>
-  <div class="dr-langs">{langs(lang, frm, key)}</div>
+  <div class="dr-langs">{langs(lang, frm, key, alt)}</div>
  </div>
  <div class="dr-main">{"".join(layers)}<section class="dr-layer dr-res" id="dl-search" aria-label="{ui["results"]}" hidden><button class="dr-back" type="button">{CHEV_R}{ui["back"]}</button><ul class="search-results" aria-live="polite"></ul></section></div>
  <div class="dr-aside">{"".join(feats)}</div>
@@ -312,7 +314,7 @@ def mega(lang, frm, rid, title, over, groups, featured):
             f'<div class="mega-feat dr-feat"><p class="dr-feat-h">{ui["featured"]}</p>{rub_featured(lang, frm, featured)}</div>'
             '</div></div>')
 
-def header(lang, frm, key, cur=None):
+def header(lang, frm, key, cur=None, alt=None):
     t, a = T[lang], assets(frm)
     items = []
     for rid, short, title, over, groups, featured in RUBRICS:
@@ -326,7 +328,7 @@ def header(lang, frm, key, cur=None):
  <div class="wrap bar">
   <button class="burger" type="button" aria-haspopup="dialog" aria-controls="drawer" aria-expanded="false">{BURGER}<span class="sr-only">{t["menu"]}</span></button>
   <a class="logo" href="{href(lang, frm, "home")}"><img src="{a}img/logo.png" alt="{t["logo_alt"]}" width="172" height="44"></a>
-  <div class="util"><span class="langs">{langs(lang, frm, key)}</span></div>
+  <div class="util"><span class="langs">{langs(lang, frm, key, alt)}</span></div>
   <nav class="site-nav" aria-label="{t["nav_label"]}"><ul>{"".join(items)}</ul></nav>
   <button class="search-btn" type="button" aria-expanded="false" aria-controls="search-panel">{SEARCH_ICON}<span class="sr-only">{t["search"]}</span></button>
  </div>
@@ -339,7 +341,7 @@ def header(lang, frm, key, cur=None):
   </form><ul class="search-results" aria-live="polite"></ul></div>
  </div>
 </header>
-{drawer(lang, frm, key, cur)}'''
+{drawer(lang, frm, key, cur, alt)}'''
 
 def footer(lang, frm):
     t, a, f = T[lang], assets(frm), T[lang]['footer']
@@ -478,7 +480,7 @@ def une(lang, frm):
         slides.append(f'<div class="une-slide{on}" role="group" aria-roledescription="slide" aria-label="{i + 1} {u["of"]} {k}">'
                       f'<img class="une-img une-{n["img"]}" src="{a}img/{n["img"]}.jpg" alt="{u["alt"][n["img"]]}" width="{w}" height="{ht}"{load}>'
                       f'<div class="une-txt"><div class="wrap"><p class="une-meta"><span>{cat}</span><time datetime="{n["date"]}">{fmt_date(lang, n["date"])}</time></p>'
-                      f'<p class="une-t"><a href="{href(lang, frm, "actualites#" + n["slug"])}">{title}</a></p><p class="une-d">{text}</p></div></div></div>')
+                      f'<p class="une-t"><a href="{news_link(lang, frm, n["slug"])}">{title}</a></p><p class="une-d">{text}</p></div></div></div>')
         dots.append(f'<li><button class="une-dot" type="button" aria-label="{u["go"]} {i + 1}"{cur}><span class="une-fill"><span class="une-fill-in"></span></span></button></li>')
     return f'''<section class="une" aria-roledescription="carousel" aria-label="{u["label"]}">
  <div class="une-view" aria-live="off">{"".join(slides)}</div>
@@ -575,9 +577,9 @@ def news(lang, frm):
     first, rest = items[0], items[1:3]
     cat, title, text = first[lang]
     lead = (f'<article class="lead"><p class="meta eyebrow"><span>{cat}</span><time datetime="{first["date"]}">{fmt_date(lang, first["date"])}</time></p>'
-            f'<h3><a href="{href(lang, frm, "actualites#" + first["slug"])}">{title}</a></h3><p class="d">{text}</p></article>')
+            f'<h3><a href="{news_link(lang, frm, first["slug"])}">{title}</a></h3><p class="d">{text}</p></article>')
     tease = ''.join(f'<li><p class="meta eyebrow"><span>{n[lang][0]}</span><time datetime="{n["date"]}">{fmt_date(lang, n["date"])}</time></p>'
-                    f'<h3><a href="{href(lang, frm, "actualites#" + n["slug"])}">{n[lang][1]}</a></h3><p class="d">{n[lang][2]}</p></li>' for n in rest)
+                    f'<h3><a href="{news_link(lang, frm, n["slug"])}">{n[lang][1]}</a></h3><p class="d">{n[lang][2]}</p></li>' for n in rest)
     tease = f'<ul class="tease">{tease}</ul>' if tease else ''
     return f'''<section class="section" aria-labelledby="news-h">
  <div class="wrap">
@@ -607,13 +609,6 @@ def letter(lang, frm):
 def letter_band(lang, frm):
     return f'<div class="section mist">\n <div class="wrap">{letter(lang, frm)}</div>\n</div>\n'
 
-def news_list(lang, frm):
-    out = []
-    for n in sorted(NEWS, key=lambda n: n['date'], reverse=True):
-        cat, title, text = n[lang]
-        out.append(f'<article class="item" id="{n["slug"]}"><p class="meta eyebrow"><span>{cat}</span><time datetime="{n["date"]}">{fmt_date(lang, n["date"])}</time></p><h2>{title}</h2><p>{text}</p></article>')
-    return '<div class="list">' + ''.join(out) + '</div>'
-
 def event_list(lang):
     out = []
     for e in EVENTS:
@@ -621,6 +616,139 @@ def event_list(lang):
         out.append(f'<article class="item"><p class="meta eyebrow"><span>{cat}</span><span>{e["when"][lang]}</span></p><h3>{title}</h3><p>{text}</p></article>')
     return '<div class="list">' + ''.join(out) + '</div>'
 
+
+
+# ---------- blog (Actualités) ----------
+BLOG_DIR = os.path.join(ROOT, 'static', 'img', 'blog')
+COLON = {'fr': ' : ', 'ar': ': ', 'en': ': '}
+
+def live_posts():
+    """Posts whose photograph is in static/img/blog, newest first: a post never appears without its image."""
+    return sorted((q for q in POSTS if os.path.exists(os.path.join(BLOG_DIR, q['img'] + '.jpg'))), key=lambda q: q['date'], reverse=True)
+
+def post_path(lang, q):
+    return f'{lang}/{SLUG[lang]["actualites"]}/{q["slug"].get(lang, q["slug"]["fr"])}/index.html'
+
+def news_link(lang, frm, slug):
+    """A news item of the home page opens its post when there is one."""
+    q = next((q for q in live_posts() if q['id'] == slug), None)
+    return rel(frm, post_path(lang, q)) if q else href(lang, frm, 'actualites#' + slug)
+
+def img_size(name):
+    with Image.open(os.path.join(BLOG_DIR, name)) as im:
+        return im.size
+
+def blog_text(lang, frm, text):
+    """{fullname} and [[target|text]] links (a page of the site or an https address)."""
+    text = text.replace('{fullname}', T[lang]['fullname'])
+    def link(m):
+        target, words = m.group(1), m.group(2)
+        url = qurl(target) if target.startswith('https://') else href(lang, frm, target)
+        return f'<a href="{url}">{words}</a>'
+    return re.sub(r'\[\[([^|\]]+)\|([^\]]+)\]\]', link, text)
+
+def plain(html):
+    return re.sub(r'\s+', ' ', H.unescape(re.sub(r'<[^>]+>', ' ', html))).strip()
+
+def post_card(lang, frm, q, heading='h2'):
+    d, a = q[lang], assets(frm)
+    w, h = img_size(q['img'] + '.jpg')
+    return (f'<li class="card post-card" data-topic="{q["topic"]}" data-year="{q["date"][:4]}">'
+            f'<figure><img src="{a}img/blog/{q["img"]}.jpg" alt="" width="{w}" height="{h}" loading="lazy" decoding="async"></figure>'
+            f'<p class="meta eyebrow"><span>{TOPICS[q["topic"]][lang]}</span><time datetime="{q["date"]}">{fmt_date(lang, q["date"])}</time></p>'
+            f'<{heading} class="ttl"><a href="{rel(frm, post_path(lang, q))}">{d["title"]}</a></{heading}>'
+            f'<p class="d">{d["dek"]}</p></li>')
+
+def blog_listing(lang, frm):
+    """Every post as a card, its photograph above it; topic and year filters that work in the page (shown by the script)."""
+    ui, posts = BLOG_UI[lang], live_posts()
+    years = sorted({q['date'][:4] for q in posts}, reverse=True)
+    topics = [k for k in TOPICS if any(q['topic'] == k for q in posts)]
+    opt_t = f'<option value="">{ui["all_topics"]}</option>' + ''.join(f'<option value="{k}">{TOPICS[k][lang]}</option>' for k in topics)
+    opt_y = f'<option value="">{ui["all_years"]}</option>' + ''.join(f'<option value="{y}">{y}</option>' for y in years)
+    forms = H.escape(json.dumps(ui['count'], ensure_ascii=False))
+    bar = (f'<form class="blog-bar" aria-label="{ui["filters"]}" hidden>'
+           f'<div class="bf"><label for="bf-topic">{ui["topic"]}</label><span class="sel"><select id="bf-topic" name="topic">{opt_t}</select>{CHEV_D}</span></div>'
+           f'<div class="bf"><label for="bf-year">{ui["year"]}</label><span class="sel"><select id="bf-year" name="year">{opt_y}</select>{CHEV_D}</span></div>'
+           f'<p class="bf-count" role="status" data-forms="{forms}"></p></form>')
+    cards = ''.join(post_card(lang, frm, q) for q in posts)
+    none = f'<div class="blog-none" hidden><p>{ui["none"]}</p><button class="btn" type="button">{ui["reset"]}</button></div>'
+    return f'<div class="blog">{bar}<ul class="cards blog-cards">{cards}</ul>{none}</div>'
+
+SHARE_ICONS = {
+ 'linkedin': '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4.2 9.2h3.3V20H4.2zM5.85 3.9a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.8M9.6 9.2h3.15v1.48h.05c.44-.83 1.51-1.71 3.11-1.71 3.33 0 3.94 2.19 3.94 5.04V20h-3.28v-5.24c0-1.25-.02-2.86-1.74-2.86-1.75 0-2.01 1.36-2.01 2.77V20H9.6z"/></svg>',
+ 'facebook': '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.6 21v-7.9h2.66l.4-3.08H13.6V8.05c0-.89.25-1.5 1.53-1.5h1.63V3.8a21.7 21.7 0 0 0-2.38-.12c-2.36 0-3.97 1.44-3.97 4.08v2.27H7.75v3.08h2.66V21z"/></svg>',
+ 'x': '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77zm-1.08 16.18h1.7L7.4 4.73H5.58z"/></svg>',
+ 'whatsapp': '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path fill="currentColor" d="M9.1 7.6c.2-.4.4-.4.6-.4h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.6.8c-.1.2-.2.3 0 .6.5.9 1.2 1.7 2.1 2.3.3.2.5.2.7 0l.7-.8c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.2.4.4 0 .5-.1 1.3-.9 1.8-.7.5-1.8.6-3.3-.1-1.9-.8-3.4-2.4-4.3-4.1-.8-1.5-.6-2.8-.3-3.4z"/></svg>',
+ 'mail': '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M3.5 6h17v12h-17zM3.8 6.3 12 13l8.2-6.7"/></svg>',
+ 'link': '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M10 14a4 4 0 0 0 5.66 0l3.17-3.17a4 4 0 1 0-5.66-5.66L11.6 6.7M14 10a4 4 0 0 0-5.66 0l-3.17 3.17a4 4 0 1 0 5.66 5.66l1.57-1.57"/></svg>',
+}
+BACK = '<svg class="back-i" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>'
+
+def share_row(lang, url, title):
+    """Plain links to each network's own sharing page (nothing from them loads on the site), e-mail, and a copy button."""
+    ui = BLOG_UI[lang]
+    u, t = urllib.parse.quote(url, safe=''), urllib.parse.quote(title, safe='')
+    items = ''.join(f'<li><a class="sh" href="{H.escape(tpl.format(u=u, t=t))}" target="_blank" rel="noopener noreferrer">{SHARE_ICONS[k]}'
+                    f'<span class="sr-only">{ui["share_on"].format(net=name)}</span></a></li>' for k, name, tpl in NETWORKS)
+    items += f'<li><a class="sh" href="{H.escape(f"mailto:?subject={t}&body={u}")}">{SHARE_ICONS["mail"]}<span class="sr-only">{ui["mail"]}</span></a></li>'
+    items += (f'<li><button class="sh sh-copy" type="button" data-url="{H.escape(url)}" data-done="{ui["copied"]}" hidden>{SHARE_ICONS["link"]}'
+              f'<span class="sr-only">{ui["copy"]}</span></button></li>')
+    return f'<div class="share"><p class="share-h">{ui["share"]}</p><ul>{items}</ul><p class="sh-msg" role="status"></p></div>'
+
+def photo_credit(lang, key):
+    ui, im = BLOG_UI[lang], BLOG_IMAGES[key]
+    if im.get('own'):
+        return ui['own']
+    return (f'<a href="{qurl(commons_page(im["file"]))}" rel="noopener">{im["author"]}</a>, {ui["via"]}, '
+            f'{ui["licence"]} <a href="{im["licence_url"]}" rel="license noopener">{im["licence"]}</a>')
+
+def post_sources(lang, q):
+    ui = BLOG_UI[lang]
+    lis = ''.join(f'<li><p class="meta cite-line"><cite dir="auto">{H.escape(outlet[lang])}</cite><time datetime="{d}">{fmt_date(lang, d)}</time></p>'
+                  f'<p class="src-t" lang="{tl}" dir="{"rtl" if tl == "ar" else "ltr"}"><a href="{qurl(u)}" rel="noopener">{H.escape(title)}</a></p></li>'
+                  for outlet, title, tl, d, u in q['sources'])
+    im = BLOG_IMAGES[q['img']]
+    credit = f'{ui["photo"]}{COLON[lang]}{photo_credit(lang, q["img"])}' + ('' if im.get('own') else f', {ui["cropped"]}') + '.'
+    src = f'<h2 class="post-sh">{ui["sources"]}</h2><ul class="post-src">{lis}</ul>' if lis else ''
+    return f'<footer class="post-foot">{src}<p class="post-credit">{credit}</p></footer>'
+
+def related(q):
+    others = [r for r in live_posts() if r['id'] != q['id']]
+    return ([r for r in others if r['topic'] == q['topic']] + [r for r in others if r['topic'] != q['topic']])[:3]
+
+def post_page(lang, q):
+    frm, ui, d, im = post_path(lang, q), BLOG_UI[lang], q[lang], BLOG_IMAGES[q['img']]
+    a = assets(frm)
+    url = SITE_URL + '/' + frm[:-len('index.html')]
+    w, h = img_size(q['img'] + '-l.jpg')
+    ow, oh = img_size(q['img'] + '-og.jpg')
+    og = {'type': 'article', 'image': f'{SITE_URL}/assets/img/blog/{q["img"]}-og.jpg', 'w': ow, 'h': oh,
+          'alt': im['alt'][lang], 'published': q['date']}
+    body = ''.join(f'<p>{blog_text(lang, frm, x)}</p>' for x in d['body'])
+    top = (f'<div class="post-head"><div class="wrap post-col"><a class="post-back" href="{href(lang, frm, "actualites")}">{BACK}{ui["back"]}</a>'
+           f'<p class="meta eyebrow"><span>{TOPICS[q["topic"]][lang]}</span><time datetime="{q["date"]}">{fmt_date(lang, q["date"])}</time></p>'
+           f'<h1>{d["title"]}</h1><p class="dek">{d["dek"]}</p>{share_row(lang, url, d["title"])}</div></div>')
+    fig = (f'<figure class="post-fig"><img src="{a}img/blog/{q["img"]}-l.jpg" alt="{im["alt"][lang]}" width="{w}" height="{h}"'
+           f' decoding="async" fetchpriority="high"></figure>')
+    cards = ''.join(post_card(lang, frm, r, 'h3') for r in related(q))
+    more = (f'<section class="section post-more" aria-labelledby="more-h"><div class="wrap"><div class="sec-head"><h2 id="more-h">{ui["related"]}</h2>'
+            f'<a class="link" href="{href(lang, frm, "actualites")}">{ui["back"]}</a></div><ul class="cards blog-cards">{cards}</ul></div></section>') if cards else ''
+    doc = (head(lang, f'{d["title"]}{COMMA[lang]}AMCIPP', d['dek'], frm, og=og)
+           + header(lang, frm, 'actualites', 'actualites', {l: post_path(l, q) for l in LANGS})
+           + f'<main id="main">\n<article class="post">{top}<div class="wrap post-col post-main">{fig}<div class="post-text">{body}</div>{post_sources(lang, q)}</div></article>\n{more}</main>\n'
+           + footer(lang, frm))
+    SEARCH_DOCS[lang].append({'u': frm, 't': d['title'], 's': TOPICS[q['topic']][lang], 'x': plain(d['dek'] + ' ' + body)})
+    return doc
+
+def add_photo_credits():
+    """The legal notice lists every photograph from Wikimedia Commons with its author and licence."""
+    keys = [k for k in dict.fromkeys(q['img'] for q in live_posts()) if not BLOG_IMAGES[k].get('own')]
+    for lang in LANGS:
+        ui = BLOG_UI[lang]
+        items = [(f'photo-{k}', BLOG_IMAGES[k]['alt'][lang], f'{photo_credit(lang, k)}, {BLOG_IMAGES[k]["year"]}.') for k in keys]
+        secs = P['mentions'][lang]['sections']
+        secs[:] = [x for x in secs if x['id'] != 'credits'] + ([{'id': 'credits', 'h2': ui['credits_h'], 'paras': [ui['credits_lead']], 'items': items}] if items else [])
 
 # ---------- pages ----------
 def home(lang):
@@ -765,9 +893,10 @@ def render_sections(lang, frm, key, secs):
     return ''.join(out)
 
 def subnav(lang, frm, key):
-    """The row of À propos pages under the page title, the current one marked, as on McKinsey's About Us."""
-    ui = SUBNAV[lang]
-    items = ''.join(f'<li><a href="{href(lang, frm, k)}"' + (' aria-current="page"' if k == key else '') + f'>{ui[k]}</a></li>' for k in SUBNAV['keys'])
+    """The row of a rubric's pages under the page title, the current one marked, as on McKinsey's About Us."""
+    sn = SUBNAVS[PAGE_RUBRIC[key]]
+    ui = sn[lang]
+    items = ''.join(f'<li><a href="{href(lang, frm, k)}"' + (' aria-current="page"' if k == key else '') + f'>{ui[k]}</a></li>' for k in sn['keys'])
     return f'<nav class="subnav" aria-label="{ui["aria"]}"><div class="wrap"><ul>{items}</ul></div></nav>'
 
 def page(lang, key):
@@ -780,7 +909,7 @@ def page(lang, key):
         label, title, dek = t['page'][key]
         body, draft = '', True
         if key == 'actualites':
-            body, draft = news_list(lang, frm), False
+            body, draft, dek = blog_listing(lang, frm), False, BLOG_UI[lang]['page_dek']
     head_html = (f'<div class="page-head"><div class="wrap">{"<p class=" + chr(34) + "eyebrow" + chr(34) + ">" + label + "</p>" if not same_label(label, title) else ""}'
                  f'<h1>{title}</h1>{"<p class=" + chr(34) + "dek" + chr(34) + ">" + dek + "</p>" if dek else ""}</div></div>')
     note = f'<p class="draft-note">{t["draft"]}</p>' if draft else ''
@@ -789,7 +918,7 @@ def page(lang, key):
     cur = PAGE_RUBRIC.get(key)
     desc = DESC.get(key, {}).get(lang, '')
     doc = (head(lang, f'{title}{COMMA[lang]}AMCIPP', desc or dek or t['home_desc'], frm) + header(lang, frm, key, cur)
-           + f'<main id="main">\n{head_html}\n{subnav(lang, frm, key) if PAGE_RUBRIC.get(key) == "apropos" else ""}<div class="page-body"><div class="wrap">{body}{note}</div></div>\n</main>\n'
+           + f'<main id="main">\n{head_html}\n{subnav(lang, frm, key) if PAGE_RUBRIC.get(key) in SUBNAVS else ""}<div class="page-body"><div class="wrap">{body}{note}</div></div>\n</main>\n'
            + footer(lang, frm))
     x = strip(doc)
     for lead in (label, title):  # the result shows the title already; its snippet starts after it
@@ -894,12 +1023,15 @@ def main():
     shutil.rmtree(DIST, ignore_errors=True)
     os.makedirs(DIST)
     build_assets()
+    add_photo_credits()
     n = 0
     for lang in LANGS:
         write(page_path(lang, 'home'), home(lang), lang); n += 1
         for key in SLUG[lang]:
             if key != 'home':
                 write(page_path(lang, key), page(lang, key), lang); n += 1
+        for q in live_posts():
+            write(post_path(lang, q), post_page(lang, q), lang); n += 1
         docs = SEARCH_DOCS[lang]
         if lang == 'fr':
             for d in docs:

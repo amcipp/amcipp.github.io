@@ -9,8 +9,9 @@ Source of the website of the Association marocaine des chercheurs en évaluation
 | File | What it holds |
 |---|---|
 | `content.py` | Contact address, navigation, home page texts, the association's own news (`NEWS`) and events (`EVENTS`) |
-| `pages.py` | The text of every inner page, in three languages, and the drop-down menus (`MENU`) |
+| `pages.py` | The text of every inner page, in three languages, and the menu's rubrics (`RUBRICS`) and sub-navigation rows (`SUBNAVS`) |
 | `veille.py` | The evaluation watch: Nobel prizes, founders, Moroccan reforms, hand-picked news, and the sources read automatically |
+| `blog.py` | The News page (Actualités): each post's text in three languages, its photograph, its sources; photographs from Wikimedia Commons with author and licence. A post shows only once its photograph is in `static/img/blog/` |
 | `static/` | Style sheet, script, fonts and pictures |
 | `data/veille.json` | What the automatic reader last found. Written by `fetch_veille.py`; do not edit by hand |
 

@@ -458,7 +458,7 @@ P['mentions'] = {
     'Les textes et les photographies publiés sur ce site appartiennent à l’AMCIPP ou à leurs auteurs. Le nom, le sigle et le logo de l’association ne peuvent être utilisés qu’avec l’autorisation du président (règlement intérieur, article 53).',
     'Les polices Source Sans 3, IBM Plex Sans et IBM Plex Sans Arabic sont distribuées sous la licence SIL Open Font License 1.1.']},
   {'id': 'liens', 'h2': 'Liens externes', 'paras': [
-    'La page Veille renvoie vers des articles et des documents publiés par d’autres. Sa liste de publications récentes est établie automatiquement, et l’association ne répond pas du contenu des sites vers lesquels elle renvoie.']},
+    'Les pages Actualités et Veille renvoient vers des articles et des documents publiés par d’autres. Les articles de la rubrique Actualités en résument le contenu et citent leurs sources ; la liste de publications récentes de la Veille est établie automatiquement. L’association ne répond pas du contenu des sites vers lesquels elle renvoie.']},
  ]},
  'ar': {'label': 'معلومات قانونية', 'title': 'البيانات القانونية', 'review': True, 'dek': 'ناشر هذا الموقع والجهة التي تستضيفه.', 'sections': [
   {'id': 'editeur', 'h2': 'الناشر', 'items': [
@@ -471,7 +471,7 @@ P['mentions'] = {
     'النصوص والصور المنشورة في هذا الموقع ملك للجمعية أو لأصحابها. ولا يجوز استعمال اسم الجمعية أو مختصرها أو شعارها إلا بإذن من الرئيس (النظام الداخلي، المادة 53).',
     'تُوزَّع الخطوط Source Sans 3 وIBM Plex Sans وIBM Plex Sans Arabic برخصة SIL Open Font License 1.1.']},
   {'id': 'liens', 'h2': 'الروابط الخارجية', 'paras': [
-    'تحيل صفحة الرصد على مقالات ووثائق نشرها آخرون. ويجري اختيار أحدث المنشورات العلمية فيها آليًا، ولا تتحمل الجمعية مسؤولية محتوى المواقع التي تحيل عليها.']},
+    'تحيل صفحتا المستجدات والرصد على مقالات ووثائق نشرها آخرون. وتلخّص مقالات ركن المستجدات مضمونها وتذكر مصادرها، فيما يجري اختيار أحدث المنشورات العلمية في صفحة الرصد آليًا. ولا تتحمل الجمعية مسؤولية محتوى المواقع التي تحيل عليها.']},
  ]},
  'en': {'label': 'Legal information', 'title': 'Legal notice', 'review': True, 'dek': 'The publisher and the host of this site.', 'sections': [
   {'id': 'editeur', 'h2': 'Publisher', 'items': [
@@ -484,7 +484,7 @@ P['mentions'] = {
     'The texts and photographs published on this site belong to AMCIPP or to their authors. The association’s name, acronym and logo may be used only with the president’s permission (internal rules, article 53).',
     'The typefaces Source Sans 3, IBM Plex Sans and IBM Plex Sans Arabic are distributed under the SIL Open Font License 1.1.']},
   {'id': 'liens', 'h2': 'External links', 'paras': [
-    'The evaluation watch links to articles and documents published by others. Its list of recent research is selected automatically, and the association is not responsible for the content of the sites it links to.']},
+    'The News and evaluation watch pages link to articles and documents published by others. The articles in News summarise them and cite their sources; the watch’s list of recent research is selected automatically. The association is not responsible for the content of the sites it links to.']},
  ]},
 }
 
@@ -593,9 +593,9 @@ DESC = {
  'mission': {'fr': 'La mission de l’AMCIPP et les valeurs qui guident ses évaluations.',
              'ar': 'رسالة الجمعية والقيم التي توجّه تقييماتها.',
              'en': 'AMCIPP’s mission and the values that guide its evaluations.'},
- 'actualites': {'fr': 'Les nouvelles de l’AMCIPP depuis sa fondation en 2025.',
-                'ar': 'أخبار الجمعية منذ تأسيسها سنة 2025.',
-                'en': 'News from AMCIPP since its founding in 2025.'},
+ 'actualites': {'fr': 'Les nouvelles de l’AMCIPP et l’actualité de l’évaluation des politiques publiques, au Maroc et dans le monde.',
+                'ar': 'أخبار الجمعية ومستجدات تقييم السياسات العمومية في المغرب والعالم.',
+                'en': 'News from AMCIPP and on the evaluation of public policies, in Morocco and abroad.'},
  'projets': {'fr': 'Comment l’AMCIPP s’engage dans un projet d’évaluation et noue ses partenariats.',
              'ar': 'كيف تنخرط الجمعية في مشاريع التقييم وتعقد شراكاتها.',
              'en': 'How AMCIPP takes on evaluation projects and enters into partnerships.'},
@@ -1000,3 +1000,15 @@ SUBNAV = {'keys': ['apropos', 'mission', 'gouvernance', 'engagements', 'medias']
  'en': {'aria': 'Pages in About us', 'apropos': 'Overview', 'mission': 'Mission and values', 'gouvernance': 'Governance', 'engagements': 'Our commitments', 'medias': 'Media'}}
 for _k in ('gouvernance', 'engagements', 'medias'):
     PAGE_RUBRIC[_k] = 'apropos'
+
+# The same row on the other rubrics that have several pages
+SUBNAVS = {'apropos': SUBNAV,
+ 'activites': {'keys': ['activites', 'commanditaires', 'projets'],
+  'fr': {'aria': 'Pages de la rubrique Activités', 'activites': 'Vue d’ensemble', 'commanditaires': 'Évaluations sur commande', 'projets': 'Projets et partenariats'},
+  'ar': {'aria': 'صفحات ركن الأنشطة', 'activites': 'نظرة عامة', 'commanditaires': 'التقييمات بطلب', 'projets': 'المشاريع والشراكات'},
+  'en': {'aria': 'Pages in Activities', 'activites': 'Overview', 'commanditaires': 'Commissioned evaluations', 'projets': 'Projects and partnerships'}},
+ 'publications': {'keys': ['publications', 'veille'],
+  'fr': {'aria': 'Pages de la rubrique Publications', 'publications': 'Nos publications', 'veille': 'Veille'},
+  'ar': {'aria': 'صفحات ركن المنشورات', 'publications': 'منشورات الجمعية', 'veille': 'الرصد'},
+  'en': {'aria': 'Pages in Publications', 'publications': 'Our publications', 'veille': 'Evaluation watch'}},
+}
