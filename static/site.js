@@ -1,4 +1,4 @@
-/* AMCIPP site: menu drawer, search, newsletter form. */
+/* AMCIPP site: menu drawer, search, newsletter form, home opening and photographs, drawings. */
 (function () {
   var header = document.querySelector('.site-header');
   if (!header) return;
@@ -300,19 +300,19 @@
     Array.prototype.forEach.call(arts, function (a) { io.observe(a); });
   })();
 
-  // Home figure: the pen draws what happened (the trunk, then the path after the programme), marks when the programme
-  // started, draws in dashes the path that would have been kept without it, then measures the gap between the two
-  // ends; each label comes in when its stroke is done, and the pen leaves at the end. Under four seconds, once, when
-  // the drawing comes into view. With reduced motion, without this script, or once the stylesheet has shown it
-  // finished (a script that came very late), the drawing stays as served.
-  (function () {
-    var fig = document.querySelector('.fork'), svg = fig && fig.querySelector('.fork-art');
-    if (!svg || !Element.prototype.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // The board drawing (the fork of the logo): the pen draws what happened (the trunk, then the path after the
+  // programme), marks when the programme started, draws in dashes the path that would have been kept without it,
+  // then measures the gap between the two ends; each label comes in when its stroke is done, the gap fills in, and
+  // the pen leaves. Returns how long it takes (ms); 0 if the stylesheet has already shown it finished.
+  function drawFork(fig, anims) {
+    var svg = fig && fig.querySelector('.fork-art');
+    if (!svg || !Element.prototype.animate) return 0;
     var segs = Array.prototype.slice.call(svg.querySelectorAll('[data-seg]'));
-    if (!segs.length || !(parseFloat(getComputedStyle(segs[0]).strokeDashoffset) > 0)) return;
+    if (!segs.length || !(parseFloat(getComputedStyle(segs[0]).strokeDashoffset) > 0)) return 0;
     fig.classList.add('armed');
     var SPEED = { o: 520, k: 300, c: 420, r: 700 }, MIN = { o: 120, k: 150, c: 0, r: 90 }, LIFT = 200, LEAD = 200;
     var tr = function (p) { return 'translate(' + p.x.toFixed(1) + 'px,' + p.y.toFixed(1) + 'px)'; };
+    var keep = function (a) { anims.push(a); return a; };
     function points(el) {
       if (el.tagName.toLowerCase() === 'line') {
         return [{ x: +el.getAttribute('x1'), y: +el.getAttribute('y1') }, { x: +el.getAttribute('x2'), y: +el.getAttribute('y2') }];
@@ -321,30 +321,29 @@
       for (var i = 0; i <= n; i++) { var q = el.getPointAtLength(len * i / n); out.push({ x: q.x, y: q.y }); }
       return out;
     }
-    function play() {
-      var t = LEAD, plan = [];
-      segs.forEach(function (el, i) {
-        var k = el.getAttribute('data-k'), lift = el.hasAttribute('data-lift'), p = points(el);
-        if (i) {
-          var a = plan[i - 1].p[plan[i - 1].p.length - 1], b = p[0];
-          t += lift ? LIFT : Math.sqrt((b.x - a.x) * (b.x - a.x) + (b.y - a.y) * (b.y - a.y)) / SPEED[k] * 1000;
-        }
-        var len = parseFloat(el.style.getPropertyValue('--len')), dur = Math.max(MIN[k], len / SPEED[k] * 1000);
-        plan.push({ el: el, len: len, p: p, start: t, dur: dur, lift: lift });
-        t += dur;
-      });
-      var total = t + 320, at = function (ms) { return Math.max(0, Math.min(1, ms / total)); };
-      plan.forEach(function (s) {
-        s.el.animate([{ strokeDashoffset: s.len }, { strokeDashoffset: 0 }], { duration: s.dur, delay: s.start, easing: 'linear', fill: 'both' });
-      });
-      Array.prototype.forEach.call(fig.querySelectorAll('.f-lab'), function (l) {
-        var s = plan[+l.getAttribute('data-after')];
-        l.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, delay: s.start + s.dur, easing: 'ease-out', fill: 'both' });
-      });
-      var wedge = svg.querySelector('.f-w');  // the gap between the two ends fills in once it is measured
-      if (wedge) wedge.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 520, delay: t - 60, easing: 'ease-out', fill: 'both' });
-      var pen = svg.querySelector('.f-pen');
-      if (!pen) return;
+    var t = LEAD, plan = [];
+    segs.forEach(function (el, i) {
+      var k = el.getAttribute('data-k'), lift = el.hasAttribute('data-lift'), p = points(el);
+      if (i) {
+        var a = plan[i - 1].p[plan[i - 1].p.length - 1], b = p[0];
+        t += lift ? LIFT : Math.sqrt((b.x - a.x) * (b.x - a.x) + (b.y - a.y) * (b.y - a.y)) / SPEED[k] * 1000;
+      }
+      var len = parseFloat(el.style.getPropertyValue('--len')), dur = Math.max(MIN[k], len / SPEED[k] * 1000);
+      plan.push({ el: el, len: len, p: p, start: t, dur: dur, lift: lift });
+      t += dur;
+    });
+    var total = t + 320, at = function (ms) { return Math.max(0, Math.min(1, ms / total)); };
+    plan.forEach(function (s) {
+      keep(s.el.animate([{ strokeDashoffset: s.len }, { strokeDashoffset: 0 }], { duration: s.dur, delay: s.start, easing: 'linear', fill: 'both' }));
+    });
+    Array.prototype.forEach.call(fig.querySelectorAll('.f-lab'), function (l) {
+      var s = plan[+l.getAttribute('data-after')];
+      keep(l.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, delay: s.start + s.dur, easing: 'ease-out', fill: 'both' }));
+    });
+    var wedge = svg.querySelector('.f-w');
+    if (wedge) keep(wedge.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 520, delay: t - 60, easing: 'ease-out', fill: 'both' }));
+    var pen = svg.querySelector('.f-pen');
+    if (pen) {
       var kf = [];
       plan.forEach(function (s, i) {
         var first = s.p[0], last = s.p[s.p.length - 1], next = plan[i + 1];
@@ -358,13 +357,175 @@
       });
       kf.push({ offset: 1, transform: kf[kf.length - 1].transform, opacity: 0 });
       for (var j = 1; j < kf.length; j++) if (kf[j].offset < kf[j - 1].offset) kf[j].offset = kf[j - 1].offset;
-      pen.animate(kf, { duration: total, fill: 'both' });
+      keep(pen.animate(kf, { duration: total, fill: 'both' }));
     }
-    if (!('IntersectionObserver' in window)) { play(); return; }
-    var io = new IntersectionObserver(function (entries) {
-      if (entries.some(function (e) { return e.isIntersecting; })) { io.disconnect(); play(); }
-    }, { threshold: 0.5 });
-    io.observe(svg);
+    return Math.max(total, t - 60 + 520);
+  }
+
+  // Home opening, once a session (the head script decided and marked html.intro): the board drawing full screen,
+  // then the four values written in by the pen, then the page rises into view. The Skip button, Escape, a click, the
+  // mouse wheel or a key that would scroll end it at once. The page behind is inert meanwhile. A script that arrives
+  // late (slow connection) does not start it: the page shows at once.
+  (function () {
+    var html = document.documentElement, layer = document.querySelector('.intro-layer');
+    if (!layer || !html.classList.contains('intro')) return;
+    var anims = [], timers = [], ended = false, behind = [];
+    Array.prototype.forEach.call(document.body.children, function (el) {
+      if (el !== layer && el.tagName !== 'SCRIPT') { behind.push(el); el.inert = true; }
+    });
+    var keys = ['Escape', 'ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '];
+    function onKey(e) {
+      if (keys.indexOf(e.key) < 0 || (e.key === ' ' && e.target.closest && e.target.closest('button'))) return;
+      e.preventDefault();
+      finish(true);
+    }
+    function finish(fast) {
+      if (ended) return;
+      ended = true;
+      timers.forEach(clearTimeout);
+      document.removeEventListener('keydown', onKey, true);
+      var hadFocus = layer.contains(document.activeElement);
+      function done() {
+        anims.forEach(function (a) { try { a.cancel(); } catch (e) {} });
+        if (layer.parentNode) layer.parentNode.removeChild(layer);
+        html.classList.remove('intro');
+        behind.forEach(function (el) { el.inert = false; });
+        if (hadFocus) { var h = document.getElementById('hero-h'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
+        window.dispatchEvent(new Event('amcipp:intro-end'));
+      }
+      layer.classList.add('on');
+      var out = fast
+        ? layer.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: 'ease-out', fill: 'forwards' })
+        : layer.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-100%)' }], { duration: 780, easing: 'cubic-bezier(.76,0,.24,1)', fill: 'forwards' });
+      out.onfinish = done;
+      out.oncancel = done;
+    }
+    if (performance.now() > 2500) { finish(true); return; }
+    layer.querySelector('.intro-skip').addEventListener('click', function (e) { e.stopPropagation(); finish(true); });
+    layer.addEventListener('click', function () { finish(true); });
+    layer.addEventListener('wheel', function (e) { e.preventDefault(); finish(true); }, { passive: false });
+    document.addEventListener('keydown', onKey, true);
+    window.addEventListener('pageshow', function (e) { if (e.persisted) finish(true); });
+
+    function writeValues(box) {
+      var rtl = html.dir === 'rtl', eye = box.querySelector('.intro-eyebrow'), STEP = 300, T0 = 150;
+      box.style.visibility = 'visible';
+      anims.push(eye.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'ease-out', fill: 'both' }));
+      var from = rtl ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)', end = 0;
+      Array.prototype.forEach.call(box.querySelectorAll('.iv li'), function (li, i) {
+        var d = T0 + STEP * i, w = li.getBoundingClientRect().width, ease = 'cubic-bezier(.45,0,.25,1)';
+        anims.push(li.querySelector('.iv-rule').animate([{ clipPath: from }, { clipPath: 'inset(0)' }], { duration: 520, delay: d, easing: ease, fill: 'both' }));
+        anims.push(li.querySelector('.iv-pen').animate([  // hidden while it waits for its turn
+          { offset: 0, opacity: 0, transform: 'translateX(0)' },
+          { offset: 0.02, opacity: 1, transform: 'translateX(0)' },
+          { offset: 0.86, opacity: 1, transform: 'translateX(' + (rtl ? -w : w) + 'px)' },
+          { offset: 1, opacity: 0, transform: 'translateX(' + (rtl ? -w : w) + 'px)' }], { duration: 600, delay: d, easing: ease, fill: 'both' }));
+        anims.push(li.querySelector('.iv-t').animate([
+          { clipPath: from, transform: 'translateY(6px)' }, { clipPath: 'inset(0)', transform: 'none' }], { duration: 640, delay: d + 110, easing: ease, fill: 'both' }));
+        end = Math.max(end, d + 110 + 640);
+      });
+      return end;
+    }
+    function start() {
+      layer.classList.add('on');
+      var board = layer.querySelector('.intro-board');
+      var tA = drawFork(layer.querySelector('.fork'), anims) + 550;
+      timers.push(setTimeout(function () {
+        anims.push(board.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-12px)' }], { duration: 360, easing: 'ease-in', fill: 'forwards' }));
+      }, tA));
+      timers.push(setTimeout(function () {
+        try {
+          var tB = writeValues(layer.querySelector('.intro-vals'));
+          timers.push(setTimeout(function () { finish(false); }, tB + 750));
+        } catch (e) { finish(true); }
+      }, tA + 360));
+    }
+    // whatever happens, the page is never left behind the layer: an error ends it at once, and so does a watch of 15 s
+    function safeStart() {
+      try { start(); } catch (e) { finish(true); return; }
+      timers.push(setTimeout(function () { finish(true); }, 15000));
+    }
+    if (document.hidden) {
+      document.addEventListener('visibilitychange', function go() {
+        if (document.hidden) return;
+        document.removeEventListener('visibilitychange', go);
+        if (!ended) safeStart();
+      });
+    } else {
+      safeStart();
+    }
+  })();
+
+  // The two photographs of the assembly in the hero: the next one slides in every six seconds (after the opening, if
+  // it plays), and the arrows or a swipe move them by hand. Pausing: the button, the pointer resting on them, keyboard
+  // focus inside, a hidden tab. With reduced motion they stay still until the visitor presses play.
+  (function () {
+    var car = document.querySelector('.car');
+    if (!car) return;
+    var slides = car.querySelectorAll('.car-slide'), n = slides.length;
+    if (n < 2 || !Element.prototype.animate) return;
+    var html = document.documentElement, rtl = html.dir === 'rtl';
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var view = car.querySelector('.car-view'), ctrl = car.querySelector('.car-ctrl'), rot = car.querySelector('.car-rot'), count = car.querySelector('.car-n');
+    var cur = 0, busy = false, playing = !reduce, timer = null, DELAY = 6000;
+    var held = { hover: false, focus: false, hidden: document.hidden, intro: html.classList.contains('intro') };
+    ctrl.hidden = false;
+    function canRun() { return playing && !held.hover && !held.focus && !held.hidden && !held.intro; }
+    function schedule() {
+      clearTimeout(timer);
+      timer = canRun() ? setTimeout(function () { go(1); }, DELAY) : null;
+    }
+    function setPlaying(p) {
+      playing = p;
+      car.classList.toggle('paused', !p);
+      rot.setAttribute('aria-label', rot.getAttribute(p ? 'data-stop' : 'data-play'));
+      view.setAttribute('aria-live', p ? 'off' : 'polite');
+      schedule();
+    }
+    function go(dir) {
+      if (busy) return;
+      busy = true;
+      var from = slides[cur], next = (cur + dir + n) % n, to = slides[next], s = rtl ? -1 : 1;
+      to.classList.add('is-on');
+      var opts = { duration: reduce ? 240 : 900, easing: 'cubic-bezier(.65,0,.35,1)' }, out;
+      if (reduce) {
+        to.animate([{ opacity: 0 }, { opacity: 1 }], opts);
+        out = from.animate([{ opacity: 1 }, { opacity: 1 }], opts);
+      } else {
+        to.animate([{ transform: 'translateX(' + (100 * dir * s) + '%)' }, { transform: 'translateX(0)' }], opts);
+        out = from.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(' + (-100 * dir * s) + '%)' }], opts);
+      }
+      out.onfinish = function () {
+        from.classList.remove('is-on');
+        busy = false;
+        schedule();
+      };
+      cur = next;
+      count.textContent = (cur + 1) + ' / ' + n;
+    }
+    car.querySelector('.car-next').addEventListener('click', function () { go(1); });
+    car.querySelector('.car-prev').addEventListener('click', function () { go(-1); });
+    rot.addEventListener('click', function () { setPlaying(!playing); });
+    car.addEventListener('mouseenter', function () { held.hover = true; schedule(); });
+    car.addEventListener('mouseleave', function () { held.hover = false; schedule(); });
+    car.addEventListener('focusin', function (e) {  // keyboard focus only: a mouse click on an arrow does not stop it
+      var kb = true;
+      try { kb = e.target.matches(':focus-visible'); } catch (x) {}
+      if (kb) { held.focus = true; schedule(); }
+    });
+    car.addEventListener('focusout', function (e) { if (!car.contains(e.relatedTarget)) { held.focus = false; schedule(); } });
+    document.addEventListener('visibilitychange', function () { held.hidden = document.hidden; schedule(); });
+    window.addEventListener('amcipp:intro-end', function () { held.intro = false; schedule(); });
+    var sx = null, sy = 0;
+    view.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') { sx = e.clientX; sy = e.clientY; } });
+    view.addEventListener('pointerup', function (e) {
+      if (sx === null) return;
+      var dx = e.clientX - sx, dy = e.clientY - sy;
+      sx = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go((dx < 0) !== rtl ? 1 : -1);
+    });
+    view.addEventListener('pointercancel', function () { sx = null; });
+    setPlaying(playing);
   })();
 
   // À propos sub-navigation: on a narrow screen, bring the current page's link into the visible part of the row,

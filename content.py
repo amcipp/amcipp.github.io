@@ -57,6 +57,12 @@ T['fr'] = {
              'link': 'Notre mission', 'href': 'mission',
              'fork': {'prog': 'le programme', 'with': 'avec', 'without': 'sans', 'impact': 'l’impact',
                       'cap': 'L’impact d’un programme est l’écart entre ce que l’on observe avec lui et ce qui se serait passé sans lui.'}},
+    # the two photographs of the assembly, first in the hero, sliding on their own (site.js); alt text kept to what he said
+    'car': {'label': 'Photos de l’AMCIPP', 'prev': 'Photo précédente', 'next': 'Photo suivante', 'stop': 'Arrêter le défilement',
+            'play': 'Lancer le défilement', 'of': 'sur',
+            'slides': [('group', 'Photo de groupe de l’AMCIPP'), ('meeting', 'Réunion de l’AMCIPP autour d’une table')]},
+    # the home page's opening, once a session: the board drawing, then the values
+    'intro': {'label': 'Introduction', 'skip': 'Passer', 'values': 'Nos valeurs'},
     'featured_h': 'Travailler avec l’AMCIPP',
     'featured': [
         {'title': 'Confier une évaluation d’impact à l’AMCIPP',
@@ -69,7 +75,6 @@ T['fr'] = {
          'href': 'adhesion', 'list': ['Chercheurs et praticiens de l’évaluation', 'Une demande avec une pièce d’identité et un CV court', 'La réponse du bureau sous soixante jours']},
     ],
     'assoc_h': 'L’association',
-    'assoc_img': 'group',
     'assoc': [
         {'eyebrow': 'Mission et valeurs', 'title': 'Des évaluations au service du bien commun',
          'dek': 'Fondée en 2025 par une quarantaine de chercheurs, l’association défend une évaluation rigoureuse et indépendante.', 'href': 'mission'},
@@ -141,6 +146,10 @@ T['ar'] = {
              'link': 'رسالتنا', 'href': 'mission',
              'fork': {'prog': 'البرنامج', 'with': 'مع', 'without': 'بدون', 'impact': 'الأثر',
                       'cap': 'أثر البرنامج هو الفرق بين ما نلاحظه بوجوده وما كان سيحدث بدونه.'}},
+    'car': {'label': 'صور الجمعية', 'prev': 'الصورة السابقة', 'next': 'الصورة التالية', 'stop': 'إيقاف التمرير',
+            'play': 'تشغيل التمرير', 'of': 'من',
+            'slides': [('group', 'صورة جماعية للجمعية'), ('meeting', 'اجتماع للجمعية حول طاولة')]},
+    'intro': {'label': 'مقدمة', 'skip': 'تخطّي', 'values': 'قيمنا'},
     'featured_h': 'العمل مع الجمعية',
     'featured': [
         {'title': 'تكليف الجمعية بتقييم الأثر',
@@ -153,7 +162,6 @@ T['ar'] = {
          'href': 'adhesion', 'list': ['الباحثون والممارسون في مجال التقييم', 'طلب مرفق بوثيقة هوية وسيرة ذاتية مختصرة', 'يبتّ المكتب في الطلب داخل ستين يومًا']},
     ],
     'assoc_h': 'الجمعية',
-    'assoc_img': 'group',
     'assoc': [
         {'eyebrow': 'الرسالة والقيم', 'title': 'تقييمات في خدمة الصالح العام',
          'dek': 'أسّسها نحو أربعين باحثًا سنة 2025، وهي تعمل من أجل تقييم صارم ومستقل.', 'href': 'mission'},
@@ -225,6 +233,10 @@ T['en'] = {
              'link': 'Our mission', 'href': 'mission',
              'fork': {'prog': 'the programme', 'with': 'with', 'without': 'without', 'impact': 'impact',
                       'cap': 'A programme’s impact is the gap between what we observe with it and what would have happened without it.'}},
+    'car': {'label': 'AMCIPP photos', 'prev': 'Previous photo', 'next': 'Next photo', 'stop': 'Stop the slideshow',
+            'play': 'Play the slideshow', 'of': 'of',
+            'slides': [('group', 'AMCIPP group photo'), ('meeting', 'AMCIPP meeting around a table')]},
+    'intro': {'label': 'Introduction', 'skip': 'Skip', 'values': 'Our values'},
     'featured_h': 'Working with AMCIPP',
     'featured': [
         {'title': 'Commission an impact evaluation from AMCIPP',
@@ -237,7 +249,6 @@ T['en'] = {
          'href': 'adhesion', 'list': ['Researchers and evaluation practitioners', 'An application with an identity document and a short CV', 'The executive board’s answer within sixty days']},
     ],
     'assoc_h': 'The association',
-    'assoc_img': 'group',
     'assoc': [
         {'eyebrow': 'Mission and values', 'title': 'Evaluations that serve the public good',
          'dek': 'Founded in 2025 by some forty researchers, the association stands for rigorous and independent evaluation.', 'href': 'mission'},

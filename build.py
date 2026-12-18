@@ -153,7 +153,7 @@ import hashlib
 ASSET_V = {f: hashlib.sha256(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'static', f), 'rb').read()).hexdigest()[:10]
            for f in ('site.css', 'site.js')}
 
-def head(lang, title, desc, frm):
+def head(lang, title, desc, frm, early=''):
     a = assets(frm)
     pre = (['IBMPlexSansArabic-400', 'IBMPlexSansArabic-600'] if lang == 'ar' else ['SourceSans3-400', 'SourceSans3-500'])
     pre = ''.join(f'<link rel="preload" href="{a}fonts/{f}.woff2" as="font" type="font/woff2" crossorigin>' for f in pre)
@@ -173,7 +173,7 @@ def head(lang, title, desc, frm):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title}</title>
+{early}<title>{title}</title>
 <meta name="description" content="{H.escape(desc)}">
 {og}
 <meta name="theme-color" content="#ffffff">
@@ -435,15 +435,49 @@ def fork_figure(lang):
             f'<figcaption>{f["cap"]}</figcaption></figure>')
 
 
+ICON_PREV = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M15 5 8 12l7 7"/></svg>'
+ICON_NEXT = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg>'
+ICON_PAUSE = '<svg class="i-pause" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true" focusable="false"><path d="M8.5 5v14M15.5 5v14"/></svg>'
+ICON_PLAY = '<svg class="i-play" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.5 4.8v14.4L19 12z" fill="currentColor"/></svg>'
+
+
 def hero(lang, frm):
-    h = T[lang]['hero']
+    """The question, and beside it the two photographs of the assembly, which slide on their own every few seconds and
+    can be moved by hand (site.js); without scripts the first photograph stands alone."""
+    h, c, a = T[lang]['hero'], T[lang]['car'], assets(frm)
+    n, slides = len(c['slides']), []
+    for i, (img, alt) in enumerate(c['slides']):
+        w, ht = Image.open(os.path.join(ROOT, 'static/img', img + '.jpg')).size
+        slides.append(f'<div class="car-slide car-{img}{" is-on" if i == 0 else ""}" role="group" aria-roledescription="slide" aria-label="{i + 1} {c["of"]} {n}">'
+                      f'<img src="{a}img/{img}.jpg" alt="{alt}" width="{w}" height="{ht}"{" fetchpriority=" + chr(34) + "high" + chr(34) if i == 0 else " decoding=" + chr(34) + "async" + chr(34)}></div>')
+    ctrl = (f'<div class="car-ctrl" hidden><button class="car-rot" type="button" aria-label="{c["stop"]}" data-stop="{c["stop"]}" data-play="{c["play"]}">{ICON_PAUSE}{ICON_PLAY}</button>'
+            f'<button class="car-prev" type="button" aria-label="{c["prev"]}">{ICON_PREV}</button>'
+            f'<span class="car-n" dir="ltr" aria-hidden="true">1 / {n}</span>'
+            f'<button class="car-next" type="button" aria-label="{c["next"]}">{ICON_NEXT}</button></div>')
     return f'''<section class="hero" aria-labelledby="hero-h">
  <div class="grid">
   <div class="txt"><h1 id="hero-h">{h["title"]}</h1><p class="dek">{h["dek"]}</p><p><a class="btn" href="{href(lang, frm, h["href"])}">{h["link"]}</a></p></div>
-  {fork_figure(lang)}
+  <section class="car" aria-roledescription="carousel" aria-label="{c["label"]}"><div class="car-view" aria-live="off">{"".join(slides)}</div>{ctrl}</section>
  </div>
 </section>
 '''
+
+
+# The home page's opening, once a session (the head script decides): the board drawing full screen, then the four
+# values written in by the pen, then the page rises into view (site.js). Not shown with reduced motion or without
+# scripts; the stylesheet hides it after seven seconds if site.js never comes.
+INTRO_HEAD = ("<script>try{if(!sessionStorage.getItem('amcipp-intro')&&matchMedia('(prefers-reduced-motion: no-preference)').matches"
+              "&&document.documentElement.animate){sessionStorage.setItem('amcipp-intro','1');document.documentElement.classList.add('intro')}}catch(e){}</script>\n")
+
+
+def intro_layer(lang):
+    it = T[lang]['intro']
+    vals = next(x for x in P['mission'][lang]['sections'] if x['id'] == 'valeurs')['items']
+    items = ''.join(f'<li><span class="iv-rule" aria-hidden="true"></span><span class="iv-pen" aria-hidden="true"></span><span class="iv-t">{t}</span></li>' for _, t, _ in vals)
+    return (f'<div class="intro-layer" role="region" aria-label="{it["label"]}"><button class="intro-skip" type="button">{it["skip"]}</button>'
+            f'<div class="intro-stage"><div class="intro-board">{fork_figure(lang)}</div>'
+            f'<div class="intro-vals"><p class="intro-eyebrow">{it["values"]}</p><ul class="iv">{items}</ul></div></div></div>\n')
+
 
 def featured(lang, frm):
     t, a = T[lang], assets(frm)
@@ -466,17 +500,12 @@ def featured(lang, frm):
 '''
 
 def assoc(lang, frm):
-    t, a = T[lang], assets(frm)
+    t = T[lang]
     out = ''.join(f'<article class="it"><p class="eyebrow">{c["eyebrow"]}</p><h3 class="ttl"><a href="{href(lang, frm, c["href"])}">{c["title"]}</a></h3><p class="d">{c["dek"]}</p></article>' for c in t['assoc'])
-    # the founding group's photograph, beside the sentence about the founders (it opened the home page until step 5)
-    w, ht = Image.open(os.path.join(ROOT, 'static/img', t['assoc_img'] + '.jpg')).size
     return f'''<section class="section flush" aria-labelledby="assoc-h">
  <div class="wrap">
   <div class="sec-head"><h2 id="assoc-h">{t["assoc_h"]}</h2></div>
-  <div class="assoc">
-   <figure class="assoc-ph"><img src="{a}img/{t["assoc_img"]}.jpg" alt="" width="{w}" height="{ht}" loading="lazy" decoding="async"></figure>
-   <div class="items stack">{out}</div>
-  </div>
+  <div class="items{" two" if len(t["assoc"]) == 2 else ""}">{out}</div>
  </div>
 </section>
 '''
@@ -555,7 +584,7 @@ def event_list(lang):
 # ---------- pages ----------
 def home(lang):
     frm, t = page_path(lang, 'home'), T[lang]
-    doc = (head(lang, t['home_title'], t['home_desc'], frm) + header(lang, frm, 'home')
+    doc = (head(lang, t['home_title'], t['home_desc'], frm, INTRO_HEAD) + intro_layer(lang) + header(lang, frm, 'home')
            + '<main id="main">\n' + hero(lang, frm) + news(lang, frm) + featured(lang, frm) + assoc(lang, frm) + veille_band(lang, frm)
            + (letter_band(lang, frm) if NEWSLETTER else '') + '</main>\n'
            + footer(lang, frm))
