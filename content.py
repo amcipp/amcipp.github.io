@@ -19,7 +19,8 @@ SLUG = {
 }
 SLUG['ar'] = dict(SLUG['fr'])
 
-NAV = ['apropos', 'commissions', 'activites', 'publications', 'revue', 'projets', 'commanditaires', 'actualites']
+# Activités, Publications and Projets come back to this list when each has a first real item; until then the footer links to them.
+NAV = ['apropos', 'commissions', 'revue', 'commanditaires', 'actualites']
 
 MONTHS = {
     'fr': ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'],
@@ -49,12 +50,12 @@ T['fr'] = {
              'link': 'Notre mission', 'href': 'mission', 'img': 'group'},
     'featured_h': 'Travailler avec l’AMCIPP',
     'featured': [
-        {'eyebrow': 'Espace commanditaires', 'title': 'Confier une évaluation d’impact à l’AMCIPP',
+        {'title': 'Confier une évaluation d’impact à l’AMCIPP',
          'dek': 'Un ministère, une collectivité territoriale ou un bailleur de fonds peut commander une évaluation. Le règlement intérieur en fixe les règles d’indépendance et de publication.',
          'href': 'commanditaires',
          'quote': '« Les conclusions et les recommandations relèvent de la seule responsabilité de l’équipe d’évaluation. »',
          'cite': 'Règlement intérieur, article 46'},
-        {'eyebrow': 'Adhésion', 'title': 'Devenir membre de l’AMCIPP',
+        {'title': 'Devenir membre de l’AMCIPP',
          'dek': 'L’adhésion est ouverte aux chercheurs et aux praticiens de l’évaluation, sur dossier examiné par le bureau.',
          'href': 'adhesion', 'list': ['Chercheurs et praticiens de l’évaluation', 'Une demande avec une pièce d’identité et un CV court', 'La réponse du bureau sous soixante jours']},
     ],
@@ -89,7 +90,7 @@ T['fr'] = {
         'commissions': ('Commissions', 'Les commissions', 'Six commissions sectorielles portent les travaux, en lien avec trois commissions transversales.'),
         'activites': ('Activités', 'Activités', 'Le colloque national, les écoles d’été, les ateliers méthodologiques et les séminaires de formation.'),
         'publications': ('Publications', 'Publications et ressources pédagogiques', ''),
-        'revue': ('Revue', 'La revue scientifique de l’AMCIPP', 'La revue est en préparation. Son lancement sera annoncé dans les actualités.'),
+        'revue': ('Revue', 'La revue scientifique de l’AMCIPP', 'La revue est en préparation. Son lancement sera annoncé dans la rubrique Actualités.'),
         'projets': ('Projets', 'Projets et partenariats', ''),
         'commanditaires': ('Espace commanditaires', 'Confier une évaluation d’impact à l’AMCIPP', ''),
         'actualites': ('Actualités', 'Actualités', ''),
@@ -130,12 +131,12 @@ T['ar'] = {
              'link': 'رسالتنا', 'href': 'mission', 'img': 'group'},
     'featured_h': 'العمل مع الجمعية',
     'featured': [
-        {'eyebrow': 'طلب تقييم', 'title': 'تكليف الجمعية بتقييم الأثر',
+        {'title': 'تكليف الجمعية بتقييم الأثر',
          'dek': 'يمكن لوزارة أو جماعة ترابية أو جهة مانحة أن تطلب إنجاز تقييم. ويحدد النظام الداخلي قواعد الاستقلالية والنشر.',
          'href': 'commanditaires',
          'quote': 'تقع الاستنتاجات والتوصيات على المسؤولية الحصرية لفريق التقييم.',
          'cite': 'النظام الداخلي، المادة 46'},
-        {'eyebrow': 'الانخراط', 'title': 'الانخراط في الجمعية',
+        {'title': 'الانخراط في الجمعية',
          'dek': 'الانخراط مفتوح للباحثين وممارسي التقييم، بناءً على ملف يدرسه المكتب المسير.',
          'href': 'adhesion', 'list': ['الباحثون والممارسون في مجال التقييم', 'طلب مرفق بوثيقة هوية وسيرة ذاتية مختصرة', 'يبتّ المكتب في الطلب داخل ستين يومًا']},
     ],
@@ -170,7 +171,7 @@ T['ar'] = {
         'commissions': ('اللجان', 'لجان الجمعية', 'تتولى ست لجان قطاعية أعمال الجمعية، بتنسيق مع ثلاث لجان أفقية.'),
         'activites': ('الأنشطة', 'الأنشطة', 'الندوة الوطنية والمدارس الصيفية والورشات المنهجية وحلقات التكوين.'),
         'publications': ('المنشورات', 'المنشورات والموارد البيداغوجية', ''),
-        'revue': ('المجلة', 'المجلة العلمية للجمعية', 'المجلة قيد الإعداد، وسيُعلن عن إطلاقها في المستجدات.'),
+        'revue': ('المجلة', 'المجلة العلمية للجمعية', 'المجلة قيد الإعداد، وسيُعلن عن إطلاقها في ركن المستجدات.'),
         'projets': ('المشاريع', 'المشاريع والشراكات', ''),
         'commanditaires': ('طلب تقييم', 'تكليف الجمعية بتقييم الأثر', ''),
         'actualites': ('المستجدات', 'المستجدات', ''),
@@ -211,12 +212,12 @@ T['en'] = {
              'link': 'Our mission', 'href': 'mission', 'img': 'group'},
     'featured_h': 'Working with AMCIPP',
     'featured': [
-        {'eyebrow': 'Commissioning', 'title': 'Commission an impact evaluation from AMCIPP',
+        {'title': 'Commission an impact evaluation from AMCIPP',
          'dek': 'A ministry, a local authority or a funder can commission an evaluation. The association’s internal rules set out how independence and publication work.',
          'href': 'commanditaires',
          'quote': 'Conclusions and recommendations are the sole responsibility of the evaluation team.',
          'cite': 'Internal rules, article 46'},
-        {'eyebrow': 'Membership', 'title': 'Become a member of AMCIPP',
+        {'title': 'Become a member of AMCIPP',
          'dek': 'Membership is open to researchers and evaluation practitioners, on an application reviewed by the executive board.',
          'href': 'adhesion', 'list': ['Researchers and evaluation practitioners', 'An application with an identity document and a short CV', 'The executive board’s answer within sixty days']},
     ],
@@ -251,7 +252,7 @@ T['en'] = {
         'commissions': ('Committees', 'Committees', 'Six sectoral committees carry the work, in coordination with three cross-cutting committees.'),
         'activites': ('Events', 'Events', 'The national conference, summer schools, methods workshops and training seminars.'),
         'publications': ('Publications', 'Publications and teaching resources', ''),
-        'revue': ('Journal', 'The AMCIPP journal', 'The journal is in preparation. Its launch will be announced in the news.'),
+        'revue': ('Journal', 'The AMCIPP journal', 'The journal is in preparation. Its launch will be announced on the News page.'),
         'projets': ('Projects', 'Projects and partnerships', ''),
         'commanditaires': ('Commissioning', 'Commission an impact evaluation from AMCIPP', ''),
         'actualites': ('News', 'News', ''),

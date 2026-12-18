@@ -179,6 +179,16 @@ def langs(lang, frm, key):
             out.append(f'<a href="{rel(frm, page_path(l, key))}" lang="{l}" hreflang="{l}">{SHORT[l]}<span class="sr-only"> {T[lang]["lang_names"][l]}</span></a>')
     return ''.join(out)
 
+def same_label(a, b):
+    """True when a section label only repeats the page title, articles and case aside ('Commissions' and 'Les commissions')."""
+    def n(s):
+        s = s.lower().replace('’', "'").strip()
+        for art in ('les ', 'la ', 'le ', "l'", 'the '):
+            if s.startswith(art):
+                s = s[len(art):]
+        return s.strip()
+    return n(a) == n(b)
+
 def live(target):
     """False for a link whose destination is switched off: the newsletter, or the agenda while no event is listed."""
     if target == '#lettre':
@@ -200,8 +210,13 @@ def header(lang, frm, key, cur=None):
     t, a = T[lang], assets(frm)
     items = []
     for k in NAV:
-        here = ' aria-current="true"' if k == cur else ''
-        items.append(f'<li><button class="nav-btn" type="button" aria-expanded="false" aria-controls="mm-{k}"{here}>{t["nav"][k]}</button>{mega(lang, frm, k)}</li>')
+        pages = {x.partition('#')[0] for x in MENU[k]['links'] if live(x)}
+        if len(pages) > 1:
+            here = ' aria-current="true"' if k == cur else ''
+            items.append(f'<li><button class="nav-btn" type="button" aria-expanded="false" aria-controls="mm-{k}"{here}>{t["nav"][k]}</button>{mega(lang, frm, k)}</li>')
+        else:
+            here = ' aria-current="page"' if k == cur else ''
+            items.append(f'<li><a class="nav-link" href="{href(lang, frm, k)}"{here}>{t["nav"][k]}</a></li>')
     return f'''<a class="skip" href="#main">{t["skip"]}</a>
 <header class="site-header">
  <div class="wrap bar">
@@ -264,7 +279,8 @@ def featured(lang, frm):
             fig = '<figure class="typeset"><ul>' + ''.join(f'<li>{x}</li>' for x in c['list']) + '</ul></figure>'
         else:
             fig = f'<figure><img src="{a}img/{c["img"]}.jpg" alt="" width="600" height="600" loading="lazy" decoding="async"></figure>'
-        out.append(f'<article class="card">{fig}<p class="eyebrow">{c["eyebrow"]}</p><h3 class="ttl"><a href="{href(lang, frm, c["href"])}">{c["title"]}</a></h3><p class="d">{c["dek"]}</p></article>')
+        lab = f'<p class="eyebrow">{c["eyebrow"]}</p>' if c.get('eyebrow') else ''
+        out.append(f'<article class="card">{fig}{lab}<h3 class="ttl"><a href="{href(lang, frm, c["href"])}">{c["title"]}</a></h3><p class="d">{c["dek"]}</p></article>')
     return f'''<section class="section flush" aria-labelledby="feat-h">
  <div class="wrap">
   <div class="sec-head"><h2 id="feat-h">{t["featured_h"]}</h2></div>
@@ -427,7 +443,7 @@ def page(lang, key):
         body, draft = '', True
         if key == 'actualites':
             body, draft = news_list(lang, frm), False
-    head_html = (f'<div class="page-head"><div class="wrap">{"<p class=" + chr(34) + "eyebrow" + chr(34) + ">" + label + "</p>" if label != title else ""}'
+    head_html = (f'<div class="page-head"><div class="wrap">{"<p class=" + chr(34) + "eyebrow" + chr(34) + ">" + label + "</p>" if not same_label(label, title) else ""}'
                  f'<h1>{title}</h1>{"<p class=" + chr(34) + "dek" + chr(34) + ">" + dek + "</p>" if dek else ""}</div></div>')
     note = f'<p class="draft-note">{t["draft"]}</p>' if draft else ''
     if key in P and P[key][lang].get('review'):

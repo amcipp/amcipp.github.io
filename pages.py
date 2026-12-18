@@ -163,21 +163,21 @@ P['commissions'] = {
 P['activites'] = {
  'fr': {'label': 'Activités', 'title': 'Activités', 'dek': 'Le colloque national, la formation et les rendez-vous scientifiques de l’association.', 'sections': [
   {'id': 'colloque', 'h2': 'Colloque national 2027', 'paras': [
-    'L’AMCIPP organisera son colloque national en 2027. L’appel à contributions, le calendrier et le lieu seront publiés sur cette page et annoncés dans les actualités.']},
+    'L’AMCIPP organisera son colloque national en 2027. L’appel à contributions, le calendrier et le lieu seront publiés sur cette page et annoncés dans la rubrique Actualités.']},
   {'id': 'formation', 'h2': 'Formation', 'paras': [
     'La commission formation et développement des capacités a pour mission d’organiser des écoles d’été, des ateliers méthodologiques et des séminaires de formation, ainsi que des parcours de certification des compétences. Le programme sera publié sur cette page.']},
   {'id': 'agenda', 'h2': 'Agenda', 'events': True},
  ]},
  'ar': {'label': 'الأنشطة', 'title': 'الأنشطة', 'dek': 'الندوة الوطنية والتكوين والمواعيد العلمية للجمعية.', 'sections': [
   {'id': 'colloque', 'h2': 'الندوة الوطنية 2027', 'paras': [
-    'تنظم الجمعية ندوتها الوطنية سنة 2027، وستُنشر الدعوة إلى تقديم المساهمات والجدول الزمني ومكان الانعقاد في هذه الصفحة، ويُعلن عنها في المستجدات.']},
+    'تنظم الجمعية ندوتها الوطنية سنة 2027، وستُنشر الدعوة إلى تقديم المساهمات والجدول الزمني ومكان الانعقاد في هذه الصفحة، ويُعلن عنها في ركن المستجدات.']},
   {'id': 'formation', 'h2': 'التكوين', 'paras': [
     'تتولى لجنة التكوين وتنمية القدرات تنظيم المدارس الصيفية والورشات المنهجية وحلقات التكوين، وكذلك مسارات الإشهاد على الكفاءات. وسيُنشر البرنامج في هذه الصفحة.']},
   {'id': 'agenda', 'h2': 'المواعيد', 'events': True},
  ]},
  'en': {'label': 'Events', 'title': 'Events', 'dek': 'The national conference, training and the association’s scientific meetings.', 'sections': [
   {'id': 'colloque', 'h2': 'National conference 2027', 'paras': [
-    'AMCIPP will hold its national conference in 2027. The call for papers, the timetable and the venue will be published on this page and announced in the news.']},
+    'AMCIPP will hold its national conference in 2027. The call for papers, the timetable and the venue will be published on this page and announced on the News page.']},
   {'id': 'formation', 'h2': 'Training', 'paras': [
     'The training and capacity development committee is tasked with organising summer schools, methods workshops and training seminars, as well as skills certification tracks. The programme will be published on this page.']},
   {'id': 'agenda', 'h2': 'Calendar', 'events': True},
@@ -416,7 +416,7 @@ _DOMAINS = ['commissions#capital-humain', 'commissions#pauvrete-inegalites', 'co
 
 P['revue'] = {
  'fr': {'label': 'Revue', 'title': 'La revue scientifique de l’AMCIPP', 'review': True,
-        'dek': 'La revue est en préparation. Son lancement et son appel à articles seront annoncés dans les actualités.',
+        'dek': 'La revue est en préparation. Son lancement et son appel à articles seront annoncés dans la rubrique Actualités.',
         'sections': [
   {'id': 'projet', 'h2': 'Le projet', 'paras': [
     'Les statuts de l’association prévoient la publication de certains travaux universitaires, d’études, de rapports et de périodiques (article 4). La revue sera le périodique scientifique de l’AMCIPP.',
@@ -434,11 +434,11 @@ P['revue'] = {
     ('auteurs', 'Auteurs', 'L’ordre des auteurs reflète la contribution scientifique effective de chacun (article 52).'),
     ('interets', 'Conflits d’intérêts', 'Le conseil scientifique et d’éthique instruit les déclarations de conflit d’intérêts (article 24).')]},
   {'id': 'soumissions', 'h2': 'Soumissions', 'paras': [
-    'Les soumissions ne sont pas encore ouvertes. Les consignes aux auteurs et l’appel à articles seront publiés sur cette page et annoncés dans les actualités.'],
+    'Les soumissions ne sont pas encore ouvertes. Les consignes aux auteurs et l’appel à articles seront publiés sur cette page et annoncés dans la rubrique Actualités.'],
    'more': ('actualites', 'Toutes les actualités')},
  ]},
  'ar': {'label': 'المجلة', 'title': 'المجلة العلمية للجمعية', 'review': True,
-        'dek': 'المجلة قيد الإعداد، وسيُعلن في المستجدات عن إطلاقها وعن الدعوة إلى تقديم المقالات.',
+        'dek': 'المجلة قيد الإعداد، وسيُعلن في ركن المستجدات عن إطلاقها وعن الدعوة إلى تقديم المقالات.',
         'sections': [
   {'id': 'projet', 'h2': 'المشروع', 'paras': [
     'ينص القانون الأساسي للجمعية على نشر بعض البحوث والدراسات الجامعية والتقارير والدوريات (المادة 4). وستكون المجلة الدورية العلمية للجمعية.',
@@ -456,11 +456,11 @@ P['revue'] = {
     ('auteurs', 'المؤلفون', 'يعكس ترتيب المؤلفين المساهمة العلمية الفعلية لكل منهم (المادة 52).'),
     ('interets', 'تضارب المصالح', 'يدرس المجلس العلمي والأخلاقي التصريحات بتضارب المصالح (المادة 24).')]},
   {'id': 'soumissions', 'h2': 'تقديم المقالات', 'paras': [
-    'لم يُفتح بعدُ باب تقديم المقالات. وستُنشر توجيهات المؤلفين والدعوة إلى تقديم المقالات في هذه الصفحة، ويُعلن عنها في المستجدات.'],
+    'لم يُفتح بعدُ باب تقديم المقالات. وستُنشر توجيهات المؤلفين والدعوة إلى تقديم المقالات في هذه الصفحة، ويُعلن عنها في ركن المستجدات.'],
    'more': ('actualites', 'كل المستجدات')},
  ]},
  'en': {'label': 'Journal', 'title': 'The AMCIPP journal', 'review': True,
-        'dek': 'The journal is in preparation. Its launch and its call for papers will be announced in the news.',
+        'dek': 'The journal is in preparation. Its launch and its call for papers will be announced on the News page.',
         'sections': [
   {'id': 'projet', 'h2': 'The project', 'paras': [
     'The association’s statutes provide for the publication of selected academic work, studies, reports and periodicals (article 4). The journal will be AMCIPP’s scientific periodical.',
@@ -478,7 +478,7 @@ P['revue'] = {
     ('auteurs', 'Authorship', 'The order of authors reflects each author’s actual scientific contribution (article 52).'),
     ('interets', 'Conflicts of interest', 'The scientific and ethics council examines declarations of conflicts of interest (article 24).')]},
   {'id': 'soumissions', 'h2': 'Submissions', 'paras': [
-    'Submissions are not open yet. Guidelines for authors and the call for papers will be posted on this page and announced in the news.'],
+    'Submissions are not open yet. Guidelines for authors and the call for papers will be posted on this page and announced on the News page.'],
    'more': ('actualites', 'All news')},
  ]},
 }
