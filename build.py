@@ -1,7 +1,7 @@
 """Build the AMCIPP site: python3 build.py  ->  dist/ (static files, any host)."""
 import datetime, html as H, json, os, re, shutil, urllib.parse
 from PIL import Image
-from content import (LANGS, DIR, CONTACT, SLUG, MONTHS, T, EXTRA_LABEL, NEWS, EVENTS, NEWSLETTER, SITE_URL, OG_LOCALE, SHARE_ALT, GOATCOUNTER)
+from content import (LANGS, DIR, CONTACT, SLUG, MONTHS, T, EXTRA_LABEL, NEWS, UNE, EVENTS, NEWSLETTER, SITE_URL, OG_LOCALE, SHARE_ALT, GOATCOUNTER)
 from pages import DESC, P, RUBRICS, PAGE_RUBRIC, GROUPS, DRAWER_UI, BUREAU, BUREAU_ROLES, BUREAU_UI, BIO, BIO_UI, SUBNAV, LOGO_ALT
 from veille import NOBEL, FOUNDERS, REFORMS, SEED_NEWS
 VEILLE = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'veille.json'), encoding='utf-8'))
@@ -441,24 +441,46 @@ ICON_PAUSE = '<svg class="i-pause" width="16" height="16" viewBox="0 0 24 24" fi
 ICON_PLAY = '<svg class="i-play" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.5 4.8v14.4L19 12z" fill="currentColor"/></svg>'
 
 
-def hero(lang, frm):
-    """The question, and beside it the two photographs of the assembly, which slide on their own every few seconds and
-    can be moved by hand (site.js); without scripts the first photograph stands alone."""
-    h, c, a = T[lang]['hero'], T[lang]['car'], assets(frm)
-    n, slides = len(c['slides']), []
-    for i, (img, alt) in enumerate(c['slides']):
-        w, ht = Image.open(os.path.join(ROOT, 'static/img', img + '.jpg')).size
-        slides.append(f'<div class="car-slide car-{img}{" is-on" if i == 0 else ""}" role="group" aria-roledescription="slide" aria-label="{i + 1} {c["of"]} {n}">'
-                      f'<img src="{a}img/{img}.jpg" alt="{alt}" width="{w}" height="{ht}"{" fetchpriority=" + chr(34) + "high" + chr(34) if i == 0 else " decoding=" + chr(34) + "async" + chr(34)}></div>')
-    ctrl = (f'<div class="car-ctrl" hidden><button class="car-rot" type="button" aria-label="{c["stop"]}" data-stop="{c["stop"]}" data-play="{c["play"]}">{ICON_PAUSE}{ICON_PLAY}</button>'
-            f'<button class="car-prev" type="button" aria-label="{c["prev"]}">{ICON_PREV}</button>'
-            f'<span class="car-n" dir="ltr" aria-hidden="true">1 / {n}</span>'
-            f'<button class="car-next" type="button" aria-label="{c["next"]}">{ICON_NEXT}</button></div>')
-    return f'''<section class="hero" aria-labelledby="hero-h">
- <div class="grid">
-  <div class="txt"><h1 id="hero-h">{h["title"]}</h1><p class="dek">{h["dek"]}</p><p><a class="btn" href="{href(lang, frm, h["href"])}">{h["link"]}</a></p></div>
-  <section class="car" aria-roledescription="carousel" aria-label="{c["label"]}"><div class="car-view" aria-live="off">{"".join(slides)}</div>{ctrl}</section>
- </div>
+def une_items():
+    """The news items of the À la une strip, in its order, each with a photograph."""
+    by = {n['slug']: n for n in NEWS}
+    return [by[x] for x in UNE if x in by and by[x].get('img')]
+
+
+def une(lang, frm):
+    """À la une: the home page opens on full-width photographs of the association, each carrying its news item; the
+    next one comes in on its own every seven seconds, like a phone's wallpaper changing, and the arrows show when the
+    pointer is on the photograph (site.js). Without scripts the first item stands alone, with no buttons."""
+    t, u, a = T[lang], T[lang]['une'], assets(frm)
+    items = une_items()
+    if not items:
+        return ''
+    k, slides, dots = len(items), [], []
+    for i, n in enumerate(items):
+        cat, title, text = n[lang]
+        w, ht = Image.open(os.path.join(ROOT, 'static/img', n['img'] + '.jpg')).size
+        load = ' fetchpriority="high"' if i == 0 else ' decoding="async"'
+        on = ' is-on' if i == 0 else ''
+        cur = ' aria-current="true"' if i == 0 else ''
+        slides.append(f'<div class="une-slide{on}" role="group" aria-roledescription="slide" aria-label="{i + 1} {u["of"]} {k}">'
+                      f'<img class="une-img une-{n["img"]}" src="{a}img/{n["img"]}.jpg" alt="{u["alt"][n["img"]]}" width="{w}" height="{ht}"{load}>'
+                      f'<div class="une-txt"><div class="wrap"><p class="une-meta"><span>{cat}</span><time datetime="{n["date"]}">{fmt_date(lang, n["date"])}</time></p>'
+                      f'<p class="une-t"><a href="{href(lang, frm, "actualites#" + n["slug"])}">{title}</a></p><p class="une-d">{text}</p></div></div></div>')
+        dots.append(f'<li><button class="une-dot" type="button" aria-label="{u["go"]} {i + 1}"{cur}><span class="une-fill"><span class="une-fill-in"></span></span></button></li>')
+    return f'''<section class="une" aria-roledescription="carousel" aria-label="{u["label"]}">
+ <div class="une-view" aria-live="off">{"".join(slides)}</div>
+ <button class="une-arrow une-prev" type="button" aria-label="{u["prev"]}" hidden>{ICON_PREV}</button>
+ <button class="une-arrow une-next" type="button" aria-label="{u["next"]}" hidden>{ICON_NEXT}</button>
+ <div class="une-bar"><div class="wrap"><button class="une-rot" type="button" aria-label="{u["stop"]}" data-stop="{u["stop"]}" data-play="{u["play"]}" hidden>{ICON_PAUSE}{ICON_PLAY}</button><ol class="une-dots" hidden>{"".join(dots)}</ol><a class="une-all" href="{href(lang, frm, "actualites")}">{t["news_all"]}</a></div></div>
+</section>
+'''
+
+
+def claim(lang, frm):
+    """The association's question, under the strip: the page's title, a sentence, and the way to the mission."""
+    h = T[lang]['hero']
+    return f'''<section class="claim" aria-labelledby="hero-h">
+ <div class="wrap"><h1 id="hero-h">{h["title"]}</h1><div class="claim-side"><p class="dek">{h["dek"]}</p><p><a class="btn" href="{href(lang, frm, h["href"])}">{h["link"]}</a></p></div></div>
 </section>
 '''
 
@@ -528,7 +550,8 @@ def veille_band(lang, frm):
 
 def news(lang, frm):
     t = T[lang]
-    items = sorted(NEWS, key=lambda n: n['date'], reverse=True)
+    shown = {n['slug'] for n in une_items()}  # already in the À la une strip
+    items = sorted((n for n in NEWS if n['slug'] not in shown), key=lambda n: n['date'], reverse=True)
     if not items:
         return ''
     first, rest = items[0], items[1:3]
@@ -585,7 +608,7 @@ def event_list(lang):
 def home(lang):
     frm, t = page_path(lang, 'home'), T[lang]
     doc = (head(lang, t['home_title'], t['home_desc'], frm, INTRO_HEAD) + intro_layer(lang) + header(lang, frm, 'home')
-           + '<main id="main">\n' + hero(lang, frm) + news(lang, frm) + featured(lang, frm) + assoc(lang, frm) + veille_band(lang, frm)
+           + '<main id="main">\n' + une(lang, frm) + claim(lang, frm) + news(lang, frm) + featured(lang, frm) + assoc(lang, frm) + veille_band(lang, frm)
            + (letter_band(lang, frm) if NEWSLETTER else '') + '</main>\n'
            + footer(lang, frm))
     SEARCH_DOCS[lang].append({'u': frm, 't': t['home_title'], 's': '', 'x': strip(doc)})

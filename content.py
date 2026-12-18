@@ -57,10 +57,10 @@ T['fr'] = {
              'link': 'Notre mission', 'href': 'mission',
              'fork': {'prog': 'le programme', 'with': 'avec', 'without': 'sans', 'impact': 'l’impact',
                       'cap': 'L’impact d’un programme est l’écart entre ce que l’on observe avec lui et ce qui se serait passé sans lui.'}},
-    # the two photographs of the assembly, first in the hero, sliding on their own (site.js); alt text kept to what he said
-    'car': {'label': 'Photos de l’AMCIPP', 'prev': 'Photo précédente', 'next': 'Photo suivante', 'stop': 'Arrêter le défilement',
-            'play': 'Lancer le défilement', 'of': 'sur',
-            'slides': [('group', 'Photo de groupe de l’AMCIPP'), ('meeting', 'Réunion de l’AMCIPP autour d’une table')]},
+    # À la une: full-width photographs, each with its news item over it (NEWS 'img'); alt text kept to what he said
+    'une': {'label': 'À la une', 'prev': 'Actualité précédente', 'next': 'Actualité suivante', 'stop': 'Arrêter le défilement',
+            'play': 'Lancer le défilement', 'go': 'Aller à l’actualité', 'of': 'sur',
+            'alt': {'group': 'Photo de groupe de l’AMCIPP', 'meeting': 'Réunion de l’AMCIPP autour d’une table'}},
     # the home page's opening, once a session: the board drawing, then the values
     'intro': {'label': 'Introduction', 'skip': 'Passer', 'values': 'Nos valeurs'},
     'featured_h': 'Travailler avec l’AMCIPP',
@@ -146,9 +146,9 @@ T['ar'] = {
              'link': 'رسالتنا', 'href': 'mission',
              'fork': {'prog': 'البرنامج', 'with': 'مع', 'without': 'بدون', 'impact': 'الأثر',
                       'cap': 'أثر البرنامج هو الفرق بين ما نلاحظه بوجوده وما كان سيحدث بدونه.'}},
-    'car': {'label': 'صور الجمعية', 'prev': 'الصورة السابقة', 'next': 'الصورة التالية', 'stop': 'إيقاف التمرير',
-            'play': 'تشغيل التمرير', 'of': 'من',
-            'slides': [('group', 'صورة جماعية للجمعية'), ('meeting', 'اجتماع للجمعية حول طاولة')]},
+    'une': {'label': 'في الواجهة', 'prev': 'الخبر السابق', 'next': 'الخبر التالي', 'stop': 'إيقاف التمرير',
+            'play': 'تشغيل التمرير', 'go': 'الانتقال إلى الخبر', 'of': 'من',
+            'alt': {'group': 'صورة جماعية للجمعية', 'meeting': 'اجتماع للجمعية حول طاولة'}},
     'intro': {'label': 'مقدمة', 'skip': 'تخطّي', 'values': 'قيمنا'},
     'featured_h': 'العمل مع الجمعية',
     'featured': [
@@ -233,9 +233,9 @@ T['en'] = {
              'link': 'Our mission', 'href': 'mission',
              'fork': {'prog': 'the programme', 'with': 'with', 'without': 'without', 'impact': 'impact',
                       'cap': 'A programme’s impact is the gap between what we observe with it and what would have happened without it.'}},
-    'car': {'label': 'AMCIPP photos', 'prev': 'Previous photo', 'next': 'Next photo', 'stop': 'Stop the slideshow',
-            'play': 'Play the slideshow', 'of': 'of',
-            'slides': [('group', 'AMCIPP group photo'), ('meeting', 'AMCIPP meeting around a table')]},
+    'une': {'label': 'Featured', 'prev': 'Previous story', 'next': 'Next story', 'stop': 'Stop the slideshow',
+            'play': 'Play the slideshow', 'go': 'Go to story', 'of': 'of',
+            'alt': {'group': 'AMCIPP group photo', 'meeting': 'AMCIPP meeting around a table'}},
     'intro': {'label': 'Introduction', 'skip': 'Skip', 'values': 'Our values'},
     'featured_h': 'Working with AMCIPP',
     'featured': [
@@ -313,14 +313,14 @@ EXTRA_LABEL = {
 # Dated news. The home shows the two most recent. Newest first after sorting.
 # The RI's adoption on 28 Nov 2026 and the statutes' amendment on 14 May 2026 were confirmed by M. Laarabi on 18 Dec 2026.
 NEWS = [
-    {'date': '2026-11-28', 'slug': 'reglement-interieur',
+    {'date': '2026-11-28', 'slug': 'reglement-interieur', 'img': 'meeting',
      'fr': ('Règlement intérieur', 'Le bureau adopte le règlement intérieur',
             'Le texte organise l’adhésion, la gouvernance, la conduite des projets d’évaluation et la déontologie de l’association.'),
      'ar': ('النظام الداخلي', 'المكتب يصادق على النظام الداخلي',
             'ينظم النص الانخراط والحكامة وتدبير مشاريع التقييم وأخلاقيات العمل داخل الجمعية.'),
      'en': ('Internal rules', 'The executive board adopts the internal rules',
             'The text governs membership, governance, the conduct of evaluation projects and professional ethics within the association.')},
-    {'date': '2025-09-03', 'slug': 'assemblee-constitutive',
+    {'date': '2025-09-03', 'slug': 'assemblee-constitutive', 'img': 'group',
      'fr': ('Fondation', 'Assemblée générale constitutive à Rabat',
             'Une quarantaine de chercheurs de plusieurs universités marocaines fondent l’AMCIPP et adoptent ses statuts.'),
      'ar': ('التأسيس', 'الجمع العام التأسيسي بالرباط',
@@ -328,6 +328,10 @@ NEWS = [
      'en': ('Founding', 'Constituent general assembly in Rabat',
             'Some forty researchers from several Moroccan universities found AMCIPP and adopt its statutes.')},
 ]
+
+# The À la une strip that opens the home page: news items with a photograph, in this order (the founding group
+# first, as he asked). The meeting photo stands for the bureau's adoption of the internal rules until he says otherwise.
+UNE = ['assemblee-constitutive', 'reglement-interieur']
 
 # Upcoming events. 'when' is shown as written until exact dates exist; 'deadline' (YYYY-MM-DD) turns on the countdown.
 # The agenda section and its menu link appear only when this list holds an event. An entry looks like:

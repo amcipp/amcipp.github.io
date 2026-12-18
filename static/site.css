@@ -227,13 +227,74 @@ html.has-drawer{overflow:hidden}
  .dr-group+.dr-group{margin-top:30px}
 }
 
-/* Hero: one strategic question beside the two photographs of the assembly, which slide on their own (site.js) */
-.hero .grid{display:grid;grid-template-columns:7fr 5fr;min-height:600px}
-.hero .txt{display:flex;flex-direction:column;justify-content:center;padding-inline-start:max(60px,calc(50vw - 600px));padding-inline-end:72px;padding-block:64px 72px}
-.hero h1{margin:0 0 26px;font:500 64px/74px var(--display);letter-spacing:-.01em;text-wrap:balance}
-[dir=rtl] .hero h1{font-weight:600;font-size:54px;line-height:86px;letter-spacing:0}
-.hero .dek{margin:0 0 34px;max-width:31em;color:#43474b;font-size:20px;line-height:32px}
-[dir=rtl] .hero .dek{font-size:21px;line-height:38px}
+/* À la une: the home page opens on full-width photographs of the association, each with its news item over it. The
+   next one comes in every seven seconds the way a phone's wallpaper changes: a slow cross-fade, the new photograph
+   settling from a slight zoom, then breathing very slowly while it stays (site.js). The arrows appear when the pointer
+   is on the photograph or with keyboard focus; the pause button with them; thin bars mark the items and the time
+   left. Phones: no arrows, a swipe, the pause button always there. Still with reduced motion until play is pressed;
+   without scripts the first item alone. */
+.une{position:relative;height:min(80vh,720px);min-height:540px;overflow:hidden;background:var(--shell);color:#fff}
+.une-view{position:absolute;inset:0;touch-action:pan-y}
+.une-slide{position:absolute;inset:0;visibility:hidden}
+.une-slide.is-on{visibility:visible}
+.une-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 55%;backface-visibility:hidden}
+.une-group{object-position:50% 62%}
+.une-slide::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(12,13,14,.86) 0%,rgba(12,13,14,.55) 30%,rgba(12,13,14,.08) 62%,rgba(12,13,14,0) 100%)}
+.une-txt{position:absolute;inset-inline:0;bottom:104px;z-index:1}
+.une-meta{display:flex;gap:14px;margin:0;font-size:15px;line-height:20px;font-weight:500;color:rgba(255,255,255,.86)}
+.une-t{margin:12px 0 0;max-width:20em;font:500 48px/56px var(--display);letter-spacing:-.005em;text-wrap:balance}
+[dir=rtl] .une-t{font-weight:600;font-size:42px;line-height:66px;letter-spacing:0}
+.une-t a{color:#fff;text-decoration:none}
+.une-t a:hover{text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:2px}
+.une-t a:focus-visible,.une-all:focus-visible,.une-bar button:focus-visible,.une-arrow:focus-visible{outline-color:#fff}
+.une-d{margin:14px 0 0;max-width:38em;font-size:18px;line-height:28px;color:rgba(255,255,255,.9)}
+[dir=rtl] .une-d{font-size:19px;line-height:32px}
+.une-bar{position:absolute;inset-inline:0;bottom:34px;z-index:2}
+.une-bar .wrap{display:flex;align-items:center;gap:18px}
+.une-rot{display:grid;place-items:center;width:40px;height:40px;margin-inline-start:-12px;padding:0;border:0;border-radius:50%;background:none;color:#fff;cursor:pointer;opacity:0;transition:opacity .25s,background-color .2s}
+.une-rot:hover{background:rgba(255,255,255,.16)}
+.une-rot .i-play,.une.paused .une-rot .i-pause{display:none}
+.une.paused .une-rot .i-play{display:block}
+.une-dots{display:flex;gap:10px;margin:0;padding:0;list-style:none}
+.une-dot{display:block;width:56px;height:24px;padding:11px 0;border:0;background:none;cursor:pointer}
+.une-dot .une-fill{display:block;height:2px;background:rgba(255,255,255,.38);overflow:hidden}
+.une-fill-in{display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:0 50%}
+[dir=rtl] .une-fill-in{transform-origin:100% 50%}
+.une-dot[aria-current] .une-fill-in{transform:scaleX(1)}
+.une-all{margin-inline-start:auto;color:#fff;font-size:15px;font-weight:500;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.une-all:hover{text-decoration-thickness:2px}
+.une-arrow{position:absolute;top:50%;z-index:2;display:grid;place-items:center;width:56px;height:56px;margin-top:-28px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.94);color:var(--head);cursor:pointer;opacity:0;transition:opacity .25s,transform .25s}
+.une-prev{inset-inline-start:28px}
+.une-next{inset-inline-end:28px}
+.une-arrow svg{width:22px;height:22px}
+[dir=rtl] .une-arrow svg{transform:scaleX(-1)}
+.une-arrow:hover{transform:scale(1.06)}
+.une:hover .une-arrow,.une:hover .une-rot,.une-arrow:focus-visible,.une-rot:focus-visible,.une.paused .une-rot{opacity:1}
+.une-arrow[hidden],.une-rot[hidden],.une-dots[hidden]{display:none}
+@media (hover:none),(pointer:coarse){.une-arrow{display:none}.une-rot{opacity:1}}
+@media (max-width:900px){
+ .une{height:min(78svh,620px);min-height:480px}
+ .une-txt{bottom:84px}
+ .une-t{font-size:32px;line-height:38px}
+ [dir=rtl] .une-t{font-size:29px;line-height:46px}
+ .une-d{font-size:16px;line-height:25px}
+ .une-bar{bottom:22px}
+ .une-dot{width:40px}
+}
+@media (max-width:420px){.une-d{display:none}}
+
+/* The association's question under the strip: the page's title on the left, its sentence and the way to the mission
+   on the right */
+.claim{padding:76px 0 84px}
+.claim .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px 64px;align-items:end}
+.claim h1{margin:0;color:var(--head);font:500 58px/66px var(--display);letter-spacing:-.01em;text-wrap:balance}
+[dir=rtl] .claim h1{font-weight:600;font-size:48px;line-height:78px;letter-spacing:0}
+.claim .dek{margin:0 0 26px;color:#43474b;font-size:19px;line-height:31px}
+[dir=rtl] .claim .dek{font-size:20px;line-height:36px}
+.claim-side p:last-child{margin:0}
+@media (max-width:900px){.claim{padding:44px 0 56px}.claim .wrap{grid-template-columns:1fr}.claim h1{font-size:38px;line-height:46px}[dir=rtl] .claim h1{font-size:34px;line-height:56px}.claim .dek{font-size:17px;line-height:28px}}
+
+/* The board drawing (the fork of the logo), used by the home page's opening */
 .fork-draw{position:relative;width:100%;max-width:560px;container-type:inline-size}
 .fork-art{display:block;width:100%;height:auto;overflow:visible}
 .fork-art path,.fork-art line{fill:none;stroke:var(--head);stroke-linecap:round}
@@ -256,33 +317,6 @@ html.has-drawer{overflow:hidden}
 @keyframes fork-show{to{stroke-dashoffset:0}}
 @keyframes fork-lab{to{opacity:1}}
 @media print{.fork-art [data-seg]{stroke-dashoffset:0!important}.fork .f-lab,.fork-art .f-w{opacity:1!important}.fork .f-pen{opacity:0!important}}
-/* the photographs: one at a time, the next sliding in every six seconds; arrows, a pause button, a swipe on phones;
-   still with reduced motion until the visitor presses play; without scripts the first photograph alone */
-.hero .car{position:relative;min-height:100%;overflow:hidden;background:var(--mist)}
-.car-view{position:absolute;inset:0;touch-action:pan-y}
-.car-slide{position:absolute;inset:0;visibility:hidden}
-.car-slide.is-on{visibility:visible}
-.car-slide img{width:100%;height:100%;object-fit:cover}
-.car-group img{object-position:50% 58%}
-.car-ctrl{position:absolute;bottom:24px;inset-inline-end:max(24px,calc(50vw - 600px));display:flex;align-items:center;background:#fff}
-.car-ctrl[hidden]{display:none}
-.car-ctrl button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:#fff;color:var(--head);cursor:pointer}
-.car-ctrl button:hover{background:var(--mist)}
-.car-ctrl button:focus-visible{outline-offset:-4px}
-.car-rot .i-play,.car.paused .car-rot .i-pause{display:none}
-.car.paused .car-rot .i-play{display:block}
-.car-n{min-width:46px;font-size:14px;line-height:20px;text-align:center;font-variant-numeric:tabular-nums;color:var(--head)}
-[dir=rtl] .car-prev svg,[dir=rtl] .car-next svg{transform:scaleX(-1)}
-@media (max-width:1180px){.hero h1{font-size:54px;line-height:64px}[dir=rtl] .hero h1{font-size:46px;line-height:74px}}
-@media (max-width:900px){
- .hero .grid{grid-template-columns:1fr;min-height:0}
- .hero .car{order:-1;min-height:0;aspect-ratio:4/3}
- .car-ctrl{bottom:12px;inset-inline-end:12px}
- .hero .txt{padding:32px 20px 48px}
- .hero h1{font-size:42px;line-height:50px}
- [dir=rtl] .hero h1{font-size:38px;line-height:62px}
- .hero .dek{font-size:18px;line-height:29px}
-}
 
 /* Home opening, once a session (build.INTRO_HEAD decides, site.js plays): the board drawing full screen, then the
    four values written in by the pen, then the page rises into view. Skip button top corner; the page behind is inert
