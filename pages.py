@@ -637,9 +637,6 @@ RUBRICS = [
   {'fr': 'Ressources pédagogiques', 'ar': 'الموارد البيداغوجية', 'en': 'Teaching resources'}, 'ressources',
   [(None, ['ressources#references', 'ressources#supports'])],
   ['ressources#supports', 'publications#cahiers']),
- ('adhesion', {'fr': 'Adhésion', 'ar': 'الانخراط', 'en': 'Membership'}, None, 'adhesion',
-  [(None, ['adhesion#categories', 'adhesion#procedure', 'adhesion#contact-adhesion'])],
-  ['mission#valeurs', 'apropos#presentation']),
  ('actualites', {'fr': 'Actualités', 'ar': 'المستجدات', 'en': 'News'},
   {'fr': 'Actualités', 'ar': 'المستجدات', 'en': 'News'}, 'actualites',
   [(None, ['actualites', 'activites#agenda', 'veille#nouvelles', '#lettre'])],
@@ -647,7 +644,7 @@ RUBRICS = [
 ]
 # Which rubric a page belongs to, for the mark under the bar's label.
 PAGE_RUBRIC = {'ressources': 'ressources', 'commissions': 'domaines', 'activites': 'activites', 'commanditaires': 'activites', 'projets': 'activites',
-               'revue': 'revue', 'publications': 'publications', 'veille': 'publications', 'adhesion': 'adhesion',
+               'revue': 'revue', 'publications': 'publications', 'veille': 'publications',
                'apropos': 'apropos', 'mission': 'apropos', 'actualites': 'actualites'}
 GROUPS = {
  'evaluer': {'fr': 'Évaluations sur commande', 'ar': 'التقييمات بطلب', 'en': 'Commissioned evaluations'},
@@ -712,3 +709,28 @@ P['ressources'] = {
     'Materials from the association’s summer schools and methods workshops will be gathered on this page.']},
  ]},
 }
+
+# The executive board, shown in À propos > Présentation (his list of 18 Dec 2026: names, roles, order, photos).
+# Order on the page: the president, then the others under him in the order he gave. Arabic names: only the president's
+# is on file (statutes); the others stay in Latin letters until he gives their Arabic spelling (never transliterate).
+BUREAU_ROLES = {
+ 'president': {'fr': 'Président', 'ar': 'الرئيس', 'en': 'President'},
+ 'vp': {'fr': 'Vice-président', 'ar': 'نائب الرئيس', 'en': 'Vice-President'},
+ 'sg': {'fr': 'Secrétaire général', 'ar': 'الكاتب العام', 'en': 'Secretary-General'},
+}
+BUREAU_UI = {
+ 'fr': {'h': 'Le bureau exécutif', 'inst': 'Professeur à l’Université Mohammed V de Rabat'},
+ 'ar': {'h': 'المكتب التنفيذي', 'inst': 'أستاذ بجامعة محمد الخامس بالرباط'},
+ 'en': {'h': 'The executive board', 'inst': 'Professor, Mohammed V University in Rabat'},
+}
+BUREAU = [
+ {'id': 'chatri', 'img': 'bureau/chatri.jpg', 'role': 'president', 'name': {'fr': 'Abdellatif Chatri', 'ar': 'عبداللطيف الشطري', 'en': 'Abdellatif Chatri'}},
+ {'id': 'maarouf', 'img': 'bureau/maarouf.jpg', 'role': 'vp', 'name': {'fr': 'Abdelouahab Maarouf', 'ar': None, 'en': 'Abdelouahab Maarouf'}},
+ {'id': 'abdenour', 'img': 'bureau/abdenour.jpg', 'role': 'vp', 'name': {'fr': 'Redouan Abdenour', 'ar': None, 'en': 'Redouan Abdenour'}},
+ {'id': 'el-maataoui', 'img': 'bureau/el-maataoui.jpg', 'role': 'vp', 'name': {'fr': 'Rachid El Maataoui', 'ar': None, 'en': 'Rachid El Maataoui'}},
+ {'id': 'bijou', 'img': 'bureau/bijou.jpg', 'role': 'sg', 'name': {'fr': 'Mohammed Bijou', 'ar': None, 'en': 'Mohammed Bijou'}},
+]
+for _lang in ('fr', 'ar', 'en'):
+    for _s in P['apropos'][_lang]['sections']:
+        if _s['id'] == 'presentation':
+            _s['bureau'] = True

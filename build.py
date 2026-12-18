@@ -2,7 +2,7 @@
 import datetime, html as H, json, os, re, shutil, urllib.parse
 from PIL import Image
 from content import (LANGS, DIR, CONTACT, SLUG, MONTHS, T, EXTRA_LABEL, NEWS, EVENTS, NEWSLETTER, SITE_URL, OG_LOCALE, SHARE_ALT, GOATCOUNTER)
-from pages import DESC, P, RUBRICS, PAGE_RUBRIC, GROUPS, DRAWER_UI
+from pages import DESC, P, RUBRICS, PAGE_RUBRIC, GROUPS, DRAWER_UI, BUREAU, BUREAU_ROLES, BUREAU_UI
 from veille import NOBEL, FOUNDERS, REFORMS, SEED_NEWS
 VEILLE = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'veille.json'), encoding='utf-8'))
 BUILD_DAY = datetime.date.today()
@@ -286,6 +286,7 @@ def drawer(lang, frm, key, cur):
   <div class="dr-head"><button class="dr-close" type="button">{CROSS}<span class="sr-only">{t["close"]}</span></button><a class="dr-logo" href="{href(lang, frm, "home")}"><img src="{a}img/logo-white.png" alt="{t["logo_alt"]}" width="157" height="40"></a></div>
   <form class="dr-search" role="search" action="#" data-none="{t["search_none"]}"><label class="sr-only" for="dq-{lang}">{t["search_label"]}</label><input id="dq-{lang}" type="search" placeholder="{t["search_label"]}" autocomplete="off">{SEARCH_ICON}</form>
   <ul class="dr-rubs">{"".join(rubs)}</ul>
+  <a class="dr-join" href="{href(lang, frm, "adhesion")}"{' aria-current="page"' if key == 'adhesion' else ''}>{P["adhesion"][lang]["label"]}</a>
   <div class="dr-langs">{langs(lang, frm, key)}</div>
  </div>
  <div class="dr-main">{"".join(layers)}<section class="dr-layer dr-res" id="dl-search" aria-label="{ui["results"]}" hidden><button class="dr-back" type="button">{CHEV_R}{ui["back"]}</button><ul class="search-results" aria-live="polite"></ul></section></div>
@@ -309,6 +310,8 @@ def header(lang, frm, key, cur=None):
         here = ' aria-current="true"' if rid == cur else ''
         items.append(f'<li class="nav-item"><button class="nav-rub" type="button" data-rubric="{rid}" aria-expanded="false" aria-controls="mm-{rid}"{here}>{short[lang]}{CHEV_D}</button>'
                      f'{mega(lang, frm, rid, title, over, groups, featured)}</li>')
+    join_here = ' aria-current="page"' if key == 'adhesion' else ''
+    items.append(f'<li class="nav-join-item"><a class="nav-join" href="{href(lang, frm, "adhesion")}"{join_here}>{P["adhesion"][lang]["label"]}</a></li>')
     return f'''<a class="skip" href="#main">{t["skip"]}</a>
 <header class="site-header">
  <div class="wrap bar">
@@ -470,6 +473,18 @@ def home(lang):
     SEARCH_DOCS[lang].append({'u': frm, 't': t['home_title'], 's': '', 'x': strip(doc)})
     return doc
 
+def bureau(lang, frm):
+    """The executive board: the president first, the others under him, each with photo, name, role and university."""
+    ui, a = BUREAU_UI[lang], assets(frm)
+    def card(m, cls=''):
+        name = m['name'][lang]
+        shown = name or m['name']['fr']
+        return (f'<li class="member{cls}" id="m-{m["id"]}"><figure><img src="{a}img/{m["img"]}" alt="" width="400" height="500" loading="lazy" decoding="async"></figure>'
+                f'<p class="m-name">{shown if name else f"<span lang=\"fr\" dir=\"ltr\">{shown}</span>"}</p><p class="m-role">{BUREAU_ROLES[m["role"]][lang]}</p><p class="m-inst">{ui["inst"]}</p></li>')
+    head, rest = BUREAU[0], BUREAU[1:]
+    return (f'<div class="bureau"><h3 class="sub">{ui["h"]}</h3><ul class="board">{card(head, " chair")}'
+            + ''.join(card(m) for m in rest) + '</ul></div>')
+
 def render_sections(lang, frm, key, secs):
     t = T[lang]
     out = []
@@ -507,6 +522,8 @@ def render_sections(lang, frm, key, secs):
                 f'<p class="work" lang="en" dir="ltr">{"<a href=" + chr(34) + x["url"] + chr(34) + " rel=" + chr(34) + "noopener" + chr(34) + ">" + x["work"] + "</a>" if x["url"] else "<cite>" + x["work"] + "</cite>"}</p><p>{x[lang]}</p></div></li>' for x in FOUNDERS) + '</ol>'
         if s.get('reforms'):
             body += '<ol class="years">' + ''.join(f'<li><span class="yr small">{x["when"][lang]}</span><div><p class="who">{x[lang][0]}</p><p>{x[lang][1]}</p><p class="src"><a href="{qurl(x["url"])}" rel="noopener">{t["source_link"]}</a></p></div></li>' for x in REFORMS) + '</ol>'
+        if s.get('bureau'):
+            body += bureau(lang, frm)
         if s.get('email'):
             body += f'<p class="mail"><a class="link" href="mailto:{CONTACT}">{CONTACT}</a></p>'
         if s.get('more'):
