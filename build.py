@@ -503,16 +503,17 @@ COMMA = {'fr': ', ', 'ar': '، ', 'en': ', '}  # before the association's name i
 # Removed pages: old address -> (page, section) that now holds the content. The old address keeps working.
 MOVED = {'contact': ('apropos', 'contact')}
 
-def moved(lang, key, anchor):
+def moved(lang, key, anchor, frm):
+    up = '../' * frm.count('/')  # relative links, like every page but 404.html, so the site works in any folder
     h = next(s['h2'] for s in P[key][lang]['sections'] if s.get('id') == anchor)
-    to = '/' + page_path(lang, key) + '#' + anchor
+    to = up + page_path(lang, key) + '#' + anchor
     canon = SITE_URL + '/' + page_path(lang, key)[:-len('index.html')]
     return f'''<!doctype html>
 <html lang="{lang}" dir="{DIR[lang]}">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{h}{COMMA[lang]}AMCIPP</title>
 <meta name="robots" content="noindex"><link rel="canonical" href="{canon}"><meta http-equiv="refresh" content="0; url={to}">
-<link rel="icon" href="/assets/img/favicon-32.png"><link rel="stylesheet" href="/assets/site.css"></head>
-<body><main class="nf"><div class="wrap"><img src="/assets/img/logo.png" alt="AMCIPP" width="172" height="44"><p><a class="link" href="{to}">{h}</a></p></div></main></body>
+<link rel="icon" href="{up}assets/img/favicon-32.png"><link rel="stylesheet" href="{up}assets/site.css"></head>
+<body><main class="nf"><div class="wrap"><img src="{up}assets/img/logo.png" alt="AMCIPP" width="172" height="44"><p><a class="link" href="{to}">{h}</a></p></div></main></body>
 </html>
 '''
 
@@ -578,7 +579,8 @@ def main():
     write('404.html', fr_typo(not_found()), 'en')
     for lang in LANGS:
         for old, (key, anchor) in MOVED.items():
-            write(f'{lang}/{old}/index.html', moved(lang, key, anchor), lang)
+            frm = f'{lang}/{old}/index.html'
+            write(frm, moved(lang, key, anchor, frm), lang)
     print('built', n + 2, 'pages into', DIST)
 
 
