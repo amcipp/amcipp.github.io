@@ -294,7 +294,7 @@ html.has-drawer{overflow:hidden}
 .claim-side p:last-child{margin:0}
 @media (max-width:900px){.claim{padding:44px 0 56px}.claim .wrap{grid-template-columns:1fr}.claim h1{font-size:38px;line-height:46px}[dir=rtl] .claim h1{font-size:34px;line-height:56px}.claim .dek{font-size:17px;line-height:28px}}
 
-/* Home opening, once a session (build.INTRO_HEAD decides, site.js plays): the logo's own drawing on white. A pen
+/* Home opening, for visitors arriving from outside the site (build.INTRO_HEAD decides, site.js plays): the logo's own drawing on white. A pen
    draws the line until the programme starts, then the path that rises; a scan uncovers the path that would have been
    kept without it, never observed (dashed); the gap is hatched and measured. Then the lines thicken into the mark's
    bands, the square turns navy and the gap orange, the real logo takes over and opens out, the four values come in,

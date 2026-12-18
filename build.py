@@ -498,11 +498,15 @@ def claim(lang, frm):
 '''
 
 
-# The home page's opening, once a session (the head script decides): the board drawing full screen, then the four
-# values written in by the pen, then the page rises into view (site.js). Not shown with reduced motion or without
-# scripts; the stylesheet hides it after seven seconds if site.js never comes.
-INTRO_HEAD = ("<script>try{if(!sessionStorage.getItem('amcipp-intro')&&matchMedia('(prefers-reduced-motion: no-preference)').matches"
-              "&&document.documentElement.animate){sessionStorage.setItem('amcipp-intro','1');document.documentElement.classList.add('intro')}}catch(e){}</script>\n")
+# The home page's opening (site.js plays it) is shown when a visitor arrives from outside the site, or through the
+# language page at the root: never on a reload, a back or forward step, or a visit from another page of the site, and
+# never with reduced motion or without scripts. The rule reads only the navigation itself (its type and referrer), so
+# the site stores nothing in the browser: no cookie, no session or local storage. The stylesheet hides the layer after
+# seven seconds if site.js never comes.
+INTRO_HEAD = ("<script>try{var h=document.documentElement,n=performance.getEntriesByType?performance.getEntriesByType('navigation')[0]:null,"
+              "r=document.referrer,o=location.origin+'/',p=r.indexOf(o)===0?r.slice(o.length-1).split(/[?#]/)[0]:'';"
+              "if((!n||n.type==='navigate')&&(r.indexOf(o)!==0||p==='/'||p==='/index.html')"
+              "&&matchMedia('(prefers-reduced-motion: no-preference)').matches&&h.animate)h.classList.add('intro')}catch(e){}</script>\n")
 
 
 def intro_layer(lang, frm):

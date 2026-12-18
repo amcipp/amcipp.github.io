@@ -300,7 +300,7 @@
     Array.prototype.forEach.call(arts, function (a) { io.observe(a); });
   })();
 
-  // Home opening, once a session (the head script decided and marked html.intro): the logo's own drawing. A pen
+  // Home opening, for visitors arriving from outside the site (the head script decided and marked html.intro): the logo's own drawing. A pen
   // draws the line until the programme starts and the path that rises after it; a scan uncovers the path that would
   // have been kept without it, never observed (dashed); the gap between them is hatched and measured. Then the lines
   // thicken into the mark's bands, the square turns navy and the gap orange, the real logo takes over and opens out,
