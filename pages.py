@@ -102,12 +102,13 @@ P['mission'] = {
 
 P['commissions'] = {
  'fr': {'label': 'Commissions', 'title': 'Les commissions',
-        'dek': 'Les activités de l’AMCIPP sont portées par trois commissions transversales et six commissions sectorielles.', 'sections': [
+        'dek': 'Les activités de l’AMCIPP sont portées par quatre commissions transversales et six commissions sectorielles.', 'sections': [
   {'id': 'transversales', 'h2': 'Commissions transversales', 'paras': [
     'Les commissions transversales sont permanentes. Elles sont créées dès l’adoption du règlement intérieur, dont l’article 21 fixe leurs attributions.'],
    'items': [('projets-partenariats', 'Projets et partenariats', 'Veille sur les appels d’offres, montage des réponses, relations avec les commanditaires et les bailleurs.'),
              ('formation', 'Formation et développement des capacités', 'Écoles d’été, ateliers méthodologiques, séminaires de formation, parcours de développement et de certification des compétences.'),
-             ('evenements-publications', 'Événements scientifiques, publications et communication', 'Colloques et conférences, cahiers de recherche, notes de politique, site internet, lettres d’information et communication institutionnelle.')]},
+             ('evenements-publications', 'Événements scientifiques, publications et communication', 'Colloques et conférences, cahiers de recherche, notes de politique, site internet, lettres d’information et communication institutionnelle.'),
+             ('donnees-ouvertes', 'Données et données ouvertes', 'Bases de données, éthique, collecte, traitement, documentation et reproduction, qualité et données ouvertes.')]},
   {'id': 'sectorielles', 'h2': 'Commissions sectorielles', 'paras': [
     'Les commissions sectorielles reflètent les compétences et les domaines d’intérêt des membres. Elles développent les activités scientifiques et les travaux de recherche de leur domaine, en complémentarité avec les commissions transversales.'],
    'items': [('capital-humain', 'Capital humain et marché du travail', ''),
@@ -121,12 +122,13 @@ P['commissions'] = {
     'Chaque commission adresse un rapport d’activité au bureau au moins tous les six mois. Lorsqu’une activité mobilise plusieurs commissions, le bureau coordonne leur collaboration.']},
  ]},
  'ar': {'label': 'اللجان', 'title': 'لجان الجمعية',
-        'dek': 'تتولى ثلاث لجان أفقية وست لجان قطاعية أنشطة الجمعية.', 'sections': [
+        'dek': 'تتولى أربع لجان أفقية وست لجان قطاعية أنشطة الجمعية.', 'sections': [
   {'id': 'transversales', 'h2': 'اللجان الأفقية', 'paras': [
     'اللجان الأفقية لجان دائمة، أُحدثت بمجرد المصادقة على النظام الداخلي الذي تحدد مادته الحادية والعشرون اختصاصاتها.'],
    'items': [('projets-partenariats', 'المشاريع والشراكات', 'رصد طلبات العروض، وإعداد الأجوبة عنها، والعلاقات مع الجهات صاحبة الطلب والجهات المانحة.'),
              ('formation', 'التكوين وتنمية القدرات', 'المدارس الصيفية والورشات المنهجية وحلقات التكوين ومسارات تطوير الكفاءات والإشهاد عليها.'),
-             ('evenements-publications', 'التظاهرات العلمية والنشر والتواصل', 'الندوات والمؤتمرات، ودفاتر البحث، ومذكرات السياسات، والموقع الإلكتروني، والنشرات الإخبارية، والتواصل المؤسساتي.')]},
+             ('evenements-publications', 'التظاهرات العلمية والنشر والتواصل', 'الندوات والمؤتمرات، ودفاتر البحث، ومذكرات السياسات، والموقع الإلكتروني، والنشرات الإخبارية، والتواصل المؤسساتي.'),
+             ('donnees-ouvertes', 'المعطيات والمعطيات المفتوحة', 'قواعد المعطيات، والأخلاقيات، والجمع والمعالجة، والتوثيق وإعادة الإنتاج، والجودة، والمعطيات المفتوحة.')]},
   {'id': 'sectorielles', 'h2': 'اللجان القطاعية', 'paras': [
     'تعكس اللجان القطاعية كفاءات الأعضاء ومجالات اهتمامهم، وتطوّر الأنشطة العلمية وأعمال البحث في مجالاتها، في تكامل مع اللجان الأفقية.'],
    'items': [('capital-humain', 'الرأسمال البشري وسوق الشغل', ''),
@@ -140,12 +142,13 @@ P['commissions'] = {
     'ترفع كل لجنة تقرير نشاط إلى المكتب مرة كل ستة أشهر على الأقل، وحين يتطلب نشاط ما تدخّل عدة لجان، يتولى المكتب تنسيق عملها المشترك.']},
  ]},
  'en': {'label': 'Committees', 'title': 'Committees',
-        'dek': 'AMCIPP’s work is carried by three cross-cutting committees and six sectoral committees.', 'sections': [
+        'dek': 'AMCIPP’s work is carried by four cross-cutting committees and six sectoral committees.', 'sections': [
   {'id': 'transversales', 'h2': 'Cross-cutting committees', 'paras': [
     'The cross-cutting committees are permanent. They were created on the adoption of the internal rules, whose article 21 sets out their remit.'],
    'items': [('projets-partenariats', 'Projects and partnerships', 'Monitoring calls for tenders, preparing bids, and relations with commissioning bodies and funders.'),
              ('formation', 'Training and capacity development', 'Summer schools, methods workshops, training seminars, and skills development and certification tracks.'),
-             ('evenements-publications', 'Scientific events, publications and communication', 'Conferences, research papers, policy briefs, the website, newsletters and institutional communication.')]},
+             ('evenements-publications', 'Scientific events, publications and communication', 'Conferences, research papers, policy briefs, the website, newsletters and institutional communication.'),
+             ('donnees-ouvertes', 'Data and open data', 'Databases, ethics, collection, processing, documentation and replication, quality and open data.')]},
   {'id': 'sectorielles', 'h2': 'Sectoral committees', 'paras': [
     'The sectoral committees reflect the members’ expertise and interests. They develop scientific activities and research in their fields, in step with the cross-cutting committees.'],
    'items': [('capital-humain', 'Human capital and the labour market', ''),
@@ -620,10 +623,10 @@ if _GC:
 RUBRICS = [
  ('apropos', {'fr': 'À propos', 'ar': 'عن الجمعية', 'en': 'About'},
   {'fr': 'À propos de l’AMCIPP', 'ar': 'عن الجمعية', 'en': 'About AMCIPP'}, 'apropos',
-  [('qui', ['apropos#mot-du-president', 'apropos#presentation', 'apropos#bureau', 'apropos#objet', 'apropos#histoire']),
-   ('engagements', ['mission#mission', 'mission#valeurs']),
+  [('qui', ['apropos#mot-du-president', 'apropos#presentation', 'apropos#bureau', 'apropos#objet', 'apropos#histoire', 'gouvernance']),
+   ('mission-engagements', ['mission#mission', 'mission#valeurs', 'engagements']),
    ('organisation', ['commissions#transversales', 'commissions#sectorielles', 'commissions#fonctionnement']),
-   ('explorer', ['actualites', 'adhesion', 'apropos#contact'])],
+   ('explorer', ['actualites', 'adhesion', 'medias', 'apropos#contact'])],
   ['mission', 'apropos#histoire']),
  ('domaines', {'fr': 'Domaines', 'ar': 'المجالات', 'en': 'Fields'},
   {'fr': 'Domaines d’évaluation', 'ar': 'مجالات التقييم', 'en': 'Fields of evaluation'}, 'commissions#sectorielles',
@@ -662,7 +665,7 @@ GROUPS = {
  'la-revue': {'fr': 'Présentation', 'ar': 'تقديم', 'en': 'Overview'},
  'travaux': {'fr': 'Travaux de l’association', 'ar': 'أعمال الجمعية', 'en': 'The association’s work'},
  'qui': {'fr': 'Qui sommes-nous', 'ar': 'من نحن', 'en': 'The association'},
- 'engagements': {'fr': 'Nos engagements', 'ar': 'التزاماتنا', 'en': 'Our commitments'},
+ 'mission-engagements': {'fr': 'Mission et engagements', 'ar': 'الرسالة والالتزامات', 'en': 'Mission and commitments'},
  'organisation': {'fr': 'Notre organisation', 'ar': 'تنظيم الجمعية', 'en': 'How we are organised'},
  'explorer': {'fr': 'Pour aller plus loin', 'ar': 'للمزيد', 'en': 'Keep exploring'},
 }
@@ -774,7 +777,7 @@ BIO = {
   'fr': ['Abdelouahab Maarouf est professeur d’économie à l’Université Mohammed V de Rabat et membre du Laboratoire d’économie appliquée (LEA).',
          'Ses travaux portent sur la productivité, le commerce extérieur et la transformation structurelle de l’économie marocaine. Il a étudié la performance à l’export et la productivité des industries manufacturières, la transmission des variations du taux de change aux prix, ainsi que la place de l’agriculture dans la transformation structurelle à l’aide de l’analyse entrées-sorties. Il a aussi travaillé sur le capital humain, la croissance et la vitesse de convergence des économies africaines.'],
   'ar': ['عبدالوهاب معروف أستاذ الاقتصاد بجامعة محمد الخامس بالرباط، وعضو مختبر الاقتصاد التطبيقي.',
-         'تتناول أبحاثه الإنتاجية والتجارة الخارجية والتحول الهيكلي في الاقتصاد المغربي. وقد درس أداء الصناعات التحويلية في التصدير وإنتاجيتها، وانتقال تقلبات سعر الصرف إلى الأسعار، ودور الفلاحة في التحول الهيكلي باستعمال تحليل المدخلات والمخرجات. كما اشتغل على رأس المال البشري والنمو وسرعة تقارب الاقتصادات الإفريقية.'],
+         'تتناول أبحاثه الإنتاجية والتجارة الخارجية والتحول الهيكلي في الاقتصاد المغربي. وقد درس أداء الصناعات التحويلية في التصدير وإنتاجيتها، وانتقال تقلبات سعر الصرف إلى الأسعار، ودور الفلاحة في التحول الهيكلي باستعمال تحليل المدخلات والمخرجات. كما اشتغل على الرأسمال البشري والنمو وسرعة تقارب الاقتصادات الإفريقية.'],
   'en': ['Abdelouahab Maarouf is a professor of economics at Mohammed V University in Rabat and a member of the Laboratoire d’Économie Appliquée (LEA).',
          'His research deals with productivity, foreign trade and structural change in the Moroccan economy. He has studied the export performance and productivity of manufacturing industries, the pass-through of exchange-rate movements to prices, and the part played by agriculture in structural change, using input-output analysis. He has also worked on human capital, growth and the speed of convergence of African economies.'],
   'works': [
@@ -817,3 +820,183 @@ BIO = {
    ('en', 'Liouaeddine, M., Bijou, M. & Naji, F. (2017). ', 'The main determinants of Moroccan students’ outcomes', '. <i>American Journal of Educational Research</i>, 5(4), 367–383.', 'https://doi.org/10.12691/education-5-4-5'),
    ('fr', 'Bijou, M. & Elhassouni, M. (2016). ', 'L’attractivité des investissements directs étrangers : cas de l’industrie manufacturière marocaine', '. MPRA Paper 75815.', 'https://mpra.ub.uni-muenchen.de/75815/')]},
 }
+
+# Step 3 (18 Dec 2026): the rest of McKinsey's About Us, written from the statutes (sources/statuts.txt), the internal
+# rules adopted on 28 Nov 2026 (sources/ri.txt) and the presentation note (sources/note.txt). The board's composition is
+# described without a number of vice-presidents: the statutes name two, the board he gave has three (his call).
+P['gouvernance'] = {
+ 'fr': {'label': 'À propos', 'title': 'Gouvernance', 'dek': 'L’assemblée générale, le bureau exécutif, le conseil scientifique et d’éthique et les commissions, tels que les organisent les statuts et le règlement intérieur.', 'sections': [
+  {'id': 'assemblee', 'h2': 'Assemblée générale', 'paras': [
+    'L’assemblée générale réunit tous les membres inscrits au registre de l’association. Les membres actifs et juniors y votent, chaque membre institutionnel y dispose d’une voix exprimée par son représentant, et les membres honoraires y ont voix consultative (règlement intérieur, article 5).',
+    'Instance suprême de l’association, elle approuve les rapports moral et financier, adopte les modifications des statuts et élit le bureau exécutif. Elle se réunit tous les quatre ans, et une assemblée extraordinaire peut être convoquée par le bureau ou à la demande des deux tiers des membres (statuts, article 11).',
+    'Le président la convoque au moins quinze jours à l’avance. Elle délibère valablement lorsque la majorité absolue des membres est présente ou représentée ; à défaut, une seconde assemblée, réunie au moins dix jours plus tard, délibère quel que soit le nombre de présents. Les décisions sont prises à la majorité simple, et la modification des statuts requiert les deux tiers des membres présents ou représentés (règlement intérieur, articles 13 et 14).']},
+  {'id': 'bureau', 'h2': 'Bureau exécutif', 'paras': [
+    'Élu par l’assemblée générale, le bureau exécutif dirige l’association. Il réunit le président, les vice-présidents, le secrétaire général, le trésorier, leurs adjoints et jusqu’à six conseillers, soit treize membres au plus (statuts, article 12 ; règlement intérieur, article 17).',
+    'Le président représente l’association et en est le porte-parole ; il signe les conventions et cosigne les paiements avec le trésorier. Son mandat est de quatre ans, renouvelable une fois. Le secrétaire général rédige les procès-verbaux et tient les registres de l’association, et le trésorier tient sa comptabilité et prépare son budget (règlement intérieur, article 18).',
+    'Le bureau se réunit au moins une fois par trimestre et décide à la majorité simple, la voix du président étant prépondérante en cas de partage. Ses membres exercent leurs fonctions bénévolement (article 19).'],
+   'more': ('apropos#bureau', 'Les membres du bureau')},
+  {'id': 'conseil', 'h2': 'Conseil scientifique et d’éthique', 'paras': [
+    'Le bureau peut s’appuyer sur un conseil scientifique et d’éthique. Outre le président, ce conseil compte quatre à six membres reconnus pour leur compétence en économie du développement et en évaluation des politiques publiques, dont au moins deux personnalités extérieures à l’association, désignés par le bureau pour la durée du mandat (règlement intérieur, article 24).',
+    'Le conseil donne son avis sur l’engagement de l’association dans chaque projet, organise la relecture des livrables par les pairs, instruit les déclarations de conflit d’intérêts et les saisines éthiques, et veille au respect de la charte de déontologie et à la protection des données. Ses avis sont motivés et consignés, et chacun de ses membres se déporte des projets auxquels il participe.']},
+  {'id': 'commissions', 'h2': 'Commissions', 'paras': [
+    'Le bureau crée les commissions, désigne leurs coordinateurs et peut y mettre fin. Quatre commissions transversales et six commissions sectorielles portent les activités de l’association. Chacune adresse au bureau un rapport d’activité au moins tous les six mois, et aucune n’engage l’association envers les tiers (règlement intérieur, articles 20 à 23).'],
+   'more': ('commissions', 'Les commissions')},
+  {'id': 'finances', 'h2': 'Ressources et contrôle financier', 'paras': [
+    'Les ressources de l’association proviennent des cotisations de ses membres, de subventions, de dons et des revenus de ses activités, déposés sur un compte bancaire à son nom (statuts, article 13 ; règlement intérieur, article 35).',
+    'L’exercice coïncide avec l’année civile. Les comptes annuels sont arrêtés par le bureau avant le 31 mars et soumis à l’assemblée générale, et tout paiement requiert la double signature du président et du trésorier, ou de leurs suppléants désignés par écrit. Le bureau peut faire procéder à tout moment à un audit externe, et toute aide reçue d’un bailleur étranger est déclarée au Secrétariat général du gouvernement dans les trente jours (articles 34, 35, 42 et 44).']},
+  {'id': 'textes', 'h2': 'Statuts et règlement intérieur', 'paras': [
+    'Les statuts ont été adoptés par l’assemblée générale constitutive, réunie à Rabat le 3 septembre 2025, puis modifiés le 14 mai 2026. Le règlement intérieur, adopté par le bureau le 28 novembre 2026, en précise l’application ; en cas de contradiction, les statuts prévalent.',
+    'Tout membre peut proposer une modification des statuts. Le bureau l’examine avant de la soumettre à l’assemblée générale, et il est tenu de le faire lorsque la proposition émane du tiers des membres (statuts, article 15).']},
+ ]},
+ 'ar': {'label': 'عن الجمعية', 'title': 'الحكامة', 'dek': 'الجمع العام والمكتب المسير والمجلس العلمي والأخلاقي واللجان، كما ينظمها القانون الأساسي والنظام الداخلي.', 'sections': [
+  {'id': 'assemblee', 'h2': 'الجمع العام', 'paras': [
+    'يضم الجمع العام جميع الأعضاء المسجلين في سجل الجمعية. يصوّت فيه الأعضاء العاملون والأعضاء الشباب، ولكل عضو مؤسساتي صوت واحد يعبّر عنه ممثله، وللأعضاء الشرفيين صوت استشاري (النظام الداخلي، المادة 5).',
+    'وهو أعلى هيئة في الجمعية، يصادق على التقريرين الأدبي والمالي وعلى تعديل القانون الأساسي، وينتخب أعضاء المكتب المسير. وينعقد كل أربع سنوات، ويمكن عقد جمع عام استثنائي بدعوة من المكتب المسير أو بطلب من ثلثي الأعضاء (القانون الأساسي، المادة 11).',
+    'يدعو الرئيس إلى الجمع العام قبل خمسة عشر يومًا على الأقل من انعقاده. ولا تصح مداولاته إلا بحضور الأغلبية المطلقة للأعضاء أو تمثيلهم، فإن لم يكتمل النصاب انعقد جمع ثانٍ بعد عشرة أيام على الأقل، تصح مداولاته بمن حضر. وتُتخذ القرارات بالأغلبية البسيطة، ويتطلب تعديل القانون الأساسي ثلثي الأعضاء الحاضرين أو الممثَّلين (النظام الداخلي، المادتان 13 و14).']},
+  {'id': 'bureau', 'h2': 'المكتب المسير', 'paras': [
+    'ينتخب الجمع العام المكتب المسير الذي يتولى تدبير الجمعية. ويضم الرئيس ونوابه، والكاتب العام وأمين المال ونائبيهما، وستة مستشارين على الأكثر، أي ثلاثة عشر عضوًا على الأكثر (القانون الأساسي، المادة 12؛ النظام الداخلي، المادة 17).',
+    'يمثل الرئيس الجمعية ويعد الناطق الرسمي باسمها، ويوقع الاتفاقيات ويوقع الأداءات إلى جانب أمين المال، ومدة ولايته أربع سنوات قابلة للتجديد مرة واحدة. ويتولى الكاتب العام تحرير المحاضر ومسك سجلات الجمعية، ويتولى أمين المال مسك محاسبتها وإعداد ميزانيتها (النظام الداخلي، المادة 18).',
+    'يجتمع المكتب مرة كل ثلاثة أشهر على الأقل، ويتخذ قراراته بالأغلبية البسيطة، ويرجح صوت الرئيس عند تعادل الأصوات. ويمارس أعضاؤه مهامهم تطوعًا (المادة 19).'],
+   'more': ('apropos#bureau', 'أعضاء المكتب')},
+  {'id': 'conseil', 'h2': 'المجلس العلمي والأخلاقي', 'paras': [
+    'يمكن للمكتب أن يستعين بمجلس علمي وأخلاقي يضم، إضافة إلى الرئيس، من أربعة إلى ستة أعضاء مشهود لهم بالكفاءة في اقتصاد التنمية وتقييم السياسات العمومية، منهم شخصيتان على الأقل من خارج الجمعية، يعيّنهم المكتب لمدة الولاية (النظام الداخلي، المادة 24).',
+    'يبدي المجلس رأيه في التزام الجمعية بكل مشروع، وينظم مراجعة المخرجات من طرف الأقران، ويدرس التصريحات بتضارب المصالح والإحالات الأخلاقية، ويسهر على احترام ميثاق الأخلاقيات وحماية المعطيات. وتكون آراؤه معللة ومدوّنة، ويمتنع كل عضو من أعضائه عن النظر في المشاريع التي يشارك فيها.']},
+  {'id': 'commissions', 'h2': 'اللجان', 'paras': [
+    'يُحدث المكتب اللجان ويعيّن منسقيها ويمكنه إنهاء عملها. وتتولى أربع لجان أفقية وست لجان قطاعية أنشطة الجمعية، وترفع كل لجنة إلى المكتب تقريرًا عن نشاطها كل ستة أشهر على الأقل، ولا تُلزم أيٌّ منها الجمعية تجاه الغير (النظام الداخلي، المواد من 20 إلى 23).'],
+   'more': ('commissions', 'لجان الجمعية')},
+  {'id': 'finances', 'h2': 'الموارد والمراقبة المالية', 'paras': [
+    'تتكون موارد الجمعية من اشتراكات أعضائها والإعانات والهبات ومداخيل أنشطتها، وتودع في حساب بنكي مفتوح باسمها (القانون الأساسي، المادة 13؛ النظام الداخلي، المادة 35).',
+    'تتطابق السنة المالية مع السنة الميلادية. ويحصر المكتب الحسابات السنوية قبل 31 مارس ويعرضها على الجمع العام، ويستلزم كل أداء توقيعي الرئيس وأمين المال معًا، أو من ينوب عنهما بتفويض كتابي. ويمكن للمكتب أن يُخضع الحسابات لافتحاص خارجي في أي وقت، ويُصرَّح بكل دعم من جهة مانحة أجنبية لدى الأمانة العامة للحكومة داخل أجل ثلاثين يومًا (المواد 34 و35 و42 و44).']},
+  {'id': 'textes', 'h2': 'القانون الأساسي والنظام الداخلي', 'paras': [
+    'صادق الجمع العام التأسيسي المنعقد بالرباط يوم 3 شتنبر 2025 على القانون الأساسي للجمعية، ثم عُدّل يوم 14 ماي 2026. ويحدد النظام الداخلي، الذي صادق عليه المكتب يوم 28 نونبر 2026، كيفيات تطبيقه، وعند التعارض يسود القانون الأساسي.',
+    'يحق لكل عضو اقتراح تعديل القانون الأساسي، ويدرس المكتب الاقتراح قبل عرضه على الجمع العام، ويلزمه عرضه إذا تقدم به ثلث الأعضاء (القانون الأساسي، المادة 15).']},
+ ]},
+ 'en': {'label': 'About us', 'title': 'Governance', 'dek': 'The general assembly, the executive board, the scientific and ethics council and the committees, as set out in the statutes and the internal rules.', 'sections': [
+  {'id': 'assemblee', 'h2': 'General assembly', 'paras': [
+    'The general assembly brings together all members entered in the association’s register. Active and junior members vote, each institutional member has one vote cast by its representative, and honorary members take part in an advisory capacity (internal rules, article 5).',
+    'As the association’s highest body, it approves the moral and financial reports, adopts amendments to the statutes and elects the executive board. It meets every four years, and an extraordinary assembly may be called by the board or at the request of two thirds of the members (statutes, article 11).',
+    'The president convenes it at least fifteen days in advance. It may deliberate when an absolute majority of members is present or represented; failing that, a second assembly, held at least ten days later, deliberates whatever the number present. Decisions are taken by simple majority, and amending the statutes requires two thirds of the members present or represented (internal rules, articles 13 and 14).']},
+  {'id': 'bureau', 'h2': 'Executive board', 'paras': [
+    'Elected by the general assembly, the executive board runs the association. It comprises the president, the vice-presidents, the secretary-general, the treasurer, their deputies and up to six advisers, thirteen members at most (statutes, article 12; internal rules, article 17).',
+    'The president represents the association and is its spokesperson, signs agreements and co-signs payments with the treasurer, for a term of four years renewable once. The secretary-general writes the minutes and keeps the association’s registers, and the treasurer keeps its accounts and prepares its budget (internal rules, article 18).',
+    'The board meets at least once a quarter and decides by simple majority, the president having the casting vote in a tie. Its members serve without pay (article 19).'],
+   'more': ('apropos#bureau', 'Members of the board')},
+  {'id': 'conseil', 'h2': 'Scientific and ethics council', 'paras': [
+    'The board may draw on a scientific and ethics council. Besides the president, the council has four to six members recognised for their expertise in development economics and public policy evaluation, at least two of them from outside the association, appointed by the board for the length of the term (internal rules, article 24).',
+    'The council gives its opinion on whether the association should take on each project, organises peer review of deliverables, examines declarations of conflicts of interest and ethics referrals, and sees that the ethics charter and the protection of data are respected. Its opinions are reasoned and recorded, and each member stands aside from any project in which they take part.']},
+  {'id': 'commissions', 'h2': 'Committees', 'paras': [
+    'The board sets up the committees, appoints their coordinators and may wind them up. Four cross-cutting committees and six sectoral committees carry the association’s work. Each reports to the board on its activity at least every six months, and none can commit the association to third parties (internal rules, articles 20 to 23).'],
+   'more': ('commissions', 'The committees')},
+  {'id': 'finances', 'h2': 'Resources and financial control', 'paras': [
+    'The association’s resources come from members’ fees, grants, donations and income from its activities, and are held in a bank account in its name (statutes, article 13; internal rules, article 35).',
+    'The financial year is the calendar year. The board closes the annual accounts before 31 March and submits them to the general assembly, and every payment requires the signatures of both the president and the treasurer, or of their deputies designated in writing. The board may order an external audit at any time, and any support from a foreign funder is declared to the Secretariat General of the Government within thirty days (articles 34, 35, 42 and 44).']},
+  {'id': 'textes', 'h2': 'Statutes and internal rules', 'paras': [
+    'The statutes were adopted by the founding general assembly, held in Rabat on 3 September 2025, and amended on 14 May 2026. The internal rules, adopted by the board on 28 November 2026, set out how they apply; where the two conflict, the statutes prevail.',
+    'Any member may propose an amendment to the statutes. The board examines it before putting it to the general assembly, and must do so when the proposal comes from a third of the members (statutes, article 15).']},
+ ]},
+}
+
+P['engagements'] = {
+ 'fr': {'label': 'À propos', 'title': 'Nos engagements', 'dek': 'Les règles que l’AMCIPP s’impose pour la qualité de ses travaux, l’ouverture de ses données et la formation de la relève.', 'sections': [
+  {'id': 'qualite', 'h2': 'Qualité scientifique', 'paras': [
+    'Pour les évaluations d’impact quantitatives, un plan d’analyse est rédigé avant l’accès aux données de résultat, chaque fois que le calendrier le permet. Les traitements sont documentés de façon reproductible, avec le code, les données intermédiaires et le journal des choix méthodologiques (règlement intérieur, article 32).',
+    'Aucun livrable n’est transmis avant sa validation par le relecteur désigné, et le conseil scientifique et d’éthique organise la relecture des livrables par les pairs (articles 24 et 32).']},
+  {'id': 'donnees', 'h2': 'Données ouvertes et réplication', 'paras': [
+    'Les données anonymisées et le code de chaque projet sont archivés pendant au moins cinq ans après sa clôture, et peuvent être partagés à des fins de réplication lorsque le contrat le permet (article 51). Une commission transversale est consacrée aux données et aux données ouvertes (article 21).',
+    'L’association encourage la publication de tous les résultats, y compris non concluants, afin de limiter les biais de publication (article 52).']},
+  {'id': 'integrite', 'h2': 'Intégrité scientifique', 'paras': [
+    'La fabrication ou la falsification de données, le plagiat et la manipulation de résultats constituent des fautes graves, tout comme l’omission volontaire d’un conflit d’intérêts. Ils exposent leur auteur à une procédure disciplinaire, dont la sanction la plus lourde est la révocation (articles 12, 47 et 49).']},
+  {'id': 'neutralite', 'h2': 'Neutralité', 'paras': [
+    'L’association est indépendante de toute organisation politique, syndicale ou confessionnelle. Ses travaux et ses prises de position publiques ne peuvent servir à soutenir un parti ou un candidat, et ceux de ses membres qui exercent des responsabilités politiques s’expriment à titre personnel (article 48).']},
+  {'id': 'releve', 'h2': 'Relève et parité', 'paras': [
+    'Les doctorants, les titulaires d’un master et les étudiants de master peuvent adhérer comme membres juniors. Ils votent à l’assemblée générale ; les doctorants peuvent être élus au bureau et les étudiants de master siéger dans les commissions (article 5).',
+    'Lorsque le projet le permet, chaque équipe associe au moins un membre junior, afin de renforcer les capacités nationales en évaluation (article 28). La parité entre femmes et hommes est recherchée dans la composition du bureau, tout comme la présence de membres juniors de moins de trente ans, deux au moins dans la mesure du possible (articles 15 et 17).']},
+ ]},
+ 'ar': {'label': 'عن الجمعية', 'title': 'التزاماتنا', 'dek': 'القواعد التي تلتزم بها الجمعية لضمان جودة أعمالها وانفتاح معطياتها وتكوين الخلف.', 'sections': [
+  {'id': 'qualite', 'h2': 'الجودة العلمية', 'paras': [
+    'في تقييمات الأثر الكمية، تُحرَّر خطة التحليل قبل الاطلاع على معطيات النتائج كلما سمح الجدول الزمني بذلك. وتوثَّق المعالجات بطريقة قابلة لإعادة الإنتاج، تشمل الشفرة البرمجية والمعطيات الوسيطة وسجل الاختيارات المنهجية (النظام الداخلي، المادة 32).',
+    'ولا يُسلَّم أي مُخرَج قبل مصادقة المراجع المعيَّن عليه، وينظم المجلس العلمي والأخلاقي مراجعة المخرجات من طرف الأقران (المادتان 24 و32).']},
+  {'id': 'donnees', 'h2': 'المعطيات المفتوحة وإعادة الإنتاج', 'paras': [
+    'تُحفظ المعطيات المجهولة الهوية والشفرة البرمجية لكل مشروع مدة خمس سنوات على الأقل بعد اختتامه، ويمكن تقاسمها لأغراض إعادة الإنتاج إذا سمح العقد بذلك (المادة 51). وتختص لجنة أفقية بالمعطيات والمعطيات المفتوحة (المادة 21).',
+    'وتشجع الجمعية على نشر جميع النتائج، بما فيها غير الحاسمة، للحد من تحيز النشر (المادة 52).']},
+  {'id': 'integrite', 'h2': 'النزاهة العلمية', 'paras': [
+    'يُعد اختلاق المعطيات أو تزويرها والانتحال والتلاعب بالنتائج أخطاء جسيمة، شأنها شأن الإغفال المتعمد لتضارب المصالح، وتعرّض مرتكبها لمسطرة تأديبية أشد عقوباتها الإقالة (المواد 12 و47 و49).']},
+  {'id': 'neutralite', 'h2': 'الحياد', 'paras': [
+    'الجمعية مستقلة عن كل تنظيم سياسي أو نقابي أو ديني. ولا يجوز أن تُستعمل أعمالها ومواقفها العلنية لدعم حزب أو مرشح، ويعبّر أعضاؤها الذين يتحملون مسؤوليات سياسية عن آرائهم بصفتهم الشخصية (المادة 48).']},
+  {'id': 'releve', 'h2': 'الخلف والمناصفة', 'paras': [
+    'يمكن لطلبة الدكتوراه وحاملي الماستر وطلبته الانخراط بصفة أعضاء شباب. ويصوّتون في الجمع العام، ويحق لطلبة الدكتوراه الترشح لعضوية المكتب، ولطلبة الماستر العضوية في اللجان (المادة 5).',
+    'وحين يسمح المشروع بذلك، يضم كل فريق عضوًا شابًا على الأقل، تعزيزًا للقدرات الوطنية في مجال التقييم (المادة 28). ويُسعى إلى المناصفة بين النساء والرجال في تشكيلة المكتب، وإلى حضور عضوين شابين على الأقل دون الثلاثين من العمر كلما أمكن ذلك (المادتان 15 و17).']},
+ ]},
+ 'en': {'label': 'About us', 'title': 'Our commitments', 'dek': 'The rules AMCIPP sets itself for the quality of its work, the openness of its data and the training of the next generation.', 'sections': [
+  {'id': 'qualite', 'h2': 'Scientific quality', 'paras': [
+    'For quantitative impact evaluations, an analysis plan is written before the outcome data are accessed, whenever the timetable allows. Processing is documented so that it can be reproduced, with the code, the intermediate data and a log of methodological choices (internal rules, article 32).',
+    'No deliverable is released until the designated reviewer has approved it, and the scientific and ethics council organises peer review of deliverables (articles 24 and 32).']},
+  {'id': 'donnees', 'h2': 'Open data and replication', 'paras': [
+    'The anonymised data and code of each project are archived for at least five years after it closes, and may be shared for replication where the contract allows (article 51). One cross-cutting committee is devoted to data and open data (article 21).',
+    'The association encourages the publication of all results, including inconclusive ones, to limit publication bias (article 52).']},
+  {'id': 'integrite', 'h2': 'Scientific integrity', 'paras': [
+    'Fabricating or falsifying data, plagiarism and the manipulation of results are serious misconduct, as is the deliberate failure to declare a conflict of interest. They expose those responsible to disciplinary proceedings, the heaviest sanction being expulsion (articles 12, 47 and 49).']},
+  {'id': 'neutralite', 'h2': 'Neutrality', 'paras': [
+    'The association is independent of any political, trade-union or religious organisation. Its work and public positions may not be used to support a party or a candidate, and members who hold political office speak in a personal capacity (article 48).']},
+  {'id': 'releve', 'h2': 'The next generation and parity', 'paras': [
+    'Doctoral students, master’s graduates and master’s students may join as junior members. They vote at the general assembly; doctoral students may stand for the board and master’s students may sit on committees (article 5).',
+    'Where the project allows, each team includes at least one junior member, to build national evaluation capacity (article 28). Gender parity is sought in the board’s composition, as is the presence of junior members under thirty, at least two where possible (articles 15 and 17).']},
+ ]},
+}
+
+_NAME = {'fr': 'Association marocaine des chercheurs en évaluation d’impact des politiques et programmes de développement',
+         'ar': 'الجمعية المغربية للباحثين في تقييم آثار السياسات وبرامج التنمية',
+         'en': 'Moroccan Association of Researchers in Impact Evaluation of Development Policies and Programmes'}
+_NAME_IN = lambda l, own: _NAME[l] if l == own else f'<span lang="{l}" dir="{"rtl" if l == "ar" else "ltr"}">{_NAME[l]}</span>'
+P['medias'] = {
+ 'fr': {'label': 'À propos', 'title': 'Médias', 'dek': 'Contact presse, présentation de l’association et usage de son nom et de son logo.', 'sections': [
+  {'id': 'presse', 'h2': 'Contact presse', 'paras': [
+    'Le président est le porte-parole de l’association (statuts, article 12). Les journalistes peuvent écrire à l’association à l’adresse ci-dessous.'], 'email': True},
+  {'id': 'en-bref', 'h2': 'L’AMCIPP en bref', 'paras': [
+    'L’Association marocaine des chercheurs en évaluation d’impact des politiques et programmes de développement (AMCIPP) est une association scientifique à but non lucratif, créée en 2025 à Rabat par une quarantaine de chercheurs issus de plusieurs universités marocaines. Elle promeut la recherche en économie du développement et en évaluation d’impact, diffuse la culture des politiques fondées sur les preuves et renforce les capacités nationales, par la recherche, les études d’évaluation, la formation, l’expertise et l’organisation de manifestations scientifiques.']},
+  {'id': 'nom-logo', 'h2': 'Nom et logo', 'paras': [
+    'Le nom, le sigle et le logo de l’association ne peuvent être utilisés qu’avec l’autorisation du président (règlement intérieur, article 53). Les demandes sont adressées à l’association par courriel.'],
+   'items': [('nom-fr', 'Nom en français', _NAME_IN('fr', 'fr')), ('nom-ar', 'Nom en arabe', _NAME_IN('ar', 'fr')),
+             ('nom-en', 'Nom en anglais', _NAME_IN('en', 'fr')), ('sigle', 'Sigle', 'AMCIPP')], 'logos': True},
+ ]},
+ 'ar': {'label': 'عن الجمعية', 'title': 'الإعلام', 'dek': 'التواصل مع الصحافة، وتقديم الجمعية، واستعمال اسمها وشعارها.', 'sections': [
+  {'id': 'presse', 'h2': 'التواصل مع الصحافة', 'paras': [
+    'الرئيس هو الناطق الرسمي باسم الجمعية (القانون الأساسي، المادة 12)، ويمكن للصحفيين مراسلة الجمعية على العنوان التالي.'], 'email': True},
+  {'id': 'en-bref', 'h2': 'الجمعية في سطور', 'paras': [
+    'الجمعية المغربية للباحثين في تقييم آثار السياسات وبرامج التنمية جمعية علمية لا تسعى إلى الربح، أسسها بالرباط سنة 2025 نحو أربعين باحثًا من عدة جامعات مغربية. وتعمل على تنمية البحث في اقتصاد التنمية وتقييم الأثر وتثمينه، ونشر ثقافة السياسات القائمة على الأدلة، وتعزيز القدرات الوطنية، من خلال البحث ودراسات التقييم والتكوين والخبرة وتنظيم التظاهرات العلمية.']},
+  {'id': 'nom-logo', 'h2': 'الاسم والشعار', 'paras': [
+    'لا يجوز استعمال اسم الجمعية أو مختصرها أو شعارها إلا بإذن من الرئيس (النظام الداخلي، المادة 53)، وتوجَّه الطلبات إلى الجمعية عبر البريد الإلكتروني.'],
+   'items': [('nom-ar', 'الاسم بالعربية', _NAME_IN('ar', 'ar')), ('nom-fr', 'الاسم بالفرنسية', _NAME_IN('fr', 'ar')),
+             ('nom-en', 'الاسم بالإنجليزية', _NAME_IN('en', 'ar')), ('sigle', 'المختصر', '<span lang="fr" dir="ltr">AMCIPP</span>')], 'logos': True},
+ ]},
+ 'en': {'label': 'About us', 'title': 'Media', 'dek': 'Press contact, a short presentation of the association and the use of its name and logo.', 'sections': [
+  {'id': 'presse', 'h2': 'Press contact', 'paras': [
+    'The president is the association’s spokesperson (statutes, article 12). Journalists can write to the association at the address below.'], 'email': True},
+  {'id': 'en-bref', 'h2': 'AMCIPP in brief', 'paras': [
+    'The Moroccan Association of Researchers in Impact Evaluation of Development Policies and Programmes (AMCIPP) is a non-profit scientific association, founded in Rabat in 2025 by some forty researchers from several Moroccan universities. It promotes research in development economics and impact evaluation, spreads the culture of evidence-based policy and builds national capacity, through research, evaluation studies, training, expertise and scientific events.']},
+  {'id': 'nom-logo', 'h2': 'Name and logo', 'paras': [
+    'The association’s name, acronym and logo may be used only with the president’s permission (internal rules, article 53). Requests are sent to the association by email.'],
+   'items': [('nom-en', 'Name in English', _NAME_IN('en', 'en')), ('nom-fr', 'Name in French', _NAME_IN('fr', 'en')),
+             ('nom-ar', 'Name in Arabic', _NAME_IN('ar', 'en')), ('sigle', 'Acronym', 'AMCIPP')], 'logos': True},
+ ]},
+}
+LOGO_ALT = {'fr': ('Logo de l’AMCIPP en couleurs', 'Logo de l’AMCIPP en blanc'), 'ar': ('شعار الجمعية بالألوان', 'شعار الجمعية بالأبيض'),
+            'en': ('AMCIPP logo in colour', 'AMCIPP logo in white')}
+
+DESC['gouvernance'] = {'fr': 'Comment l’AMCIPP est gouvernée : assemblée générale, bureau exécutif, conseil scientifique et d’éthique, commissions et contrôle financier.',
+                       'ar': 'كيف تُدبَّر الجمعية: الجمع العام والمكتب المسير والمجلس العلمي والأخلاقي واللجان والمراقبة المالية.',
+                       'en': 'How AMCIPP is governed: general assembly, executive board, scientific and ethics council, committees and financial control.'}
+DESC['engagements'] = {'fr': 'Les règles que l’AMCIPP s’impose : qualité scientifique, données ouvertes, intégrité, neutralité, relève et parité.',
+                       'ar': 'القواعد التي تلتزم بها الجمعية: الجودة العلمية والمعطيات المفتوحة والنزاهة والحياد والخلف والمناصفة.',
+                       'en': 'The rules AMCIPP sets itself: scientific quality, open data, integrity, neutrality, the next generation and parity.'}
+DESC['medias'] = {'fr': 'Contact presse de l’AMCIPP, présentation courte de l’association et règles d’usage de son nom et de son logo.',
+                  'ar': 'التواصل الصحفي مع الجمعية، وتقديم موجز لها، وقواعد استعمال اسمها وشعارها.',
+                  'en': 'AMCIPP press contact, a short presentation of the association and the rules for using its name and logo.'}
+
+# Sub-navigation shown under the page title on every page of the À propos rubric, like McKinsey's About Us
+SUBNAV = {'keys': ['apropos', 'mission', 'gouvernance', 'engagements', 'medias'],
+ 'fr': {'aria': 'Pages de la rubrique À propos', 'apropos': 'Vue d’ensemble', 'mission': 'Mission et valeurs', 'gouvernance': 'Gouvernance', 'engagements': 'Nos engagements', 'medias': 'Médias'},
+ 'ar': {'aria': 'صفحات ركن عن الجمعية', 'apropos': 'نظرة عامة', 'mission': 'الرسالة والقيم', 'gouvernance': 'الحكامة', 'engagements': 'التزاماتنا', 'medias': 'الإعلام'},
+ 'en': {'aria': 'Pages in About us', 'apropos': 'Overview', 'mission': 'Mission and values', 'gouvernance': 'Governance', 'engagements': 'Our commitments', 'medias': 'Media'}}
+for _k in ('gouvernance', 'engagements', 'medias'):
+    PAGE_RUBRIC[_k] = 'apropos'

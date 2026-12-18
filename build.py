@@ -2,7 +2,7 @@
 import datetime, html as H, json, os, re, shutil, urllib.parse
 from PIL import Image
 from content import (LANGS, DIR, CONTACT, SLUG, MONTHS, T, EXTRA_LABEL, NEWS, EVENTS, NEWSLETTER, SITE_URL, OG_LOCALE, SHARE_ALT, GOATCOUNTER)
-from pages import DESC, P, RUBRICS, PAGE_RUBRIC, GROUPS, DRAWER_UI, BUREAU, BUREAU_ROLES, BUREAU_UI, BIO, BIO_UI
+from pages import DESC, P, RUBRICS, PAGE_RUBRIC, GROUPS, DRAWER_UI, BUREAU, BUREAU_ROLES, BUREAU_UI, BIO, BIO_UI, SUBNAV, LOGO_ALT
 from veille import NOBEL, FOUNDERS, REFORMS, SEED_NEWS
 VEILLE = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'veille.json'), encoding='utf-8'))
 BUILD_DAY = datetime.date.today()
@@ -586,6 +586,10 @@ def render_sections(lang, frm, key, secs):
             body += '<ol class="years">' + ''.join(f'<li><span class="yr small">{x["when"][lang]}</span><div><p class="who">{x[lang][0]}</p><p>{x[lang][1]}</p><p class="src"><a href="{qurl(x["url"])}" rel="noopener">{t["source_link"]}</a></p></div></li>' for x in REFORMS) + '</ol>'
         if s.get('bureau'):
             body += bureau(lang, frm)
+        if s.get('logos'):
+            a, alt = assets(frm), LOGO_ALT[lang]
+            body += (f'<div class="logos"><figure><img src="{a}img/logo.png" alt="{alt[0]}" width="900" height="230" loading="lazy" decoding="async"></figure>'
+                     f'<figure class="dark"><img src="{a}img/logo-white.png" alt="{alt[1]}" width="900" height="230" loading="lazy" decoding="async"></figure></div>')
         if s.get('email'):
             body += f'<p class="mail"><a class="link" href="mailto:{CONTACT}">{CONTACT}</a></p>'
         if s.get('more'):
@@ -599,6 +603,12 @@ def render_sections(lang, frm, key, secs):
                   f' loading="lazy" decoding="async"></figure></div>')
         out.append(f'<section class="psec" id="{s["id"]}" aria-labelledby="{s["id"]}-h">{h2}<div class="psec-body">{body}</div></section>')
     return ''.join(out)
+
+def subnav(lang, frm, key):
+    """The row of À propos pages under the page title, the current one marked, as on McKinsey's About Us."""
+    ui = SUBNAV[lang]
+    items = ''.join(f'<li><a href="{href(lang, frm, k)}"' + (' aria-current="page"' if k == key else '') + f'>{ui[k]}</a></li>' for k in SUBNAV['keys'])
+    return f'<nav class="subnav" aria-label="{ui["aria"]}"><div class="wrap"><ul>{items}</ul></div></nav>'
 
 def page(lang, key):
     frm, t = page_path(lang, key), T[lang]
@@ -619,7 +629,7 @@ def page(lang, key):
     cur = PAGE_RUBRIC.get(key)
     desc = DESC.get(key, {}).get(lang, '')
     doc = (head(lang, f'{title}{COMMA[lang]}AMCIPP', desc or dek or t['home_desc'], frm) + header(lang, frm, key, cur)
-           + f'<main id="main">\n{head_html}\n<div class="page-body"><div class="wrap">{body}{note}</div></div>\n</main>\n'
+           + f'<main id="main">\n{head_html}\n{subnav(lang, frm, key) if PAGE_RUBRIC.get(key) == "apropos" else ""}<div class="page-body"><div class="wrap">{body}{note}</div></div>\n</main>\n'
            + footer(lang, frm))
     x = strip(doc)
     for lead in (label, title):  # the result shows the title already; its snippet starts after it

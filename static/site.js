@@ -299,4 +299,15 @@
     }, { threshold: 0.6 });
     Array.prototype.forEach.call(arts, function (a) { io.observe(a); });
   })();
+
+  // À propos sub-navigation: on a narrow screen, bring the current page's link into the visible part of the row,
+  // without moving the page itself (only when the row is on screen and no section anchor was asked for)
+  (function () {
+    var cur = document.querySelector('.subnav [aria-current]');
+    if (!cur || location.hash) return;
+    var row = cur.closest('ul'), r = row.getBoundingClientRect();
+    if (row.scrollWidth <= row.clientWidth || r.top < 0 || r.bottom > window.innerHeight) return;
+    var c = cur.getBoundingClientRect();
+    row.scrollLeft += (c.left + c.width / 2) - (r.left + r.width / 2);
+  })();
 })();
