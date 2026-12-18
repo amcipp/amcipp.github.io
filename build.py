@@ -1,8 +1,8 @@
 """Build the AMCIPP site: python3 build.py  ->  dist/ (static files, any host)."""
 import datetime, html as H, json, os, re, shutil, urllib.parse
 from PIL import Image
-from content import (LANGS, DIR, CONTACT, SLUG, NAV, MONTHS, T, EXTRA_LABEL, NEWS, EVENTS, NEWSLETTER, SITE_URL, OG_LOCALE, SHARE_ALT)
-from pages import P, MENU
+from content import (LANGS, DIR, CONTACT, SLUG, NAV, MONTHS, T, EXTRA_LABEL, NEWS, EVENTS, NEWSLETTER, SITE_URL, OG_LOCALE, SHARE_ALT, GOATCOUNTER)
+from pages import DESC, P, MENU
 from veille import NOBEL, FOUNDERS, REFORMS, SEED_NEWS
 VEILLE = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'veille.json'), encoding='utf-8'))
 BUILD_DAY = datetime.date.today()
@@ -151,6 +151,8 @@ def head(lang, title, desc, frm):
     pre = ''.join(f'<link rel="preload" href="{a}fonts/{f}.woff2" as="font" type="font/woff2" crossorigin>' for f in pre)
     root = rel(frm, 'x')[:-1]
     url = SITE_URL + '/' + (frm[:-len('index.html')] if frm.endswith('index.html') else frm)
+    counter = (f'\n<script data-goatcounter="https://{GOATCOUNTER}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>'
+               if GOATCOUNTER else '')
     og = (f'<link rel="canonical" href="{url}">\n'
           f'<meta property="og:type" content="website">\n<meta property="og:site_name" content="AMCIPP">\n'
           f'<meta property="og:title" content="{H.escape(title)}">\n<meta property="og:description" content="{H.escape(desc)}">\n'
@@ -171,7 +173,7 @@ def head(lang, title, desc, frm):
 <link rel="apple-touch-icon" href="{a}img/apple-touch-icon.png">
 {pre}
 <link rel="stylesheet" href="{a}site.css">
-<script src="{a}site.js" defer></script>
+<script src="{a}site.js" defer></script>{counter}
 </head>
 <body>
 '''
@@ -458,7 +460,8 @@ def page(lang, key):
     if key in P and P[key][lang].get('review'):
         note = f'<p class="draft-note">{t["review"]}</p>'
     cur = key if key in NAV else {'mission': 'apropos', 'adhesion': 'apropos', 'contact': 'apropos', 'veille': 'actualites'}.get(key)
-    doc = (head(lang, f'{title}, AMCIPP', dek or t['home_desc'], frm) + header(lang, frm, key, cur)
+    desc = DESC.get(key, {}).get(lang, '')
+    doc = (head(lang, f'{title}, AMCIPP', desc or dek or t['home_desc'], frm) + header(lang, frm, key, cur)
            + f'<main id="main">\n{head_html}\n<div class="page-body"><div class="wrap">{body}{note}</div></div>\n</main>\n'
            + footer(lang, frm))
     SEARCH_DOCS[lang].append({'u': frm, 't': title, 's': label, 'x': strip(doc)})

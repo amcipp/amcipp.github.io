@@ -607,3 +607,31 @@ P['accessibilite'] = {
 # Contact is the last section of À propos until the association has an official address; it then becomes a page of its own again.
 for _lang, _h2 in (('fr', 'Contact'), ('ar', 'اتصل بنا'), ('en', 'Contact')):
     P['apropos'][_lang]['sections'].append({'id': 'contact', 'h2': _h2, 'paras': [], 'email': True})
+
+# Descriptions for link previews and search results, for pages that show no lead text of their own.
+DESC = {
+ 'mission': {'fr': 'La mission de l’AMCIPP et les valeurs qui guident ses évaluations.',
+             'ar': 'رسالة الجمعية والقيم التي توجّه تقييماتها.',
+             'en': 'AMCIPP’s mission and the values that guide its evaluations.'},
+ 'actualites': {'fr': 'Les nouvelles de l’AMCIPP depuis sa fondation en 2025.',
+                'ar': 'أخبار الجمعية منذ تأسيسها سنة 2025.',
+                'en': 'News from AMCIPP since its founding in 2025.'},
+ 'projets': {'fr': 'Comment l’AMCIPP s’engage dans un projet d’évaluation et noue ses partenariats.',
+             'ar': 'كيف تنخرط الجمعية في مشاريع التقييم وتعقد شراكاتها.',
+             'en': 'How AMCIPP takes on evaluation projects and enters into partnerships.'},
+ 'publications': {'fr': 'Les règles de publication de l’AMCIPP et ses ressources pédagogiques.',
+                  'ar': 'قواعد النشر لدى الجمعية ومواردها البيداغوجية.',
+                  'en': 'AMCIPP’s publication rules and teaching resources.'},
+}
+
+# Visitor counting: when content.GOATCOUNTER holds an account name, build.py adds the counter to every page
+# and the privacy page says what it counts, from GoatCounter's own privacy statement.
+from content import GOATCOUNTER as _GC
+if _GC:
+    for _lang, _text in (
+        ('fr', 'Le site ne dépose aucun cookie. Il compte ses visites avec GoatCounter, un service qui ne conserve aucune donnée personnelle : ni adresse IP, ni identifiant, ni cookie. L’association n’en reçoit que des totaux anonymes : pages consultées, pays, navigateur, taille d’écran et site de provenance. Les polices de caractères sont servies par le site lui-même, et la recherche fonctionne dans votre navigateur, sans transmettre les mots que vous saisissez.'),
+        ('ar', 'لا يضع الموقع أي ملف لتعريف الارتباط. ويُحصي زياراته بواسطة خدمة GoatCounter التي لا تحتفظ بأي معطى شخصي، فلا عنوان IP ولا معرّف ولا ملف لتعريف الارتباط. ولا تتلقى الجمعية منها إلا مجاميع مجهولة الهوية: الصفحات المطّلع عليها، والبلد، والمتصفح، وحجم الشاشة، والموقع الذي قدم منه الزائر. وتُحمَّل خطوط الموقع منه مباشرة، ويعمل البحث داخل متصفحكم دون إرسال الكلمات التي تكتبونها.'),
+        ('en', 'The site sets no cookies. It counts its visits with GoatCounter, a service that keeps no personal data: no IP address, no identifier and no cookie. The association receives only anonymous totals: pages viewed, country, browser, screen size and referring site. The typefaces are served by the site itself, and the search runs in your browser without sending the words you type.')):
+        for _s in P['confidentialite'][_lang]['sections']:
+            if _s['id'] == 'cookies':
+                _s['paras'] = [_text]
