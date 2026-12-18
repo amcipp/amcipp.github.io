@@ -611,7 +611,7 @@ if _GC:
 RUBRICS = [
  ('apropos', {'fr': 'À propos', 'ar': 'عن الجمعية', 'en': 'About'},
   {'fr': 'À propos de l’AMCIPP', 'ar': 'عن الجمعية', 'en': 'About AMCIPP'}, 'apropos',
-  [('qui', ['apropos#mot-du-president', 'apropos#presentation', 'apropos#objet', 'apropos#histoire']),
+  [('qui', ['apropos#mot-du-president', 'apropos#presentation', 'apropos#bureau', 'apropos#objet', 'apropos#histoire']),
    ('engagements', ['mission#mission', 'mission#valeurs']),
    ('organisation', ['commissions#transversales', 'commissions#sectorielles', 'commissions#fonctionnement']),
    ('explorer', ['actualites', 'adhesion', 'apropos#contact'])],
@@ -748,18 +748,18 @@ _BOOK_IN = '. {in} A. Chatri ({ed}), <i>Ouverture, productivité et croissance �
 BIO = {
  'chatri': {
   'fr': ['Abdellatif Chatri est professeur d’économie à la Faculté des sciences juridiques, économiques et sociales de Rabat-Agdal, à l’Université Mohammed V, et membre du Laboratoire d’économie appliquée (LEA).',
-         'Ses travaux portent sur la transformation structurelle et la productivité de l’économie marocaine, l’ouverture commerciale, la transmission du taux de change aux prix et l’évaluation des politiques d’emploi et d’éducation. Il a montré que le programme d’emploi subventionné Idmaj laisse un bilan mitigé sur l’employabilité de ses bénéficiaires, et il a étudié les déterminants des résultats des élèves marocains en mathématiques à partir de l’enquête TIMSS et de modèles multiniveaux.',
+         'Ses travaux portent sur la transformation structurelle et la productivité de l’économie marocaine, l’ouverture commerciale, la transmission du taux de change aux prix et l’évaluation des politiques d’emploi et d’éducation. Il a cosigné une évaluation du programme d’emploi subventionné Idmaj, qui en dresse un bilan mitigé sur l’employabilité des bénéficiaires, et une étude des déterminants des résultats des élèves marocains en mathématiques fondée sur l’enquête TIMSS et des modèles multiniveaux.',
          'Il a dirigé en 2019 l’ouvrage collectif <i>Ouverture, productivité et croissance économique au Maroc</i>, issu d’un projet de recherche du LEA et du Policy Center for the New South soutenu par le CNRST.'],
   'ar': ['هو أستاذ الاقتصاد بكلية العلوم القانونية والاقتصادية والاجتماعية أكدال بجامعة محمد الخامس بالرباط، وعضو مختبر الاقتصاد التطبيقي.',
-         'تتناول أبحاثه التحول الهيكلي والإنتاجية في الاقتصاد المغربي، والانفتاح التجاري، وانتقال تقلبات سعر الصرف إلى الأسعار، وتقييم سياسات التشغيل والتعليم. وقد بيّن أن برنامج التشغيل المدعّم «إدماج» يخلّف حصيلة متباينة في ما يخص قابلية تشغيل المستفيدين منه، كما درس محددات نتائج التلاميذ المغاربة في الرياضيات اعتمادا على معطيات دراسة TIMSS ونماذج متعددة المستويات.',
+         'تتناول أبحاثه التحول الهيكلي والإنتاجية في الاقتصاد المغربي، والانفتاح التجاري، وانتقال تقلبات سعر الصرف إلى الأسعار، وتقييم سياسات التشغيل والتعليم. وشارك في تأليف تقييم لبرنامج التشغيل المدعّم «إدماج» يخلص إلى حصيلة متباينة في ما يخص قابلية تشغيل المستفيدين منه، وفي دراسة لمحددات نتائج التلاميذ المغاربة في الرياضيات تعتمد على معطيات دراسة TIMSS ونماذج متعددة المستويات.',
          'وأشرف سنة 2019 على الكتاب الجماعي «<i lang="fr" dir="ltr">Ouverture, productivité et croissance économique au Maroc</i>»، الصادر عن مشروع بحث مشترك بين مختبر الاقتصاد التطبيقي ومركز السياسات من أجل الجنوب الجديد بدعم من المركز الوطني للبحث العلمي والتقني.'],
   'en': ['Abdellatif Chatri is a professor of economics at the Faculty of Law, Economics and Social Sciences of Rabat-Agdal, Mohammed V University, and a member of the Laboratoire d’Économie Appliquée (LEA).',
-         'His research covers structural change and productivity in the Moroccan economy, trade openness, exchange-rate pass-through to prices and the evaluation of employment and education policies. He has shown that Idmaj, Morocco’s subsidised employment programme, leaves a mixed record on the employability of its beneficiaries, and he has studied the determinants of Moroccan pupils’ mathematics scores with TIMSS data and multilevel models.',
+         'His research covers structural change and productivity in the Moroccan economy, trade openness, exchange-rate pass-through to prices and the evaluation of employment and education policies. He co-authored an evaluation of Idmaj, Morocco’s subsidised employment programme, which finds a mixed record on the employability of its beneficiaries, and a study of the determinants of Moroccan pupils’ mathematics scores based on TIMSS data and multilevel models.',
          'In 2019 he edited <i>Ouverture, productivité et croissance économique au Maroc</i>, a collective volume from a research project of the LEA and the Policy Center for the New South supported by the CNRST.'],
   'works': [
-   ('fr', 'Chatri, A., Hadef, K. & Samoudi, N. (2023). ', 'Le programme d’emploi subventionné «\u00a0Idmaj\u00a0» au Maroc : un bilan mitigé sur l’employabilité des bénéficiaires', '. <i>Formation emploi</i>, 162, 53-76.', 'https://doi.org/10.4000/formationemploi.11659'),
-   ('en', 'Chatri, A., Chahbi, O. & Snihji, M. (2021). ', 'The multilevel analysis of students’ achievement: Evidence from Morocco', '. <i>African Development Review</i>, 33(1), 117-129.', 'https://doi.org/10.1111/1467-8268.12497'),
-   ('en', 'Moussir, C.-E. & Chatri, A. (2020). ', 'Structural change and labour productivity growth in Morocco', '. <i>Structural Change and Economic Dynamics</i>, 53, 353-358.', 'https://doi.org/10.1016/j.strueco.2019.06.005'),
+   ('fr', 'Chatri, A., Hadef, K. & Samoudi, N. (2023). ', 'Le programme d’emploi subventionné «\u00a0Idmaj\u00a0» au Maroc : un bilan mitigé sur l’employabilité des bénéficiaires', '. <i>Formation emploi</i>, 162, 53–76.', 'https://doi.org/10.4000/formationemploi.11659'),
+   ('en', 'Chatri, A., Chahbi, O. & Snihji, M. (2021). ', 'The multilevel analysis of students’ achievement: Evidence from Morocco', '. <i>African Development Review</i>, 33(1), 117–129.', 'https://doi.org/10.1111/1467-8268.12497'),
+   ('en', 'Moussir, C.-E. & Chatri, A. (2020). ', 'Structural change and labour productivity growth in Morocco', '. <i>Structural Change and Economic Dynamics</i>, 53, 353–358.', 'https://doi.org/10.1016/j.strueco.2019.06.005'),
    ('fr', 'Chatri, A. ({ed}) (2019). ', 'Ouverture, productivité et croissance économique au Maroc', '. Laboratoire d’économie appliquée, Policy Center for the New South {and} CNRST.', _BOOK)]},
  'maarouf': {
   'fr': ['Abdelouahab Maarouf est professeur d’économie à l’Université Mohammed V de Rabat et membre du Laboratoire d’économie appliquée (LEA).',
@@ -805,6 +805,6 @@ BIO = {
          'His research applies econometric methods to the economics of education, vocational training, labour markets and development. His thesis deals with the quality of education, the effects of class size and social mix, which it examines with non-parametric and semi-parametric methods in an international comparison. It received Morocco’s 2022 award for the best thesis in economics and management.',
          'He has also studied the determinants of Moroccan pupils’ achievement with TIMSS and PIRLS data and multilevel models, and the attractiveness of Moroccan manufacturing to foreign direct investment.'],
   'works': [
-   ('en', 'Liouaeddine, M., Bijou, M. & Naji, F. (2017). ', 'The main determinants of Moroccan students’ outcomes', '. <i>American Journal of Educational Research</i>, 5(4), 367-383.', 'https://doi.org/10.12691/education-5-4-5'),
+   ('en', 'Liouaeddine, M., Bijou, M. & Naji, F. (2017). ', 'The main determinants of Moroccan students’ outcomes', '. <i>American Journal of Educational Research</i>, 5(4), 367–383.', 'https://doi.org/10.12691/education-5-4-5'),
    ('fr', 'Bijou, M. & Elhassouni, M. (2016). ', 'L’attractivité des investissements directs étrangers : cas de l’industrie manufacturière marocaine', '. MPRA Paper 75815.', 'https://mpra.ub.uni-muenchen.de/75815/')]},
 }

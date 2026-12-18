@@ -42,6 +42,8 @@ def label_of(lang, target):
     key, _, anchor = target.partition('#')
     if target.startswith('#'):
         return EXTRA_LABEL[lang][target]
+    if target == 'apropos#bureau':  # the board sits inside the presentation section, under its own heading
+        return BUREAU_UI[lang]['h']
     if anchor and key in P:
         for sec in P[key][lang]['sections']:
             if sec['id'] == anchor:
@@ -503,7 +505,7 @@ def bureau(lang, frm):
                 f'<h3 class="bio-wh">{bu["works"]}</h3><ul class="bio-works">{"".join(cite(w) for w in b["works"])}</ul></div>'
                 f'</div></dialog>')
     head, rest = BUREAU[0], BUREAU[1:]
-    return (f'<div class="bureau"><h3 class="sub">{ui["h"]}</h3><ul class="board">{card(head, " chair")}'
+    return (f'<div class="bureau" id="bureau"><h3 class="sub">{ui["h"]}</h3><ul class="board">{card(head, " chair")}'
             + ''.join(card(m) for m in rest) + '</ul>' + ''.join(dialog(m) for m in BUREAU) + '</div>')
 
 def render_sections(lang, frm, key, secs):
@@ -592,7 +594,7 @@ def strip(doc):
     text = re.sub(r'<(script|style)\b.*?</\1>', ' ', m.group(1) if m else '', flags=re.S)
     text = re.sub(r'<form\b.*?</form>', ' ', text, flags=re.S)
     text = H.unescape(re.sub(r'<[^>]+>', ' ', text))
-    return re.sub(r'\s+', ' ', text).strip()[:6000]
+    return re.sub(r'\s+', ' ', text).strip()[:16000]  # long enough for the board briefings on the À propos page
 
 def not_found():
     blocks = ''.join(f'<div lang="{l}" dir="{DIR[l]}"><h1>{T[l]["nf_title"]}</h1><p>{T[l]["nf_text"]}</p><p><a class="link" href="/{page_path(l, "home")}">{T[l]["nf_home"]}</a></p></div>' for l in LANGS)

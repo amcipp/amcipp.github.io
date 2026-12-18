@@ -64,6 +64,7 @@ h1,h2,h3{color:var(--head)}
 .nav-join[aria-current]{background:#fff;color:var(--head)}
 .dr-join{display:block;margin:20px 36px 0;padding:13px 18px;border:1px solid #fff;color:#fff;font:600 18px/24px var(--display);text-align:center;text-decoration:none}
 .dr-join:hover,.dr-join[aria-current]{background:#fff;color:var(--head)}
+.dr-join:focus-visible{outline-color:#fff}
 .nav-rub[aria-expanded=true]{box-shadow:inset 0 -2px 0 var(--head)}
 .nav-rub[aria-expanded=true] .chev-d{transform:rotate(180deg)}
 /* The panel a rubric drops down, McKinsey's top bar: links in groups, two featured items on grey */
@@ -450,10 +451,14 @@ html.has-drawer{overflow:hidden}
 }
 
 /* Executive board in the presentation: the president first, the four others on the row under him */
-.bureau{margin-top:44px}
+.bureau{margin-top:44px;scroll-margin-top:24px}
 .bureau:last-child{margin-bottom:-36px}
 .board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px;list-style:none;margin:22px 0 0;padding:0}
-.board .chair{grid-column:1/-1;max-width:calc((100% - 72px) / 4)}
+/* the president sits alone in the first column of the first row; the next card is pinned to column 1, which pushes it
+   to the row below, and the others follow it. No full-row span with a max-width: Firefox sized that row for the
+   whole width and left a gap between the photo and the name */
+.board .chair{grid-column:1}
+.board .chair+.member{grid-column-start:1}
 /* each card shares its row's tracks, so a name on two lines pushes the whole row's roles down together */
 .member{display:grid;grid-template-rows:subgrid;grid-row:span 4}
 /* photo and name form one button that opens the briefing; it spans the card's first two row tracks */
@@ -466,10 +471,10 @@ html.has-drawer{overflow:hidden}
 .m-open:focus-visible{outline:2px solid var(--head);outline-offset:4px}
 .m-role{margin:4px 0 0;font-size:15px;line-height:22px;color:var(--text)}
 .m-inst{margin:4px 0 36px;font-size:14px;line-height:20px;color:var(--muted)}
-@media (max-width:900px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}.board .chair{max-width:calc((100% - 24px) / 2)}}
+@media (max-width:900px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* Briefing of a board member: a modal dialog, photo beside the text from 721 px, stacked below */
-dialog.bio{width:min(920px,calc(100vw - 32px));max-height:calc(100vh - 48px);margin:auto;padding:0;border:0;background:#fff;color:var(--text);overflow:auto;overscroll-behavior:contain;box-shadow:0 24px 64px rgba(0,0,0,.28)}
+dialog.bio{width:min(920px,calc(100vw - 32px));max-height:calc(100vh - 48px);max-height:calc(100dvh - 48px);margin:auto;padding:0;border:0;background:#fff;color:var(--text);overflow:auto;overscroll-behavior:contain;box-shadow:0 24px 64px rgba(0,0,0,.28)}
 dialog.bio::backdrop{background:rgba(17,18,20,.62)}
 html:has(dialog.bio[open]){overflow:hidden}
 .bio-in{position:relative;display:grid;grid-template-columns:240px minmax(0,1fr);gap:40px;padding:56px 56px 44px}
