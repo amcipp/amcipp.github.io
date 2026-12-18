@@ -72,31 +72,31 @@ P['apropos'] = {
 
 P['mission'] = {
  'fr': {'label': 'À propos', 'title': 'Mission et valeurs', 'dek': '', 'sections': [
-  {'id': 'mission', 'h2': 'Mission', 'paras': 'MISSION_TEXT'},
-  {'id': 'valeurs', 'h2': 'Valeurs', 'paras': [
+  {'id': 'valeurs', 'values': True, 'h2': 'Valeurs', 'paras': [
     'Inscrite dans les standards internationaux de l’évaluation, qu’elle adapte au contexte marocain, l’association fonde son action sur quatre valeurs.'],
    'items': [('rigueur', 'Rigueur et intégrité scientifique', 'Des démarches documentées et reproductibles, et le refus de toute manipulation des résultats.'),
              ('independance', 'Indépendance, neutralité et transparence', 'Les conclusions relèvent des seuls évaluateurs. L’association n’a aucune allégeance à une organisation politique ou syndicale, et chaque intervenant déclare ses intérêts au préalable.'),
              ('respect', 'Respect des personnes', 'Consentement éclairé, confidentialité et protection des données.'),
              ('equite', 'Utilité publique et équité', 'Des évaluations au service du bien commun, attentives aux effets distributifs et à la réduction des inégalités.')]},
+  {'id': 'mission', 'h2': 'Mission', 'paras': 'MISSION_TEXT'},
  ]},
  'ar': {'label': 'عن الجمعية', 'title': 'الرسالة والقيم', 'dek': '', 'sections': [
-  {'id': 'mission', 'h2': 'الرسالة', 'paras': 'MISSION_TEXT'},
-  {'id': 'valeurs', 'h2': 'القيم', 'paras': [
+  {'id': 'valeurs', 'values': True, 'h2': 'القيم', 'paras': [
     'تستند الجمعية في عملها إلى المعايير الدولية للتقييم، وتكيّفها مع السياق المغربي، وتقوم على أربع قيم.'],
    'items': [('rigueur', 'الصرامة والنزاهة العلمية', 'مقاربات موثقة وقابلة للإعادة، ورفض أي تلاعب بالنتائج.'),
              ('independance', 'الاستقلالية والحياد والشفافية', 'تعود الاستنتاجات إلى المقيّمين وحدهم. ولا تدين الجمعية بالولاء لأي تنظيم سياسي أو نقابي، ويصرّح كل متدخل بمصالحه مسبقًا.'),
              ('respect', 'احترام الأشخاص', 'الموافقة المستنيرة والسرية وحماية المعطيات.'),
              ('equite', 'المنفعة العامة والإنصاف', 'تقييمات في خدمة الصالح العام، تولي عناية للآثار التوزيعية وللحد من الفوارق.')]},
+  {'id': 'mission', 'h2': 'الرسالة', 'paras': 'MISSION_TEXT'},
  ]},
  'en': {'label': 'About us', 'title': 'Mission and values', 'dek': '', 'sections': [
-  {'id': 'mission', 'h2': 'Mission', 'paras': 'MISSION_TEXT'},
-  {'id': 'valeurs', 'h2': 'Values', 'paras': [
+  {'id': 'valeurs', 'values': True, 'h2': 'Values', 'paras': [
     'Rooted in international evaluation standards, which it adapts to the Moroccan context, the association bases its work on four values.'],
    'items': [('rigueur', 'Rigour and scientific integrity', 'Documented, reproducible methods and the refusal of any manipulation of results.'),
              ('independance', 'Independence, neutrality and transparency', 'Conclusions belong to the evaluators alone. The association owes no allegiance to any political party or trade union, and every contributor declares their interests in advance.'),
              ('respect', 'Respect for people', 'Informed consent, confidentiality and data protection.'),
              ('equite', 'Public benefit and equity', 'Evaluations that serve the common good, with attention to distributional effects and to reducing inequality.')]},
+  {'id': 'mission', 'h2': 'Mission', 'paras': 'MISSION_TEXT'},
  ]},
 }
 

@@ -545,6 +545,14 @@ def soon(lang, d):
     more = f'<p class="soon-more">{d["more"]}</p>' if d.get('more') else ''
     return f'<div class="soon">{art}<div class="soon-tx"><p class="soon-lead">{d["lead"]}</p>{more}</div></div>'
 
+def values_grid(items):
+    """The four values as a two-by-two grid. On page load a rule draws itself over each value in turn, a pen point
+    leading it, then the title and the sentence come in (CSS only, under three seconds, nothing at all with reduced
+    motion); the delays are staggered here."""
+    cells = ''.join(f'<li class="val" id="{i}" style="--d:{0.25 + 0.55 * n:.2f}s"><span class="val-rule" aria-hidden="true"></span>'
+                    f'<span class="val-pen" aria-hidden="true"></span><h3>{t}</h3><p>{x}</p></li>' for n, (i, t, x) in enumerate(items))
+    return f'<ul class="vals">{cells}</ul>'
+
 def render_sections(lang, frm, key, secs):
     t = T[lang]
     out = []
@@ -561,7 +569,9 @@ def render_sections(lang, frm, key, secs):
             name, role = s['sign']
             body += ('<div class="word">' + ''.join(f'<p>{x}</p>' for x in s['word'])
                      + f'<p class="sign"><span class="name">{name}</span><span class="role">{role}</span></p></div>')
-        if s.get('items'):
+        if s.get('values'):
+            body += values_grid(s['items'])
+        if s.get('items') and not s.get('values'):
             body += '<dl class="defs">' + ''.join(f'<div id="{i}"><dt>{n}</dt>{"<dd>" + x.replace("{email}", mail) + "</dd>" if x else ""}</div>' for i, n, x in s['items']) + '</dl>'
         if s.get('links'):
             body += '<ul class="link-list">' + ''.join(f'<li><a href="{href(lang, frm, x)}">{label_of(lang, x)}</a></li>' for x in s['links']) + '</ul>'
