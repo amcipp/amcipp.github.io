@@ -11,7 +11,7 @@ CONTACT = 'abdelchatri76@gmail.com'
 SITE_URL = 'https://amcipp.github.io'
 # Visitor counting: the GoatCounter account name (the part before .goatcounter.com). Empty = no counter on the site,
 # and the privacy page says the site does not measure its audience. Set it only when the account exists.
-GOATCOUNTER = ''
+GOATCOUNTER = 'amcipp'
 OG_LOCALE = {'fr': 'fr_FR', 'ar': 'ar_AR', 'en': 'en_GB'}
 SHARE_ALT = {'fr': 'Logo de l’AMCIPP', 'ar': 'شعار الجمعية', 'en': 'AMCIPP logo'}
 
