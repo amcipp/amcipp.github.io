@@ -335,32 +335,6 @@ P['adhesion'] = {
 }
 
 
-# Mega-menu: for each top item, a one-line description and its links ("page" or "page#section").
-MENU = {
- 'apropos': {'fr': 'Une association scientifique fondée en 2025 par une quarantaine de chercheurs.',
-             'ar': 'جمعية علمية أسّسها سنة 2025 نحو أربعين باحثًا.',
-             'en': 'A scientific association founded in 2025 by some forty researchers.',
-             'links': ['apropos#mot-du-president', 'apropos#presentation', 'mission', 'apropos#histoire', 'adhesion', 'apropos#contact']},
- 'commissions': {'fr': 'Trois commissions transversales et six commissions sectorielles.',
-                 'ar': 'ثلاث لجان أفقية وست لجان قطاعية.',
-                 'en': 'Three cross-cutting committees and six sectoral committees.',
-                 'links': ['commissions#projets-partenariats', 'commissions#formation', 'commissions#evenements-publications',
-                           'commissions#capital-humain', 'commissions#pauvrete-inegalites', 'commissions#climat-territoires',
-                           'commissions#secteurs-productifs', 'commissions#gouvernance-institutions', 'commissions#digitalisation-ia']},
- 'activites': {'fr': 'Le colloque national.', 'ar': 'الندوة الوطنية.', 'en': 'The national conference.',
-               'links': ['activites#colloque', 'activites#agenda']},
- 'publications': {'fr': 'Les cahiers de recherche et les ressources pédagogiques.', 'ar': 'دفاتر البحث والموارد البيداغوجية.', 'en': 'Research papers and teaching resources.',
-                  'links': ['publications#cahiers', 'publications#ressources']},
- 'revue': {'fr': 'La revue scientifique de l’association, en préparation.', 'ar': 'المجلة العلمية للجمعية، قيد الإعداد.', 'en': 'The association’s scientific journal, in preparation.',
-           'links': ['revue#projet', 'revue#domaines', 'revue#regles', 'revue#soumissions']},
- 'projets': {'fr': 'Les projets de recherche et d’évaluation et les partenariats.', 'ar': 'مشاريع البحث والتقييم والشراكات.', 'en': 'Research and evaluation projects and partnerships.',
-             'links': ['projets#projets', 'projets#partenariats']},
- 'commanditaires': {'fr': 'Les règles qui encadrent chaque évaluation commandée.', 'ar': 'القواعد التي تؤطر كل تقييم مطلوب.', 'en': 'The rules that govern every commissioned evaluation.',
-                    'links': ['commanditaires#independance', 'commanditaires#deroulement', 'commanditaires#donnees', 'commanditaires#publication', 'commanditaires#contact-commanditaires']},
- 'actualites': {'fr': 'Les nouvelles de l’association et la veille sur l’évaluation.', 'ar': 'أخبار الجمعية ورصد التقييم.', 'en': 'News from the association and the evaluation watch.',
-                'links': ['actualites', 'veille#nouvelles', 'veille#publications', 'veille#nobel', 'veille#fondateurs', 'veille#reformes', '#lettre']},
-}
-
 P['veille'] = {
  # The publications note says "eight journals": build.py stops if veille.JOURNALS no longer has eight entries.
  'fr': {'label': 'Veille', 'title': 'Veille sur l’évaluation des politiques publiques',
@@ -635,3 +609,62 @@ if _GC:
         for _s in P['confidentialite'][_lang]['sections']:
             if _s['id'] == 'cookies':
                 _s['paras'] = [_text]
+
+# Navigation, laid out like McKinsey's: rubrics in the top bar and in a drawer that opens from the side, each with
+# grouped links and two featured items. Every rubric is one of the association's own sections; link labels are read
+# from the pages, so a renamed section renames its link. Entry: (id, label in the bar, panel title or None for the
+# overview page's title, overview target, [(group heading or None, [targets])], [featured targets] or 'news').
+RUBRICS = [
+ ('domaines', {'fr': 'Domaines', 'ar': 'المجالات', 'en': 'Fields'},
+  {'fr': 'Domaines d’évaluation', 'ar': 'مجالات التقييم', 'en': 'Fields of evaluation'}, 'commissions#sectorielles',
+  [(None, _DOMAINS)],
+  [('revue#domaines', {'fr': 'Les domaines de la revue', 'ar': 'مجالات المجلة', 'en': 'The journal’s fields'}), 'veille#publications']),
+ ('activites', {'fr': 'Activités', 'ar': 'الأنشطة', 'en': 'Activities'},
+  {'fr': 'Activités', 'ar': 'الأنشطة', 'en': 'Activities'}, 'activites',
+  [('evaluer', ['commanditaires', 'commanditaires#independance', 'commanditaires#deroulement', 'commanditaires#donnees', 'commanditaires#publication']),
+   ('cooperer', ['projets#projets', 'projets#partenariats', 'commissions#formation']),
+   ('reunir', ['activites#colloque', 'activites#agenda', 'commissions#evenements-publications'])],
+  ['activites#colloque', 'commanditaires']),
+ ('revue', {'fr': 'Revue', 'ar': 'المجلة', 'en': 'Journal'}, None, 'revue',
+  [('la-revue', ['revue#projet', 'revue#domaines', 'revue#soumissions']),
+   ('revue#regles', ['revue#pairs', 'revue#resultats', 'revue#integrite', 'revue#replication', 'revue#auteurs', 'revue#interets'])],
+  ['revue#soumissions', 'publications#cahiers']),
+ ('publications', {'fr': 'Publications', 'ar': 'المنشورات', 'en': 'Publications'}, None, 'publications',
+  [('travaux', ['publications#cahiers', 'publications#ressources', 'revue']),
+   ('veille', ['veille#nouvelles', 'veille#publications', 'veille#nobel', 'veille#fondateurs', 'veille#reformes'])],
+  ['veille', 'revue']),
+ ('adhesion', {'fr': 'Adhésion', 'ar': 'الانخراط', 'en': 'Membership'}, None, 'adhesion',
+  [(None, ['adhesion#categories', 'adhesion#procedure', 'adhesion#donnees-adhesion', 'adhesion#contact-adhesion'])],
+  ['mission#valeurs', 'apropos#presentation']),
+ ('apropos', {'fr': 'À propos', 'ar': 'عن الجمعية', 'en': 'About'},
+  {'fr': 'À propos de l’AMCIPP', 'ar': 'عن الجمعية', 'en': 'About AMCIPP'}, 'apropos',
+  [('qui', ['apropos#mot-du-president', 'apropos#presentation', 'apropos#objet', 'apropos#histoire']),
+   ('engagements', ['mission#mission', 'mission#valeurs']),
+   ('organisation', ['commissions#transversales', 'commissions#sectorielles', 'commissions#fonctionnement']),
+   ('explorer', ['actualites', 'adhesion', 'apropos#contact'])],
+  ['mission', 'apropos#histoire']),
+ ('actualites', {'fr': 'Actualités', 'ar': 'المستجدات', 'en': 'News'},
+  {'fr': 'Actualités', 'ar': 'المستجدات', 'en': 'News'}, 'actualites',
+  [(None, ['actualites', 'activites#agenda', 'veille#nouvelles', '#lettre'])],
+  'news'),
+]
+# Which rubric a page belongs to, for the mark under the bar's label.
+PAGE_RUBRIC = {'commissions': 'domaines', 'activites': 'activites', 'commanditaires': 'activites', 'projets': 'activites',
+               'revue': 'revue', 'publications': 'publications', 'veille': 'publications', 'adhesion': 'adhesion',
+               'apropos': 'apropos', 'mission': 'apropos', 'actualites': 'actualites'}
+GROUPS = {
+ 'evaluer': {'fr': 'Évaluations sur commande', 'ar': 'التقييمات بطلب', 'en': 'Commissioned evaluations'},
+ 'cooperer': {'fr': 'Projets et formation', 'ar': 'المشاريع والتكوين', 'en': 'Projects and training'},
+ 'reunir': {'fr': 'Rencontres scientifiques', 'ar': 'اللقاءات العلمية', 'en': 'Scientific meetings'},
+ 'la-revue': {'fr': 'La revue', 'ar': 'المجلة', 'en': 'The journal'},
+ 'travaux': {'fr': 'Travaux de l’association', 'ar': 'أعمال الجمعية', 'en': 'The association’s work'},
+ 'qui': {'fr': 'Qui sommes-nous', 'ar': 'من نحن', 'en': 'Who we are'},
+ 'engagements': {'fr': 'Nos engagements', 'ar': 'التزاماتنا', 'en': 'Our commitments'},
+ 'organisation': {'fr': 'Notre organisation', 'ar': 'تنظيم الجمعية', 'en': 'How we are organised'},
+ 'explorer': {'fr': 'Pour aller plus loin', 'ar': 'للمزيد', 'en': 'Keep exploring'},
+}
+DRAWER_UI = {
+ 'fr': {'featured': 'À la une', 'back': 'Toutes les rubriques', 'results': 'Résultats de la recherche'},
+ 'ar': {'featured': 'مختارات', 'back': 'كل الأقسام', 'results': 'نتائج البحث'},
+ 'en': {'featured': 'Featured', 'back': 'All sections', 'results': 'Search results'},
+}

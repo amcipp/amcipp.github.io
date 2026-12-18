@@ -1,8 +1,8 @@
 """Build the AMCIPP site: python3 build.py  ->  dist/ (static files, any host)."""
 import datetime, html as H, json, os, re, shutil, urllib.parse
 from PIL import Image
-from content import (LANGS, DIR, CONTACT, SLUG, NAV, MONTHS, T, EXTRA_LABEL, NEWS, EVENTS, NEWSLETTER, SITE_URL, OG_LOCALE, SHARE_ALT, GOATCOUNTER)
-from pages import DESC, P, MENU
+from content import (LANGS, DIR, CONTACT, SLUG, MONTHS, T, EXTRA_LABEL, NEWS, EVENTS, NEWSLETTER, SITE_URL, OG_LOCALE, SHARE_ALT, GOATCOUNTER)
+from pages import DESC, P, RUBRICS, PAGE_RUBRIC, GROUPS, DRAWER_UI
 from veille import NOBEL, FOUNDERS, REFORMS, SEED_NEWS
 VEILLE = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'veille.json'), encoding='utf-8'))
 BUILD_DAY = datetime.date.today()
@@ -208,36 +208,96 @@ def live(target):
         return bool(EVENTS)
     return True
 
-def mega(lang, frm, k):
-    m = MENU[k]
-    links = ''.join(f'<li><a href="{href(lang, frm, t)}">{label_of(lang, t)}</a></li>' for t in m['links'] if live(t))
-    top = k if k in P or k == 'actualites' else m['links'][0].partition('#')[0]
-    return (f'<div class="mega" id="mm-{k}" hidden><div class="wrap mega-in">'
-            f'<div class="mega-intro"><p class="mega-title">{T[lang]["nav"][k]}</p><p>{m[lang]}</p>'
-            f'<a class="link" href="{href(lang, frm, top)}">{T[lang]["section_all"]}</a></div>'
-            f'<ul class="mega-links">{links}</ul></div></div>')
+CHEV_R = '<svg class="chev" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M7 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>'
+CHEV_D = '<svg class="chev-d" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'
+ARROW = '<svg class="arr" width="30" height="20" viewBox="0 0 30 20" aria-hidden="true" focusable="false"><path d="M1 10h26M19 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2"/></svg>'
+BURGER = '<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" focusable="false"><path d="M3 7h20M3 13h20M3 19h20" fill="none" stroke="currentColor" stroke-width="2"/></svg>'
+CROSS = '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5 5 19" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>'
+
+def first_sentence(text):
+    text = re.sub(r'<[^>]+>', '', text).replace('{email}', CONTACT).strip()
+    m = re.match(r'(.+?[.!?؟])(?:\s|$)', text, flags=re.S)
+    return (m.group(1) if m else text).strip()
+
+def blurb(lang, target):
+    """Title and first sentence of a page or section, for a featured item in the menu."""
+    key, _, anchor = target.partition('#')
+    d, text = P[key][lang], ''
+    if anchor:
+        s = next((x for x in d['sections'] if x['id'] == anchor), None)
+        if s:
+            text = (s.get('word') or s.get('paras') or [s.get('note', '')])[0]
+    return label_of(lang, target), first_sentence(text or DESC.get(key, {}).get(lang) or d.get('dek', ''))
+
+def group_heading(lang, h):
+    if h is None:
+        return ''
+    if '#' in h:
+        return label_of(lang, h)
+    if h in P:
+        return P[h][lang]['label']
+    return GROUPS[h][lang]
+
+def drawer(lang, frm, key, cur):
+    """The menu that opens from the side: rubrics on a dark column, the chosen rubric's links, two featured items."""
+    t, ui, a = T[lang], DRAWER_UI[lang], assets(frm)
+    sel = cur or RUBRICS[0][0]
+    rubs, layers, feats = [], [], []
+    for rid, short, title, over, groups, featured in RUBRICS:
+        on = rid == sel
+        hid = '' if on else ' hidden'
+        rubs.append(f'<li><button class="dr-rub" type="button" data-rubric="{rid}" aria-controls="dl-{rid}" aria-expanded="{"true" if on else "false"}"><span>{short[lang]}</span>{CHEV_R}</button></li>')
+        head_t = title[lang] if title else P[over.partition('#')[0]][lang]['title']
+        gs = []
+        for h, targets in groups:
+            links = ''.join(f'<li><a href="{href(lang, frm, x)}">{label_of(lang, x)}</a></li>' for x in targets if live(x))
+            hh = group_heading(lang, h)
+            gs.append('<div class="dr-group">' + (f'<h3>{hh}</h3>' if hh else '') + f'<ul>{links}</ul></div>')
+        one = ' one' if len(groups) == 1 else ''
+        layers.append(f'<section class="dr-layer" id="dl-{rid}" aria-labelledby="dl-{rid}-h"{hid}>'
+                      f'<button class="dr-back" type="button">{CHEV_R}{ui["back"]}</button>'
+                      f'<h2 class="dr-title" id="dl-{rid}-h"><a href="{href(lang, frm, over)}"><span>{head_t}</span>{ARROW}</a></h2>'
+                      f'<div class="dr-groups{one}">{"".join(gs)}</div></section>')
+        if featured == 'news':
+            items = [(n[lang][1], first_sentence(n[lang][2]), 'actualites#' + n['slug'], fmt_date(lang, n['date']))
+                     for n in sorted(NEWS, key=lambda n: n['date'], reverse=True)[:2]]
+        else:
+            items = []
+            for x in featured:
+                x, own = x if isinstance(x, tuple) else (x, None)
+                ti, de = blurb(lang, x)
+                items.append((own[lang] if own else ti, de, x, ''))
+        fi = ''.join(f'<li><a class="dr-f" href="{href(lang, frm, x)}"><span class="dr-f-t">{ti}</span>'
+                     + (f'<span class="dr-f-m">{me}</span>' if me else '') + f'<span class="dr-f-d">{de}</span></a></li>'
+                     for ti, de, x, me in items)
+        feats.append(f'<div class="dr-feat" data-for="{rid}"{hid}><p class="dr-feat-h">{ui["featured"]}</p><ul>{fi}</ul></div>')
+    return f'''<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="{t["menu"]}" data-cur="{sel}" hidden>
+ <div class="dr-side">
+  <div class="dr-head"><button class="dr-close" type="button">{CROSS}<span class="sr-only">{t["close"]}</span></button><a class="dr-logo" href="{href(lang, frm, "home")}"><img src="{a}img/logo-white.png" alt="{t["logo_alt"]}" width="157" height="40"></a></div>
+  <form class="dr-search" role="search" action="#" data-none="{t["search_none"]}"><label class="sr-only" for="dq-{lang}">{t["search_label"]}</label><input id="dq-{lang}" type="search" placeholder="{t["search_label"]}" autocomplete="off">{SEARCH_ICON}</form>
+  <ul class="dr-rubs">{"".join(rubs)}</ul>
+  <div class="dr-langs">{langs(lang, frm, key)}</div>
+ </div>
+ <div class="dr-main">{"".join(layers)}<section class="dr-layer dr-res" id="dl-search" aria-label="{ui["results"]}" hidden><button class="dr-back" type="button">{CHEV_R}{ui["back"]}</button><ul class="search-results" aria-live="polite"></ul></section></div>
+ <div class="dr-aside">{"".join(feats)}</div>
+</div>
+'''
 
 def header(lang, frm, key, cur=None):
     t, a = T[lang], assets(frm)
     items = []
-    for k in NAV:
-        pages = {x.partition('#')[0] for x in MENU[k]['links'] if live(x)}
-        if len(pages) > 1:
-            here = ' aria-current="true"' if k == cur else ''
-            items.append(f'<li><button class="nav-btn" type="button" aria-expanded="false" aria-controls="mm-{k}"{here}>{t["nav"][k]}</button>{mega(lang, frm, k)}</li>')
-        else:
-            here = ' aria-current="page"' if k == cur else ''
-            items.append(f'<li><a class="nav-link" href="{href(lang, frm, k)}"{here}>{t["nav"][k]}</a></li>')
+    for rid, short, *_ in RUBRICS:
+        here = ' aria-current="true"' if rid == cur else ''
+        items.append(f'<li><button class="nav-rub" type="button" data-rubric="{rid}" aria-haspopup="dialog" aria-controls="drawer" aria-expanded="false"{here}>{short[lang]}{CHEV_D}</button></li>')
     return f'''<a class="skip" href="#main">{t["skip"]}</a>
 <header class="site-header">
  <div class="wrap bar">
+  <button class="burger" type="button" aria-haspopup="dialog" aria-controls="drawer" aria-expanded="false">{BURGER}<span class="sr-only">{t["menu"]}</span></button>
   <a class="logo" href="{href(lang, frm, "home")}"><img src="{a}img/logo.png" alt="{t["logo_alt"]}" width="172" height="44"></a>
-  <nav class="site-nav" aria-label="{t["nav_label"]}"><ul id="nav-list">{"".join(items)}<li class="langs-m">{langs(lang, frm, key)}</li></ul></nav>
+  <nav class="site-nav" aria-label="{t["nav_label"]}"><ul>{"".join(items)}</ul></nav>
   <div class="tools">
-   <button class="search-btn" type="button" aria-expanded="false" aria-controls="search-panel">{SEARCH_ICON}<span class="sr-only">{t["search"]}</span></button>
    <span class="langs">{langs(lang, frm, key)}</span>
-   <button class="menu" type="button" aria-expanded="false" aria-controls="nav-list">{t["menu"]}</button>
-   <a class="btn" href="{href(lang, frm, "adhesion")}">{t["join"]}</a>
+   <button class="search-btn" type="button" aria-expanded="false" aria-controls="search-panel">{SEARCH_ICON}<span class="sr-only">{t["search"]}</span></button>
   </div>
  </div>
  <div class="search-panel" id="search-panel" hidden>
@@ -249,7 +309,7 @@ def header(lang, frm, key, cur=None):
   </form><ul class="search-results" aria-live="polite"></ul></div>
  </div>
 </header>
-'''
+{drawer(lang, frm, key, cur)}'''
 
 def footer(lang, frm):
     t, a, f = T[lang], assets(frm), T[lang]['footer']
@@ -459,12 +519,16 @@ def page(lang, key):
     note = f'<p class="draft-note">{t["draft"]}</p>' if draft else ''
     if key in P and P[key][lang].get('review'):
         note = f'<p class="draft-note">{t["review"]}</p>'
-    cur = key if key in NAV else {'mission': 'apropos', 'adhesion': 'apropos', 'contact': 'apropos', 'veille': 'actualites'}.get(key)
+    cur = PAGE_RUBRIC.get(key)
     desc = DESC.get(key, {}).get(lang, '')
     doc = (head(lang, f'{title}{COMMA[lang]}AMCIPP', desc or dek or t['home_desc'], frm) + header(lang, frm, key, cur)
            + f'<main id="main">\n{head_html}\n<div class="page-body"><div class="wrap">{body}{note}</div></div>\n</main>\n'
            + footer(lang, frm))
-    SEARCH_DOCS[lang].append({'u': frm, 't': title, 's': label, 'x': strip(doc)})
+    x = strip(doc)
+    for lead in (label, title):  # the result shows the title already; its snippet starts after it
+        if lead and x.startswith(lead):
+            x = x[len(lead):].lstrip()
+    SEARCH_DOCS[lang].append({'u': frm, 't': title, 's': label, 'x': x})
     return doc
 
 def strip(doc):

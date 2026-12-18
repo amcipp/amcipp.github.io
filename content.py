@@ -27,8 +27,7 @@ SLUG = {
 }
 SLUG['ar'] = dict(SLUG['fr'])
 
-# Activités, Publications and Projets come back to this list when each has a first real item; until then the footer links to them.
-NAV = ['apropos', 'commissions', 'revue', 'commanditaires', 'actualites']
+# The menu (top bar and drawer) is pages.RUBRICS.
 
 MONTHS = {
     'fr': ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'],
