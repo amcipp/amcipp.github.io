@@ -461,7 +461,7 @@ def page(lang, key):
         note = f'<p class="draft-note">{t["review"]}</p>'
     cur = key if key in NAV else {'mission': 'apropos', 'adhesion': 'apropos', 'contact': 'apropos', 'veille': 'actualites'}.get(key)
     desc = DESC.get(key, {}).get(lang, '')
-    doc = (head(lang, f'{title}, AMCIPP', desc or dek or t['home_desc'], frm) + header(lang, frm, key, cur)
+    doc = (head(lang, f'{title}{COMMA[lang]}AMCIPP', desc or dek or t['home_desc'], frm) + header(lang, frm, key, cur)
            + f'<main id="main">\n{head_html}\n<div class="page-body"><div class="wrap">{body}{note}</div></div>\n</main>\n'
            + footer(lang, frm))
     SEARCH_DOCS[lang].append({'u': frm, 't': title, 's': label, 'x': strip(doc)})
@@ -494,6 +494,25 @@ def root_index():
 <noscript><meta http-equiv="refresh" content="0; url=fr/index.html"></noscript>
 <link rel="stylesheet" href="assets/site.css"></head>
 <body><main class="nf"><div class="wrap"><img src="assets/img/logo.png" alt="AMCIPP" width="172" height="44"><ul class="choose">{links}</ul></div></main></body>
+</html>
+'''
+
+
+COMMA = {'fr': ', ', 'ar': '، ', 'en': ', '}  # before the association's name in page titles
+
+# Removed pages: old address -> (page, section) that now holds the content. The old address keeps working.
+MOVED = {'contact': ('apropos', 'contact')}
+
+def moved(lang, key, anchor):
+    h = next(s['h2'] for s in P[key][lang]['sections'] if s.get('id') == anchor)
+    to = '/' + page_path(lang, key) + '#' + anchor
+    canon = SITE_URL + '/' + page_path(lang, key)[:-len('index.html')]
+    return f'''<!doctype html>
+<html lang="{lang}" dir="{DIR[lang]}">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{h}{COMMA[lang]}AMCIPP</title>
+<meta name="robots" content="noindex"><link rel="canonical" href="{canon}"><meta http-equiv="refresh" content="0; url={to}">
+<link rel="icon" href="/assets/img/favicon-32.png"><link rel="stylesheet" href="/assets/site.css"></head>
+<body><main class="nf"><div class="wrap"><img src="/assets/img/logo.png" alt="AMCIPP" width="172" height="44"><p><a class="link" href="{to}">{h}</a></p></div></main></body>
 </html>
 '''
 
@@ -557,6 +576,9 @@ def main():
             json.dump(docs, f, ensure_ascii=False, separators=(',', ':'))
     write('index.html', root_index(), 'en')
     write('404.html', fr_typo(not_found()), 'en')
+    for lang in LANGS:
+        for old, (key, anchor) in MOVED.items():
+            write(f'{lang}/{old}/index.html', moved(lang, key, anchor), lang)
     print('built', n + 2, 'pages into', DIST)
 
 
