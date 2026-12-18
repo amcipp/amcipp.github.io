@@ -246,4 +246,18 @@
         .catch(fallback);
     });
   });
+
+  // Board: photo and name open the member's briefing in a modal dialog; Escape, the close button or a click
+  // outside the panel close it, and focus goes back to the card that opened it
+  document.querySelectorAll('.m-open').forEach(function (b) {
+    var d = document.getElementById(b.getAttribute('aria-controls'));
+    if (!d || typeof d.showModal !== 'function') return;
+    b.addEventListener('click', function () { d.scrollTop = 0; d.showModal(); });
+    d.addEventListener('close', function () { b.focus(); });
+  });
+  document.querySelectorAll('dialog.bio').forEach(function (d) {
+    var x = d.querySelector('.bio-x');
+    if (x) x.addEventListener('click', function () { d.close(); });
+    d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+  });
 })();

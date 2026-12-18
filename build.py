@@ -2,7 +2,7 @@
 import datetime, html as H, json, os, re, shutil, urllib.parse
 from PIL import Image
 from content import (LANGS, DIR, CONTACT, SLUG, MONTHS, T, EXTRA_LABEL, NEWS, EVENTS, NEWSLETTER, SITE_URL, OG_LOCALE, SHARE_ALT, GOATCOUNTER)
-from pages import DESC, P, RUBRICS, PAGE_RUBRIC, GROUPS, DRAWER_UI, BUREAU, BUREAU_ROLES, BUREAU_UI
+from pages import DESC, P, RUBRICS, PAGE_RUBRIC, GROUPS, DRAWER_UI, BUREAU, BUREAU_ROLES, BUREAU_UI, BIO, BIO_UI
 from veille import NOBEL, FOUNDERS, REFORMS, SEED_NEWS
 VEILLE = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'veille.json'), encoding='utf-8'))
 BUILD_DAY = datetime.date.today()
@@ -474,16 +474,37 @@ def home(lang):
     return doc
 
 def bureau(lang, frm):
-    """The executive board: the president first, the others under him, each with photo, name, role and university."""
+    """The executive board: the president first, the others under him. Photo and name open a briefing (modal dialog)."""
     ui, a = BUREAU_UI[lang], assets(frm)
-    def card(m, cls=''):
+    def name_html(m):
         name = m['name'][lang]
-        shown = name or m['name']['fr']
-        return (f'<li class="member{cls}" id="m-{m["id"]}"><figure><img src="{a}img/{m["img"]}" alt="" width="400" height="500" loading="lazy" decoding="async"></figure>'
-                f'<p class="m-name">{shown if name else f"<span lang=\"fr\" dir=\"ltr\">{shown}</span>"}</p><p class="m-role">{BUREAU_ROLES[m["role"]][lang]}</p><p class="m-inst">{ui["inst"]}</p></li>')
+        return name if name else f'<span lang="fr" dir="ltr">{m["name"]["fr"]}</span>'
+    def card(m, cls=''):
+        return (f'<li class="member{cls}" id="m-{m["id"]}"><button class="m-open" type="button" aria-haspopup="dialog" aria-controls="bio-{m["id"]}">'
+                f'<span class="m-photo"><img src="{a}img/{m["img"]}" alt="" width="400" height="500" loading="lazy" decoding="async"></span>'
+                f'<span class="m-name">{name_html(m)}</span></button>'
+                f'<p class="m-role">{BUREAU_ROLES[m["role"]][lang]}</p><p class="m-inst">{ui["inst"]}</p></li>')
+    def cite(w):
+        wl, before, title, after, url = w
+        bu = BIO_UI[lang]
+        fill = lambda x: x.replace('{in}', bu['in']).replace('{ed}', bu['ed']).replace('{and}', bu['and'])
+        inner = f'{fill(before)}<a href="{url}">{title}</a>{fill(after)}'
+        if lang == 'ar':
+            return f'<li><span lang="{wl}" dir="ltr">{inner}</span></li>'
+        return f'<li lang="{wl}">{inner}</li>' if wl != lang else f'<li>{inner}</li>'
+    def dialog(m):
+        b, bu, mid = BIO[m['id']], BIO_UI[lang], m['id']
+        paras = ''.join(f'<p>{x}</p>' for x in b[lang])
+        return (f'<dialog class="bio" id="bio-{mid}" aria-labelledby="bio-{mid}-h"><div class="bio-in">'
+                f'<button class="bio-x" type="button" aria-label="{bu["close"]}">{CROSS}</button>'
+                f'<div class="bio-ph"><img src="{a}img/{m["img"]}" alt="" width="400" height="500" loading="lazy" decoding="async"></div>'
+                f'<div class="bio-tx"><h2 class="bio-name" id="bio-{mid}-h">{name_html(m)}</h2>'
+                f'<p class="bio-role">{BUREAU_ROLES[m["role"]][lang]}<br>{ui["inst"]}</p>{paras}'
+                f'<h3 class="bio-wh">{bu["works"]}</h3><ul class="bio-works">{"".join(cite(w) for w in b["works"])}</ul></div>'
+                f'</div></dialog>')
     head, rest = BUREAU[0], BUREAU[1:]
     return (f'<div class="bureau"><h3 class="sub">{ui["h"]}</h3><ul class="board">{card(head, " chair")}'
-            + ''.join(card(m) for m in rest) + '</ul></div>')
+            + ''.join(card(m) for m in rest) + '</ul>' + ''.join(dialog(m) for m in BUREAU) + '</div>')
 
 def render_sections(lang, frm, key, secs):
     t = T[lang]
