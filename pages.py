@@ -163,17 +163,20 @@ P['commissions'] = {
 P['activites'] = {
  'fr': {'label': 'Activités', 'title': 'Activités', 'dek': 'Le colloque national et les rendez-vous scientifiques de l’association.', 'sections': [
   {'id': 'colloque', 'h2': 'Colloque national 2027', 'paras': [
-    'L’AMCIPP organisera son colloque national en 2027. L’appel à contributions, le calendrier et le lieu seront publiés sur cette page et annoncés dans la rubrique Actualités.']},
+    'L’AMCIPP organisera son colloque national en 2027.'],
+   'soon': {'kind': 'milestones', 'lead': 'L’appel à contributions, le calendrier et le lieu seront publiés sur cette page et annoncés dans la rubrique Actualités.'}},
   {'id': 'agenda', 'h2': 'Agenda', 'events': True},
  ]},
  'ar': {'label': 'الأنشطة', 'title': 'الأنشطة', 'dek': 'الندوة الوطنية والمواعيد العلمية للجمعية.', 'sections': [
   {'id': 'colloque', 'h2': 'الندوة الوطنية 2027', 'paras': [
-    'تنظم الجمعية ندوتها الوطنية سنة 2027، وستُنشر الدعوة إلى تقديم المساهمات والجدول الزمني ومكان الانعقاد في هذه الصفحة، ويُعلن عنها في ركن المستجدات.']},
+    'تنظم الجمعية ندوتها الوطنية سنة 2027.'],
+   'soon': {'kind': 'milestones', 'lead': 'ستُنشر الدعوة إلى تقديم المساهمات والجدول الزمني ومكان الانعقاد في هذه الصفحة، ويُعلن عنها في ركن المستجدات.'}},
   {'id': 'agenda', 'h2': 'المواعيد', 'events': True},
  ]},
  'en': {'label': 'Events', 'title': 'Events', 'dek': 'The national conference and the association’s scientific meetings.', 'sections': [
   {'id': 'colloque', 'h2': 'National conference 2027', 'paras': [
-    'AMCIPP will hold its national conference in 2027. The call for papers, the timetable and the venue will be published on this page and announced on the News page.']},
+    'AMCIPP will hold its national conference in 2027.'],
+   'soon': {'kind': 'milestones', 'lead': 'The call for papers, the timetable and the venue will be published on this page and announced on the News page.'}},
   {'id': 'agenda', 'h2': 'Calendar', 'events': True},
  ]},
 }
@@ -182,17 +185,20 @@ P['publications'] = {
  'fr': {'label': 'Publications', 'title': 'Publications de l’AMCIPP', 'dek': '', 'sections': [
   {'id': 'cahiers', 'h2': 'Cahiers de recherche et notes de politique', 'paras': [
     'Les cahiers de recherche, les notes de politique et les rapports publiés au nom de l’association sont validés par le conseil scientifique et d’éthique ou, à défaut, par un comité désigné par le président.',
-    'L’association encourage la publication de tous les résultats, y compris non concluants, afin de limiter les biais de publication.']},
+    'L’association encourage la publication de tous les résultats, y compris non concluants, afin de limiter les biais de publication.'],
+   'soon': {'kind': 'text', 'lead': 'Les premiers cahiers de recherche et notes de politique de l’AMCIPP paraîtront sur cette page.'}},
  ]},
  'ar': {'label': 'المنشورات', 'title': 'منشورات الجمعية', 'dek': '', 'sections': [
   {'id': 'cahiers', 'h2': 'دفاتر البحث ومذكرات السياسات', 'paras': [
     'تُعرض دفاتر البحث ومذكرات السياسات والتقارير التي تصدر باسم الجمعية على المجلس العلمي والأخلاقي للمصادقة، أو على لجنة يعيّنها الرئيس عند الاقتضاء.',
-    'وتشجع الجمعية على نشر جميع النتائج، بما فيها غير الحاسمة، للحد من تحيز النشر.']},
+    'وتشجع الجمعية على نشر جميع النتائج، بما فيها غير الحاسمة، للحد من تحيز النشر.'],
+   'soon': {'kind': 'text', 'lead': 'ستصدر في هذه الصفحة أولى دفاتر البحث ومذكرات السياسات التي تنشرها الجمعية.'}},
  ]},
  'en': {'label': 'Publications', 'title': 'AMCIPP publications', 'dek': '', 'sections': [
   {'id': 'cahiers', 'h2': 'Research papers and policy briefs', 'paras': [
     'Research papers, policy briefs and reports published in the association’s name are approved by the scientific and ethics council or, failing that, by a committee appointed by the president.',
-    'The association encourages the publication of all results, including inconclusive ones, to limit publication bias.']},
+    'The association encourages the publication of all results, including inconclusive ones, to limit publication bias.'],
+   'soon': {'kind': 'text', 'lead': 'AMCIPP’s first research papers and policy briefs will appear on this page.'}},
  ]},
 }
 
@@ -200,7 +206,8 @@ P['projets'] = {
  'fr': {'label': 'Projets', 'title': 'Projets et partenariats', 'dek': '', 'sections': [
   {'id': 'projets', 'h2': 'Projets', 'paras': [
     'Tout membre peut proposer un projet, de sa propre initiative ou à la suite d’une sollicitation ou d’un appel d’offres. Le président décide de l’engagement de l’association dans un délai de quinze jours, après avis, le cas échéant, du conseil scientifique et d’éthique.',
-    'Lorsque le projet le permet, l’équipe associe au moins un membre junior, afin de renforcer les capacités nationales en évaluation.']},
+    'Lorsque le projet le permet, l’équipe associe au moins un membre junior, afin de renforcer les capacités nationales en évaluation.'],
+   'soon': {'kind': 'milestones', 'lead': 'Les projets engagés par l’AMCIPP seront présentés sur cette page.'}},
   {'id': 'partenariats', 'h2': 'Partenariats', 'paras': [
     'Les laboratoires, les universités, les organisations non gouvernementales, les bureaux d’études et les organismes publics peuvent devenir membres institutionnels de l’association par convention.',
     'Les statuts prévoient la conclusion de conventions de partenariat avec des institutions et des organisations nationales et internationales.']},
@@ -208,7 +215,8 @@ P['projets'] = {
  'ar': {'label': 'المشاريع', 'title': 'المشاريع والشراكات', 'dek': '', 'sections': [
   {'id': 'projets', 'h2': 'المشاريع', 'paras': [
     'يمكن لكل عضو أن يقترح مشروعًا بمبادرة منه أو بناءً على طلب أو طلب عروض. ويقرر الرئيس التزام الجمعية بالمشروع داخل أجل خمسة عشر يومًا، بعد استشارة المجلس العلمي والأخلاقي عند الاقتضاء.',
-    'وحين يسمح المشروع بذلك، يضم الفريق عضوًا شابًا على الأقل، تعزيزًا للقدرات الوطنية في مجال التقييم.']},
+    'وحين يسمح المشروع بذلك، يضم الفريق عضوًا شابًا على الأقل، تعزيزًا للقدرات الوطنية في مجال التقييم.'],
+   'soon': {'kind': 'milestones', 'lead': 'ستُعرض في هذه الصفحة المشاريع التي تلتزم بها الجمعية.'}},
   {'id': 'partenariats', 'h2': 'الشراكات', 'paras': [
     'يمكن للمختبرات والجامعات والمنظمات غير الحكومية ومكاتب الدراسات والهيئات العمومية أن تصبح أعضاء مؤسساتيين في الجمعية بموجب اتفاقية.',
     'وينص القانون الأساسي على إبرام اتفاقيات شراكة مع المؤسسات والمنظمات الوطنية والدولية.']},
@@ -216,7 +224,8 @@ P['projets'] = {
  'en': {'label': 'Projects', 'title': 'Projects and partnerships', 'dek': '', 'sections': [
   {'id': 'projets', 'h2': 'Projects', 'paras': [
     'Any member may propose a project, on their own initiative or in response to a request or a call for tenders. The president decides within fifteen days whether the association takes it on, after consulting the scientific and ethics council where appropriate.',
-    'Where the project allows, the team includes at least one junior member, to build national evaluation capacity.']},
+    'Where the project allows, the team includes at least one junior member, to build national evaluation capacity.'],
+   'soon': {'kind': 'milestones', 'lead': 'Projects taken on by AMCIPP will be presented on this page.'}},
   {'id': 'partenariats', 'h2': 'Partnerships', 'paras': [
     'Laboratories, universities, non-governmental organisations, consultancies and public bodies may become institutional members of the association by agreement.',
     'The statutes provide for partnership agreements with national and international institutions and organisations.']},
@@ -384,8 +393,8 @@ P['revue'] = {
     ('replication', 'Réplication', 'Les données anonymisées et le code des projets sont archivés pendant au moins cinq ans après leur clôture et peuvent être partagés à des fins de réplication lorsque le contrat le permet (article 51).'),
     ('auteurs', 'Auteurs', 'L’ordre des auteurs reflète la contribution scientifique effective de chacun (article 52).'),
     ('interets', 'Conflits d’intérêts', 'Le conseil scientifique et d’éthique instruit les déclarations de conflit d’intérêts (article 24).')]},
-  {'id': 'soumissions', 'h2': 'Soumissions', 'paras': [
-    'Les soumissions ne sont pas encore ouvertes. Les consignes aux auteurs et l’appel à articles seront publiés sur cette page et annoncés dans la rubrique Actualités.'],
+  {'id': 'soumissions', 'h2': 'Soumissions',
+   'soon': {'kind': 'text', 'lead': 'Les soumissions ne sont pas encore ouvertes.', 'more': 'Les consignes aux auteurs et l’appel à articles seront publiés sur cette page et annoncés dans la rubrique Actualités.'},
    'more': ('actualites', 'Toutes les actualités')},
  ]},
  'ar': {'label': 'المجلة', 'title': 'المجلة العلمية للجمعية', 'review': True,
@@ -406,8 +415,8 @@ P['revue'] = {
     ('replication', 'إعادة الإنتاج', 'تُحفظ المعطيات مجهولة الهوية وشفرة البرمجة الخاصة بالمشاريع خمس سنوات على الأقل بعد اختتامها، ويمكن تقاسمها لأغراض إعادة الإنتاج إذا سمح العقد بذلك (المادة 51).'),
     ('auteurs', 'المؤلفون', 'يعكس ترتيب المؤلفين المساهمة العلمية الفعلية لكل منهم (المادة 52).'),
     ('interets', 'تضارب المصالح', 'يدرس المجلس العلمي والأخلاقي التصريحات بتضارب المصالح (المادة 24).')]},
-  {'id': 'soumissions', 'h2': 'تقديم المقالات', 'paras': [
-    'لم يُفتح بعدُ باب تقديم المقالات. وستُنشر توجيهات المؤلفين والدعوة إلى تقديم المقالات في هذه الصفحة، ويُعلن عنها في ركن المستجدات.'],
+  {'id': 'soumissions', 'h2': 'تقديم المقالات',
+   'soon': {'kind': 'text', 'lead': 'لم يُفتح بعدُ باب تقديم المقالات.', 'more': 'ستُنشر توجيهات المؤلفين والدعوة إلى تقديم المقالات في هذه الصفحة، ويُعلن عنها في ركن المستجدات.'},
    'more': ('actualites', 'كل المستجدات')},
  ]},
  'en': {'label': 'Journal', 'title': 'The AMCIPP journal', 'review': True,
@@ -428,8 +437,8 @@ P['revue'] = {
     ('replication', 'Replication', 'Anonymised data and project code are archived for at least five years after the project closes and may be shared for replication where the contract allows (article 51).'),
     ('auteurs', 'Authorship', 'The order of authors reflects each author’s actual scientific contribution (article 52).'),
     ('interets', 'Conflicts of interest', 'The scientific and ethics council examines declarations of conflicts of interest (article 24).')]},
-  {'id': 'soumissions', 'h2': 'Submissions', 'paras': [
-    'Submissions are not open yet. Guidelines for authors and the call for papers will be posted on this page and announced on the News page.'],
+  {'id': 'soumissions', 'h2': 'Submissions',
+   'soon': {'kind': 'text', 'lead': 'Submissions are not open yet.', 'more': 'Guidelines for authors and the call for papers will be posted on this page and announced on the News page.'},
    'more': ('actualites', 'All news')},
  ]},
 }
@@ -681,8 +690,8 @@ P['ressources'] = {
     ('3ie', f'<a href="{_3IE}">3ie Development Evidence Portal</a>', 'La base de l’Initiative internationale pour l’évaluation d’impact (3ie), qui recense les évaluations d’impact et les revues systématiques consacrées aux pays à revenu faible et intermédiaire, avec un filtre par secteur.'),
     ('manuel', f'<a href="{_IEP}">Impact Evaluation in Practice</a>, Banque mondiale', 'Le manuel de Paul Gertler et de ses coauteurs (deuxième édition, 2016), en libre accès en anglais, en espagnol et en portugais : pourquoi évaluer, les principales méthodes, la conduite d’une évaluation, l’échantillonnage et la collecte des données.'),
     ('dime', f'<a href="{_DIME}">DIME Wiki</a>, Banque mondiale', 'Le wiki public de l’unité d’évaluation d’impact de la Banque mondiale, consacré à la mise en œuvre : conception, collecte des données, analyse et publication.')]},
-  {'id': 'supports', 'h2': 'Supports de formation', 'paras': [
-    'Les supports des écoles d’été et des ateliers méthodologiques de l’association seront réunis sur cette page.']},
+  {'id': 'supports', 'h2': 'Supports de formation',
+   'soon': {'kind': 'list', 'lead': 'Les supports des écoles d’été et des ateliers méthodologiques de l’association seront réunis sur cette page.'}},
  ]},
  'ar': {'label': 'الموارد', 'title': 'الموارد البيداغوجية',
         'dek': 'مراجع متاحة مجانًا لتعلّم تقييم الأثر وتدريسه.', 'sections': [
@@ -693,8 +702,8 @@ P['ressources'] = {
     ('3ie', f'<a href="{_3IE}">3ie Development Evidence Portal</a>', 'قاعدة المبادرة الدولية لتقييم الأثر (3ie)، تحصي تقييمات الأثر والمراجعات المنهجية المتعلقة بالبلدان ذات الدخل المنخفض والمتوسط، مع إمكانية الفرز حسب القطاع.'),
     ('manuel', f'<a href="{_IEP}">Impact Evaluation in Practice</a>، البنك الدولي', 'دليل بول غيرتلر وزملائه (الطبعة الثانية، 2016)، متاح مجانًا بالإنجليزية والإسبانية والبرتغالية: لماذا نقيّم، والمناهج الرئيسية، وتدبير التقييم، والمعاينة وجمع المعطيات.'),
     ('dime', f'<a href="{_DIME}">DIME Wiki</a>، البنك الدولي', 'الويكي العمومي لوحدة تقييم الأثر في البنك الدولي، مخصص للتطبيق العملي: التصميم وجمع المعطيات والتحليل والنشر.')]},
-  {'id': 'supports', 'h2': 'دعامات التكوين', 'paras': [
-    'ستُجمع في هذه الصفحة دعامات المدارس الصيفية والورشات المنهجية التي تنظمها الجمعية.']},
+  {'id': 'supports', 'h2': 'دعامات التكوين',
+   'soon': {'kind': 'list', 'lead': 'ستُجمع في هذه الصفحة دعامات المدارس الصيفية والورشات المنهجية التي تنظمها الجمعية.'}},
  ]},
  'en': {'label': 'Resources', 'title': 'Teaching resources',
         'dek': 'Open references for learning and teaching impact evaluation.', 'sections': [
@@ -705,8 +714,8 @@ P['ressources'] = {
     ('3ie', f'<a href="{_3IE}">3ie Development Evidence Portal</a>', 'The database of the International Initiative for Impact Evaluation (3ie), listing impact evaluations and systematic reviews on low- and middle-income countries, searchable by sector.'),
     ('manuel', f'<a href="{_IEP}">Impact Evaluation in Practice</a>, World Bank', 'The handbook by Paul Gertler and co-authors (second edition, 2016), free in English, Spanish and Portuguese: why to evaluate, the main methods, managing an evaluation, sampling and data collection.'),
     ('dime', f'<a href="{_DIME}">DIME Wiki</a>, World Bank', 'The public wiki of the World Bank’s impact evaluation unit, devoted to practical implementation: design, data collection, analysis and publication.')]},
-  {'id': 'supports', 'h2': 'Training materials', 'paras': [
-    'Materials from the association’s summer schools and methods workshops will be gathered on this page.']},
+  {'id': 'supports', 'h2': 'Training materials',
+   'soon': {'kind': 'list', 'lead': 'Materials from the association’s summer schools and methods workshops will be gathered on this page.'}},
  ]},
 }
 

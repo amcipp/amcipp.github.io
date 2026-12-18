@@ -260,4 +260,43 @@
     if (x) x.addEventListener('click', function () { d.close(); });
     d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
   });
+
+  // Coming-up blocks: the drawing writes itself once, segment by segment at an even pace, when it comes into view; a
+  // pen point leads each stroke and rests at the end of the last one. Under five seconds in all, so nothing keeps
+  // moving on the page. With reduced motion, or if anything here is missing, the drawing stays finished as served.
+  (function () {
+    var arts = document.querySelectorAll('.soon-art');
+    if (!arts.length || !Element.prototype.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var SPEED = { h: 460, m: 460, t: 460, k: 160, r: 1100 }, GAP = 90, LEAD = 200, MIN = 120;
+    var tr = function (x, y) { return 'translate(' + x + 'px,' + y + 'px)'; };
+    function play(svg) {
+      var t = LEAD, plan = [];
+      Array.prototype.forEach.call(svg.querySelectorAll('[data-seg]'), function (el) {
+        var x1 = +el.getAttribute('x1'), y1 = +el.getAttribute('y1'), x2 = +el.getAttribute('x2'), y2 = +el.getAttribute('y2');
+        var len = Math.sqrt((x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1));
+        var dur = Math.max(MIN, len / (SPEED[el.getAttribute('data-k')] || 460) * 1000);
+        plan.push({ el: el, x1: x1, y1: y1, x2: x2, y2: y2, len: len, start: t, dur: dur });
+        t += dur + GAP;
+      });
+      if (!plan.length) return;
+      var total = t - GAP;
+      plan.forEach(function (p) {
+        p.el.style.strokeDasharray = p.len;
+        p.el.animate([{ strokeDashoffset: p.len }, { strokeDashoffset: 0 }], { duration: p.dur, delay: p.start, easing: 'linear', fill: 'both' });
+      });
+      var pen = svg.querySelector('.s-pen');
+      if (!pen) return;
+      var kf = [{ offset: 0, transform: tr(plan[0].x1, plan[0].y1), opacity: 0, easing: 'linear' }];
+      plan.forEach(function (p) {
+        kf.push({ offset: p.start / total, transform: tr(p.x1, p.y1), opacity: 1, easing: 'linear' });
+        kf.push({ offset: (p.start + p.dur) / total, transform: tr(p.x2, p.y2), opacity: 1, easing: 'ease-in-out' });
+      });
+      pen.animate(kf, { duration: total, fill: 'both' });
+    }
+    if (!('IntersectionObserver' in window)) { Array.prototype.forEach.call(arts, play); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); play(e.target); } });
+    }, { threshold: 0.6 });
+    Array.prototype.forEach.call(arts, function (a) { io.observe(a); });
+  })();
 })();

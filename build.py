@@ -234,7 +234,8 @@ def blurb(lang, target):
     if anchor:
         s = next((x for x in d['sections'] if x['id'] == anchor), None)
         if s:
-            text = (s.get('word') or s.get('paras') or [s.get('note', '')])[0]
+            # a section whose text now lives in its coming-up block still gives the menu its first sentence
+            text = (s.get('word') or s.get('paras') or ([s['soon']['lead']] if s.get('soon') else None) or [s.get('note', '')])[0]
     return label_of(lang, target), first_sentence(text or DESC.get(key, {}).get(lang) or d.get('dek', ''))
 
 def group_heading(lang, h):
@@ -514,6 +515,36 @@ def bureau(lang, frm):
     return (f'<div class="bureau" id="bureau"><h3 class="sub">{ui["h"]}</h3><ul class="board">{card(head, " chair")}'
             + ''.join(card(m) for m in rest) + '</ul>' + ''.join(dialog(m) for m in BUREAU) + '</div>')
 
+# Coming-up block for a section whose content does not exist yet: a sentence beside a small drawing that writes itself
+# once, line by line, when it scrolls into view (site.js). Three drawings, all made of strokes and a pen point, never
+# pictures: a page of text (papers, submissions), a ruled list (training materials), a timeline of milestones
+# (projects, the conference). Coordinates are for left-to-right pages; Arabic pages mirror them.
+SOON_W, SOON_H = 280, 140
+SOON_ART = {
+ 'text': [(0, 14, 168, 14, 'h'), (0, 30, 92, 30, 'm'), (0, 54, 280, 54, 't'), (0, 72, 262, 72, 't'), (0, 90, 274, 90, 't'),
+          (0, 108, 252, 108, 't'), (0, 126, 138, 126, 't')],
+ 'list': [(0, 16, 44, 16, 'h'), (60, 16, 260, 16, 't'), (0, 34, 280, 34, 'r'),
+          (0, 52, 44, 52, 'h'), (60, 52, 236, 52, 't'), (0, 70, 280, 70, 'r'),
+          (0, 88, 44, 88, 'h'), (60, 88, 270, 88, 't'), (0, 106, 280, 106, 'r'),
+          (0, 124, 44, 124, 'h'), (60, 124, 180, 124, 't')],
+ 'milestones': [(0, 70, 280, 70, 't'),
+                (6, 70, 6, 56, 'k'), (6, 32, 46, 32, 'h'), (6, 46, 62, 46, 't'),
+                (76, 70, 76, 84, 'k'), (76, 94, 116, 94, 'h'), (76, 108, 132, 108, 't'),
+                (146, 70, 146, 56, 'k'), (146, 32, 186, 32, 'h'), (146, 46, 202, 46, 't'),
+                (216, 70, 216, 84, 'k'), (216, 94, 256, 94, 'h'), (216, 108, 246, 108, 't')],
+}
+
+def soon(lang, d):
+    segs, rtl = SOON_ART[d['kind']], DIR[lang] == 'rtl'
+    X = (lambda x: SOON_W - x) if rtl else (lambda x: x)
+    lines = ''.join(f'<line class="s-{k}" data-seg data-k="{k}" x1="{X(x1)}" y1="{y1}" x2="{X(x2)}" y2="{y2}" '
+                    f'style="--len:{round(((x2 - x1) ** 2 + (y2 - y1) ** 2) ** .5, 1)}"/>' for x1, y1, x2, y2, k in segs)
+    ex, ey = X(segs[-1][2]), segs[-1][3]
+    art = (f'<svg class="soon-art" viewBox="0 0 {SOON_W} {SOON_H}" width="{SOON_W}" height="{SOON_H}" aria-hidden="true" focusable="false">'
+           f'{lines}<circle class="s-pen" r="3.2" transform="translate({ex} {ey})"/></svg>')
+    more = f'<p class="soon-more">{d["more"]}</p>' if d.get('more') else ''
+    return f'<div class="soon">{art}<div class="soon-tx"><p class="soon-lead">{d["lead"]}</p>{more}</div></div>'
+
 def render_sections(lang, frm, key, secs):
     t = T[lang]
     out = []
@@ -524,6 +555,8 @@ def render_sections(lang, frm, key, secs):
         body = ''
         paras = t['mission_text'] if s.get('paras') == 'MISSION_TEXT' else s.get('paras', [])
         body += ''.join(f'<p>{x.replace("{email}", mail)}</p>' for x in paras)
+        if s.get('soon'):
+            body += soon(lang, s['soon'])
         if s.get('word'):
             name, role = s['sign']
             body += ('<div class="word">' + ''.join(f'<p>{x}</p>' for x in s['word'])
