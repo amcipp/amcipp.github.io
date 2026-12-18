@@ -314,11 +314,9 @@ def header(lang, frm, key, cur=None):
  <div class="wrap bar">
   <button class="burger" type="button" aria-haspopup="dialog" aria-controls="drawer" aria-expanded="false">{BURGER}<span class="sr-only">{t["menu"]}</span></button>
   <a class="logo" href="{href(lang, frm, "home")}"><img src="{a}img/logo.png" alt="{t["logo_alt"]}" width="172" height="44"></a>
+  <div class="util"><span class="langs">{langs(lang, frm, key)}</span></div>
   <nav class="site-nav" aria-label="{t["nav_label"]}"><ul>{"".join(items)}</ul></nav>
-  <div class="tools">
-   <span class="langs">{langs(lang, frm, key)}</span>
-   <button class="search-btn" type="button" aria-expanded="false" aria-controls="search-panel">{SEARCH_ICON}<span class="sr-only">{t["search"]}</span></button>
-  </div>
+  <button class="search-btn" type="button" aria-expanded="false" aria-controls="search-panel">{SEARCH_ICON}<span class="sr-only">{t["search"]}</span></button>
  </div>
  <div class="search-panel" id="search-panel" hidden>
   <div class="wrap"><form class="search-form" role="search" action="#" data-none="{t["search_none"]}" data-lang="{lang}">

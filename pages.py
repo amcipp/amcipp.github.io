@@ -179,26 +179,20 @@ P['activites'] = {
 }
 
 P['publications'] = {
- 'fr': {'label': 'Publications', 'title': 'Publications et ressources pédagogiques', 'dek': '', 'sections': [
+ 'fr': {'label': 'Publications', 'title': 'Publications de l’AMCIPP', 'dek': '', 'sections': [
   {'id': 'cahiers', 'h2': 'Cahiers de recherche et notes de politique', 'paras': [
     'Les cahiers de recherche, les notes de politique et les rapports publiés au nom de l’association sont validés par le conseil scientifique et d’éthique ou, à défaut, par un comité désigné par le président.',
     'L’association encourage la publication de tous les résultats, y compris non concluants, afin de limiter les biais de publication.']},
-  {'id': 'ressources', 'h2': 'Ressources pédagogiques', 'paras': [
-    'Les supports des écoles d’été et des ateliers méthodologiques de l’association seront réunis sur cette page.']},
  ]},
- 'ar': {'label': 'المنشورات', 'title': 'المنشورات والموارد البيداغوجية', 'dek': '', 'sections': [
+ 'ar': {'label': 'المنشورات', 'title': 'منشورات الجمعية', 'dek': '', 'sections': [
   {'id': 'cahiers', 'h2': 'دفاتر البحث ومذكرات السياسات', 'paras': [
     'تُعرض دفاتر البحث ومذكرات السياسات والتقارير التي تصدر باسم الجمعية على المجلس العلمي والأخلاقي للمصادقة، أو على لجنة يعيّنها الرئيس عند الاقتضاء.',
     'وتشجع الجمعية على نشر جميع النتائج، بما فيها غير الحاسمة، للحد من تحيز النشر.']},
-  {'id': 'ressources', 'h2': 'الموارد البيداغوجية', 'paras': [
-    'ستُجمع في هذه الصفحة دعامات المدارس الصيفية والورشات المنهجية التي تنظمها الجمعية.']},
  ]},
- 'en': {'label': 'Publications', 'title': 'Publications and teaching resources', 'dek': '', 'sections': [
+ 'en': {'label': 'Publications', 'title': 'AMCIPP publications', 'dek': '', 'sections': [
   {'id': 'cahiers', 'h2': 'Research papers and policy briefs', 'paras': [
     'Research papers, policy briefs and reports published in the association’s name are approved by the scientific and ethics council or, failing that, by a committee appointed by the president.',
     'The association encourages the publication of all results, including inconclusive ones, to limit publication bias.']},
-  {'id': 'ressources', 'h2': 'Teaching resources', 'paras': [
-    'Materials from the association’s summer schools and methods workshops will be gathered on this page.']},
  ]},
 }
 
@@ -593,9 +587,9 @@ DESC = {
  'projets': {'fr': 'Comment l’AMCIPP s’engage dans un projet d’évaluation et noue ses partenariats.',
              'ar': 'كيف تنخرط الجمعية في مشاريع التقييم وتعقد شراكاتها.',
              'en': 'How AMCIPP takes on evaluation projects and enters into partnerships.'},
- 'publications': {'fr': 'Les règles de publication de l’AMCIPP et ses ressources pédagogiques.',
-                  'ar': 'قواعد النشر لدى الجمعية ومواردها البيداغوجية.',
-                  'en': 'AMCIPP’s publication rules and teaching resources.'},
+ 'publications': {'fr': 'Les cahiers de recherche et les notes de politique de l’AMCIPP.',
+                  'ar': 'دفاتر البحث ومذكرات السياسات الصادرة عن الجمعية.',
+                  'en': 'AMCIPP research papers and policy briefs.'},
 }
 
 # Visitor counting: when content.GOATCOUNTER holds an account name, build.py adds the counter to every page
@@ -615,27 +609,6 @@ if _GC:
 # from the pages, so a renamed section renames its link. Entry: (id, label in the bar, panel title or None for the
 # overview page's title, overview target, [(group heading or None, [targets])], [featured targets] or 'news').
 RUBRICS = [
- ('domaines', {'fr': 'Domaines', 'ar': 'المجالات', 'en': 'Fields'},
-  {'fr': 'Domaines d’évaluation', 'ar': 'مجالات التقييم', 'en': 'Fields of evaluation'}, 'commissions#sectorielles',
-  [(None, _DOMAINS)],
-  [('revue#domaines', {'fr': 'Les domaines de la revue', 'ar': 'مجالات المجلة', 'en': 'The journal’s fields'}), 'veille#publications']),
- ('activites', {'fr': 'Activités', 'ar': 'الأنشطة', 'en': 'Activities'},
-  {'fr': 'Activités', 'ar': 'الأنشطة', 'en': 'Activities'}, 'activites',
-  [('evaluer', ['commanditaires', 'commanditaires#independance', 'commanditaires#deroulement', 'commanditaires#donnees', 'commanditaires#publication']),
-   ('cooperer', ['projets#projets', 'projets#partenariats', 'commissions#formation']),
-   ('reunir', ['activites#colloque', 'activites#agenda', 'commissions#evenements-publications'])],
-  ['activites#colloque', 'commanditaires']),
- ('revue', {'fr': 'Revue', 'ar': 'المجلة', 'en': 'Journal'}, None, 'revue',
-  [('la-revue', ['revue#projet', 'revue#domaines', 'revue#soumissions']),
-   ('revue#regles', ['revue#pairs', 'revue#resultats', 'revue#integrite', 'revue#replication', 'revue#auteurs', 'revue#interets'])],
-  ['revue#soumissions', 'publications#cahiers']),
- ('publications', {'fr': 'Publications', 'ar': 'المنشورات', 'en': 'Publications'}, None, 'publications',
-  [('travaux', ['publications#cahiers', 'publications#ressources', 'revue']),
-   ('veille', ['veille#nouvelles', 'veille#publications', 'veille#nobel', 'veille#fondateurs', 'veille#reformes'])],
-  ['veille', 'revue']),
- ('adhesion', {'fr': 'Adhésion', 'ar': 'الانخراط', 'en': 'Membership'}, None, 'adhesion',
-  [(None, ['adhesion#categories', 'adhesion#procedure', 'adhesion#donnees-adhesion', 'adhesion#contact-adhesion'])],
-  ['mission#valeurs', 'apropos#presentation']),
  ('apropos', {'fr': 'À propos', 'ar': 'عن الجمعية', 'en': 'About'},
   {'fr': 'À propos de l’AMCIPP', 'ar': 'عن الجمعية', 'en': 'About AMCIPP'}, 'apropos',
   [('qui', ['apropos#mot-du-president', 'apropos#presentation', 'apropos#objet', 'apropos#histoire']),
@@ -643,13 +616,37 @@ RUBRICS = [
    ('organisation', ['commissions#transversales', 'commissions#sectorielles', 'commissions#fonctionnement']),
    ('explorer', ['actualites', 'adhesion', 'apropos#contact'])],
   ['mission', 'apropos#histoire']),
+ ('domaines', {'fr': 'Domaines', 'ar': 'المجالات', 'en': 'Fields'},
+  {'fr': 'Domaines d’évaluation', 'ar': 'مجالات التقييم', 'en': 'Fields of evaluation'}, 'commissions#sectorielles',
+  [(None, _DOMAINS)],
+  [('revue#domaines', {'fr': 'Les domaines de la revue', 'ar': 'مجالات المجلة', 'en': 'The journal’s fields'}), 'veille#publications']),
+ ('activites', {'fr': 'Activités', 'ar': 'الأنشطة', 'en': 'Activities'},
+  {'fr': 'Activités', 'ar': 'الأنشطة', 'en': 'Activities'}, 'activites',
+  [('evaluer', ['commanditaires', 'commanditaires#deroulement']),
+   ('cooperer', ['projets#projets', 'projets#partenariats', 'commissions#formation']),
+   ('reunir', ['activites#colloque', 'activites#agenda', 'commissions#evenements-publications'])],
+  ['activites#colloque', 'commanditaires']),
+ ('revue', {'fr': 'Revue', 'ar': 'المجلة', 'en': 'Journal'}, None, 'revue',
+  [(None, ['revue#projet', 'revue#domaines', 'revue#soumissions'])],
+  ['revue#soumissions', 'publications#cahiers']),
+ ('publications', {'fr': 'Publications', 'ar': 'المنشورات', 'en': 'Publications'}, None, 'publications',
+  [('travaux', ['publications#cahiers', 'revue']),
+   ('veille', ['veille#nouvelles', 'veille#publications', 'veille#nobel', 'veille#fondateurs', 'veille#reformes'])],
+  ['veille', 'revue']),
+ ('ressources', {'fr': 'Ressources', 'ar': 'الموارد', 'en': 'Resources'},
+  {'fr': 'Ressources pédagogiques', 'ar': 'الموارد البيداغوجية', 'en': 'Teaching resources'}, 'ressources',
+  [(None, ['ressources#references', 'ressources#supports'])],
+  ['ressources#supports', 'publications#cahiers']),
+ ('adhesion', {'fr': 'Adhésion', 'ar': 'الانخراط', 'en': 'Membership'}, None, 'adhesion',
+  [(None, ['adhesion#categories', 'adhesion#procedure', 'adhesion#contact-adhesion'])],
+  ['mission#valeurs', 'apropos#presentation']),
  ('actualites', {'fr': 'Actualités', 'ar': 'المستجدات', 'en': 'News'},
   {'fr': 'Actualités', 'ar': 'المستجدات', 'en': 'News'}, 'actualites',
   [(None, ['actualites', 'activites#agenda', 'veille#nouvelles', '#lettre'])],
   'news'),
 ]
 # Which rubric a page belongs to, for the mark under the bar's label.
-PAGE_RUBRIC = {'commissions': 'domaines', 'activites': 'activites', 'commanditaires': 'activites', 'projets': 'activites',
+PAGE_RUBRIC = {'ressources': 'ressources', 'commissions': 'domaines', 'activites': 'activites', 'commanditaires': 'activites', 'projets': 'activites',
                'revue': 'revue', 'publications': 'publications', 'veille': 'publications', 'adhesion': 'adhesion',
                'apropos': 'apropos', 'mission': 'apropos', 'actualites': 'actualites'}
 GROUPS = {
@@ -667,4 +664,51 @@ DRAWER_UI = {
  'fr': {'featured': 'À la une', 'back': 'Toutes les rubriques', 'results': 'Résultats de la recherche'},
  'ar': {'featured': 'مختارات', 'back': 'كل الأقسام', 'results': 'نتائج البحث'},
  'en': {'featured': 'Featured', 'back': 'All sections', 'results': 'Search results'},
+}
+
+# Teaching resources: a page of its own (its own rubric in the menu). The four references were checked on their
+# publishers' pages on 18 December 2026: J-PAL (research resources, partly in French), 3ie (Development Evidence
+# Portal), the World Bank handbook (Gertler et al., 2nd ed. 2016, open access in English, Spanish and Portuguese) and
+# the DIME Wiki (World Bank impact evaluation unit). Training materials: RI art. 21 (summer schools, workshops).
+_JPAL = 'https://www.povertyactionlab.org/research-resources'
+_3IE = 'https://developmentevidence.3ieimpact.org/'
+_IEP = 'https://openknowledge.worldbank.org/handle/10986/25030'
+_DIME = 'https://dimewiki.worldbank.org/'
+P['ressources'] = {
+ 'fr': {'label': 'Ressources', 'title': 'Ressources pédagogiques',
+        'dek': 'Des références en libre accès pour apprendre et enseigner l’évaluation d’impact.', 'sections': [
+  {'id': 'references', 'h2': 'Ressources de référence', 'paras': [
+    'Quatre ressources en libre accès, publiées par des institutions de référence de l’évaluation d’impact.'],
+   'items': [
+    ('jpal', f'<a href="{_JPAL}">J-PAL Research Resources</a>', 'La bibliothèque de guides pratiques de J-PAL pour concevoir, conduire et analyser une évaluation aléatoire ; une partie est traduite en français.'),
+    ('3ie', f'<a href="{_3IE}">3ie Development Evidence Portal</a>', 'La base de l’Initiative internationale pour l’évaluation d’impact (3ie), qui recense les évaluations d’impact et les revues systématiques consacrées aux pays à revenu faible et intermédiaire, avec un filtre par secteur.'),
+    ('manuel', f'<a href="{_IEP}">Impact Evaluation in Practice</a>, Banque mondiale', 'Le manuel de Paul Gertler et de ses coauteurs (deuxième édition, 2016), en libre accès en anglais, en espagnol et en portugais : pourquoi évaluer, les principales méthodes, la conduite d’une évaluation, l’échantillonnage et la collecte des données.'),
+    ('dime', f'<a href="{_DIME}">DIME Wiki</a>, Banque mondiale', 'Le wiki public de l’unité d’évaluation d’impact de la Banque mondiale, consacré à la mise en œuvre : conception, collecte des données, analyse et publication.')]},
+  {'id': 'supports', 'h2': 'Supports de formation', 'paras': [
+    'Les supports des écoles d’été et des ateliers méthodologiques de l’association seront réunis sur cette page.']},
+ ]},
+ 'ar': {'label': 'الموارد', 'title': 'الموارد البيداغوجية',
+        'dek': 'مراجع متاحة مجانًا لتعلّم تقييم الأثر وتدريسه.', 'sections': [
+  {'id': 'references', 'h2': 'مراجع أساسية', 'paras': [
+    'أربعة موارد متاحة مجانًا، تنشرها مؤسسات مرجعية في تقييم الأثر.'],
+   'items': [
+    ('jpal', f'<a href="{_JPAL}">J-PAL Research Resources</a>', 'مكتبة الأدلة العملية التي يتيحها مختبر J-PAL لتصميم التقييم العشوائي وإنجازه وتحليله، وجزء منها مترجم إلى الفرنسية.'),
+    ('3ie', f'<a href="{_3IE}">3ie Development Evidence Portal</a>', 'قاعدة المبادرة الدولية لتقييم الأثر (3ie)، تحصي تقييمات الأثر والمراجعات المنهجية المتعلقة بالبلدان ذات الدخل المنخفض والمتوسط، مع إمكانية الفرز حسب القطاع.'),
+    ('manuel', f'<a href="{_IEP}">Impact Evaluation in Practice</a>، البنك الدولي', 'دليل بول غيرتلر وزملائه (الطبعة الثانية، 2016)، متاح مجانًا بالإنجليزية والإسبانية والبرتغالية: لماذا نقيّم، والمناهج الرئيسية، وتدبير التقييم، والمعاينة وجمع المعطيات.'),
+    ('dime', f'<a href="{_DIME}">DIME Wiki</a>، البنك الدولي', 'الويكي العمومي لوحدة تقييم الأثر في البنك الدولي، مخصص للتطبيق العملي: التصميم وجمع المعطيات والتحليل والنشر.')]},
+  {'id': 'supports', 'h2': 'دعامات التكوين', 'paras': [
+    'ستُجمع في هذه الصفحة دعامات المدارس الصيفية والورشات المنهجية التي تنظمها الجمعية.']},
+ ]},
+ 'en': {'label': 'Resources', 'title': 'Teaching resources',
+        'dek': 'Open references for learning and teaching impact evaluation.', 'sections': [
+  {'id': 'references', 'h2': 'Reference resources', 'paras': [
+    'Four free resources published by leading impact evaluation institutions.'],
+   'items': [
+    ('jpal', f'<a href="{_JPAL}">J-PAL Research Resources</a>', 'J-PAL’s library of practical guides to designing, running and analysing a randomised evaluation; part of it is translated into French.'),
+    ('3ie', f'<a href="{_3IE}">3ie Development Evidence Portal</a>', 'The database of the International Initiative for Impact Evaluation (3ie), listing impact evaluations and systematic reviews on low- and middle-income countries, searchable by sector.'),
+    ('manuel', f'<a href="{_IEP}">Impact Evaluation in Practice</a>, World Bank', 'The handbook by Paul Gertler and co-authors (second edition, 2016), free in English, Spanish and Portuguese: why to evaluate, the main methods, managing an evaluation, sampling and data collection.'),
+    ('dime', f'<a href="{_DIME}">DIME Wiki</a>, World Bank', 'The public wiki of the World Bank’s impact evaluation unit, devoted to practical implementation: design, data collection, analysis and publication.')]},
+  {'id': 'supports', 'h2': 'Training materials', 'paras': [
+    'Materials from the association’s summer schools and methods workshops will be gathered on this page.']},
+ ]},
 }
