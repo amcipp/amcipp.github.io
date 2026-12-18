@@ -346,18 +346,12 @@ P['adhesion'] = {
 P['contact'] = {
  'fr': {'label': 'À propos', 'title': 'Contact', 'dek': '', 'sections': [
   {'id': 'ecrire', 'h2': 'Écrire à l’AMCIPP', 'paras': [], 'email': True},
-  {'id': 'siege', 'h2': 'Siège', 'paras': [
-    'Association pour la Protection de la Famille Marocaine, Fondation Zhour Zarkaa, avenue Arrahma, rue Al Baraka, Hay Raja Fi Allah, CYM, Rabat, BP 105.']},
  ]},
  'ar': {'label': 'عن الجمعية', 'title': 'اتصل بنا', 'dek': '', 'sections': [
   {'id': 'ecrire', 'h2': 'راسلوا الجمعية', 'paras': [], 'email': True},
-  {'id': 'siege', 'h2': 'المقر', 'paras': [
-    'جمعية حماية الأسرة المغربية، مؤسسة زهور زرقاء، شارع الرحمة، زنقة البركة، حي الرجاء في الله، حي يعقوب المنصور، الرباط، ص.ب 105.']},
  ]},
  'en': {'label': 'About us', 'title': 'Contact', 'dek': '', 'sections': [
   {'id': 'ecrire', 'h2': 'Write to AMCIPP', 'paras': [], 'email': True},
-  {'id': 'siege', 'h2': 'Registered office', 'paras': [
-    'Association pour la Protection de la Famille Marocaine, Fondation Zhour Zarkaa, avenue Arrahma, rue Al Baraka, Hay Raja Fi Allah, CYM, Rabat, BP 105.']},
  ]},
 }
 
@@ -375,8 +369,10 @@ MENU = {
                            'commissions#secteurs-productifs', 'commissions#gouvernance-institutions', 'commissions#digitalisation-ia']},
  'activites': {'fr': 'Le colloque national, la formation et l’agenda.', 'ar': 'الندوة الوطنية والتكوين والمواعيد.', 'en': 'The national conference, training and the calendar.',
                'links': ['activites#colloque', 'activites#formation', 'activites#agenda']},
- 'publications': {'fr': 'Les cahiers de recherche, les ressources pédagogiques et la revue.', 'ar': 'دفاتر البحث والموارد البيداغوجية والمجلة.', 'en': 'Research papers, teaching resources and the journal.',
-                  'links': ['publications#cahiers', 'publications#ressources', 'revue']},
+ 'publications': {'fr': 'Les cahiers de recherche et les ressources pédagogiques.', 'ar': 'دفاتر البحث والموارد البيداغوجية.', 'en': 'Research papers and teaching resources.',
+                  'links': ['publications#cahiers', 'publications#ressources']},
+ 'revue': {'fr': 'La revue scientifique de l’association, en préparation.', 'ar': 'المجلة العلمية للجمعية، قيد الإعداد.', 'en': 'The association’s scientific journal, in preparation.',
+           'links': ['revue#projet', 'revue#domaines', 'revue#regles', 'revue#soumissions']},
  'projets': {'fr': 'Les projets de recherche et d’évaluation et les partenariats.', 'ar': 'مشاريع البحث والتقييم والشراكات.', 'en': 'Research and evaluation projects and partnerships.',
              'links': ['projets#projets', 'projets#partenariats']},
  'commanditaires': {'fr': 'Les règles qui encadrent chaque évaluation commandée.', 'ar': 'القواعد التي تؤطر كل تقييم مطلوب.', 'en': 'The rules that govern every commissioned evaluation.',
@@ -490,50 +486,43 @@ P['revue'] = {
  ]},
 }
 
-_SIEGE = {'fr': 'Association pour la Protection de la Famille Marocaine, Fondation Zhour Zarkaa, avenue Arrahma, rue Al Baraka, Hay Raja Fi Allah, CYM, Rabat, BP 105.',
-          'ar': 'جمعية حماية الأسرة المغربية، مؤسسة زهور زرقاء، شارع الرحمة، زنقة البركة، حي الرجاء في الله، حي يعقوب المنصور، الرباط، ص.ب 105.',
-          'en': 'Association pour la Protection de la Famille Marocaine, Fondation Zhour Zarkaa, avenue Arrahma, rue Al Baraka, Hay Raja Fi Allah, CYM, Rabat, BP 105.'}
-
 P['mentions'] = {
  'fr': {'label': 'Informations légales', 'title': 'Mentions légales', 'review': True, 'dek': 'L’éditeur et l’hébergeur de ce site.', 'sections': [
   {'id': 'editeur', 'h2': 'Éditeur', 'items': [
     ('association', 'Association', 'Association marocaine des chercheurs en évaluation d’impact des politiques et programmes de développement (AMCIPP), association à but non lucratif constituée conformément au dahir n° 1-58-376 du 15 novembre 1958 relatif au droit d’association, tel que modifié et complété par la loi n° 75-00.'),
-    ('siege', 'Siège', _SIEGE['fr']),
     ('contact', 'Contact', '{email}'),
     ('responsable', 'Responsable de la publication', 'Pr Abdellatif Chatri, président de l’association.')]},
   {'id': 'hebergement', 'h2': 'Hébergement', 'paras': [
     'GitHub, Inc. (service GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.']},
   {'id': 'propriete', 'h2': 'Propriété intellectuelle', 'paras': [
     'Les textes et les photographies publiés sur ce site appartiennent à l’AMCIPP ou à leurs auteurs. Le nom, le sigle et le logo de l’association ne peuvent être utilisés qu’avec l’autorisation du président (règlement intérieur, article 53).',
-    'Les polices Noto Serif Display, Noto Naskh Arabic, IBM Plex Sans et IBM Plex Sans Arabic sont distribuées sous la licence SIL Open Font License 1.1.']},
+    'Les polices Source Sans 3, IBM Plex Sans et IBM Plex Sans Arabic sont distribuées sous la licence SIL Open Font License 1.1.']},
   {'id': 'liens', 'h2': 'Liens externes', 'paras': [
     'La page Veille renvoie vers des articles et des documents publiés par d’autres. Sa liste de publications récentes est établie automatiquement, et l’association ne répond pas du contenu des sites vers lesquels elle renvoie.']},
  ]},
  'ar': {'label': 'معلومات قانونية', 'title': 'البيانات القانونية', 'review': True, 'dek': 'ناشر هذا الموقع والجهة التي تستضيفه.', 'sections': [
   {'id': 'editeur', 'h2': 'الناشر', 'items': [
     ('association', 'الجمعية', 'الجمعية المغربية للباحثين في تقييم آثار السياسات وبرامج التنمية (AMCIPP)، جمعية لا تسعى إلى الربح، أُسست طبقًا لمقتضيات الظهير الشريف رقم 1.58.376 الصادر بتاريخ 3 جمادى الأولى 1378 (15 نونبر 1958) المتعلق بتنظيم حق تأسيس الجمعيات، كما تم تعديله وتتميمه بموجب القانون رقم 75.00.'),
-    ('siege', 'المقر', _SIEGE['ar']),
     ('contact', 'الاتصال', '{email}'),
     ('responsable', 'مسؤول النشر', 'الأستاذ عبداللطيف الشطري، رئيس الجمعية.')]},
   {'id': 'hebergement', 'h2': 'الاستضافة', 'paras': [
     'شركة GitHub, Inc.‎ (خدمة GitHub Pages)، 88 Colin P. Kelly Jr. Street، سان فرانسيسكو، كاليفورنيا 94107، الولايات المتحدة الأمريكية.']},
   {'id': 'propriete', 'h2': 'الملكية الفكرية', 'paras': [
     'النصوص والصور المنشورة في هذا الموقع ملك للجمعية أو لأصحابها. ولا يجوز استعمال اسم الجمعية أو مختصرها أو شعارها إلا بإذن من الرئيس (النظام الداخلي، المادة 53).',
-    'تُوزَّع الخطوط Noto Serif Display وNoto Naskh Arabic وIBM Plex Sans وIBM Plex Sans Arabic برخصة SIL Open Font License 1.1.']},
+    'تُوزَّع الخطوط Source Sans 3 وIBM Plex Sans وIBM Plex Sans Arabic برخصة SIL Open Font License 1.1.']},
   {'id': 'liens', 'h2': 'الروابط الخارجية', 'paras': [
     'تحيل صفحة الرصد على مقالات ووثائق نشرها آخرون. ويجري اختيار أحدث المنشورات العلمية فيها آليًا، ولا تتحمل الجمعية مسؤولية محتوى المواقع التي تحيل عليها.']},
  ]},
  'en': {'label': 'Legal information', 'title': 'Legal notice', 'review': True, 'dek': 'The publisher and the host of this site.', 'sections': [
   {'id': 'editeur', 'h2': 'Publisher', 'items': [
     ('association', 'Association', 'Association marocaine des chercheurs en évaluation d’impact des politiques et programmes de développement (AMCIPP), a non-profit association formed under dahir no. 1-58-376 of 15 November 1958 on the right of association, as amended and supplemented by Law 75-00.'),
-    ('siege', 'Registered office', _SIEGE['en']),
     ('contact', 'Contact', '{email}'),
     ('responsable', 'Responsible for publication', 'Professor Abdellatif Chatri, president of the association.')]},
   {'id': 'hebergement', 'h2': 'Hosting', 'paras': [
     'GitHub, Inc. (GitHub Pages service), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States.']},
   {'id': 'propriete', 'h2': 'Intellectual property', 'paras': [
     'The texts and photographs published on this site belong to AMCIPP or to their authors. The association’s name, acronym and logo may be used only with the president’s permission (internal rules, article 53).',
-    'The typefaces Noto Serif Display, Noto Naskh Arabic, IBM Plex Sans and IBM Plex Sans Arabic are distributed under the SIL Open Font License 1.1.']},
+    'The typefaces Source Sans 3, IBM Plex Sans and IBM Plex Sans Arabic are distributed under the SIL Open Font License 1.1.']},
   {'id': 'liens', 'h2': 'External links', 'paras': [
     'The evaluation watch links to articles and documents published by others. Its list of recent research is selected automatically, and the association is not responsible for the content of the sites it links to.']},
  ]},

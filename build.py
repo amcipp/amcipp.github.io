@@ -146,7 +146,7 @@ def nobel_rows(lang):
 # ---------- page parts ----------
 def head(lang, title, desc, frm):
     a = assets(frm)
-    pre = (['NotoNaskhArabic-600', 'IBMPlexSansArabic-400'] if lang == 'ar' else ['NotoSerifDisplay-500', 'IBMPlexSans-400'])
+    pre = (['IBMPlexSansArabic-400', 'IBMPlexSansArabic-600'] if lang == 'ar' else ['SourceSans3-400', 'SourceSans3-500'])
     pre = ''.join(f'<link rel="preload" href="{a}fonts/{f}.woff2" as="font" type="font/woff2" crossorigin>' for f in pre)
     root = rel(frm, 'x')[:-1]
     return f'''<!doctype html>
@@ -420,7 +420,7 @@ def page(lang, key):
     note = f'<p class="draft-note">{t["draft"]}</p>' if draft else ''
     if key in P and P[key][lang].get('review'):
         note = f'<p class="draft-note">{t["review"]}</p>'
-    cur = key if key in NAV else {'mission': 'apropos', 'adhesion': 'apropos', 'contact': 'apropos', 'revue': 'publications', 'veille': 'actualites'}.get(key)
+    cur = key if key in NAV else {'mission': 'apropos', 'adhesion': 'apropos', 'contact': 'apropos', 'veille': 'actualites'}.get(key)
     doc = (head(lang, f'{title}, AMCIPP', dek or t['home_desc'], frm) + header(lang, frm, key, cur)
            + f'<main id="main">\n{head_html}\n<div class="page-body"><div class="wrap">{body}{note}</div></div>\n</main>\n'
            + footer(lang, frm))

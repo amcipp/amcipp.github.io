@@ -1,17 +1,21 @@
 /* AMCIPP site, version 3: the McKinsey page pattern in black and white. */
-@font-face{font-family:"Noto Serif Display";src:url(fonts/NotoSerifDisplay-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url(fonts/SourceSans3-400.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Source Sans 3";src:url(fonts/SourceSans3-500.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Source Sans 3";src:url(fonts/SourceSans3-600.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Source Sans 3";src:url(fonts/SourceSans3-ext-400.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Source Sans 3";src:url(fonts/SourceSans3-ext-500.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Source Sans 3";src:url(fonts/SourceSans3-ext-600.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Source Sans 3";src:url(fonts/SourceSans3-400i.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"IBM Plex Sans";src:url(fonts/IBMPlexSans-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"IBM Plex Sans";src:url(fonts/IBMPlexSans-500.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:"IBM Plex Sans";src:url(fonts/IBMPlexSans-600.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"IBM Plex Sans Arabic";src:url(fonts/IBMPlexSansArabic-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"IBM Plex Sans Arabic";src:url(fonts/IBMPlexSansArabic-500.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:"IBM Plex Sans Arabic";src:url(fonts/IBMPlexSansArabic-600.woff2) format("woff2");font-weight:600;font-display:swap}
-@font-face{font-family:"Noto Naskh Arabic";src:url(fonts/NotoNaskhArabic-500.woff2) format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:"Noto Naskh Arabic";src:url(fonts/NotoNaskhArabic-600.woff2) format("woff2");font-weight:600;font-display:swap}
 
 :root{--head:#111214;--text:#2b2e31;--muted:#5e646a;--rule:#d9dde0;--mist:#f3f4f5;--shell:#141618;--on-dark:#fff;--on-dark-muted:#b9bdc1;--line-dark:rgba(255,255,255,.18);
---display:"Noto Serif Display",Georgia,serif;--sans:"IBM Plex Sans",system-ui,sans-serif;--ease:cubic-bezier(.2,0,0,1)}
-[dir=rtl]{--display:"Noto Naskh Arabic",serif;--sans:"IBM Plex Sans Arabic","IBM Plex Sans",system-ui,sans-serif}
+--display:"Source Sans 3",system-ui,sans-serif;--sans:"Source Sans 3",system-ui,sans-serif;--ease:cubic-bezier(.2,0,0,1)}
+[dir=rtl]{--display:"IBM Plex Sans Arabic","IBM Plex Sans",system-ui,sans-serif;--sans:"IBM Plex Sans Arabic","IBM Plex Sans",system-ui,sans-serif}
 
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -256,8 +260,8 @@ h1,h2,h3{color:var(--head)}
 .updated{margin:16px 0 0;font-size:14px;color:var(--muted)}
 .feed h3,.feed h4{margin:6px 0 0;font:500 20px/28px var(--display);color:var(--head)}
 [dir=rtl] .feed h3[dir=rtl],[dir=rtl] .feed h4[dir=rtl]{font-size:20px;line-height:34px}
-.feed h3[lang=ar],.feed h4[lang=ar]{font-family:"Noto Naskh Arabic",serif;line-height:34px}
-.feed h3:is([lang=en],[lang=fr]),.feed h4:is([lang=en],[lang=fr]){font-family:"Noto Serif Display",Georgia,serif;line-height:28px}
+.feed h3[lang=ar],.feed h4[lang=ar]{font-family:"IBM Plex Sans Arabic","IBM Plex Sans",sans-serif;line-height:32px}
+.feed h3:is([lang=en],[lang=fr]),.feed h4:is([lang=en],[lang=fr]){font-family:"Source Sans 3",system-ui,sans-serif;line-height:28px}
 .feed h3 a,.feed h4 a{text-decoration:none}
 .feed h3 a:hover,.feed h4 a:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .cite-line{font-size:14px;line-height:20px;color:var(--muted)}
@@ -292,9 +296,9 @@ h1,h2,h3{color:var(--head)}
 .nf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:56px}
 .nf h1{margin:0 0 12px;font:500 36px/44px var(--display)}
 .nf [lang=ar]{font-family:"IBM Plex Sans Arabic",sans-serif}
-.nf [lang=ar] h1{font-family:"Noto Naskh Arabic",serif;line-height:58px}
+.nf [lang=ar] h1{font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:600;line-height:54px}
 .choose{list-style:none;margin:48px 0 0;padding:0;display:flex;gap:32px;font:500 28px/36px var(--display)}
-.choose [lang=ar]{font-family:"Noto Naskh Arabic",serif}
+.choose [lang=ar]{font-family:"IBM Plex Sans Arabic",sans-serif}
 
 /* Footer: dark shell */
 .site-footer{background:var(--shell);color:var(--on-dark-muted);padding:72px 0 40px}

@@ -31,4 +31,4 @@ python tests/test_fetch_veille.py   # offline tests of the reader
 python build.py                     # builds the site into dist/
 ```
 
-Fonts: Noto Serif Display, Noto Naskh Arabic, IBM Plex Sans and IBM Plex Sans Arabic, under the SIL Open Font License 1.1.
+Fonts: Source Sans 3 (French and English pages), IBM Plex Sans Arabic and IBM Plex Sans (Arabic pages), under the SIL Open Font License 1.1.

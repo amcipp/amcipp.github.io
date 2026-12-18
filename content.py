@@ -19,7 +19,7 @@ SLUG = {
 }
 SLUG['ar'] = dict(SLUG['fr'])
 
-NAV = ['apropos', 'commissions', 'activites', 'publications', 'projets', 'commanditaires', 'actualites']
+NAV = ['apropos', 'commissions', 'activites', 'publications', 'revue', 'projets', 'commanditaires', 'actualites']
 
 MONTHS = {
     'fr': ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'],
