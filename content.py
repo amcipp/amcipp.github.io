@@ -9,6 +9,9 @@ CONTACT = 'abdelchatri76@gmail.com'
 # Page keys and their address in each language (the Arabic pages keep the French addresses).
 # Address of the published site, used for link previews and canonical addresses: change it here when the association has its own domain.
 SITE_URL = 'https://amcipp.github.io'
+# IndexNow: the site publishes this key as /{key}.txt; after each publication the workflow tells Bing, Yandex,
+# Naver, Seznam and Yep which pages exist (indexnow.py). Not a secret: anyone can read it on the site.
+INDEXNOW_KEY = '8676453993a905f94ae568132c60b3d7'
 # Visitor counting: the GoatCounter account name (the part before .goatcounter.com). Empty = no counter on the site,
 # and the privacy page says the site does not measure its audience. Set it only when the account exists.
 GOATCOUNTER = 'amcipp'

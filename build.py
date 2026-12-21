@@ -1,7 +1,7 @@
 """Build the AMCIPP site: python3 build.py  ->  dist/ (static files, any host)."""
 import datetime, html as H, json, os, re, shutil, urllib.parse
 from PIL import Image
-from content import (LANGS, DIR, CONTACT, SLUG, MONTHS, T, EXTRA_LABEL, NEWS, UNE, EVENTS, NEWSLETTER, SITE_URL, OG_LOCALE, SHARE_ALT, GOATCOUNTER)
+from content import (INDEXNOW_KEY, LANGS, DIR, CONTACT, SLUG, MONTHS, T, EXTRA_LABEL, NEWS, UNE, EVENTS, NEWSLETTER, SITE_URL, OG_LOCALE, SHARE_ALT, GOATCOUNTER)
 from pages import DESC, P, RUBRICS, PAGE_RUBRIC, GROUPS, DRAWER_UI, BUREAU, BUREAU_ROLES, BUREAU_UI, BIO, BIO_UI, SUBNAVS, LOGO_ALT
 from veille import NOBEL, FOUNDERS, REFORMS, SEED_NEWS
 from blog import TOPICS, UI as BLOG_UI, IMAGES as BLOG_IMAGES, POSTS, NETWORKS, commons_page
@@ -162,6 +162,12 @@ def head(lang, title, desc, frm, early='', og=None):
     url = SITE_URL + '/' + (frm[:-len('index.html')] if frm.endswith('index.html') else frm)
     counter = (f'\n<script data-goatcounter="https://{GOATCOUNTER}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>'
                if GOATCOUNTER else '')
+    ld = ''
+    if frm == f'{lang}/index.html':
+        org = {'@context': 'https://schema.org', '@type': 'Organization', 'name': T[lang]['fullname'], 'alternateName': 'AMCIPP',
+               'url': url, 'logo': f'{SITE_URL}/assets/img/logo-hd.png', 'foundingDate': '2025-09-03',
+               'foundingLocation': {'@type': 'Place', 'name': 'Rabat'}, 'description': desc}
+        ld = '\n<script type="application/ld+json">' + json.dumps(org, ensure_ascii=False) + '</script>'
     og = (f'<link rel="canonical" href="{url}">\n'
           f'<meta property="og:type" content="{og["type"] if og else "website"}">\n<meta property="og:site_name" content="AMCIPP">\n'
           f'<meta property="og:title" content="{H.escape(title)}">\n<meta property="og:description" content="{H.escape(desc)}">\n'
@@ -183,7 +189,7 @@ def head(lang, title, desc, frm, early='', og=None):
 <link rel="apple-touch-icon" href="{a}img/apple-touch-icon.png">
 {pre}
 <link rel="stylesheet" href="{a}site.css?v={ASSET_V["site.css"]}">
-<script src="{a}site.js?v={ASSET_V["site.js"]}" defer></script>{counter}
+<script src="{a}site.js?v={ASSET_V["site.js"]}" defer></script>{counter}{ld}
 </head>
 <body>
 '''
@@ -750,6 +756,28 @@ def add_photo_credits():
         secs = P['mentions'][lang]['sections']
         secs[:] = [x for x in secs if x['id'] != 'credits'] + ([{'id': 'credits', 'h2': ui['credits_h'], 'paras': [ui['credits_lead']], 'items': items}] if items else [])
 
+# ---------- for search engines ----------
+def write_seo():
+    """sitemap.xml with each page's other languages (hreflang, French as default), robots.txt pointing to it, and the
+    IndexNow key file. Left out: the root language page and the forwarding pages, which carry noindex."""
+    groups = [{l: page_path(l, k) for l in LANGS} for k in SLUG['fr'] if k not in MOVED]
+    groups += [{l: post_path(l, q) for l in LANGS} for q in live_posts()]
+    url = lambda path: SITE_URL + '/' + path[:-len('index.html')]
+    out = ['<?xml version="1.0" encoding="UTF-8"?>',
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+    for g in groups:
+        alts = ''.join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{url(g[l])}"/>' for l in LANGS)
+        alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{url(g["fr"])}"/>'
+        out += [f'<url><loc>{url(g[l])}</loc>{alts}</url>' for l in LANGS]
+    out.append('</urlset>')
+    with open(os.path.join(DIST, 'sitemap.xml'), 'w', encoding='utf-8') as f:
+        f.write('\n'.join(out) + '\n')
+    with open(os.path.join(DIST, 'robots.txt'), 'w', encoding='utf-8') as f:
+        f.write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n')
+    with open(os.path.join(DIST, f'{INDEXNOW_KEY}.txt'), 'w', encoding='utf-8') as f:
+        f.write(INDEXNOW_KEY)
+    return len(groups) * len(LANGS)
+
 # ---------- pages ----------
 def home(lang):
     frm, t = page_path(lang, 'home'), T[lang]
@@ -949,6 +977,7 @@ def root_index():
     return f'''<!doctype html>
 <html lang="fr">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AMCIPP</title>
+<meta name="robots" content="noindex">
 <meta name="claude:search" content="Website of AMCIPP, a Moroccan association of researchers in impact evaluation, in French, Arabic and English. Visitors read about the association, its committees, events, publications and rules for commissioned evaluations, and search the site. White pages with large sans-serif headlines, drop-down section menus and photographs, in the manner of a consulting firm's site.">
 <script>(function(){{var p=navigator.languages||[navigator.language||'fr'];for(var i=0;i<p.length;i++){{var c=String(p[i]).slice(0,2).toLowerCase();if(c==='fr'||c==='ar'||c==='en'){{location.replace(c+'/index.html');return;}}}}location.replace('fr/index.html');}})();</script>
 <noscript><meta http-equiv="refresh" content="0; url=fr/index.html"></noscript>
@@ -1044,7 +1073,8 @@ def main():
         for old, (key, anchor) in MOVED.items():
             frm = f'{lang}/{old}/index.html'
             write(frm, moved(lang, key, anchor, frm), lang)
-    print('built', n + 2, 'pages into', DIST)
+    urls = write_seo()
+    print('built', n + 2, 'pages into', DIST, '; sitemap', urls, 'addresses')
 
 
 if __name__ == '__main__':

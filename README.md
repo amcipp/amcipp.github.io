@@ -12,6 +12,7 @@ Source of the website of the Association marocaine des chercheurs en évaluation
 | `pages.py` | The text of every inner page, in three languages, and the menu's rubrics (`RUBRICS`) and sub-navigation rows (`SUBNAVS`) |
 | `veille.py` | The evaluation watch: Nobel prizes, founders, Moroccan reforms, hand-picked news, and the sources read automatically |
 | `blog.py` | The News page (Actualités): each post's text in three languages, its photograph, its sources; photographs from Wikimedia Commons with author and licence. A post shows only once its photograph is in `static/img/blog/` |
+| `indexnow.py` | After each publication by push or by hand, tells the search engines that take part in IndexNow (Bing, Yandex, Naver, Seznam, Yep) every address in the sitemap. The build also writes `sitemap.xml` (each page with its other languages), `robots.txt` and the key file |
 | `static/` | Style sheet, script, fonts and pictures |
 | `data/veille.json` | What the automatic reader last found. Written by `fetch_veille.py`; do not edit by hand |
 

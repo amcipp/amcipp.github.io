@@ -70,3 +70,18 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  notify:
+    # After a publication by push or by hand (not the hourly watch), tell the IndexNow search engines the site's pages
+    needs: deploy
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow
+      - run: python build.py
+      - name: Tell the IndexNow search engines
+        run: python indexnow.py
