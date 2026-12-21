@@ -378,11 +378,11 @@ _DOMAINS = ['commissions#capital-humain', 'commissions#pauvrete-inegalites', 'co
             'commissions#secteurs-productifs', 'commissions#gouvernance-institutions', 'commissions#digitalisation-ia']
 
 P['revue'] = {
- 'fr': {'label': 'Revue', 'title': 'La revue scientifique de l’AMCIPP', 'review': True,
-        'dek': 'La revue est en préparation. Son lancement et son appel à articles seront annoncés dans la rubrique Actualités.',
+ 'fr': {'label': 'Revue', 'title': 'African Review of Development Economics and Quantitative Policy Evaluation', 'review': True,
+        'dek': 'La revue scientifique de l’AMCIPP est en préparation. Son lancement et son appel à articles seront annoncés dans la rubrique Actualités.',
         'sections': [
   {'id': 'projet', 'h2': 'Le projet', 'paras': [
-    'Les statuts de l’association prévoient la publication de certains travaux universitaires, d’études, de rapports et de périodiques (article 4). La revue sera le périodique scientifique de l’AMCIPP.',
+    'Les statuts de l’association prévoient la publication de certains travaux universitaires, d’études, de rapports et de périodiques (article 4). La revue sera le périodique scientifique de l’AMCIPP. Le bureau en a adopté le titre le 28 novembre 2026.',
     'Elle servira la mission de l’association : promouvoir et valoriser la recherche en économie du développement et en évaluation d’impact, et diffuser la culture des politiques fondées sur les preuves.']},
   {'id': 'domaines', 'h2': 'Domaines', 'paras': [
     'Les domaines envisagés sont ceux des six commissions sectorielles de l’association, avec toutes les méthodes de l’évaluation d’impact.'],
@@ -400,11 +400,11 @@ P['revue'] = {
    'soon': {'kind': 'text', 'lead': 'Les soumissions ne sont pas encore ouvertes.', 'more': 'Les consignes aux auteurs et l’appel à articles seront publiés sur cette page et annoncés dans la rubrique Actualités.'},
    'more': ('actualites', 'Toutes les actualités')},
  ]},
- 'ar': {'label': 'المجلة', 'title': 'المجلة العلمية للجمعية', 'review': True,
-        'dek': 'المجلة قيد الإعداد، وسيُعلن في ركن المستجدات عن إطلاقها وعن الدعوة إلى تقديم المقالات.',
+ 'ar': {'label': 'المجلة', 'title': 'African Review of Development Economics and Quantitative Policy Evaluation', 'review': True,
+        'dek': 'المجلة العلمية للجمعية قيد الإعداد، وسيُعلن في ركن المستجدات عن إطلاقها وعن الدعوة إلى تقديم المقالات.',
         'sections': [
   {'id': 'projet', 'h2': 'المشروع', 'paras': [
-    'ينص القانون الأساسي للجمعية على نشر بعض البحوث والدراسات الجامعية والتقارير والدوريات (المادة 4). وستكون المجلة الدورية العلمية للجمعية.',
+    'ينص القانون الأساسي للجمعية على نشر بعض البحوث والدراسات الجامعية والتقارير والدوريات (المادة 4). وستكون المجلة الدورية العلمية للجمعية. وقد اعتمد المكتب عنوانها يوم 28 نونبر 2026.',
     'وستخدم رسالة الجمعية: النهوض بالبحث في اقتصاد التنمية وتقييم الأثر وتثمينه، ونشر ثقافة السياسات المبنية على الأدلة.']},
   {'id': 'domaines', 'h2': 'المجالات', 'paras': [
     'المجالات المتوخاة هي مجالات اللجان القطاعية الست للجمعية، مع كل مناهج تقييم الأثر.'],
@@ -422,11 +422,11 @@ P['revue'] = {
    'soon': {'kind': 'text', 'lead': 'لم يُفتح بعدُ باب تقديم المقالات.', 'more': 'ستُنشر توجيهات المؤلفين والدعوة إلى تقديم المقالات في هذه الصفحة، ويُعلن عنها في ركن المستجدات.'},
    'more': ('actualites', 'كل المستجدات')},
  ]},
- 'en': {'label': 'Journal', 'title': 'The AMCIPP journal', 'review': True,
-        'dek': 'The journal is in preparation. Its launch and its call for papers will be announced on the News page.',
+ 'en': {'label': 'Journal', 'title': 'African Review of Development Economics and Quantitative Policy Evaluation', 'review': True,
+        'dek': 'AMCIPP’s scientific journal is in preparation. Its launch and its call for papers will be announced on the News page.',
         'sections': [
   {'id': 'projet', 'h2': 'The project', 'paras': [
-    'The association’s statutes provide for the publication of selected academic work, studies, reports and periodicals (article 4). The journal will be AMCIPP’s scientific periodical.',
+    'The association’s statutes provide for the publication of selected academic work, studies, reports and periodicals (article 4). The journal will be AMCIPP’s scientific periodical. The bureau adopted its title on 28 November 2026.',
     'It will serve the association’s mission: to promote research in development economics and impact evaluation, and to spread a culture of evidence-based policy.']},
   {'id': 'domaines', 'h2': 'Fields', 'paras': [
     'The fields under consideration are those of the association’s six sectoral committees, with every method of impact evaluation.'],
