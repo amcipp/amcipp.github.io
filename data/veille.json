@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20",
+ "updated": "2026-12-21",
  "news": [],
  "papers": [
   {
@@ -211,17 +211,17 @@
    "lang": "en"
   },
   {
-   "title": "Whose Evidence, Whose Judgment? The Cultural Constitution of Evaluation's Core Concepts",
-   "url": "https://doi.org/10.1177/10982140261478539",
-   "doi": "10.1177/10982140261478539",
+   "title": "Reflection on “Lessons from Hawai‘i in Building an Ecology of Knowledge”",
+   "url": "https://doi.org/10.1177/10982140261469809",
+   "doi": "10.1177/10982140261469809",
    "source": "American Journal of Evaluation",
    "date": "2026-11-04",
    "lang": "en"
   },
   {
-   "title": "Reflection on “Lessons from Hawai‘i in Building an Ecology of Knowledge”",
-   "url": "https://doi.org/10.1177/10982140261469809",
-   "doi": "10.1177/10982140261469809",
+   "title": "Whose Evidence, Whose Judgment? The Cultural Constitution of Evaluation's Core Concepts",
+   "url": "https://doi.org/10.1177/10982140261478539",
+   "doi": "10.1177/10982140261478539",
    "source": "American Journal of Evaluation",
    "date": "2026-11-04",
    "lang": "en"
@@ -251,14 +251,6 @@
    "lang": "en"
   },
   {
-   "title": "From participation to evaluative authority: Hybrid monitoring and evaluation systems as negotiated architectures in Mauritania",
-   "url": "https://doi.org/10.1177/13563890261493515",
-   "doi": "10.1177/13563890261493515",
-   "source": "Evaluation",
-   "date": "2026-10-29",
-   "lang": "en"
-  },
-  {
    "title": "Migration and Social Connections: Evidence from 145 Senegalese Villages",
    "url": "https://doi.org/10.1093/wber/lhag036",
    "doi": "10.1093/wber/lhag036",
@@ -275,11 +267,11 @@
    "lang": "en"
   },
   {
-   "title": "Universal evaluation ethics? A comparative study of ethical guidelines from an Aristotelian perspective",
-   "url": "https://doi.org/10.1177/13563890261486831",
-   "doi": "10.1177/13563890261486831",
+   "title": "From participation to evaluative authority: Hybrid monitoring and evaluation systems as negotiated architectures in Mauritania",
+   "url": "https://doi.org/10.1177/13563890261493515",
+   "doi": "10.1177/13563890261493515",
    "source": "Evaluation",
-   "date": "2026-10-28",
+   "date": "2026-10-29",
    "lang": "en"
   },
   {
@@ -287,6 +279,14 @@
    "url": "https://doi.org/10.1093/wber/lhag038",
    "doi": "10.1093/wber/lhag038",
    "source": "The World Bank Economic Review",
+   "date": "2026-10-28",
+   "lang": "en"
+  },
+  {
+   "title": "Universal evaluation ethics? A comparative study of ethical guidelines from an Aristotelian perspective",
+   "url": "https://doi.org/10.1177/13563890261486831",
+   "doi": "10.1177/13563890261486831",
+   "source": "Evaluation",
    "date": "2026-10-28",
    "lang": "en"
   },
@@ -339,49 +339,25 @@
    "lang": "en"
   },
   {
-   "title": "Money, Time, and Grant Design",
-   "url": "https://doi.org/10.1257/app.20240477",
-   "doi": "10.1257/app.20240477",
+   "title": "Globalization, Capital Taxation, and Development: Evidence from a Macrohistorical Database",
+   "url": "https://doi.org/10.1257/app.20240746",
+   "doi": "10.1257/app.20240746",
    "source": "American Economic Journal: Applied Economics",
    "date": "2026-10-01",
    "lang": "en"
   },
   {
-   "title": "Who Profits from Amateurism? Rent Sharing in Modern College Sports",
-   "url": "https://doi.org/10.1257/app.20220595",
-   "doi": "10.1257/app.20220595",
+   "title": "Early Grade Retention Harms Adult Earnings",
+   "url": "https://doi.org/10.1257/app.20230121",
+   "doi": "10.1257/app.20230121",
    "source": "American Economic Journal: Applied Economics",
    "date": "2026-10-01",
    "lang": "en"
   },
   {
-   "title": "Disastrous Displacement: The Long-Run Impacts of Landslides",
-   "url": "https://doi.org/10.1257/app.20240759",
-   "doi": "10.1257/app.20240759",
-   "source": "American Economic Journal: Applied Economics",
-   "date": "2026-10-01",
-   "lang": "en"
-  },
-  {
-   "title": "University as a Melting Pot: Long-Term Effects of Internationalization",
-   "url": "https://doi.org/10.1257/app.20250329",
-   "doi": "10.1257/app.20250329",
-   "source": "American Economic Journal: Applied Economics",
-   "date": "2026-10-01",
-   "lang": "en"
-  },
-  {
-   "title": "Do Workfare Programs Live Up to Their Promises? Experimental Evidence from Côte d'Ivoire",
-   "url": "https://doi.org/10.1257/app.20240586",
-   "doi": "10.1257/app.20240586",
-   "source": "American Economic Journal: Applied Economics",
-   "date": "2026-10-01",
-   "lang": "en"
-  },
-  {
-   "title": "Detection of Collusive Networks in Multistage Auctions",
-   "url": "https://doi.org/10.1257/app.20240232",
-   "doi": "10.1257/app.20240232",
+   "title": "The Long-Term Effects of Cash Assistance",
+   "url": "https://doi.org/10.1257/app.20210064",
+   "doi": "10.1257/app.20210064",
    "source": "American Economic Journal: Applied Economics",
    "date": "2026-10-01",
    "lang": "en"
@@ -395,9 +371,25 @@
    "lang": "en"
   },
   {
-   "title": "Who Gets a Family? The Consequences of Family and Congregate Care Allocation for Child Outcomes",
-   "url": "https://doi.org/10.1257/app.20210798",
-   "doi": "10.1257/app.20210798",
+   "title": "Who Profits from Amateurism? Rent Sharing in Modern College Sports",
+   "url": "https://doi.org/10.1257/app.20220595",
+   "doi": "10.1257/app.20220595",
+   "source": "American Economic Journal: Applied Economics",
+   "date": "2026-10-01",
+   "lang": "en"
+  },
+  {
+   "title": "From Access to Achievement: The Primary School-Age Impacts of an At-Scale Preschool Construction Program in Highly Deprived Communities",
+   "url": "https://doi.org/10.1257/app.20240364",
+   "doi": "10.1257/app.20240364",
+   "source": "American Economic Journal: Applied Economics",
+   "date": "2026-10-01",
+   "lang": "en"
+  },
+  {
+   "title": "Disastrous Displacement: The Long-Run Impacts of Landslides",
+   "url": "https://doi.org/10.1257/app.20240759",
+   "doi": "10.1257/app.20240759",
    "source": "American Economic Journal: Applied Economics",
    "date": "2026-10-01",
    "lang": "en"
@@ -411,9 +403,9 @@
    "lang": "en"
   },
   {
-   "title": "All Roads Lead to Rome: Global Air Connectivity and Bilateral Trade",
-   "url": "https://doi.org/10.1257/app.20240370",
-   "doi": "10.1257/app.20240370",
+   "title": "University as a Melting Pot: Long-Term Effects of Internationalization",
+   "url": "https://doi.org/10.1257/app.20250329",
+   "doi": "10.1257/app.20250329",
    "source": "American Economic Journal: Applied Economics",
    "date": "2026-10-01",
    "lang": "en"
@@ -427,25 +419,33 @@
    "lang": "en"
   },
   {
-   "title": "Multilateral peacebuilding in practice: addressing farmer-herder disputes along the border of Sierra Leone and Guinea",
-   "url": "https://doi.org/10.1080/19439342.2026.2713143",
-   "doi": "10.1080/19439342.2026.2713143",
+   "title": "Do Workfare Programs Live Up to Their Promises? Experimental Evidence from Côte d'Ivoire",
+   "url": "https://doi.org/10.1257/app.20240586",
+   "doi": "10.1257/app.20240586",
+   "source": "American Economic Journal: Applied Economics",
+   "date": "2026-10-01",
+   "lang": "en"
+  },
+  {
+   "title": "Harmony on the airwaves? Evidence from peace radio at the Mali / Niger border",
+   "url": "https://doi.org/10.1080/19439342.2026.2720015",
+   "doi": "10.1080/19439342.2026.2720015",
    "source": "Journal of Development Effectiveness",
    "date": "2026-09-29",
    "lang": "en"
   },
   {
-   "title": "Strategies to prevent violent conflict and atrocities: findings from a policy-scale evidence synthesis",
-   "url": "https://doi.org/10.1080/19439342.2026.2720013",
-   "doi": "10.1080/19439342.2026.2720013",
+   "title": "Development of the resistance to recruitment (R2R) scale: a novel measure for children at risk of recruitment by armed forces and armed groups",
+   "url": "https://doi.org/10.1080/19439342.2026.2720017",
+   "doi": "10.1080/19439342.2026.2720017",
    "source": "Journal of Development Effectiveness",
    "date": "2026-09-29",
    "lang": "en"
   },
   {
-   "title": "Can peace radio shift social cohesion? Experimental evidence from a one-off narrative exposure in rural Sierra Leone",
-   "url": "https://doi.org/10.1080/19439342.2026.2714961",
-   "doi": "10.1080/19439342.2026.2714961",
+   "title": "Evaluating the peacebuilding effects of the Juba Peace Agreement on violence against civilians: evidence from an interrupted time series analysis",
+   "url": "https://doi.org/10.1080/19439342.2026.2720018",
+   "doi": "10.1080/19439342.2026.2720018",
    "source": "Journal of Development Effectiveness",
    "date": "2026-09-29",
    "lang": "en"
@@ -467,17 +467,17 @@
    "lang": "en"
   },
   {
-   "title": "Evaluating the peacebuilding effects of the Juba Peace Agreement on violence against civilians: evidence from an interrupted time series analysis",
-   "url": "https://doi.org/10.1080/19439342.2026.2720018",
-   "doi": "10.1080/19439342.2026.2720018",
+   "title": "Can peace radio shift social cohesion? Experimental evidence from a one-off narrative exposure in rural Sierra Leone",
+   "url": "https://doi.org/10.1080/19439342.2026.2714961",
+   "doi": "10.1080/19439342.2026.2714961",
    "source": "Journal of Development Effectiveness",
    "date": "2026-09-29",
    "lang": "en"
   },
   {
-   "title": "Development of the resistance to recruitment (R2R) scale: a novel measure for children at risk of recruitment by armed forces and armed groups",
-   "url": "https://doi.org/10.1080/19439342.2026.2720017",
-   "doi": "10.1080/19439342.2026.2720017",
+   "title": "Multilateral peacebuilding in practice: addressing farmer-herder disputes along the border of Sierra Leone and Guinea",
+   "url": "https://doi.org/10.1080/19439342.2026.2713143",
+   "doi": "10.1080/19439342.2026.2713143",
    "source": "Journal of Development Effectiveness",
    "date": "2026-09-29",
    "lang": "en"
@@ -558,5 +558,5 @@
   }
  ],
  "nobel": [],
- "daily": "2026-12-20"
+ "daily": "2026-12-21"
 }
