@@ -13,9 +13,8 @@ P['apropos'] = {
     'La demande est là, les compétences aussi. Nous avons fondé l’AMCIPP en 2025, à une quarantaine de chercheurs venus de plusieurs universités marocaines, pour les réunir. Nous partons d’une règle : une politique publique se juge sur ses effets mesurés, par des méthodes que d’autres peuvent refaire, et l’évaluateur reste seul maître de ses conclusions.',
     'L’association ne défend aucune politique et n’appartient à aucun parti. Elle répond aux institutions qui veulent savoir ce que leurs programmes changent, et elle défend la publication de ses résultats, même quand ils déçoivent.',
     'L’AMCIPP est ouverte aux chercheurs comme aux praticiens de l’évaluation, et elle réserve une place à celles et ceux qui préparent une thèse ou un master dans ce domaine.'],
-   'sign': ('Pr Abdellatif Chatri', 'Président de l’AMCIPP'),
-   'review': 'Projet de texte soumis au président, à valider avant la mise en ligne.',
-   'img': ('president.jpg', 512, 400, 'Pr Abdellatif Chatri lors d’une intervention publique')},
+   'sign': (None, 'Le président de l’AMCIPP'),
+   'review': 'Projet de texte soumis au président, à valider avant la mise en ligne.'},
   {'id': 'presentation', 'h2': 'Présentation', 'paras': [
     'Ouverte au-delà du monde académique, l’AMCIPP accueille les chercheurs comme les praticiens de l’évaluation, ainsi que des membres institutionnels liés par convention.',
     'Pour former la relève, elle a institué une catégorie de membres juniors, ouverte aux doctorants et aux titulaires de master dans ses domaines, qu’elle associe à ses projets.']},
@@ -34,9 +33,8 @@ P['apropos'] = {
     'فالطلب قائم، والكفاءات كذلك. وقد أسّسنا الجمعية سنة 2025، نحو أربعين باحثًا من عدة جامعات مغربية، للجمع بينهما. وننطلق من قاعدة واحدة: يُحكم على السياسة العمومية بآثارها المقيسة، وبمناهج يستطيع غيرنا إعادة تطبيقها، ويبقى المقيِّم وحده صاحب استنتاجاته.',
     'لا تدافع الجمعية عن أي سياسة ولا تنتمي إلى أي حزب. وهي تستجيب للمؤسسات التي تريد أن تعرف ما تغيّره برامجها، وتدافع عن نشر نتائجها حتى حين تأتي مخيِّبة.',
     'والجمعية مفتوحة للباحثين ولممارسي التقييم، وتخصص مكانًا لمن يُعدّون أطروحة أو ماستر في هذا المجال.'],
-   'sign': ('الأستاذ عبداللطيف الشطري', 'رئيس الجمعية'),
-   'review': 'مشروع نص معروض على الرئيس للمصادقة قبل النشر.',
-   'img': ('president.jpg', 512, 400, 'الأستاذ عبداللطيف الشطري خلال مداخلة في لقاء عمومي')},
+   'sign': (None, 'رئيس الجمعية'),
+   'review': 'مشروع نص معروض على الرئيس للمصادقة قبل النشر.'},
   {'id': 'presentation', 'h2': 'تقديم', 'paras': [
     'تنفتح الجمعية على ما هو أبعد من الوسط الأكاديمي، فهي تستقبل الباحثين وممارسي التقييم، وكذلك أعضاء مؤسساتيين تربطهم بها اتفاقيات.',
     'ومن أجل تكوين الخلف، أحدثت الجمعية فئة الأعضاء الشباب المفتوحة لطلبة الدكتوراه وحاملي الماستر في مجالات اشتغالها، وتشركهم في مشاريعها.']},
@@ -55,9 +53,8 @@ P['apropos'] = {
     'The demand is there, and so are the skills. In 2025, some forty of us, researchers from several Moroccan universities, founded AMCIPP to bring the two together. We start from one rule: a public policy is judged by its measured effects, using methods that others can reproduce, and the evaluator alone owns the conclusions.',
     'The association defends no policy and belongs to no party. It answers institutions that want to know what their programmes change, and it argues for publishing its results, even when they disappoint.',
     'AMCIPP is open to researchers and evaluation practitioners alike, and it keeps a place for those preparing a doctorate or a master’s degree in the field.'],
-   'sign': ('Professor Abdellatif Chatri', 'President of AMCIPP'),
-   'review': 'Draft submitted to the president for approval before going live.',
-   'img': ('president.jpg', 512, 400, 'Professor Abdellatif Chatri speaking at a public event')},
+   'sign': (None, 'The President of AMCIPP'),
+   'review': 'Draft submitted to the president for approval before going live.'},
   {'id': 'presentation', 'h2': 'Who we are', 'paras': [
     'AMCIPP reaches beyond academia. It welcomes researchers and evaluation practitioners alike, as well as institutional members bound to it by agreement.',
     'To train the next generation, it has created a category of junior members, open to doctoral students and master’s graduates in its fields, whom it involves in its projects.']},
@@ -451,7 +448,7 @@ P['mentions'] = {
   {'id': 'editeur', 'h2': 'Éditeur', 'items': [
     ('association', 'Association', 'Association marocaine des chercheurs en évaluation d’impact des politiques et programmes de développement (AMCIPP), association à but non lucratif constituée conformément au dahir n° 1-58-376 du 15 novembre 1958 relatif au droit d’association, tel que modifié et complété par la loi n° 75-00.'),
     ('contact', 'Contact', '{email}'),
-    ('responsable', 'Responsable de la publication', 'Pr Abdellatif Chatri, président de l’association.')]},
+    ('responsable', 'Responsable de la publication', 'Le président de l’association.')]},
   {'id': 'hebergement', 'h2': 'Hébergement', 'paras': [
     'GitHub, Inc. (service GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.']},
   {'id': 'propriete', 'h2': 'Propriété intellectuelle', 'paras': [
@@ -464,7 +461,7 @@ P['mentions'] = {
   {'id': 'editeur', 'h2': 'الناشر', 'items': [
     ('association', 'الجمعية', 'الجمعية المغربية للباحثين في تقييم آثار السياسات وبرامج التنمية (AMCIPP)، جمعية لا تسعى إلى الربح، أُسست طبقًا لمقتضيات الظهير الشريف رقم 1.58.376 الصادر بتاريخ 3 جمادى الأولى 1378 (15 نونبر 1958) المتعلق بتنظيم حق تأسيس الجمعيات، كما تم تعديله وتتميمه بموجب القانون رقم 75.00.'),
     ('contact', 'الاتصال', '{email}'),
-    ('responsable', 'مسؤول النشر', 'الأستاذ عبداللطيف الشطري، رئيس الجمعية.')]},
+    ('responsable', 'مسؤول النشر', 'رئيس الجمعية.')]},
   {'id': 'hebergement', 'h2': 'الاستضافة', 'paras': [
     'شركة GitHub, Inc.‎ (خدمة GitHub Pages)، 88 Colin P. Kelly Jr. Street، سان فرانسيسكو، كاليفورنيا 94107، الولايات المتحدة الأمريكية.']},
   {'id': 'propriete', 'h2': 'الملكية الفكرية', 'paras': [
@@ -477,7 +474,7 @@ P['mentions'] = {
   {'id': 'editeur', 'h2': 'Publisher', 'items': [
     ('association', 'Association', 'Association marocaine des chercheurs en évaluation d’impact des politiques et programmes de développement (AMCIPP), a non-profit association formed under dahir no. 1-58-376 of 15 November 1958 on the right of association, as amended and supplemented by Law 75-00.'),
     ('contact', 'Contact', '{email}'),
-    ('responsable', 'Responsible for publication', 'Professor Abdellatif Chatri, president of the association.')]},
+    ('responsable', 'Responsible for publication', 'The president of the association.')]},
   {'id': 'hebergement', 'h2': 'Hosting', 'paras': [
     'GitHub, Inc. (GitHub Pages service), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States.']},
   {'id': 'propriete', 'h2': 'Intellectual property', 'paras': [
@@ -623,7 +620,7 @@ if _GC:
 RUBRICS = [
  ('apropos', {'fr': 'À propos', 'ar': 'عن الجمعية', 'en': 'About'},
   {'fr': 'À propos de l’AMCIPP', 'ar': 'عن الجمعية', 'en': 'About AMCIPP'}, 'apropos',
-  [('qui', ['apropos#mot-du-president', 'apropos#presentation', 'apropos#bureau', 'apropos#objet', 'apropos#histoire', 'gouvernance']),
+  [('qui', ['apropos#mot-du-president', 'apropos#presentation', 'apropos#objet', 'apropos#histoire', 'gouvernance']),
    ('mission-engagements', ['mission#mission', 'mission#valeurs', 'engagements']),
    ('organisation', ['commissions#transversales', 'commissions#sectorielles', 'commissions#fonctionnement']),
    ('explorer', ['actualites', 'adhesion', 'medias', 'apropos#contact'])],
@@ -722,105 +719,6 @@ P['ressources'] = {
  ]},
 }
 
-# The executive board, shown in À propos > Présentation (his list of 18 Dec 2026: names, roles, order, photos).
-# Order on the page: the president, then the others under him in the order he gave. Arabic names: the president's from
-# the statutes; the four others written on 18 Dec 2026 at his request, with the statutes' joined "عبد".
-BUREAU_ROLES = {
- 'president': {'fr': 'Président', 'ar': 'الرئيس', 'en': 'President'},
- 'vp': {'fr': 'Vice-président', 'ar': 'نائب الرئيس', 'en': 'Vice-President'},
- 'sg': {'fr': 'Secrétaire général', 'ar': 'الكاتب العام', 'en': 'Secretary-General'},
-}
-BUREAU_UI = {
- 'fr': {'h': 'Le bureau exécutif', 'inst': 'Professeur à l’Université Mohammed V de Rabat'},
- 'ar': {'h': 'المكتب التنفيذي', 'inst': 'أستاذ بجامعة محمد الخامس بالرباط'},
- 'en': {'h': 'The executive board', 'inst': 'Professor, Mohammed V University in Rabat'},
-}
-BUREAU = [
- {'id': 'chatri', 'img': 'bureau/chatri.jpg', 'role': 'president', 'name': {'fr': 'Abdellatif Chatri', 'ar': 'عبداللطيف الشطري', 'en': 'Abdellatif Chatri'}},
- {'id': 'maarouf', 'img': 'bureau/maarouf.jpg', 'role': 'vp', 'name': {'fr': 'Abdelouahab Maarouf', 'ar': 'عبدالوهاب معروف', 'en': 'Abdelouahab Maarouf'}},
- {'id': 'abdenour', 'img': 'bureau/abdenour.jpg', 'role': 'vp', 'name': {'fr': 'Redouan Abdenour', 'ar': 'رضوان عبدالنور', 'en': 'Redouan Abdenour'}},
- {'id': 'el-maataoui', 'img': 'bureau/el-maataoui.jpg', 'role': 'vp', 'name': {'fr': 'Rachid El Maataoui', 'ar': 'رشيد المعطاوي', 'en': 'Rachid El Maataoui'}},
- {'id': 'bijou', 'img': 'bureau/bijou.jpg', 'role': 'sg', 'name': {'fr': 'Mohammed Bijou', 'ar': 'محمد بيجو', 'en': 'Mohammed Bijou'}},
-]
-for _lang in ('fr', 'ar', 'en'):
-    for _s in P['apropos'][_lang]['sections']:
-        if _s['id'] == 'presentation':
-            _s['bureau'] = True
-
-# Briefings opened by each photo of the board (B2, 18 Dec 2026). Professional facts only, each from a source opened
-# that day (register: amcipp_programme/bureau_research.md). Co-authors are named only in the citations on the Arabic
-# page, never transliterated.
-BIO_UI = {
- 'fr': {'works': 'Travaux choisis', 'close': 'Fermer', 'in': 'Dans', 'ed': 'dir.', 'and': 'et'},
- 'ar': {'works': 'أعمال مختارة', 'close': 'إغلاق', 'in': 'Dans', 'ed': 'dir.', 'and': 'et'},
- 'en': {'works': 'Selected work', 'close': 'Close', 'in': 'In', 'ed': 'Ed.', 'and': 'and'},
-}
-_BOOK = 'https://www.policycenter.ma/publications/ouverture-productivit%C3%A9-et-croissance-%C3%A9conomique-au-maroc'
-_BOOK_IN = '. {in} A. Chatri ({ed}), <i>Ouverture, productivité et croissance économique au Maroc</i>.'
-BIO = {
- 'chatri': {
-  'fr': ['Abdellatif Chatri est professeur d’économie à la Faculté des sciences juridiques, économiques et sociales de Rabat-Agdal, à l’Université Mohammed V, et membre du Laboratoire d’économie appliquée (LEA).',
-         'Ses travaux portent sur la transformation structurelle et la productivité de l’économie marocaine, l’ouverture commerciale, la transmission du taux de change aux prix et l’évaluation des politiques d’emploi et d’éducation. Il a cosigné une évaluation du programme d’emploi subventionné Idmaj, qui en dresse un bilan mitigé sur l’employabilité des bénéficiaires, et une étude des déterminants des résultats des élèves marocains en mathématiques fondée sur l’enquête TIMSS et des modèles multiniveaux.',
-         'Il a dirigé en 2019 l’ouvrage collectif <i>Ouverture, productivité et croissance économique au Maroc</i>, issu d’un projet de recherche du LEA et du Policy Center for the New South soutenu par le CNRST.'],
-  'ar': ['عبداللطيف الشطري أستاذ الاقتصاد بكلية العلوم القانونية والاقتصادية والاجتماعية أكدال بجامعة محمد الخامس بالرباط، وعضو مختبر الاقتصاد التطبيقي.',
-         'تتناول أبحاثه التحول الهيكلي والإنتاجية في الاقتصاد المغربي، والانفتاح التجاري، وانتقال تقلبات سعر الصرف إلى الأسعار، وتقييم سياسات التشغيل والتعليم. وشارك في تأليف تقييم لبرنامج التشغيل المدعّم «إدماج» يخلص إلى حصيلة متباينة في ما يخص قابلية تشغيل المستفيدين منه، وفي دراسة لمحددات نتائج التلاميذ المغاربة في الرياضيات تعتمد على معطيات دراسة TIMSS ونماذج متعددة المستويات.',
-         'وأشرف سنة 2019 على الكتاب الجماعي «<i lang="fr" dir="ltr">Ouverture, productivité et croissance économique au Maroc</i>»، الصادر عن مشروع بحث مشترك بين مختبر الاقتصاد التطبيقي ومركز السياسات من أجل الجنوب الجديد بدعم من المركز الوطني للبحث العلمي والتقني.'],
-  'en': ['Abdellatif Chatri is a professor of economics at the Faculty of Law, Economics and Social Sciences of Rabat-Agdal, Mohammed V University, and a member of the Laboratoire d’Économie Appliquée (LEA).',
-         'His research covers structural change and productivity in the Moroccan economy, trade openness, exchange-rate pass-through to prices and the evaluation of employment and education policies. He co-authored an evaluation of Idmaj, Morocco’s subsidised employment programme, which finds a mixed record on the employability of its beneficiaries, and a study of the determinants of Moroccan pupils’ mathematics scores based on TIMSS data and multilevel models.',
-         'In 2019 he edited <i>Ouverture, productivité et croissance économique au Maroc</i>, a collective volume from a research project of the LEA and the Policy Center for the New South supported by the CNRST.'],
-  'works': [
-   ('fr', 'Chatri, A., Hadef, K. & Samoudi, N. (2023). ', 'Le programme d’emploi subventionné «\u00a0Idmaj\u00a0» au Maroc : un bilan mitigé sur l’employabilité des bénéficiaires', '. <i>Formation emploi</i>, 162, 53–76.', 'https://doi.org/10.4000/formationemploi.11659'),
-   ('en', 'Chatri, A., Chahbi, O. & Snihji, M. (2021). ', 'The multilevel analysis of students’ achievement: Evidence from Morocco', '. <i>African Development Review</i>, 33(1), 117–129.', 'https://doi.org/10.1111/1467-8268.12497'),
-   ('en', 'Moussir, C.-E. & Chatri, A. (2020). ', 'Structural change and labour productivity growth in Morocco', '. <i>Structural Change and Economic Dynamics</i>, 53, 353–358.', 'https://doi.org/10.1016/j.strueco.2019.06.005'),
-   ('fr', 'Chatri, A. ({ed}) (2019). ', 'Ouverture, productivité et croissance économique au Maroc', '. Laboratoire d’économie appliquée, Policy Center for the New South {and} CNRST.', _BOOK)]},
- 'maarouf': {
-  'fr': ['Abdelouahab Maarouf est professeur d’économie à l’Université Mohammed V de Rabat et membre du Laboratoire d’économie appliquée (LEA).',
-         'Ses travaux portent sur la productivité, le commerce extérieur et la transformation structurelle de l’économie marocaine. Il a étudié la performance à l’export et la productivité des industries manufacturières, la transmission des variations du taux de change aux prix, ainsi que la place de l’agriculture dans la transformation structurelle à l’aide de l’analyse entrées-sorties. Il a aussi travaillé sur le capital humain, la croissance et la vitesse de convergence des économies africaines.'],
-  'ar': ['عبدالوهاب معروف أستاذ الاقتصاد بجامعة محمد الخامس بالرباط، وعضو مختبر الاقتصاد التطبيقي.',
-         'تتناول أبحاثه الإنتاجية والتجارة الخارجية والتحول الهيكلي في الاقتصاد المغربي. وقد درس أداء الصناعات التحويلية في التصدير وإنتاجيتها، وانتقال تقلبات سعر الصرف إلى الأسعار، ودور الفلاحة في التحول الهيكلي باستعمال تحليل المدخلات والمخرجات. كما اشتغل على الرأسمال البشري والنمو وسرعة تقارب الاقتصادات الإفريقية.'],
-  'en': ['Abdelouahab Maarouf is a professor of economics at Mohammed V University in Rabat and a member of the Laboratoire d’Économie Appliquée (LEA).',
-         'His research deals with productivity, foreign trade and structural change in the Moroccan economy. He has studied the export performance and productivity of manufacturing industries, the pass-through of exchange-rate movements to prices, and the part played by agriculture in structural change, using input-output analysis. He has also worked on human capital, growth and the speed of convergence of African economies.'],
-  'works': [
-   ('fr', 'Maarouf, A. & Moudafi, M. (2019). ', 'Performance à l’export et productivité des industries manufacturières marocaines', _BOOK_IN, _BOOK),
-   ('en', 'Chatri, A., Ezzahid, E., Maarouf, A. & Oumansour, N. (2018). ', 'Human capital, growth, and speed of convergence: Evidence from African economies with augmented Solow model', '. <i>Les Cahiers du Plan</i>, numéro spécial, vol. 1.', 'https://hcp.ma/file/231589'),
-   ('fr', 'Chatri, A., Maarouf, A. & Ragbi, A. (2016). ', 'Pass-through du taux de change aux prix au Maroc', '. MPRA Paper 71757.', 'https://mpra.ub.uni-muenchen.de/71757/'),
-   ('fr', 'Chatri, A., Maarouf, A. & Ezzahid, E. (2015). ', 'Productivité agricole, intégration et transformation structurelle de l’économie marocaine', '. MPRA Paper 71774.', 'https://mpra.ub.uni-muenchen.de/71774')]},
- 'abdenour': {
-  'fr': ['Redouan Abdenour enseigne depuis 2014 l’économétrie, la modélisation et les méthodes d’évaluation des politiques publiques à la Faculté des sciences juridiques, économiques et sociales de Rabat-Agdal, à l’Université Mohammed V, où il a obtenu son doctorat en économie en 2017.',
-         'Ses travaux portent sur le suivi et l’évaluation des politiques publiques dans les domaines économique et social. Il a participé à l’évaluation du Régime d’assistance médicale (RAMED) pour l’Observatoire national du développement humain, de 2015 à 2017, puis à des évaluations de programmes d’alphabétisation, dans les mosquées en 2018 et dans la région de Rabat-Salé-Zemmour-Zaër en 2019. Il a également contribué à une étude du HCR sur l’intégration des réfugiés au Maroc.',
-         'En macroéconomie, il étudie les effets de la politique budgétaire à l’aide de multiplicateurs, de modèles à effets de seuil et de modèles d’équilibre général. En 2022, il a analysé la résilience de l’économie marocaine pendant la crise du Covid-19 dans une note de politique publiée par l’Economic Research Forum.'],
-  'ar': ['يدرّس رضوان عبدالنور منذ سنة 2014 الاقتصاد القياسي والنمذجة وطرق تقييم السياسات العمومية بكلية العلوم القانونية والاقتصادية والاجتماعية أكدال بجامعة محمد الخامس بالرباط، حيث حصل على الدكتوراه في الاقتصاد سنة 2017.',
-         'تنصبّ أعماله على تتبع السياسات العمومية وتقييمها في المجالين الاقتصادي والاجتماعي. شارك بين 2015 و2017 في تقييم نظام المساعدة الطبية (راميد) لفائدة المرصد الوطني للتنمية البشرية، ثم في تقييم برامج محو الأمية، في المساجد سنة 2018 وفي جهة الرباط سلا زمور زعير سنة 2019. كما ساهم في دراسة للمفوضية السامية للأمم المتحدة لشؤون اللاجئين حول اندماج اللاجئين في المغرب.',
-         'وفي الاقتصاد الكلي، يدرس آثار السياسة المالية باستعمال المضاعفات ونماذج العتبة ونماذج التوازن العام. وفي سنة 2022 حلّل صمود الاقتصاد المغربي خلال أزمة كوفيد-19 في ورقة سياسات نشرها منتدى البحوث الاقتصادية.'],
-  'en': ['Redouan Abdenour has taught econometrics, modelling and public policy evaluation methods since 2014 at the Faculty of Law, Economics and Social Sciences of Rabat-Agdal, Mohammed V University, where he earned his doctorate in economics in 2017.',
-         'His work centres on the monitoring and evaluation of economic and social policies. He took part in the evaluation of RAMED, Morocco’s medical assistance scheme, for the National Observatory of Human Development from 2015 to 2017, then in evaluations of literacy programmes, in mosques in 2018 and in the Rabat-Salé-Zemmour-Zaër region in 2019. He has also contributed to a UNHCR study on the integration of refugees in Morocco.',
-         'In macroeconomics he studies the effects of fiscal policy with multipliers, threshold models and general equilibrium models. In 2022 he analysed the resilience of the Moroccan economy during the Covid-19 crisis in a policy brief published by the Economic Research Forum.'],
-  'works': [
-   ('en', 'Abdenour, R. (2022). ', 'Economic resilience in Morocco during Covid-19', '. ERF Policy Brief 76, Economic Research Forum.', 'https://erf.org.eg/publications/economic-resilience-in-morocco-during-covid-19/')]},
- 'el-maataoui': {
-  'fr': ['Rachid El Maataoui est professeur à l’Université Mohammed V de Rabat et membre du Laboratoire d’économie appliquée (LEA).',
-         'Avec Meriem Abail et Fadoua Lahjouji, il a étudié l’intégration du secteur automobile dans le tissu productif marocain au moyen d’une analyse entrées-sorties. Ce travail a paru en 2019 dans l’ouvrage collectif du LEA consacré à l’ouverture, à la productivité et à la croissance au Maroc.'],
-  'ar': ['رشيد المعطاوي أستاذ بجامعة محمد الخامس بالرباط، وعضو مختبر الاقتصاد التطبيقي.',
-         'درس اندماج قطاع السيارات في النسيج الإنتاجي المغربي باستعمال تحليل المدخلات والمخرجات، في عمل مشترك نُشر سنة 2019 ضمن الكتاب الجماعي لمختبر الاقتصاد التطبيقي حول الانفتاح والإنتاجية والنمو في المغرب.'],
-  'en': ['Rachid El Maataoui is a professor at Mohammed V University in Rabat and a member of the Laboratoire d’Économie Appliquée (LEA).',
-         'With Meriem Abail and Fadoua Lahjouji, he has studied how the automotive sector is integrated into Morocco’s productive system, using input-output analysis. The study appeared in 2019 in the LEA’s collective volume on openness, productivity and growth in Morocco.'],
-  'works': [
-   ('fr', 'El Mataoui, R., Abail, M. & Lahjouji, F. (2019). ', 'L’intégration du secteur automobile dans le tissu productif marocain : analyse input-output', _BOOK_IN, _BOOK)]},
- 'bijou': {
-  'fr': ['Mohammed Bijou est professeur à la Faculté des sciences juridiques, économiques et sociales de Rabat-Agdal, à l’Université Mohammed V, et docteur en économie de l’Université de Toulon. Il est membre de plusieurs laboratoires de recherche et de comités de rédaction de revues.',
-         'Ses travaux appliquent les méthodes économétriques à l’économie de l’éducation, à la formation professionnelle, au marché du travail et au développement. Sa thèse porte sur la qualité de l’éducation, les effets de la taille des classes et la mixité sociale, qu’elle étudie avec des méthodes non paramétriques et semi-paramétriques dans une perspective de comparaison internationale. Elle a reçu en 2022 le prix de la meilleure thèse en économie et gestion au Maroc.',
-         'Il a également étudié les déterminants des acquis des élèves marocains à partir des enquêtes TIMSS et PIRLS et de modèles multiniveaux, ainsi que l’attractivité de l’industrie manufacturière marocaine pour les investissements directs étrangers.'],
-  'ar': ['محمد بيجو أستاذ بكلية العلوم القانونية والاقتصادية والاجتماعية أكدال بجامعة محمد الخامس بالرباط، وحاصل على الدكتوراه في الاقتصاد من جامعة تولون بفرنسا. وهو عضو في عدة مختبرات بحث وهيئات تحرير مجلات علمية.',
-         'تطبّق أبحاثه طرق الاقتصاد القياسي على اقتصاد التعليم والتكوين المهني وسوق الشغل والتنمية. تتناول أطروحته جودة التعليم وآثار حجم الأقسام والتنوع الاجتماعي، وتعتمد مناهج غير معلمية وشبه معلمية من منظور المقارنة الدولية، وقد نالت سنة 2022 جائزة أفضل أطروحة في الاقتصاد والتدبير بالمغرب.',
-         'كما درس محددات التحصيل الدراسي للتلاميذ المغاربة اعتمادا على معطيات دراستي TIMSS وPIRLS ونماذج متعددة المستويات، وجاذبية الصناعة التحويلية المغربية للاستثمارات الأجنبية المباشرة.'],
-  'en': ['Mohammed Bijou is a professor at the Faculty of Law, Economics and Social Sciences of Rabat-Agdal, Mohammed V University, and holds a doctorate in economics from the University of Toulon. He belongs to several research laboratories and sits on the editorial boards of journals.',
-         'His research applies econometric methods to the economics of education, vocational training, labour markets and development. His thesis deals with the quality of education, the effects of class size and social mix, which it examines with non-parametric and semi-parametric methods in an international comparison. It received Morocco’s 2022 award for the best thesis in economics and management.',
-         'He has also studied the determinants of Moroccan pupils’ achievement with TIMSS and PIRLS data and multilevel models, and the attractiveness of Moroccan manufacturing to foreign direct investment.'],
-  'works': [
-   ('en', 'Liouaeddine, M., Bijou, M. & Naji, F. (2017). ', 'The main determinants of Moroccan students’ outcomes', '. <i>American Journal of Educational Research</i>, 5(4), 367–383.', 'https://doi.org/10.12691/education-5-4-5'),
-   ('fr', 'Bijou, M. & Elhassouni, M. (2016). ', 'L’attractivité des investissements directs étrangers : cas de l’industrie manufacturière marocaine', '. MPRA Paper 75815.', 'https://mpra.ub.uni-muenchen.de/75815/')]},
-}
-
 # Step 3 (18 Dec 2026): the rest of McKinsey's About Us, written from the statutes (sources/statuts.txt), the internal
 # rules adopted on 28 Nov 2026 (sources/ri.txt) and the presentation note (sources/note.txt). The board's composition is
 # described without a number of vice-presidents: the statutes name two, the board he gave has three (his call).
@@ -833,8 +731,7 @@ P['gouvernance'] = {
   {'id': 'bureau', 'h2': 'Bureau exécutif', 'paras': [
     'Élu par l’assemblée générale, le bureau exécutif dirige l’association. Il réunit le président, les vice-présidents, le secrétaire général, le trésorier, leurs adjoints et jusqu’à six conseillers, soit treize membres au plus (statuts, article 12 ; règlement intérieur, article 17).',
     'Le président représente l’association et en est le porte-parole ; il signe les conventions et cosigne les paiements avec le trésorier. Son mandat est de quatre ans, renouvelable une fois. Le secrétaire général rédige les procès-verbaux et tient les registres de l’association, et le trésorier tient sa comptabilité et prépare son budget (règlement intérieur, article 18).',
-    'Le bureau se réunit au moins une fois par trimestre et décide à la majorité simple, la voix du président étant prépondérante en cas de partage. Ses membres exercent leurs fonctions bénévolement (article 19).'],
-   'more': ('apropos#bureau', 'Les membres du bureau')},
+    'Le bureau se réunit au moins une fois par trimestre et décide à la majorité simple, la voix du président étant prépondérante en cas de partage. Ses membres exercent leurs fonctions bénévolement (article 19).']},
   {'id': 'conseil', 'h2': 'Conseil scientifique et d’éthique', 'paras': [
     'Le bureau peut s’appuyer sur un conseil scientifique et d’éthique. Outre le président, ce conseil compte quatre à six membres reconnus pour leur compétence en économie du développement et en évaluation des politiques publiques, dont au moins deux personnalités extérieures à l’association, désignés par le bureau pour la durée du mandat (règlement intérieur, article 24).',
     'Le conseil donne son avis sur l’engagement de l’association dans chaque projet, organise la relecture des livrables par les pairs, instruit les déclarations de conflit d’intérêts et les saisines éthiques, et veille au respect de la charte de déontologie et à la protection des données. Ses avis sont motivés et consignés, et chacun de ses membres se déporte des projets auxquels il participe.']},
@@ -856,8 +753,7 @@ P['gouvernance'] = {
   {'id': 'bureau', 'h2': 'المكتب المسير', 'paras': [
     'ينتخب الجمع العام المكتب المسير الذي يتولى تدبير الجمعية. ويضم الرئيس ونوابه، والكاتب العام وأمين المال ونائبيهما، وستة مستشارين على الأكثر، أي ثلاثة عشر عضوًا على الأكثر (القانون الأساسي، المادة 12؛ النظام الداخلي، المادة 17).',
     'يمثل الرئيس الجمعية ويعد الناطق الرسمي باسمها، ويوقع الاتفاقيات ويوقع الأداءات إلى جانب أمين المال، ومدة ولايته أربع سنوات قابلة للتجديد مرة واحدة. ويتولى الكاتب العام تحرير المحاضر ومسك سجلات الجمعية، ويتولى أمين المال مسك محاسبتها وإعداد ميزانيتها (النظام الداخلي، المادة 18).',
-    'يجتمع المكتب مرة كل ثلاثة أشهر على الأقل، ويتخذ قراراته بالأغلبية البسيطة، ويرجح صوت الرئيس عند تعادل الأصوات. ويمارس أعضاؤه مهامهم تطوعًا (المادة 19).'],
-   'more': ('apropos#bureau', 'أعضاء المكتب')},
+    'يجتمع المكتب مرة كل ثلاثة أشهر على الأقل، ويتخذ قراراته بالأغلبية البسيطة، ويرجح صوت الرئيس عند تعادل الأصوات. ويمارس أعضاؤه مهامهم تطوعًا (المادة 19).']},
   {'id': 'conseil', 'h2': 'المجلس العلمي والأخلاقي', 'paras': [
     'يمكن للمكتب أن يستعين بمجلس علمي وأخلاقي يضم، إضافة إلى الرئيس، من أربعة إلى ستة أعضاء مشهود لهم بالكفاءة في اقتصاد التنمية وتقييم السياسات العمومية، منهم شخصيتان على الأقل من خارج الجمعية، يعيّنهم المكتب لمدة الولاية (النظام الداخلي، المادة 24).',
     'يبدي المجلس رأيه في التزام الجمعية بكل مشروع، وينظم مراجعة المخرجات من طرف الأقران، ويدرس التصريحات بتضارب المصالح والإحالات الأخلاقية، ويسهر على احترام ميثاق الأخلاقيات وحماية المعطيات. وتكون آراؤه معللة ومدوّنة، ويمتنع كل عضو من أعضائه عن النظر في المشاريع التي يشارك فيها.']},
@@ -879,8 +775,7 @@ P['gouvernance'] = {
   {'id': 'bureau', 'h2': 'Executive board', 'paras': [
     'Elected by the general assembly, the executive board runs the association. It comprises the president, the vice-presidents, the secretary-general, the treasurer, their deputies and up to six advisers, thirteen members at most (statutes, article 12; internal rules, article 17).',
     'The president represents the association and is its spokesperson, signs agreements and co-signs payments with the treasurer, for a term of four years renewable once. The secretary-general writes the minutes and keeps the association’s registers, and the treasurer keeps its accounts and prepares its budget (internal rules, article 18).',
-    'The board meets at least once a quarter and decides by simple majority, the president having the casting vote in a tie. Its members serve without pay (article 19).'],
-   'more': ('apropos#bureau', 'Members of the board')},
+    'The board meets at least once a quarter and decides by simple majority, the president having the casting vote in a tie. Its members serve without pay (article 19).']},
   {'id': 'conseil', 'h2': 'Scientific and ethics council', 'paras': [
     'The board may draw on a scientific and ethics council. Besides the president, the council has four to six members recognised for their expertise in development economics and public policy evaluation, at least two of them from outside the association, appointed by the board for the length of the term (internal rules, article 24).',
     'The council gives its opinion on whether the association should take on each project, organises peer review of deliverables, examines declarations of conflicts of interest and ethics referrals, and sees that the ethics charter and the protection of data are respected. Its opinions are reasoned and recorded, and each member stands aside from any project in which they take part.']},

@@ -2,7 +2,7 @@
 import datetime, html as H, json, os, re, shutil, urllib.parse
 from PIL import Image
 from content import (INDEXNOW_KEY, LANGS, DIR, CONTACT, SLUG, MONTHS, T, EXTRA_LABEL, NEWS, UNE, EVENTS, NEWSLETTER, SITE_URL, OG_LOCALE, SHARE_ALT, GOATCOUNTER)
-from pages import DESC, P, RUBRICS, PAGE_RUBRIC, GROUPS, DRAWER_UI, BUREAU, BUREAU_ROLES, BUREAU_UI, BIO, BIO_UI, SUBNAVS, LOGO_ALT
+from pages import DESC, P, RUBRICS, PAGE_RUBRIC, GROUPS, DRAWER_UI, SUBNAVS, LOGO_ALT
 from veille import NOBEL, FOUNDERS, REFORMS, SEED_NEWS
 from blog import TOPICS, UI as BLOG_UI, IMAGES as BLOG_IMAGES, POSTS, NETWORKS, commons_page
 VEILLE = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'veille.json'), encoding='utf-8'))
@@ -43,8 +43,6 @@ def label_of(lang, target):
     key, _, anchor = target.partition('#')
     if target.startswith('#'):
         return EXTRA_LABEL[lang][target]
-    if target == 'apropos#bureau':  # the board sits inside the presentation section, under its own heading
-        return BUREAU_UI[lang]['h']
     if anchor and key in P:
         for sec in P[key][lang]['sections']:
             if sec['id'] == anchor:
@@ -788,39 +786,6 @@ def home(lang):
     SEARCH_DOCS[lang].append({'u': frm, 't': t['home_title'], 's': '', 'x': strip(doc)})
     return doc
 
-def bureau(lang, frm):
-    """The executive board: the president first, the others under him. Photo and name open a briefing (modal dialog)."""
-    ui, a = BUREAU_UI[lang], assets(frm)
-    def name_html(m):
-        name = m['name'][lang]
-        return name if name else f'<span lang="fr" dir="ltr">{m["name"]["fr"]}</span>'
-    def card(m, cls=''):
-        return (f'<li class="member{cls}" id="m-{m["id"]}"><button class="m-open" type="button" aria-haspopup="dialog" aria-controls="bio-{m["id"]}">'
-                f'<img class="m-img" src="{a}img/{m["img"]}" alt="" width="400" height="500" loading="lazy" decoding="async">'
-                f'<span class="m-name">{name_html(m)}</span></button>'
-                f'<p class="m-role">{BUREAU_ROLES[m["role"]][lang]}</p><p class="m-inst">{ui["inst"]}</p></li>')
-    def cite(w):
-        wl, before, title, after, url = w
-        bu = BIO_UI[lang]
-        fill = lambda x: x.replace('{in}', bu['in']).replace('{ed}', bu['ed']).replace('{and}', bu['and'])
-        inner = f'{fill(before)}<a href="{url}">{title}</a>{fill(after)}'
-        if lang == 'ar':
-            return f'<li><span lang="{wl}" dir="ltr">{inner}</span></li>'
-        return f'<li lang="{wl}">{inner}</li>' if wl != lang else f'<li>{inner}</li>'
-    def dialog(m):
-        b, bu, mid = BIO[m['id']], BIO_UI[lang], m['id']
-        paras = ''.join(f'<p>{x}</p>' for x in b[lang])
-        return (f'<dialog class="bio" id="bio-{mid}" aria-labelledby="bio-{mid}-h"><div class="bio-in">'
-                f'<button class="bio-x" type="button" aria-label="{bu["close"]}">{CROSS}</button>'
-                f'<div class="bio-ph"><img src="{a}img/{m["img"]}" alt="" width="400" height="500" loading="lazy" decoding="async"></div>'
-                f'<div class="bio-tx"><h2 class="bio-name" id="bio-{mid}-h">{name_html(m)}</h2>'
-                f'<p class="bio-role">{BUREAU_ROLES[m["role"]][lang]}<br>{ui["inst"]}</p>{paras}'
-                f'<h3 class="bio-wh">{bu["works"]}</h3><ul class="bio-works">{"".join(cite(w) for w in b["works"])}</ul></div>'
-                f'</div></dialog>')
-    head, rest = BUREAU[0], BUREAU[1:]
-    return (f'<div class="bureau" id="bureau"><h3 class="sub">{ui["h"]}</h3><ul class="board">{card(head, " chair")}'
-            + ''.join(card(m) for m in rest) + '</ul>' + ''.join(dialog(m) for m in BUREAU) + '</div>')
-
 # Coming-up block for a section whose content does not exist yet: a sentence beside a small drawing that writes itself
 # once, line by line, when it scrolls into view (site.js). Three drawings, all made of strokes and a pen point, never
 # pictures: a page of text (papers, submissions), a ruled list (training materials), a timeline of milestones
@@ -874,7 +839,7 @@ def render_sections(lang, frm, key, secs):
         if s.get('word'):
             name, role = s['sign']
             body += ('<div class="word">' + ''.join(f'<p>{x}</p>' for x in s['word'])
-                     + f'<p class="sign"><span class="name">{name}</span><span class="role">{role}</span></p></div>')
+                     + '<p class="sign">' + (f'<span class="name">{name}</span>' if name else '') + f'<span class="role">{role}</span></p></div>')
         if s.get('values'):
             body += values_grid(s['items'])
         if s.get('items') and not s.get('values'):
@@ -900,8 +865,6 @@ def render_sections(lang, frm, key, secs):
                 f'<p class="work" lang="en" dir="ltr">{"<a href=" + chr(34) + x["url"] + chr(34) + " rel=" + chr(34) + "noopener" + chr(34) + ">" + x["work"] + "</a>" if x["url"] else "<cite>" + x["work"] + "</cite>"}</p><p>{x[lang]}</p></div></li>' for x in FOUNDERS) + '</ol>'
         if s.get('reforms'):
             body += '<ol class="years">' + ''.join(f'<li><span class="yr small">{x["when"][lang]}</span><div><p class="who">{x[lang][0]}</p><p>{x[lang][1]}</p><p class="src"><a href="{qurl(x["url"])}" rel="noopener">{t["source_link"]}</a></p></div></li>' for x in REFORMS) + '</ol>'
-        if s.get('bureau'):
-            body += bureau(lang, frm)
         if s.get('logos'):
             a, alt = assets(frm), LOGO_ALT[lang]
             body += (f'<div class="logos"><figure><img src="{a}img/logo.png" alt="{alt[0]}" width="900" height="230" loading="lazy" decoding="async"></figure>'
