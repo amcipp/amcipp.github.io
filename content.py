@@ -4,7 +4,7 @@
 
 LANGS = ['fr', 'ar', 'en']
 DIR = {'fr': 'ltr', 'ar': 'rtl', 'en': 'ltr'}
-CONTACT = 'abdelchatri76@gmail.com'
+CONTACT = 'contact@amcipp.org'
 
 # Page keys and their address in each language (the Arabic pages keep the French addresses).
 # Address of the published site, used for link previews and canonical addresses: change it here when the association has its own domain.
