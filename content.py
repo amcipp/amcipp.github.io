@@ -43,7 +43,7 @@ T = {}
 T['fr'] = {
     'site': 'AMCIPP',
     'fullname': 'Association marocaine des chercheurs en évaluation d’impact des politiques et programmes de développement',
-    'home_title': 'AMCIPP, évaluation d’impact des politiques et programmes de développement',
+    'home_title': 'AMCIPP, Association marocaine des chercheurs en évaluation d’impact des politiques et programmes de développement',
     'home_desc': 'L’AMCIPP réunit des chercheurs de plusieurs universités marocaines qui mesurent l’effet des politiques et des programmes de développement.',
     'skip': 'Aller au contenu',
     'veille_h': 'La veille', 'veille_all': 'Toute la veille', 'veille_updated': 'Mise à jour le', 'source_link': 'Source', 'text_link': 'Le texte',
@@ -224,7 +224,7 @@ T['ar'] = {
 T['en'] = {
     'site': 'AMCIPP',
     'fullname': 'Moroccan Association of Researchers in Impact Evaluation of Development Policies and Programmes',
-    'home_title': 'AMCIPP, impact evaluation of development policies and programmes',
+    'home_title': 'AMCIPP, Moroccan Association of Researchers in Impact Evaluation of Development Policies and Programmes',
     'home_desc': 'AMCIPP brings together researchers from several Moroccan universities who measure the effects of public policies and development programmes.',
     'skip': 'Skip to content',
     'veille_h': 'Evaluation watch', 'veille_all': 'See the full watch', 'veille_updated': 'Updated', 'source_link': 'Source', 'text_link': 'The text',

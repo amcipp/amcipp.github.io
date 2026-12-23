@@ -164,7 +164,7 @@ def head(lang, title, desc, frm, early='', og=None):
     if frm == f'{lang}/index.html':
         org = {'@context': 'https://schema.org', '@type': 'Organization', 'name': T[lang]['fullname'], 'alternateName': 'AMCIPP',
                'url': url, 'logo': f'{SITE_URL}/assets/img/logo-hd.png', 'foundingDate': '2025-09-03',
-               'foundingLocation': {'@type': 'Place', 'name': 'Rabat'}, 'description': desc}
+               'foundingLocation': {'@type': 'Place', 'name': 'Rabat'}, 'email': CONTACT, 'description': desc}
         ld = '\n<script type="application/ld+json">' + json.dumps(org, ensure_ascii=False) + '</script>'
     og = (f'<link rel="canonical" href="{url}">\n'
           f'<meta property="og:type" content="{og["type"] if og else "website"}">\n<meta property="og:site_name" content="AMCIPP">\n'
