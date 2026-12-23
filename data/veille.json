@@ -1,7 +1,23 @@
 {
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "news": [],
  "papers": [
+  {
+   "title": "Counterfactual Self-Assessments in Evaluation: An Empirical Plausibility Assessment Using Administrative Benchmark Data",
+   "url": "https://doi.org/10.1177/10982140261515591",
+   "doi": "10.1177/10982140261515591",
+   "source": "American Journal of Evaluation",
+   "date": "2026-12-22",
+   "lang": "en"
+  },
+  {
+   "title": "Patent rapid pre-examination and corporate digital innovation",
+   "url": "https://doi.org/10.1080/19439342.2026.2781880",
+   "doi": "10.1080/19439342.2026.2781880",
+   "source": "Journal of Development Effectiveness",
+   "date": "2026-12-21",
+   "lang": "en"
+  },
   {
    "title": "From Classification to Mechanism: Using Nonlinear Program Theory to Understand Evaluation Theory",
    "url": "https://doi.org/10.1177/10982140261516098",
@@ -211,17 +227,17 @@
    "lang": "en"
   },
   {
-   "title": "Whose Evidence, Whose Judgment? The Cultural Constitution of Evaluation's Core Concepts",
-   "url": "https://doi.org/10.1177/10982140261478539",
-   "doi": "10.1177/10982140261478539",
+   "title": "Reflection on “Lessons from Hawai‘i in Building an Ecology of Knowledge”",
+   "url": "https://doi.org/10.1177/10982140261469809",
+   "doi": "10.1177/10982140261469809",
    "source": "American Journal of Evaluation",
    "date": "2026-11-04",
    "lang": "en"
   },
   {
-   "title": "Reflection on “Lessons from Hawai‘i in Building an Ecology of Knowledge”",
-   "url": "https://doi.org/10.1177/10982140261469809",
-   "doi": "10.1177/10982140261469809",
+   "title": "Whose Evidence, Whose Judgment? The Cultural Constitution of Evaluation's Core Concepts",
+   "url": "https://doi.org/10.1177/10982140261478539",
+   "doi": "10.1177/10982140261478539",
    "source": "American Journal of Evaluation",
    "date": "2026-11-04",
    "lang": "en"
@@ -240,14 +256,6 @@
    "doi": "10.1177/13563890261491348",
    "source": "Evaluation",
    "date": "2026-10-30",
-   "lang": "en"
-  },
-  {
-   "title": "Centering Historical Legacy: The Role of Positionality in the Practice of Culturally Responsive Evaluation",
-   "url": "https://doi.org/10.1177/10982140261501161",
-   "doi": "10.1177/10982140261501161",
-   "source": "American Journal of Evaluation",
-   "date": "2026-10-29",
    "lang": "en"
   },
   {
@@ -339,6 +347,78 @@
    "lang": "en"
   },
   {
+   "title": "From Access to Achievement: The Primary School-Age Impacts of an At-Scale Preschool Construction Program in Highly Deprived Communities",
+   "url": "https://doi.org/10.1257/app.20240364",
+   "doi": "10.1257/app.20240364",
+   "source": "American Economic Journal: Applied Economics",
+   "date": "2026-10-01",
+   "lang": "en"
+  },
+  {
+   "title": "Money, Time, and Grant Design",
+   "url": "https://doi.org/10.1257/app.20240477",
+   "doi": "10.1257/app.20240477",
+   "source": "American Economic Journal: Applied Economics",
+   "date": "2026-10-01",
+   "lang": "en"
+  },
+  {
+   "title": "University as a Melting Pot: Long-Term Effects of Internationalization",
+   "url": "https://doi.org/10.1257/app.20250329",
+   "doi": "10.1257/app.20250329",
+   "source": "American Economic Journal: Applied Economics",
+   "date": "2026-10-01",
+   "lang": "en"
+  },
+  {
+   "title": "Disastrous Displacement: The Long-Run Impacts of Landslides",
+   "url": "https://doi.org/10.1257/app.20240759",
+   "doi": "10.1257/app.20240759",
+   "source": "American Economic Journal: Applied Economics",
+   "date": "2026-10-01",
+   "lang": "en"
+  },
+  {
+   "title": "Do Workfare Programs Live Up to Their Promises? Experimental Evidence from Côte d'Ivoire",
+   "url": "https://doi.org/10.1257/app.20240586",
+   "doi": "10.1257/app.20240586",
+   "source": "American Economic Journal: Applied Economics",
+   "date": "2026-10-01",
+   "lang": "en"
+  },
+  {
+   "title": "Detection of Collusive Networks in Multistage Auctions",
+   "url": "https://doi.org/10.1257/app.20240232",
+   "doi": "10.1257/app.20240232",
+   "source": "American Economic Journal: Applied Economics",
+   "date": "2026-10-01",
+   "lang": "en"
+  },
+  {
+   "title": "Who Profits from Amateurism? Rent Sharing in Modern College Sports",
+   "url": "https://doi.org/10.1257/app.20220595",
+   "doi": "10.1257/app.20220595",
+   "source": "American Economic Journal: Applied Economics",
+   "date": "2026-10-01",
+   "lang": "en"
+  },
+  {
+   "title": "Innovation through Inventor Mobility: Evidence from Noncompete Agreements",
+   "url": "https://doi.org/10.1257/app.20240804",
+   "doi": "10.1257/app.20240804",
+   "source": "American Economic Journal: Applied Economics",
+   "date": "2026-10-01",
+   "lang": "en"
+  },
+  {
+   "title": "All Roads Lead to Rome: Global Air Connectivity and Bilateral Trade",
+   "url": "https://doi.org/10.1257/app.20240370",
+   "doi": "10.1257/app.20240370",
+   "source": "American Economic Journal: Applied Economics",
+   "date": "2026-10-01",
+   "lang": "en"
+  },
+  {
    "title": "Globalization, Capital Taxation, and Development: Evidence from a Macrohistorical Database",
    "url": "https://doi.org/10.1257/app.20240746",
    "doi": "10.1257/app.20240746",
@@ -363,73 +443,17 @@
    "lang": "en"
   },
   {
-   "title": "University as a Melting Pot: Long-Term Effects of Internationalization",
-   "url": "https://doi.org/10.1257/app.20250329",
-   "doi": "10.1257/app.20250329",
-   "source": "American Economic Journal: Applied Economics",
-   "date": "2026-10-01",
+   "title": "Multilateral peacebuilding in practice: addressing farmer-herder disputes along the border of Sierra Leone and Guinea",
+   "url": "https://doi.org/10.1080/19439342.2026.2713143",
+   "doi": "10.1080/19439342.2026.2713143",
+   "source": "Journal of Development Effectiveness",
+   "date": "2026-09-29",
    "lang": "en"
   },
   {
-   "title": "Deadwood Labor? The Effects of Eliminating Employment Protection for Older Workers",
-   "url": "https://doi.org/10.1257/app.20250414",
-   "doi": "10.1257/app.20250414",
-   "source": "American Economic Journal: Applied Economics",
-   "date": "2026-10-01",
-   "lang": "en"
-  },
-  {
-   "title": "Do Workfare Programs Live Up to Their Promises? Experimental Evidence from Côte d'Ivoire",
-   "url": "https://doi.org/10.1257/app.20240586",
-   "doi": "10.1257/app.20240586",
-   "source": "American Economic Journal: Applied Economics",
-   "date": "2026-10-01",
-   "lang": "en"
-  },
-  {
-   "title": "Detection of Collusive Networks in Multistage Auctions",
-   "url": "https://doi.org/10.1257/app.20240232",
-   "doi": "10.1257/app.20240232",
-   "source": "American Economic Journal: Applied Economics",
-   "date": "2026-10-01",
-   "lang": "en"
-  },
-  {
-   "title": "All Roads Lead to Rome: Global Air Connectivity and Bilateral Trade",
-   "url": "https://doi.org/10.1257/app.20240370",
-   "doi": "10.1257/app.20240370",
-   "source": "American Economic Journal: Applied Economics",
-   "date": "2026-10-01",
-   "lang": "en"
-  },
-  {
-   "title": "Who Profits from Amateurism? Rent Sharing in Modern College Sports",
-   "url": "https://doi.org/10.1257/app.20220595",
-   "doi": "10.1257/app.20220595",
-   "source": "American Economic Journal: Applied Economics",
-   "date": "2026-10-01",
-   "lang": "en"
-  },
-  {
-   "title": "Who Gets a Family? The Consequences of Family and Congregate Care Allocation for Child Outcomes",
-   "url": "https://doi.org/10.1257/app.20210798",
-   "doi": "10.1257/app.20210798",
-   "source": "American Economic Journal: Applied Economics",
-   "date": "2026-10-01",
-   "lang": "en"
-  },
-  {
-   "title": "Disastrous Displacement: The Long-Run Impacts of Landslides",
-   "url": "https://doi.org/10.1257/app.20240759",
-   "doi": "10.1257/app.20240759",
-   "source": "American Economic Journal: Applied Economics",
-   "date": "2026-10-01",
-   "lang": "en"
-  },
-  {
-   "title": "Harmony on the airwaves? Evidence from peace radio at the Mali / Niger border",
-   "url": "https://doi.org/10.1080/19439342.2026.2720015",
-   "doi": "10.1080/19439342.2026.2720015",
+   "title": "Strategies to prevent violent conflict and atrocities: findings from a policy-scale evidence synthesis",
+   "url": "https://doi.org/10.1080/19439342.2026.2720013",
+   "doi": "10.1080/19439342.2026.2720013",
    "source": "Journal of Development Effectiveness",
    "date": "2026-09-29",
    "lang": "en"
@@ -443,22 +467,6 @@
    "lang": "en"
   },
   {
-   "title": "Effects of promoting conflict management: evidence from Guatemala’s Polochic Valley",
-   "url": "https://doi.org/10.1080/19439342.2026.2712305",
-   "doi": "10.1080/19439342.2026.2712305",
-   "source": "Journal of Development Effectiveness",
-   "date": "2026-09-29",
-   "lang": "en"
-  },
-  {
-   "title": "Rigorously evaluating peacebuilding interventions: a brief review and introduction to the special issue",
-   "url": "https://doi.org/10.1080/19439342.2026.2715933",
-   "doi": "10.1080/19439342.2026.2715933",
-   "source": "Journal of Development Effectiveness",
-   "date": "2026-09-29",
-   "lang": "en"
-  },
-  {
    "title": "Can peace radio shift social cohesion? Experimental evidence from a one-off narrative exposure in rural Sierra Leone",
    "url": "https://doi.org/10.1080/19439342.2026.2714961",
    "doi": "10.1080/19439342.2026.2714961",
@@ -467,17 +475,9 @@
    "lang": "en"
   },
   {
-   "title": "Evaluating the peacebuilding effects of the Juba Peace Agreement on violence against civilians: evidence from an interrupted time series analysis",
-   "url": "https://doi.org/10.1080/19439342.2026.2720018",
-   "doi": "10.1080/19439342.2026.2720018",
-   "source": "Journal of Development Effectiveness",
-   "date": "2026-09-29",
-   "lang": "en"
-  },
-  {
-   "title": "Multilateral peacebuilding in practice: addressing farmer-herder disputes along the border of Sierra Leone and Guinea",
-   "url": "https://doi.org/10.1080/19439342.2026.2713143",
-   "doi": "10.1080/19439342.2026.2713143",
+   "title": "Effects of promoting conflict management: evidence from Guatemala’s Polochic Valley",
+   "url": "https://doi.org/10.1080/19439342.2026.2712305",
+   "doi": "10.1080/19439342.2026.2712305",
    "source": "Journal of Development Effectiveness",
    "date": "2026-09-29",
    "lang": "en"
@@ -558,5 +558,5 @@
   }
  ],
  "nobel": [],
- "daily": "2026-12-22"
+ "daily": "2026-12-23"
 }
