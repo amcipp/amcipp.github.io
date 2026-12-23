@@ -385,6 +385,14 @@
       lineIn(0, 150);
       A(cam, [{ transform: 'scale(1.5)' }, { transform: 'none' }], { duration: 2100, delay: 150, easing: 'cubic-bezier(.55,0,.2,1)', fill: 'both' });
       draw(trunk, 300, 760);
+      // the comparison group, drawn with the treated line and parallel to it: first until the programme, then on
+      var cmp = q('.im-c');
+      if (cmp) {
+        var cl = len(cmp), pre = parseFloat(cmp.getAttribute('data-pre'));
+        A(cmp, [{ strokeDashoffset: cl, offset: 0, easing: EASE }, { strokeDashoffset: cl - pre, offset: 760 / 1880 },
+                { strokeDashoffset: cl - pre, offset: 980 / 1880, easing: EASE }, { strokeDashoffset: 0, offset: 1 }],
+          { duration: 1880, delay: 300, fill: 'both' });
+      }
       draw(q('.im-k'), 1080, 220);
       fade(lab.prog, 1220, 360, 0, 1);
       draw(up, 1280, 900);
@@ -400,6 +408,28 @@
       lineIn(1, 2660);
       var scan = q('.im-scan'), cfm = q('.im-cfm'), end = q('.im-low').getPointAtLength(q('.im-low').getTotalLength());
       fade(scan, 2820, 200, 0, 1);
+      // the hidden path is the comparison group's trend carried up: a link of fixed length rides both, with the scan
+      if (lead.cmp) draw(lead.cmp, 2640, 200, 'linear');
+      if (lab.cmp) fade(lab.cmp, 2690, 360, 0, 1);
+      var lift = q('.im-lift'), lowP = q('.im-low');
+      if (lift && cmp) {
+        var xEnd = Math.min(end.x, 1000), nl = lowP.getTotalLength(), kfL = [], prev = null;
+        for (var j = 0; j <= 120; j++) {
+          var pt = lowP.getPointAtLength(nl * j / 120);
+          if (pt.x >= xEnd) {
+            if (prev) { var u = (xEnd - prev.x) / (pt.x - prev.x); pt = { x: xEnd, y: prev.y + (pt.y - prev.y) * u }; }
+            kfL.push({ offset: 1, transform: tr(pt) }); break;
+          }
+          kfL.push({ offset: Math.max(0, (pt.x - F.x) / (xEnd - F.x)), transform: tr(pt) }); prev = pt;
+        }
+        kfL[kfL.length - 1].offset = 1;
+        // the link rises from the comparison group to the fork, then rides on: the trend is carried up, never seen
+        fade(lift, 2690, 120, 0, 1);
+        A(q('.im-lc'), [{ transform: 'scaleY(0)' }, { transform: 'none' }], { duration: 170, delay: 2690, easing: 'cubic-bezier(.3,0,.2,1)', fill: 'both' });
+        fade(q('.im-ld:not(.im-ld2)'), 2830, 90, 0, 1);
+        A(lift, kfL, { duration: 900, delay: 2860, easing: 'cubic-bezier(.4,0,.55,1)', fill: 'both' });
+        fade(lift, 3760, 240, 1, 0);
+      }
       A(scan, [{ transform: 'translateX(' + F.x.toFixed(1) + 'px)' }, { transform: 'translateX(' + Math.min(end.x, 1000).toFixed(1) + 'px)' }],
         { duration: 900, delay: 2860, easing: 'cubic-bezier(.4,0,.55,1)', fill: 'both' });
       A(cfm, [{ strokeDashoffset: len(cfm) }, { strokeDashoffset: len(cfm) * 0.06 }], { duration: 900, delay: 2860, easing: 'cubic-bezier(.4,0,.55,1)', fill: 'both' });

@@ -326,13 +326,18 @@ html.intro .intro-layer:not(.on){animation:intro-off .45s 7s forwards}
 .im-h{stroke:var(--head);stroke-width:2.2;opacity:.55}
 .im-k,.im-m{stroke:var(--head);stroke-width:2.8}
 .im-r{stroke:var(--muted);stroke-width:1.8}
+.im-c{stroke:var(--muted);stroke-width:4}
+.im-lc{stroke:var(--head);stroke-width:2.4;transform-box:fill-box;transform-origin:50% 100%}
+.im-ld{fill:var(--head)}
+.im .im-ld2{fill:var(--muted)}
+.im-lift{opacity:0}
 .im-wake{fill:rgba(17,18,20,.05)}
-.im-beam{stroke:var(--head);stroke-width:2.4}
 .im-scan{opacity:0}
 .im-pen{fill:var(--head);opacity:0}
 .im-l{position:absolute;white-space:nowrap;color:var(--head);font:500 16px/1.25 var(--sans);font-size:clamp(12.5px,3.6cqi,17px)}
 [dir=rtl] .im-l{font-size:clamp(14px,3.9cqi,18px);line-height:1.5}
 .im-l::before{content:attr(data-l)}
+.im-l[data-k=cmp]{white-space:normal;width:max-content;max-width:7.4em;color:var(--muted);text-align:left}
 .ilogo{position:absolute;max-width:none;height:auto;opacity:0}
 .ivals{position:absolute;top:0;inset-inline:0;text-align:center;visibility:hidden}
 .ivals-h{margin:0 0 14px;color:var(--muted);font-size:15px;font-weight:500}
@@ -342,7 +347,7 @@ html.intro .intro-layer:not(.on){animation:intro-off .45s 7s forwards}
 [dir=rtl] .ivals li{font-weight:600;font-size:24px;line-height:40px}
 /* hidden until the script draws them: strokes, labels, hatching, measure */
 @media (scripting:enabled) and (prefers-reduced-motion:no-preference){
- .im-trunk,.im-up,.im-cfm,.im-k,.im-m,.im-r{stroke-dasharray:var(--len);stroke-dashoffset:var(--len)}
+ .im-trunk,.im-up,.im-cfm,.im-k,.im-m,.im-r,.im-c{stroke-dasharray:var(--len);stroke-dashoffset:var(--len)}
  .im-h{stroke-dasharray:var(--len);stroke-dashoffset:var(--len)}
  .im-l{opacity:0}
 }

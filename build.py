@@ -378,6 +378,8 @@ MARK_LOW = ((370.0, 551.7), (579.7, 569.4), (838.0, 480.9), (1060.0, 492.5))
 MARK_W = {'trunk': 98, 'up': 89, 'low': 90}
 MARK_IN_LOGO = (4, 40, 752, 787, 3145, 804)      # the mark's box inside the HD logo, and the logo's size
 MEASURE_X = 860
+CMP_R = 32       # half-width of the rounded bend of the comparison line at the programme date
+CMP_DY = 160     # the comparison group runs this far below, parallel: the path without the programme is its trend carried up
 
 
 def bez(p, t):
@@ -390,6 +392,35 @@ def bez(p, t):
 def bez_len(p, n=600):
     pts = [bez(p, i / n) for i in range(n + 1)]
     return sum(((b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2) ** .5 for a, b in zip(pts, pts[1:]))
+
+
+def bez_t(p, x):
+    """The parameter of a cubic at which its x is x (the curves used here run left to right)."""
+    lo, hi = 0.0, 1.0
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        if bez(p, mid)[0] < x: lo = mid
+        else: hi = mid
+    return (lo + hi) / 2
+
+
+def bez_split(p, t):
+    """A cubic cut in two at t (de Casteljau)."""
+    lerp = lambda a, b: (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)
+    p01, p12, p23 = lerp(p[0], p[1]), lerp(p[1], p[2]), lerp(p[2], p[3])
+    p012, p123 = lerp(p01, p12), lerp(p12, p23)
+    m = lerp(p012, p123)
+    return (p[0], p01, p012, m), (m, p123, p23, p[3])
+
+
+def bez_dir(p, t):
+    """The unit tangent of a cubic at t."""
+    (x0, y0), (x1, y1), (x2, y2), (x3, y3) = p
+    u = 1 - t
+    dx = 3 * u * u * (x1 - x0) + 6 * u * t * (x2 - x1) + 3 * t * t * (x3 - x2)
+    dy = 3 * u * u * (y1 - y0) + 6 * u * t * (y2 - y1) + 3 * t * t * (y3 - y2)
+    n = (dx * dx + dy * dy) ** .5
+    return dx / n, dy / n
 
 
 def bez_x(p, x):
@@ -417,6 +448,21 @@ def intro_art(lang):
         hatch.append(f'<line class="im-h" data-h="{k}" x1="{x0}" y1="{y0}" x2="{x1}" y2="{y1}" style="--len:992"/>')
         k += 1
     up_m, low_m = bez_x(MARK_UP, MEASURE_X), bez_x(MARK_LOW, MEASURE_X)
+    # the comparison group: the treated line before the programme and the path without it, both moved down by CMP_DY
+    # the comparison group: the treated line before the programme and the path without it, both moved down by
+    # CMP_DY; its bend at the programme date is rounded over CMP_R either side (the gap moves by under 3 px there)
+    sh = lambda p: tuple((x, y + CMP_DY) for x, y in p)
+    c_tr, c_lo = sh(MARK_TRUNK), sh(MARK_LOW)
+    ta, tb = bez_t(c_tr, F[0] - CMP_R), bez_t(c_lo, F[0] + CMP_R)
+    s1, s3 = bez_split(c_tr, ta)[0], bez_split(c_lo, tb)[1]
+    pa, pb, ua, ub = s1[3], s3[0], bez_dir(c_tr, ta), bez_dir(c_lo, tb)
+    k = ((pb[0] - pa[0]) ** 2 + (pb[1] - pa[1]) ** 2) ** .5 / 3
+    s2 = (pa, (pa[0] + k * ua[0], pa[1] + k * ua[1]), (pb[0] - k * ub[0], pb[1] - k * ub[1]), pb)
+    seg = lambda p: ' C{:.1f} {:.1f} {:.1f} {:.1f} {:.1f} {:.1f}'.format(*[c for pt in p[1:] for c in pt])
+    c_d = d(s1) + seg(s2) + seg(s3)
+    c_end = bez_x(c_lo, 1000)                               # where it leaves the square
+    cmp = (f'<path class="im-c" d="{c_d}" style="--len:{int(bez_len(s1) + bez_len(s2) + bez_len(s3)) + 2}" '
+           f'data-pre="{bez_len(s1) + bez_len(s2) / 2:.1f}" data-dy="{CMP_DY}"/>')
     mid = (up_m[1] + low_m[1]) / 2
     X = MEASURE_X
     def ln(cls, x1, y1, x2, y2, extra=''):
@@ -431,21 +477,24 @@ def intro_art(lang):
            f'<mask id="im-rv" maskUnits="userSpaceOnUse" x="-100" y="-100" width="1300" height="1300">'
            f'<circle class="im-rvc" cx="{F[0]:.1f}" cy="{F[1]:.1f}" r="1"/></mask></defs>'
            f'<g clip-path="url(#im-sq)"><g class="im-hatch" clip-path="url(#im-wc)">{"".join(hatch)}</g>'
-           f'<path class="im-b im-trunk" d="{d(MARK_TRUNK)}" style="--len:{L(MARK_TRUNK)}"/>'
+           + cmp + f'<path class="im-b im-trunk" d="{d(MARK_TRUNK)}" style="--len:{L(MARK_TRUNK)}"/>'
            f'<path class="im-b im-up" d="{d(MARK_UP)}" style="--len:{L(MARK_UP)}"/>'
            f'<path class="im-b im-low" d="{d(MARK_LOW)}" mask="url(#im-cf)"/><circle class="im-pen" r="9"/>'
            f'<g class="im-mark" mask="url(#im-rv)"><rect class="im-navy" width="1000" height="1000"/><path class="im-orange" d="{wedge}"/>{bands}</g></g>'
            + ln('im-k', F[0], F[1] - 46, F[0], F[1] + 46)
            + ln('im-m', X - 15, up_m[1], X + 15, up_m[1]) + ln('im-m', X, up_m[1], X, low_m[1]) + ln('im-m', X - 15, low_m[1], X + 15, low_m[1])
            + ln('im-r', X + 24, up_m[1], 1032, up_m[1], ' data-r="up"') + ln('im-r', X + 24, mid, 1032, mid, ' data-r="mid"')
-           + ln('im-r', X + 24, low_m[1], 1032, low_m[1], ' data-r="low"')
-           + f'<g class="im-scan"><rect class="im-wake" x="-150" y="{F[1] - 150:.1f}" width="150" height="300"/><line class="im-beam" x1="0" y1="{F[1] - 170:.1f}" x2="0" y2="{F[1] + 150:.1f}"/></g>'
+           + ln('im-r', X + 24, low_m[1], 1032, low_m[1], ' data-r="low"') + ln('im-r', 1008, c_end[1], 1032, c_end[1], ' data-r="cmp"')
+           + f'<g class="im-scan"><rect class="im-wake" x="-150" y="{F[1] - 130:.1f}" width="150" height="{190 + CMP_DY}"/></g>'
+           + f'<g class="im-lift"><line class="im-lc" x1="0" y1="0" x2="0" y2="{CMP_DY}"/><circle class="im-ld" r="6.5"/>'
+             f'<circle class="im-ld im-ld2" cy="{CMP_DY}" r="5.5"/></g>'
            + '</svg>')
     def lab(text, x, y, how, key):
         return (f'<span class="im-l" data-l="{H.escape(text, quote=True)}" data-k="{key}" aria-hidden="true" '
                 f'style="left:{x / 10:.2f}%;top:{y / 10:.2f}%;transform:{how}"></span>')
     labels = (lab(f['prog'], F[0] + 16, F[1] + 52, 'none', 'prog') + lab(f['with'], 1046, up_m[1], 'translateY(-50%)', 'up')
-              + lab(f['without'], 1046, low_m[1], 'translateY(-50%)', 'low') + lab(f['impact'], 1046, mid, 'translateY(-50%)', 'mid'))
+              + lab(f['without'], 1046, low_m[1], 'translateY(-50%)', 'low') + lab(f['impact'], 1046, mid, 'translateY(-50%)', 'mid')
+              + lab(f['cmp'], 1046, c_end[1], 'translateY(-50%)', 'cmp'))
     x0, y0, x1, y1, lw, lh = MARK_IN_LOGO
     s = x1 - x0 + 1
     logo = (f'<img class="ilogo" src="{{A}}img/logo-hd.png" alt="" width="1640" height="419" loading="lazy" decoding="async" '
