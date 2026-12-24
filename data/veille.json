@@ -1,7 +1,111 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "news": [],
  "papers": [
+  {
+   "title": "Landing on Water: Air Interdiction, Drug-Trafficking Displacement, and Violence in the Brazilian Amazon",
+   "url": "https://doi.org/10.1257/app.20240737",
+   "doi": "10.1257/app.20240737",
+   "source": "American Economic Journal: Applied Economics",
+   "date": "2026-12-23",
+   "lang": "en"
+  },
+  {
+   "title": "Willingness to Pay for Workplace Amenities",
+   "url": "https://doi.org/10.1257/app.20250146",
+   "doi": "10.1257/app.20250146",
+   "source": "American Economic Journal: Applied Economics",
+   "date": "2026-12-23",
+   "lang": "en"
+  },
+  {
+   "title": "Forward-Looking Labor Supply Responses to Changes in Pension Wealth: Evidence from Germany",
+   "url": "https://doi.org/10.1257/app.20240822",
+   "doi": "10.1257/app.20240822",
+   "source": "American Economic Journal: Applied Economics",
+   "date": "2026-12-23",
+   "lang": "en"
+  },
+  {
+   "title": "Development Effects of Electrification: Evidence from the Topographic Placement of Hydropower Plants in Brazil: Reply",
+   "url": "https://doi.org/10.1257/app.20240791",
+   "doi": "10.1257/app.20240791",
+   "source": "American Economic Journal: Applied Economics",
+   "date": "2026-12-23",
+   "lang": "en"
+  },
+  {
+   "title": "Class Disparities and Discrimination in Traffic Stops and Searches",
+   "url": "https://doi.org/10.1257/app.20250397",
+   "doi": "10.1257/app.20250397",
+   "source": "American Economic Journal: Applied Economics",
+   "date": "2026-12-23",
+   "lang": "en"
+  },
+  {
+   "title": "There Goes the Neighborhood? The Local Impacts of State Policies That Override Municipal Zoning",
+   "url": "https://doi.org/10.1257/app.20250044",
+   "doi": "10.1257/app.20250044",
+   "source": "American Economic Journal: Applied Economics",
+   "date": "2026-12-23",
+   "lang": "en"
+  },
+  {
+   "title": "Who Knows? Information Access and Endogenous Network Formation",
+   "url": "https://doi.org/10.1257/app.20230126",
+   "doi": "10.1257/app.20230126",
+   "source": "American Economic Journal: Applied Economics",
+   "date": "2026-12-23",
+   "lang": "en"
+  },
+  {
+   "title": "Quantifying the Role of Firms in Intergenerational Mobility",
+   "url": "https://doi.org/10.1257/app.20240450",
+   "doi": "10.1257/app.20240450",
+   "source": "American Economic Journal: Applied Economics",
+   "date": "2026-12-23",
+   "lang": "en"
+  },
+  {
+   "title": "Luck of the Draw: The Causal Effect of Physicians on Birth Outcomes",
+   "url": "https://doi.org/10.1257/app.20240092",
+   "doi": "10.1257/app.20240092",
+   "source": "American Economic Journal: Applied Economics",
+   "date": "2026-12-23",
+   "lang": "en"
+  },
+  {
+   "title": "Time Is Not Money: An Experiment with Community Contribution Requirements in Cash and Labor",
+   "url": "https://doi.org/10.1257/app.20240041",
+   "doi": "10.1257/app.20240041",
+   "source": "American Economic Journal: Applied Economics",
+   "date": "2026-12-23",
+   "lang": "en"
+  },
+  {
+   "title": "Scars of War: The Legacy of WWI Deaths on Civic Capital and Combat Motivation",
+   "url": "https://doi.org/10.1257/app.20250070",
+   "doi": "10.1257/app.20250070",
+   "source": "American Economic Journal: Applied Economics",
+   "date": "2026-12-23",
+   "lang": "en"
+  },
+  {
+   "title": "The Geography of Child Penalties and Gender Norms: A Pseudo-Event Study Approach",
+   "url": "https://doi.org/10.1257/app.20240026",
+   "doi": "10.1257/app.20240026",
+   "source": "American Economic Journal: Applied Economics",
+   "date": "2026-12-23",
+   "lang": "en"
+  },
+  {
+   "title": "Critical Minerals: Estimating Price Elasticity of Supply Using Mine-Level Data",
+   "url": "https://doi.org/10.1093/wber/lhag043",
+   "doi": "10.1093/wber/lhag043",
+   "source": "The World Bank Economic Review",
+   "date": "2026-12-23",
+   "lang": "en"
+  },
   {
    "title": "Counterfactual Self-Assessments in Evaluation: An Empirical Plausibility Assessment Using Administrative Benchmark Data",
    "url": "https://doi.org/10.1177/10982140261515591",
@@ -347,118 +451,6 @@
    "lang": "en"
   },
   {
-   "title": "From Access to Achievement: The Primary School-Age Impacts of an At-Scale Preschool Construction Program in Highly Deprived Communities",
-   "url": "https://doi.org/10.1257/app.20240364",
-   "doi": "10.1257/app.20240364",
-   "source": "American Economic Journal: Applied Economics",
-   "date": "2026-10-01",
-   "lang": "en"
-  },
-  {
-   "title": "Money, Time, and Grant Design",
-   "url": "https://doi.org/10.1257/app.20240477",
-   "doi": "10.1257/app.20240477",
-   "source": "American Economic Journal: Applied Economics",
-   "date": "2026-10-01",
-   "lang": "en"
-  },
-  {
-   "title": "University as a Melting Pot: Long-Term Effects of Internationalization",
-   "url": "https://doi.org/10.1257/app.20250329",
-   "doi": "10.1257/app.20250329",
-   "source": "American Economic Journal: Applied Economics",
-   "date": "2026-10-01",
-   "lang": "en"
-  },
-  {
-   "title": "Disastrous Displacement: The Long-Run Impacts of Landslides",
-   "url": "https://doi.org/10.1257/app.20240759",
-   "doi": "10.1257/app.20240759",
-   "source": "American Economic Journal: Applied Economics",
-   "date": "2026-10-01",
-   "lang": "en"
-  },
-  {
-   "title": "Do Workfare Programs Live Up to Their Promises? Experimental Evidence from Côte d'Ivoire",
-   "url": "https://doi.org/10.1257/app.20240586",
-   "doi": "10.1257/app.20240586",
-   "source": "American Economic Journal: Applied Economics",
-   "date": "2026-10-01",
-   "lang": "en"
-  },
-  {
-   "title": "Detection of Collusive Networks in Multistage Auctions",
-   "url": "https://doi.org/10.1257/app.20240232",
-   "doi": "10.1257/app.20240232",
-   "source": "American Economic Journal: Applied Economics",
-   "date": "2026-10-01",
-   "lang": "en"
-  },
-  {
-   "title": "Who Profits from Amateurism? Rent Sharing in Modern College Sports",
-   "url": "https://doi.org/10.1257/app.20220595",
-   "doi": "10.1257/app.20220595",
-   "source": "American Economic Journal: Applied Economics",
-   "date": "2026-10-01",
-   "lang": "en"
-  },
-  {
-   "title": "Innovation through Inventor Mobility: Evidence from Noncompete Agreements",
-   "url": "https://doi.org/10.1257/app.20240804",
-   "doi": "10.1257/app.20240804",
-   "source": "American Economic Journal: Applied Economics",
-   "date": "2026-10-01",
-   "lang": "en"
-  },
-  {
-   "title": "All Roads Lead to Rome: Global Air Connectivity and Bilateral Trade",
-   "url": "https://doi.org/10.1257/app.20240370",
-   "doi": "10.1257/app.20240370",
-   "source": "American Economic Journal: Applied Economics",
-   "date": "2026-10-01",
-   "lang": "en"
-  },
-  {
-   "title": "Globalization, Capital Taxation, and Development: Evidence from a Macrohistorical Database",
-   "url": "https://doi.org/10.1257/app.20240746",
-   "doi": "10.1257/app.20240746",
-   "source": "American Economic Journal: Applied Economics",
-   "date": "2026-10-01",
-   "lang": "en"
-  },
-  {
-   "title": "Early Grade Retention Harms Adult Earnings",
-   "url": "https://doi.org/10.1257/app.20230121",
-   "doi": "10.1257/app.20230121",
-   "source": "American Economic Journal: Applied Economics",
-   "date": "2026-10-01",
-   "lang": "en"
-  },
-  {
-   "title": "The Long-Term Effects of Cash Assistance",
-   "url": "https://doi.org/10.1257/app.20210064",
-   "doi": "10.1257/app.20210064",
-   "source": "American Economic Journal: Applied Economics",
-   "date": "2026-10-01",
-   "lang": "en"
-  },
-  {
-   "title": "Multilateral peacebuilding in practice: addressing farmer-herder disputes along the border of Sierra Leone and Guinea",
-   "url": "https://doi.org/10.1080/19439342.2026.2713143",
-   "doi": "10.1080/19439342.2026.2713143",
-   "source": "Journal of Development Effectiveness",
-   "date": "2026-09-29",
-   "lang": "en"
-  },
-  {
-   "title": "Strategies to prevent violent conflict and atrocities: findings from a policy-scale evidence synthesis",
-   "url": "https://doi.org/10.1080/19439342.2026.2720013",
-   "doi": "10.1080/19439342.2026.2720013",
-   "source": "Journal of Development Effectiveness",
-   "date": "2026-09-29",
-   "lang": "en"
-  },
-  {
    "title": "Development of the resistance to recruitment (R2R) scale: a novel measure for children at risk of recruitment by armed forces and armed groups",
    "url": "https://doi.org/10.1080/19439342.2026.2720017",
    "doi": "10.1080/19439342.2026.2720017",
@@ -475,9 +467,17 @@
    "lang": "en"
   },
   {
-   "title": "Effects of promoting conflict management: evidence from Guatemala’s Polochic Valley",
-   "url": "https://doi.org/10.1080/19439342.2026.2712305",
-   "doi": "10.1080/19439342.2026.2712305",
+   "title": "Evaluating the peacebuilding effects of the Juba Peace Agreement on violence against civilians: evidence from an interrupted time series analysis",
+   "url": "https://doi.org/10.1080/19439342.2026.2720018",
+   "doi": "10.1080/19439342.2026.2720018",
+   "source": "Journal of Development Effectiveness",
+   "date": "2026-09-29",
+   "lang": "en"
+  },
+  {
+   "title": "Multilateral peacebuilding in practice: addressing farmer-herder disputes along the border of Sierra Leone and Guinea",
+   "url": "https://doi.org/10.1080/19439342.2026.2713143",
+   "doi": "10.1080/19439342.2026.2713143",
    "source": "Journal of Development Effectiveness",
    "date": "2026-09-29",
    "lang": "en"
@@ -558,5 +558,5 @@
   }
  ],
  "nobel": [],
- "daily": "2026-12-23"
+ "daily": "2026-12-24"
 }
