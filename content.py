@@ -21,10 +21,12 @@ SHARE_ALT = {'fr': 'Logo de l’AMCIPP', 'ar': 'شعار الجمعية', 'en': 
 SLUG = {
     'fr': {'home': '', 'apropos': 'a-propos', 'veille': 'veille', 'mission': 'mission', 'gouvernance': 'gouvernance', 'engagements': 'nos-engagements', 'medias': 'medias', 'commissions': 'commissions', 'activites': 'activites',
            'publications': 'publications', 'ressources': 'ressources-pedagogiques', 'revue': 'revue', 'projets': 'projets',
+           'revue-apropos': 'revue/a-propos', 'revue-numeros': 'revue/numeros', 'revue-comite': 'revue/comite-de-redaction', 'revue-auteurs': 'revue/auteurs', 'revue-politiques': 'revue/politiques',
            'commanditaires': 'commanditaires', 'actualites': 'actualites', 'adhesion': 'adhesion',
            'mentions': 'mentions-legales', 'confidentialite': 'confidentialite', 'accessibilite': 'accessibilite'},
     'en': {'home': '', 'apropos': 'about', 'veille': 'evaluation-watch', 'mission': 'mission', 'gouvernance': 'governance', 'engagements': 'our-commitments', 'medias': 'media', 'commissions': 'committees', 'activites': 'events',
            'publications': 'publications', 'ressources': 'teaching-resources', 'revue': 'journal', 'projets': 'projects',
+           'revue-apropos': 'journal/about', 'revue-numeros': 'journal/issues', 'revue-comite': 'journal/editorial-board', 'revue-auteurs': 'journal/authors', 'revue-politiques': 'journal/policies',
            'commanditaires': 'commissioning', 'actualites': 'news', 'adhesion': 'membership',
            'mentions': 'legal-notice', 'confidentialite': 'privacy', 'accessibilite': 'accessibility'},
 }
@@ -63,7 +65,7 @@ T['fr'] = {
     # À la une: full-width photographs, each with its news item over it (NEWS 'img'); alt text kept to what he said
     'une': {'label': 'À la une', 'prev': 'Actualité précédente', 'next': 'Actualité suivante', 'stop': 'Arrêter le défilement',
             'play': 'Lancer le défilement', 'go': 'Aller à l’actualité', 'of': 'sur',
-            'alt': {'group': 'Photo de groupe de l’AMCIPP', 'meeting': 'Réunion de l’AMCIPP autour d’une table'}},
+            'alt': {'group': 'Photo de groupe de l’AMCIPP', 'meeting': 'Réunion de l’AMCIPP autour d’une table', 'journal': 'Couverture de la revue Applied Economics and Policy Evaluation Review'}},
     # the home page's opening, once a session: the board drawing, then the values
     'intro': {'label': 'Introduction', 'skip': 'Passer', 'values': 'Nos valeurs',
               'lines': ['Que changent vraiment les politiques publiques ?', 'Ce qui se serait passé sans elles ne se voit pas.',
@@ -111,7 +113,7 @@ T['fr'] = {
         'commissions': ('Commissions', 'Les commissions', 'Six commissions sectorielles portent les travaux, en lien avec quatre commissions transversales.'),
         'activites': ('Activités', 'Activités', 'Le colloque national et les rendez-vous scientifiques de l’association.'),
         'publications': ('Publications', 'Publications de l’AMCIPP', ''),
-        'revue': ('Revue', 'African Review of Development Economics and Quantitative Policy Evaluation', 'La revue scientifique de l’AMCIPP est en préparation. Son lancement sera annoncé dans la rubrique Actualités.'),
+        'revue': ('Revue', 'Applied Economics and Policy Evaluation Review', 'La revue scientifique de l’AMCIPP prépare son premier numéro.'),
         'projets': ('Projets', 'Projets et partenariats', ''),
         'commanditaires': ('Espace commanditaires', 'Confier une évaluation d’impact à l’AMCIPP', ''),
         'actualites': ('Actualités', 'Actualités', ''),
@@ -154,7 +156,7 @@ T['ar'] = {
                       'cap': 'أثر البرنامج هو الفرق بين ما نلاحظه بوجوده وما كان سيحدث بدونه.'}},
     'une': {'label': 'في الواجهة', 'prev': 'الخبر السابق', 'next': 'الخبر التالي', 'stop': 'إيقاف التمرير',
             'play': 'تشغيل التمرير', 'go': 'الانتقال إلى الخبر', 'of': 'من',
-            'alt': {'group': 'صورة جماعية للجمعية', 'meeting': 'اجتماع للجمعية حول طاولة'}},
+            'alt': {'group': 'صورة جماعية للجمعية', 'meeting': 'اجتماع للجمعية حول طاولة', 'journal': 'غلاف مجلة Applied Economics and Policy Evaluation Review'}},
     'intro': {'label': 'مقدمة', 'skip': 'تخطّي', 'values': 'قيمنا',
               'lines': ['ما الذي تغيّره السياسات العمومية فعلًا؟', 'ما كان سيحدث بدونها لا يُرى.', 'والفرق بين المسارين هو أثرها.'],
               'words': ['الصرامة', 'الاستقلالية', 'الاحترام', 'الإنصاف']},
@@ -200,7 +202,7 @@ T['ar'] = {
         'commissions': ('اللجان', 'لجان الجمعية', 'تتولى ست لجان قطاعية أعمال الجمعية، بتنسيق مع أربع لجان أفقية.'),
         'activites': ('الأنشطة', 'الأنشطة', 'الندوة الوطنية والمواعيد العلمية للجمعية.'),
         'publications': ('المنشورات', 'منشورات الجمعية', ''),
-        'revue': ('المجلة', 'African Review of Development Economics and Quantitative Policy Evaluation', 'المجلة العلمية للجمعية قيد الإعداد، وسيُعلن عن إطلاقها في ركن المستجدات.'),
+        'revue': ('المجلة', 'Applied Economics and Policy Evaluation Review', 'المجلة العلمية للجمعية تُعدّ عددها الأول.'),
         'projets': ('المشاريع', 'المشاريع والشراكات', ''),
         'commanditaires': ('طلب تقييم', 'تكليف الجمعية بتقييم الأثر', ''),
         'actualites': ('المستجدات', 'المستجدات', ''),
@@ -243,7 +245,7 @@ T['en'] = {
                       'cap': 'A programme’s impact is the gap between what we observe with it and what would have happened without it.'}},
     'une': {'label': 'Featured', 'prev': 'Previous story', 'next': 'Next story', 'stop': 'Stop the slideshow',
             'play': 'Play the slideshow', 'go': 'Go to story', 'of': 'of',
-            'alt': {'group': 'AMCIPP group photo', 'meeting': 'AMCIPP meeting around a table'}},
+            'alt': {'group': 'AMCIPP group photo', 'meeting': 'AMCIPP meeting around a table', 'journal': 'Cover of Applied Economics and Policy Evaluation Review'}},
     'intro': {'label': 'Introduction', 'skip': 'Skip', 'values': 'Our values',
               'lines': ['What do public policies really change?', 'What would have happened without them cannot be seen.',
                         'The gap between the two is their impact.'],
@@ -290,7 +292,7 @@ T['en'] = {
         'commissions': ('Committees', 'Committees', 'Six sectoral committees carry the work, in coordination with four cross-cutting committees.'),
         'activites': ('Events', 'Events', 'The national conference and the association’s scientific meetings.'),
         'publications': ('Publications', 'AMCIPP publications', ''),
-        'revue': ('Journal', 'African Review of Development Economics and Quantitative Policy Evaluation', 'AMCIPP’s scientific journal is in preparation. Its launch will be announced on the News page.'),
+        'revue': ('Journal', 'Applied Economics and Policy Evaluation Review', 'AMCIPP’s scientific journal is preparing its first issue.'),
         'projets': ('Projects', 'Projects and partnerships', ''),
         'commanditaires': ('Commissioning', 'Commission an impact evaluation from AMCIPP', ''),
         'actualites': ('News', 'News', ''),
@@ -324,6 +326,15 @@ EXTRA_LABEL = {
 # Dated news. The home shows the two most recent. Newest first after sorting.
 # The RI's adoption on 28 Nov 2026 and the statutes' amendment on 14 May 2026 were confirmed by M. Laarabi on 18 Dec 2026.
 NEWS = [
+    # Name settled by consensus in December 2026 (M. Laarabi, 25 Dec 2026); the cover is the site's own (tools/make_cover.py),
+    # chosen instead of the AI-made cover sent on 24 Dec, which carried an ISSN the journal does not have. Opens the journal.
+    {'date': '2026-12-25', 'slug': 'revue-nom', 'img': 'journal', 'href': 'revue',
+     'fr': ('Revue', 'La revue de l’AMCIPP a trouvé son nom',
+            'Elle paraîtra sous le titre <i lang="en">Applied Economics and Policy Evaluation Review</i>. Son premier numéro est en préparation.'),
+     'ar': ('المجلة', 'مجلة الجمعية تستقر على اسمها',
+            'ستصدر تحت عنوان <i lang="en" dir="ltr">Applied Economics and Policy Evaluation Review</i>، وعددها الأول قيد الإعداد.'),
+     'en': ('Journal', 'AMCIPP’s journal has found its name',
+            'It will appear as <i>Applied Economics and Policy Evaluation Review</i>. Its first issue is in preparation.')},
     {'date': '2026-11-28', 'slug': 'reglement-interieur', 'img': 'meeting',
      'fr': ('Règlement intérieur', 'Le bureau adopte le règlement intérieur',
             'Le texte organise l’adhésion, la gouvernance, la conduite des projets d’évaluation et la déontologie de l’association.'),
@@ -342,7 +353,7 @@ NEWS = [
 
 # The À la une strip that opens the home page: news items with a photograph, in this order (the founding group
 # first, as he asked). The meeting photo stands for the bureau's adoption of the internal rules until he says otherwise.
-UNE = ['assemblee-constitutive', 'reglement-interieur']
+UNE = ['assemblee-constitutive', 'reglement-interieur', 'revue-nom']
 
 # Upcoming events. 'when' is shown as written until exact dates exist; 'deadline' (YYYY-MM-DD) turns on the countdown.
 # The agenda section and its menu link appear only when this list holds an event. An entry looks like:

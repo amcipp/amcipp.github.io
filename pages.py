@@ -374,74 +374,9 @@ P['veille'] = {
 _DOMAINS = ['commissions#capital-humain', 'commissions#pauvrete-inegalites', 'commissions#climat-territoires',
             'commissions#secteurs-productifs', 'commissions#gouvernance-institutions', 'commissions#digitalisation-ia']
 
-P['revue'] = {
- 'fr': {'label': 'Revue', 'title': 'African Review of Development Economics and Quantitative Policy Evaluation', 'review': True,
-        'dek': 'La revue scientifique de l’AMCIPP est en préparation. Son lancement et son appel à articles seront annoncés dans la rubrique Actualités.',
-        'sections': [
-  {'id': 'projet', 'h2': 'Le projet', 'paras': [
-    'Les statuts de l’association prévoient la publication de certains travaux universitaires, d’études, de rapports et de périodiques (article 4). La revue sera le périodique scientifique de l’AMCIPP. Le bureau en a adopté le titre le 28 novembre 2026.',
-    'Elle servira la mission de l’association : promouvoir et valoriser la recherche en économie du développement et en évaluation d’impact, et diffuser la culture des politiques fondées sur les preuves.']},
-  {'id': 'domaines', 'h2': 'Domaines', 'paras': [
-    'Les domaines envisagés sont ceux des six commissions sectorielles de l’association, avec toutes les méthodes de l’évaluation d’impact.'],
-   'links': _DOMAINS},
-  {'id': 'regles', 'h2': 'Règles de publication', 'paras': [
-    'La charte éditoriale de la revue reste à adopter. Voici les règles qui encadrent déjà les publications de l’association.'],
-   'items': [
-    ('pairs', 'Relecture par les pairs', 'Le conseil scientifique et d’éthique organise la relecture des livrables par les pairs (règlement intérieur, article 24). Il valide les publications faites au nom de l’association, ou à défaut un comité désigné par le président (article 52).'),
-    ('resultats', 'Résultats non concluants', 'L’association encourage la publication des résultats, y compris non concluants, afin de limiter les biais de publication (article 52).'),
-    ('integrite', 'Intégrité', 'La fabrication ou la falsification de données, le plagiat et la manipulation de résultats constituent des fautes graves (article 49).'),
-    ('replication', 'Réplication', 'Les données anonymisées et le code des projets sont archivés pendant au moins cinq ans après leur clôture et peuvent être partagés à des fins de réplication lorsque le contrat le permet (article 51).'),
-    ('auteurs', 'Auteurs', 'L’ordre des auteurs reflète la contribution scientifique effective de chacun (article 52).'),
-    ('interets', 'Conflits d’intérêts', 'Le conseil scientifique et d’éthique instruit les déclarations de conflit d’intérêts (article 24).')]},
-  {'id': 'soumissions', 'h2': 'Soumissions',
-   'soon': {'kind': 'text', 'lead': 'Les soumissions ne sont pas encore ouvertes.', 'more': 'Les consignes aux auteurs et l’appel à articles seront publiés sur cette page et annoncés dans la rubrique Actualités.'},
-   'more': ('actualites', 'Toutes les actualités')},
- ]},
- 'ar': {'label': 'المجلة', 'title': 'African Review of Development Economics and Quantitative Policy Evaluation', 'review': True,
-        'dek': 'المجلة العلمية للجمعية قيد الإعداد، وسيُعلن في ركن المستجدات عن إطلاقها وعن الدعوة إلى تقديم المقالات.',
-        'sections': [
-  {'id': 'projet', 'h2': 'المشروع', 'paras': [
-    'ينص القانون الأساسي للجمعية على نشر بعض البحوث والدراسات الجامعية والتقارير والدوريات (المادة 4). وستكون المجلة الدورية العلمية للجمعية. وقد اعتمد المكتب عنوانها يوم 28 نونبر 2026.',
-    'وستخدم رسالة الجمعية: النهوض بالبحث في اقتصاد التنمية وتقييم الأثر وتثمينه، ونشر ثقافة السياسات المبنية على الأدلة.']},
-  {'id': 'domaines', 'h2': 'المجالات', 'paras': [
-    'المجالات المتوخاة هي مجالات اللجان القطاعية الست للجمعية، مع كل مناهج تقييم الأثر.'],
-   'links': _DOMAINS},
-  {'id': 'regles', 'h2': 'قواعد النشر', 'paras': [
-    'لم يُعتمد بعدُ الميثاق التحريري للمجلة. وفيما يلي القواعد التي تؤطر حاليًا منشورات الجمعية.'],
-   'items': [
-    ('pairs', 'التحكيم العلمي', 'ينظم المجلس العلمي والأخلاقي تحكيم الأعمال المنجزة من طرف النظراء (النظام الداخلي، المادة 24)، ويصادق على المنشورات الصادرة باسم الجمعية، وإلا تولت ذلك لجنة خاصة يعيّنها الرئيس (المادة 52).'),
-    ('resultats', 'النتائج غير الحاسمة', 'تشجع الجمعية نشر النتائج، بما فيها النتائج غير الحاسمة، للحد من تحيز النشر (المادة 52).'),
-    ('integrite', 'النزاهة العلمية', 'تُعتبر أخطاءً جسيمة اختلاقُ المعطيات أو تزويرها، والسرقة العلمية، والتلاعب بالنتائج (المادة 49).'),
-    ('replication', 'إعادة الإنتاج', 'تُحفظ المعطيات مجهولة الهوية وشفرة البرمجة الخاصة بالمشاريع خمس سنوات على الأقل بعد اختتامها، ويمكن تقاسمها لأغراض إعادة الإنتاج إذا سمح العقد بذلك (المادة 51).'),
-    ('auteurs', 'المؤلفون', 'يعكس ترتيب المؤلفين المساهمة العلمية الفعلية لكل منهم (المادة 52).'),
-    ('interets', 'تضارب المصالح', 'يدرس المجلس العلمي والأخلاقي التصريحات بتضارب المصالح (المادة 24).')]},
-  {'id': 'soumissions', 'h2': 'تقديم المقالات',
-   'soon': {'kind': 'text', 'lead': 'لم يُفتح بعدُ باب تقديم المقالات.', 'more': 'ستُنشر توجيهات المؤلفين والدعوة إلى تقديم المقالات في هذه الصفحة، ويُعلن عنها في ركن المستجدات.'},
-   'more': ('actualites', 'كل المستجدات')},
- ]},
- 'en': {'label': 'Journal', 'title': 'African Review of Development Economics and Quantitative Policy Evaluation', 'review': True,
-        'dek': 'AMCIPP’s scientific journal is in preparation. Its launch and its call for papers will be announced on the News page.',
-        'sections': [
-  {'id': 'projet', 'h2': 'The project', 'paras': [
-    'The association’s statutes provide for the publication of selected academic work, studies, reports and periodicals (article 4). The journal will be AMCIPP’s scientific periodical. The bureau adopted its title on 28 November 2026.',
-    'It will serve the association’s mission: to promote research in development economics and impact evaluation, and to spread a culture of evidence-based policy.']},
-  {'id': 'domaines', 'h2': 'Fields', 'paras': [
-    'The fields under consideration are those of the association’s six sectoral committees, with every method of impact evaluation.'],
-   'links': _DOMAINS},
-  {'id': 'regles', 'h2': 'Publication rules', 'paras': [
-    'The journal’s editorial charter has yet to be adopted. These are the rules that already govern the association’s publications.'],
-   'items': [
-    ('pairs', 'Peer review', 'The scientific and ethics council organises peer review of deliverables (internal rules, article 24). It approves publications issued in the association’s name, or failing that an ad hoc committee appointed by the president does (article 52).'),
-    ('resultats', 'Inconclusive results', 'The association encourages the publication of results, inconclusive ones included, to limit publication bias (article 52).'),
-    ('integrite', 'Integrity', 'Fabricating or falsifying data, plagiarism and manipulating results are serious misconduct (article 49).'),
-    ('replication', 'Replication', 'Anonymised data and project code are archived for at least five years after the project closes and may be shared for replication where the contract allows (article 51).'),
-    ('auteurs', 'Authorship', 'The order of authors reflects each author’s actual scientific contribution (article 52).'),
-    ('interets', 'Conflicts of interest', 'The scientific and ethics council examines declarations of conflicts of interest (article 24).')]},
-  {'id': 'soumissions', 'h2': 'Submissions',
-   'soon': {'kind': 'text', 'lead': 'Submissions are not open yet.', 'more': 'Guidelines for authors and the call for papers will be posted on this page and announced on the News page.'},
-   'more': ('actualites', 'All news')},
- ]},
-}
+# The journal: its own pages, masthead and sub-navigation (journal.py).
+from journal import pages as _journal_pages, UI as JUI, KEYS as JKEYS, BLURB as JBLURB
+P.update(_journal_pages(_DOMAINS))
 
 P['mentions'] = {
  'fr': {'label': 'Informations légales', 'title': 'Mentions légales', 'review': True, 'dek': 'L’éditeur et l’hébergeur de ce site.', 'sections': [
@@ -587,6 +522,9 @@ for _lang, _h2 in (('fr', 'Contact'), ('ar', 'اتصل بنا'), ('en', 'Contact
 
 # Descriptions for link previews and search results, for pages that show no lead text of their own.
 DESC = {
+ 'revue': {'fr': 'Applied Economics and Policy Evaluation Review, la revue scientifique de l’AMCIPP : économie appliquée et évaluation des politiques publiques et des programmes de développement.',
+           'ar': 'Applied Economics and Policy Evaluation Review، المجلة العلمية للجمعية: الاقتصاد التطبيقي وتقييم السياسات العمومية وبرامج التنمية.',
+           'en': 'Applied Economics and Policy Evaluation Review, AMCIPP’s scientific journal: applied economics and the evaluation of public policies and development programmes.'},
  'mission': {'fr': 'La mission de l’AMCIPP et les valeurs qui guident ses évaluations.',
              'ar': 'رسالة الجمعية والقيم التي توجّه تقييماتها.',
              'en': 'AMCIPP’s mission and the values that guide its evaluations.'},
@@ -600,6 +538,8 @@ DESC = {
                   'ar': 'دفاتر البحث ومذكرات السياسات الصادرة عن الجمعية.',
                   'en': 'AMCIPP research papers and policy briefs.'},
 }
+
+DESC.update(JBLURB)
 
 # Visitor counting: when content.GOATCOUNTER holds an account name, build.py adds the counter to every page
 # and the privacy page says what it counts, from GoatCounter's own privacy statement.
@@ -628,7 +568,7 @@ RUBRICS = [
  ('domaines', {'fr': 'Domaines', 'ar': 'المجالات', 'en': 'Fields'},
   {'fr': 'Domaines d’évaluation', 'ar': 'مجالات التقييم', 'en': 'Fields of evaluation'}, 'commissions#sectorielles',
   [(None, _DOMAINS)],
-  [('revue#domaines', {'fr': 'Les domaines de la revue', 'ar': 'مجالات المجلة', 'en': 'The journal’s fields'}), 'veille#publications']),
+  [('revue-apropos#champ', {'fr': 'Les domaines de la revue', 'ar': 'مجالات المجلة', 'en': 'The journal’s fields'}), 'veille#publications']),
  ('activites', {'fr': 'Activités', 'ar': 'الأنشطة', 'en': 'Activities'},
   {'fr': 'Activités', 'ar': 'الأنشطة', 'en': 'Activities'}, 'activites',
   [('evaluer', ['commanditaires', 'commanditaires#deroulement']),
@@ -636,8 +576,8 @@ RUBRICS = [
    ('reunir', ['activites#colloque', 'activites#agenda', 'commissions#evenements-publications'])],
   ['activites#colloque', 'commanditaires']),
  ('revue', {'fr': 'Revue', 'ar': 'المجلة', 'en': 'Journal'}, None, 'revue',
-  [(None, ['revue#projet', 'revue#domaines', 'revue#soumissions'])],
-  ['revue#soumissions', 'publications#cahiers']),
+  [(None, JKEYS[1:])],
+  ['revue#numero', 'revue-auteurs']),
  ('publications', {'fr': 'Publications', 'ar': 'المنشورات', 'en': 'Publications'}, None, 'publications',
   [('travaux', ['publications#cahiers', 'revue']),
    ('veille', ['veille#nouvelles', 'veille#publications', 'veille#nobel', 'veille#fondateurs', 'veille#reformes'])],
@@ -895,9 +835,12 @@ SUBNAV = {'keys': ['apropos', 'mission', 'gouvernance', 'engagements', 'medias']
  'en': {'aria': 'Pages in About us', 'apropos': 'Overview', 'mission': 'Mission and values', 'gouvernance': 'Governance', 'engagements': 'Our commitments', 'medias': 'Media'}}
 for _k in ('gouvernance', 'engagements', 'medias'):
     PAGE_RUBRIC[_k] = 'apropos'
+for _k in JKEYS:
+    PAGE_RUBRIC[_k] = 'revue'
 
 # The same row on the other rubrics that have several pages
 SUBNAVS = {'apropos': SUBNAV,
+ 'revue': {'keys': JKEYS, **{_l: {'aria': JUI[_l]['aria'], **JUI[_l]['nav']} for _l in ('fr', 'ar', 'en')}},
  'activites': {'keys': ['activites', 'commanditaires', 'projets'],
   'fr': {'aria': 'Pages de la rubrique Activités', 'activites': 'Vue d’ensemble', 'commanditaires': 'Évaluations sur commande', 'projets': 'Projets et partenariats'},
   'ar': {'aria': 'صفحات ركن الأنشطة', 'activites': 'نظرة عامة', 'commanditaires': 'التقييمات بطلب', 'projets': 'المشاريع والشراكات'},

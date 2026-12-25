@@ -5,6 +5,7 @@ from content import (INDEXNOW_KEY, LANGS, DIR, CONTACT, SLUG, MONTHS, T, EXTRA_L
 from pages import DESC, P, RUBRICS, PAGE_RUBRIC, GROUPS, DRAWER_UI, SUBNAVS, LOGO_ALT
 from veille import NOBEL, FOUNDERS, REFORMS, SEED_NEWS
 from blog import TOPICS, UI as BLOG_UI, IMAGES as BLOG_IMAGES, POSTS, NETWORKS, commons_page
+from journal import NAME as JNAME, UI as JUI, KEYS as JKEYS, BLURB as JBLURB, ISSUES, ARTICLES, CHARTER, COVER, ISSN
 VEILLE = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'veille.json'), encoding='utf-8'))
 BUILD_DAY = datetime.date.today()
 
@@ -152,7 +153,7 @@ import hashlib
 ASSET_V = {f: hashlib.sha256(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'static', f), 'rb').read()).hexdigest()[:10]
            for f in ('site.css', 'site.js')}
 
-def head(lang, title, desc, frm, early='', og=None):
+def head(lang, title, desc, frm, early='', og=None, ld_extra=None):
     a = assets(frm)
     pre = (['IBMPlexSansArabic-400', 'IBMPlexSansArabic-600'] if lang == 'ar' else ['SourceSans3-400', 'SourceSans3-500'])
     pre = ''.join(f'<link rel="preload" href="{a}fonts/{f}.woff2" as="font" type="font/woff2" crossorigin>' for f in pre)
@@ -166,6 +167,8 @@ def head(lang, title, desc, frm, early='', og=None):
                'url': url, 'logo': f'{SITE_URL}/assets/img/logo-hd.png', 'foundingDate': '2025-09-03',
                'foundingLocation': {'@type': 'Place', 'name': 'Rabat'}, 'email': CONTACT, 'description': desc}
         ld = '\n<script type="application/ld+json">' + json.dumps(org, ensure_ascii=False) + '</script>'
+    if ld_extra:
+        ld += '\n<script type="application/ld+json">' + json.dumps(ld_extra, ensure_ascii=False) + '</script>'
     og = (f'<link rel="canonical" href="{url}">\n'
           f'<meta property="og:type" content="{og["type"] if og else "website"}">\n<meta property="og:site_name" content="AMCIPP">\n'
           f'<meta property="og:title" content="{H.escape(title)}">\n<meta property="og:description" content="{H.escape(desc)}">\n'
@@ -173,7 +176,7 @@ def head(lang, title, desc, frm, early='', og=None):
           f'<meta property="og:image" content="{og["image"] if og else SITE_URL + "/assets/img/share.jpg"}">\n'
           f'<meta property="og:image:width" content="{og["w"] if og else 1200}">\n<meta property="og:image:height" content="{og["h"] if og else 630}">\n'
           f'<meta property="og:image:alt" content="{H.escape(og["alt"]) if og else SHARE_ALT[lang]}">\n<meta name="twitter:card" content="summary_large_image">'
-          + (f'\n<meta property="article:published_time" content="{og["published"]}">' if og else ''))
+          + (f'\n<meta property="article:published_time" content="{og["published"]}">' if og and og.get('published') else ''))
     return f'''<!doctype html>
 <html lang="{lang}" dir="{DIR[lang]}" data-root="{root}" data-assets="{a}">
 <head>
@@ -526,12 +529,18 @@ def une(lang, frm):
     k, slides, dots = len(items), [], []
     for i, n in enumerate(items):
         cat, title, text = n[lang]
-        w, ht = Image.open(os.path.join(ROOT, 'static/img', n['img'] + '.jpg')).size
         load = ' fetchpriority="high"' if i == 0 else ' decoding="async"'
         on = ' is-on' if i == 0 else ''
         cur = ' aria-current="true"' if i == 0 else ''
-        slides.append(f'<div class="une-slide{on}" role="group" aria-roledescription="slide" aria-label="{i + 1} {u["of"]} {k}">'
-                      f'<img class="une-img une-{n["img"]}" src="{a}img/{n["img"]}.jpg" alt="{u["alt"][n["img"]]}" width="{w}" height="{ht}"{load}>'
+        if n['img'] == 'journal':
+            # the journal's cover standing on a dark stage; the stage takes the photographs' slow zoom (site.js)
+            pic = (f'<div class="une-img une-stage"><figure class="une-cover"><img src="{a}img/{COVER[0]}" alt="{u["alt"]["journal"]}" '
+                   f'width="{COVER[1]}" height="{COVER[2]}"{load}></figure></div>')
+        else:
+            w, ht = Image.open(os.path.join(ROOT, 'static/img', n['img'] + '.jpg')).size
+            pic = f'<img class="une-img une-{n["img"]}" src="{a}img/{n["img"]}.jpg" alt="{u["alt"][n["img"]]}" width="{w}" height="{ht}"{load}>'
+        kind = ' une-j' if n['img'] == 'journal' else ''
+        slides.append(f'<div class="une-slide{on}{kind}" role="group" aria-roledescription="slide" aria-label="{i + 1} {u["of"]} {k}">{pic}'
                       f'<div class="une-txt"><div class="wrap"><p class="une-meta"><span>{cat}</span><time datetime="{n["date"]}">{fmt_date(lang, n["date"])}</time></p>'
                       f'<p class="une-t"><a href="{news_link(lang, frm, n["slug"])}">{title}</a></p><p class="une-d">{text}</p></div></div></div>')
         dots.append(f'<li><button class="une-dot" type="button" aria-label="{u["go"]} {i + 1}"{cur}><span class="une-fill"><span class="une-fill-in"></span></span></button></li>')
@@ -683,7 +692,10 @@ def post_path(lang, q):
     return f'{lang}/{SLUG[lang]["actualites"]}/{q["slug"].get(lang, q["slug"]["fr"])}/index.html'
 
 def news_link(lang, frm, slug):
-    """A news item of the home page opens its post when there is one."""
+    """A news item of the home page opens the page it names ('href'), else its post when there is one."""
+    n = next((n for n in NEWS if n['slug'] == slug), None)
+    if n and n.get('href'):
+        return href(lang, frm, n['href'])
     q = next((q for q in live_posts() if q['id'] == slug), None)
     return rel(frm, post_path(lang, q)) if q else href(lang, frm, 'actualites#' + slug)
 
@@ -816,6 +828,8 @@ def write_seo():
         alts = ''.join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{url(g[l])}"/>' for l in LANGS)
         alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{url(g["fr"])}"/>'
         out += [f'<url><loc>{url(g[l])}</loc>{alts}</url>' for l in LANGS]
+    for slug in published_articles():
+        out.append(f'<url><loc>{url(article_path(slug))}</loc></url>')
     out.append('</urlset>')
     with open(os.path.join(DIST, 'sitemap.xml'), 'w', encoding='utf-8') as f:
         f.write('\n'.join(out) + '\n')
@@ -823,7 +837,7 @@ def write_seo():
         f.write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n')
     with open(os.path.join(DIST, f'{INDEXNOW_KEY}.txt'), 'w', encoding='utf-8') as f:
         f.write(INDEXNOW_KEY)
-    return len(groups) * len(LANGS)
+    return len(groups) * len(LANGS) + len(published_articles())
 
 # ---------- pages ----------
 def home(lang):
@@ -883,8 +897,16 @@ def render_sections(lang, frm, key, secs):
         body = ''
         paras = t['mission_text'] if s.get('paras') == 'MISSION_TEXT' else s.get('paras', [])
         body += ''.join(f'<p>{x.replace("{email}", mail)}</p>' for x in paras)
-        if s.get('soon'):
+        if s.get('issue_list'):
+            body += ''.join(issue_block(lang, frm, x) for x in s['issue_list'])
+        elif s.get('current') and ISSUES:
+            body += issue_block(lang, frm, ISSUES[0])
+        elif s.get('soon'):
             body += soon(lang, s['soon'])
+        if s.get('index'):
+            nav = JUI[lang]['nav']
+            body += ('<ul class="jx">' + ''.join(f'<li><a href="{href(lang, frm, x)}"><span class="jx-t">{nav[x]}</span>'
+                     f'<span class="jx-d">{JBLURB[x][lang]}</span>{CHEV_R}</a></li>' for x in s['index']) + '</ul>')
         if s.get('word'):
             name, role = s['sign']
             body += ('<div class="word">' + ''.join(f'<p>{x}</p>' for x in s['word'])
@@ -932,6 +954,156 @@ def render_sections(lang, frm, key, secs):
         out.append(f'<section class="psec" id="{s["id"]}" aria-labelledby="{s["id"]}-h">{h2}<div class="psec-body">{body}</div></section>')
     return ''.join(out)
 
+
+# ---------- the journal ----------
+# Its own masthead on every page of the rubric (the name, the cover on its home), its own row of pages, the issues and
+# their articles from journal.ISSUES and journal.ARTICLES, each article on its own page with the citation_* tags Google
+# Scholar reads and BibTeX and RIS files beside it. Nothing about issues shows while there are none.
+VOL = {'fr': 'Volume {v}', 'ar': 'المجلد {v}', 'en': 'Volume {v}'}
+
+def issue_label(lang, iss):
+    return JUI[lang]['issue'].format(v=iss['volume'], n=iss['number']) + COMMA[lang] + fmt_date(lang, iss['date'])
+
+def journal_mast(lang, frm, key):
+    J, a = JUI[lang], assets(frm)
+    status = issue_label(lang, ISSUES[0]) if ISSUES else J['status']
+    name = f'<span lang="en" dir="ltr">{JNAME}</span>'
+    issn = f'<p class="jm-issn">e-ISSN {ISSN}</p>' if ISSN else ''
+    if key == 'revue':
+        return (f'<div class="jm jm-home"><div class="wrap jm-in"><div class="jm-tx"><p class="jm-kick">{J["kicker"]}</p>'
+                f'<h1 class="jm-name">{name}</h1><p class="jm-status">{status}</p>{issn}</div>'
+                f'<figure class="jm-cover"><img src="{a}img/{COVER[0]}" alt="{J["cover_alt"]}" width="{COVER[1]}" height="{COVER[2]}" decoding="async" fetchpriority="high"></figure></div></div>')
+    return (f'<div class="jm jm-sub"><div class="wrap jm-in"><p class="jm-name-s"><a href="{href(lang, frm, "revue")}">{name}</a></p>'
+            f'<p class="jm-status">{status}</p></div></div>')
+
+def journal_sections(lang, key, secs):
+    """The issues page lists the issues by volume once there are some; the authors and policies pages take the
+    adopted charter's text once the bureau has voted it (journal.CHARTER)."""
+    if key == 'revue' and ISSUES:
+        return [dict(s, h2=JUI[lang]['current']) if s.get('current') else s for s in secs]
+    if key == 'revue-numeros' and ISSUES:
+        vols = sorted({i['volume'] for i in ISSUES}, reverse=True)
+        return [{'id': f'volume-{v}', 'h2': VOL[lang].format(v=v), 'issue_list': [i for i in ISSUES if i['volume'] == v]} for v in vols]
+    if CHARTER and key == 'revue-auteurs':
+        return CHARTER['authors'][lang]
+    if CHARTER and key == 'revue-politiques':
+        return CHARTER['policies'][lang] + [s for s in secs if s['id'] == 'regles']
+    return secs
+
+def article_path(slug):
+    l = ARTICLES[slug].get('lang', 'en')
+    l = l if l in LANGS else 'en'
+    return f'{l}/{SLUG[l]["revue"]}/articles/{slug}/index.html'
+
+def issue_block(lang, frm, iss, latest=False):
+    J = JUI[lang]
+    lis = []
+    for slug in iss['articles']:
+        x = ARTICLES[slug]
+        pg = f'<span class="ja-pg">{J["pages"].format(a=x["pages"][0], b=x["pages"][1])}</span>' if x.get('pages') else ''
+        lis.append(f'<li><p class="ja-type">{J["type"][x.get("type", "research")]}{pg}</p>'
+                   f'<h4 class="ja-t" lang="{x.get("lang", "en")}" dir="auto"><a href="{rel(frm, article_path(slug))}">{H.escape(x["title"])}</a></h4>'
+                   f'<p class="ja-au" dir="auto">{H.escape(join_names(lang, [n for n, _, _ in x["authors"]]))}</p></li>')
+    head = f'<p class="issue-kick">{J["current"]}</p>' if latest else ''
+    return f'<div class="issue">{head}<h3 class="issue-h">{issue_label(lang, iss)}</h3><ol class="toc">{"".join(lis)}</ol></div>'
+
+def cite_files(slug, iss, url):
+    """BibTeX and RIS for an article, written beside its page."""
+    x = ARTICLES[slug]
+    y, pages = x['published'][:4], x.get('pages')
+    names = [n for n, _, _ in x['authors']]
+    def last_first(n):
+        p = n.rsplit(' ', 1)
+        return f'{p[1]}, {p[0]}' if len(p) == 2 else n
+    bib = ['@article{' + re.sub(r'[^a-z0-9]', '', names[0].split()[-1].lower()) + y + slug.split('-')[0] + ',',
+           f'  author = {{{" and ".join(last_first(n) for n in names)}}},', f'  title = {{{x["title"]}}},', f'  journal = {{{JNAME}}},',
+           f'  year = {{{y}}},', f'  volume = {{{iss["volume"]}}},', f'  number = {{{iss["number"]}}},']
+    if pages:
+        bib.append(f'  pages = {{{pages[0]}--{pages[1]}}},')
+    if x.get('doi'):
+        bib.append(f'  doi = {{{x["doi"]}}},')
+    if ISSN:
+        bib.append(f'  issn = {{{ISSN}}},')
+    bib.append(f'  url = {{{url}}}')
+    bib.append('}')
+    ris = ['TY  - JOUR'] + [f'AU  - {last_first(n)}' for n in names] + [f'TI  - {x["title"]}', f'JO  - {JNAME}', f'PY  - {y}', f'DA  - {x["published"].replace("-", "/")}',
+           f'VL  - {iss["volume"]}', f'IS  - {iss["number"]}']
+    if pages:
+        ris += [f'SP  - {pages[0]}', f'EP  - {pages[1]}']
+    if x.get('doi'):
+        ris.append(f'DO  - {x["doi"]}')
+    if ISSN:
+        ris.append(f'SN  - {ISSN}')
+    ris += [f'UR  - {url}', f'AB  - {x["abstract"]}', 'ER  - ']
+    return '\n'.join(bib) + '\n', '\r\n'.join(ris) + '\r\n'
+
+def article_page(slug):
+    x = ARTICLES[slug]
+    frm = article_path(slug)
+    lang = frm.split('/')[0]
+    J, t, a = JUI[lang], T[lang], assets(frm)
+    iss = next(i for i in ISSUES if slug in i['articles'])
+    url = SITE_URL + '/' + frm[:-len('index.html')]
+    pdf = f'{SITE_URL}/assets/journal/{x["pdf"]}' if x.get('pdf') else ''
+    E = lambda s: H.escape(str(s), quote=True)
+    meta = [('citation_title', x['title']), ('citation_journal_title', JNAME), ('citation_publisher', t['fullname'])]
+    for n, aff, orcid in x['authors']:
+        meta.append(('citation_author', n))
+        if aff:
+            meta.append(('citation_author_institution', aff))
+        if orcid:
+            meta.append(('citation_author_orcid', 'https://orcid.org/' + orcid))
+    meta += [('citation_publication_date', x['published'].replace('-', '/')), ('citation_volume', iss['volume']), ('citation_issue', iss['number'])]
+    if x.get('pages'):
+        meta += [('citation_firstpage', x['pages'][0]), ('citation_lastpage', x['pages'][1])]
+    if x.get('doi'):
+        meta.append(('citation_doi', x['doi']))
+    if ISSN:
+        meta.append(('citation_issn', ISSN))
+    if pdf:
+        meta.append(('citation_pdf_url', pdf))
+    meta += [('citation_abstract_html_url', url), ('citation_language', x.get('lang', 'en'))]
+    if x.get('keywords'):
+        meta.append(('citation_keywords', '; '.join(x['keywords'])))
+    early = ''.join(f'<meta name="{k}" content="{E(v)}">\n' for k, v in meta)
+    ld = {'@context': 'https://schema.org', '@type': 'ScholarlyArticle', 'headline': x['title'], 'datePublished': x['published'], 'url': url,
+          'author': [{'@type': 'Person', 'name': n, **({'affiliation': {'@type': 'Organization', 'name': aff}} if aff else {})} for n, aff, _ in x['authors']],
+          'isPartOf': {'@type': 'PublicationIssue', 'issueNumber': str(iss['number']),
+                       'isPartOf': {'@type': 'PublicationVolume', 'volumeNumber': str(iss['volume']), 'isPartOf': {'@type': 'Periodical', 'name': JNAME, **({'issn': ISSN} if ISSN else {})}}},
+          'abstract': x['abstract'], **({'keywords': ', '.join(x['keywords'])} if x.get('keywords') else {})}
+    au = ''.join(f'<li><span class="au-n">{H.escape(n)}</span>' + (f'<span class="au-a">{H.escape(aff)}</span>' if aff else '')
+                 + (f'<a class="au-o" href="https://orcid.org/{orcid}" rel="noopener">ORCID</a>' if orcid else '') + '</li>' for n, aff, orcid in x['authors'])
+    pg = (COMMA[lang] + J['pages'].format(a=x['pages'][0], b=x['pages'][1])) if x.get('pages') else ''
+    doi = f'<p class="art-doi">{J["doi"]} <a href="https://doi.org/{x["doi"]}">https://doi.org/{x["doi"]}</a></p>' if x.get('doi') else ''
+    acts = (f'<a class="btn" href="{a}journal/{x["pdf"]}">{J["pdf"]}</a>' if pdf else '') + \
+           (f'<a class="link" href="{qurl(x["data"])}" rel="noopener">{J["data"]}</a>' if x.get('data') else '') + \
+           f'<span class="art-cite">{J["cite"]}{COLON[lang]}<a href="cite.bib" download>BibTeX</a><a href="cite.ris" download>RIS</a></span>'
+    facts = []
+    if x.get('jel'):
+        facts.append((J['jel'], ', '.join(x['jel'])))
+    if x.get('keywords'):
+        facts.append((J['keywords'], ', '.join(H.escape(k) for k in x['keywords'])))
+    for k in ('received', 'accepted', 'published'):
+        if x.get(k):
+            facts.append((J[k], f'<time datetime="{x[k]}">{fmt_date(lang, x[k])}</time>'))
+    facts = ''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in facts)
+    al = x.get('lang', 'en')
+    body = (f'<article class="art"><div class="jm jm-sub"><div class="wrap jm-in"><p class="jm-name-s"><a href="{href(lang, frm, "revue")}"><span lang="en" dir="ltr">{JNAME}</span></a></p>'
+            f'<p class="jm-status">{issue_label(lang, iss)}{pg}</p></div></div>{subnav(lang, frm, "revue-numeros")}'
+            f'<div class="art-head"><div class="wrap art-col"><p class="eyebrow">{J["type"][x.get("type", "research")]}</p>'
+            f'<h1 lang="{al}" dir="auto">{H.escape(x["title"])}</h1><ul class="art-au" dir="auto">{au}</ul>{doi}<p class="art-acts">{acts}</p></div></div>'
+            f'<div class="wrap art-col art-main"><section aria-labelledby="abs-h"><h2 id="abs-h">{J["abstract"]}</h2><p lang="{al}" dir="auto">{H.escape(x["abstract"])}</p></section>'
+            f'<dl class="art-facts">{facts}</dl></div></article>')
+    alt = {l: page_path(l, 'revue') for l in LANGS}
+    alt[lang] = frm
+    doc = (head(lang, f'{x["title"]}{COMMA[lang]}{JNAME}', x['abstract'][:300], frm, early, ld_extra=ld)
+           + header(lang, frm, 'revue', 'revue', alt) + f'<main id="main">\n{body}\n</main>\n' + footer(lang, frm))
+    SEARCH_DOCS[lang].append({'u': frm, 't': x['title'], 's': JNAME, 'x': x['abstract']})
+    return doc, cite_files(slug, iss, url)
+
+def published_articles():
+    return [s for i in ISSUES for s in i['articles']]
+
 def subnav(lang, frm, key):
     """The row of a rubric's pages under the page title, the current one marked, as on McKinsey's About Us."""
     sn = SUBNAVS[PAGE_RUBRIC[key]]
@@ -944,7 +1116,7 @@ def page(lang, key):
     if key in P:
         d = P[key][lang]
         label, title, dek = d['label'], d['title'], d['dek']
-        body, draft = '<div class="prose-page">' + render_sections(lang, frm, key, d['sections']) + '</div>', False
+        body, draft = '<div class="prose-page">' + render_sections(lang, frm, key, journal_sections(lang, key, d['sections'])) + '</div>', False
     else:
         label, title, dek = t['page'][key]
         body, draft = '', True
@@ -952,13 +1124,26 @@ def page(lang, key):
             body, draft, dek = blog_listing(lang, frm), False, BLOG_UI[lang]['page_dek']
     head_html = (f'<div class="page-head"><div class="wrap">{"<p class=" + chr(34) + "eyebrow" + chr(34) + ">" + label + "</p>" if not same_label(label, title) else ""}'
                  f'<h1>{title}</h1>{"<p class=" + chr(34) + "dek" + chr(34) + ">" + dek + "</p>" if dek else ""}</div></div>')
+    journal, ld = key in P and P[key][lang].get('journal'), None
+    if journal:
+        sub = ''
+        if key != 'revue':
+            sub = f'<div class="page-head jph"><div class="wrap"><h1>{title}</h1>{"<p class=" + chr(34) + "dek" + chr(34) + ">" + dek + "</p>" if dek else ""}</div></div>'
+        else:
+            ld = {'@context': 'https://schema.org', '@type': 'Periodical', 'name': JNAME, 'url': SITE_URL + '/' + frm[:-len('index.html')],
+                  'image': f'{SITE_URL}/assets/img/{COVER[0]}', 'description': DESC['revue'][lang],
+                  'publisher': {'@type': 'Organization', 'name': t['fullname'], 'alternateName': 'AMCIPP', 'url': SITE_URL}}
+            if ISSN:
+                ld['issn'] = ISSN
+        head_html = journal_mast(lang, frm, key) + subnav(lang, frm, key) + sub
     note = f'<p class="draft-note">{t["draft"]}</p>' if draft else ''
     if key in P and P[key][lang].get('review'):
         note = f'<p class="draft-note">{t["review"]}</p>'
     cur = PAGE_RUBRIC.get(key)
     desc = DESC.get(key, {}).get(lang, '')
-    doc = (head(lang, f'{title}{COMMA[lang]}AMCIPP', desc or dek or t['home_desc'], frm) + header(lang, frm, key, cur)
-           + f'<main id="main">\n{head_html}\n{subnav(lang, frm, key) if PAGE_RUBRIC.get(key) in SUBNAVS else ""}<div class="page-body"><div class="wrap">{body}{note}</div></div>\n</main>\n'
+    og = {'type': 'website', 'image': f'{SITE_URL}/assets/img/journal-share.jpg', 'w': 1200, 'h': 630, 'alt': JUI[lang]['cover_alt']} if journal else None
+    doc = (head(lang, f'{title}{COMMA[lang]}AMCIPP', desc or dek or t['home_desc'], frm, og=og, ld_extra=ld) + header(lang, frm, key, cur)
+           + f'<main id="main">\n{head_html}\n{subnav(lang, frm, key) if PAGE_RUBRIC.get(key) in SUBNAVS and not journal else ""}<div class="page-body"><div class="wrap">{body}{note}</div></div>\n</main>\n'
            + footer(lang, frm))
     x = strip(doc)
     for lead in (label, title):  # the result shows the title already; its snippet starts after it
@@ -1079,6 +1264,13 @@ def main():
                 d['t'], d['x'] = fr_typo(d['t']), fr_typo(d['x'])
         with open(os.path.join(DIST, f'assets/search-{lang}.json'), 'w', encoding='utf-8') as f:
             json.dump(docs, f, ensure_ascii=False, separators=(',', ':'))
+    for slug in published_articles():
+        doc, (bib, ris) = article_page(slug)
+        frm = article_path(slug)
+        write(frm, doc, frm.split('/')[0]); n += 1
+        for name, text in (('cite.bib', bib), ('cite.ris', ris)):
+            with open(os.path.join(DIST, os.path.dirname(frm), name), 'w', encoding='utf-8', newline='') as f:
+                f.write(text)
     write('index.html', root_index(), 'en')
     write('404.html', fr_typo(not_found()), 'en')
     for lang in LANGS:

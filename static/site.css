@@ -758,3 +758,86 @@ html:has(dialog.bio[open]){overflow:hidden}
 @keyframes val-rise{from{opacity:0;transform:translateY(10px)}}
 @keyframes val-fade{from{opacity:0}}
 @media print{.val-rule,.val-pen,.val h3,.val p{animation:none!important}.val-pen{opacity:0}}
+
+/* The journal, a site of its own inside the site: a dark masthead with its name (and its cover on its home), its own
+   row of pages, a ruled index of its pages, issue contents and article pages. */
+.jm{background:var(--shell);color:#fff}
+.jm-in{display:flex;align-items:center;gap:56px}
+.jm-home .jm-in{justify-content:space-between;align-items:flex-end;padding-top:64px;padding-bottom:64px}
+.jm-tx{max-width:780px}
+.jm-kick{margin:0;font-size:16px;line-height:22px;font-weight:500;color:var(--on-dark-muted)}
+.jm-name{margin:14px 0 0;color:#fff;font:500 58px/64px var(--display);letter-spacing:-.012em;text-wrap:balance}
+[dir=rtl] .jm-name{font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:50px;line-height:58px;letter-spacing:-.008em}
+.jm-status{margin:26px 0 0;padding-top:18px;border-top:1px solid var(--line-dark);font-size:17px;line-height:24px;color:var(--on-dark-muted)}
+.jm-issn{margin:6px 0 0;font-size:15px;line-height:22px;color:var(--on-dark-muted)}
+.jm-cover{flex:none;margin:0;width:228px;box-shadow:0 22px 44px rgba(0,0,0,.5),0 2px 6px rgba(0,0,0,.35)}
+.jm-cover img{display:block;width:100%;height:auto}
+.jm-sub .jm-in{flex-wrap:wrap;gap:6px 28px;align-items:baseline;padding-top:16px;padding-bottom:16px}
+.jm-name-s{margin:0;font:600 18px/26px var(--display)}
+[dir=rtl] .jm-name-s{font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:17px}
+.jm-name-s a{color:#fff;text-decoration:none}
+.jm-name-s a:hover{text-decoration:underline;text-underline-offset:4px}
+.jm-name-s a:focus-visible{outline-color:#fff}
+.jm-sub .jm-status{margin:0;padding:0;border:0;font-size:15px;line-height:22px}
+.jm+.subnav{border-top:0}
+.subnav+.jph{padding-top:56px}
+@media (max-width:900px){
+ .jm-home .jm-in{flex-direction:column;align-items:flex-start;gap:32px;padding-top:40px;padding-bottom:44px}
+ .jm-name{font-size:38px;line-height:44px}
+ [dir=rtl] .jm-name{font-size:34px;line-height:42px}
+ .jm-cover{width:150px}
+ .subnav+.jph{padding-top:36px}
+}
+.jx{margin:0;padding:0;list-style:none;border-top:1px solid var(--rule)}
+.jx li{border-bottom:1px solid var(--rule)}
+.jx a{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;align-items:center;padding:18px 0;color:var(--text);text-decoration:none}
+.jx-t{grid-column:1;font:600 20px/28px var(--display);color:var(--head)}
+.jx-d{grid-column:1;margin-top:2px;font-size:16px;line-height:24px;color:var(--muted)}
+.jx .chev{grid-column:2;grid-row:1/3;color:var(--head);transition:transform .2s var(--ease)}
+.jx a:hover .jx-t{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.jx a:hover .chev{transform:translateX(4px)}
+[dir=rtl] .jx .chev{transform:scaleX(-1)}
+[dir=rtl] .jx a:hover .chev{transform:scaleX(-1) translateX(4px)}
+.issue+.issue{margin-top:48px}
+.issue-kick{margin:0 0 4px;font-size:14px;line-height:20px;font-weight:600;color:var(--muted)}
+.issue-h{margin:0 0 6px;font:600 22px/30px var(--display);color:var(--head)}
+.toc{margin:0;padding:0;list-style:none;border-top:1px solid var(--rule)}
+.toc li{padding:20px 0;border-bottom:1px solid var(--rule)}
+.ja-type{display:flex;gap:16px;margin:0;font-size:14px;line-height:20px;color:var(--muted)}
+.ja-pg{margin-inline-start:auto}
+.ja-t{margin:6px 0 0;font:500 21px/29px var(--display)}
+.ja-t a{color:var(--head);text-decoration:none}
+.ja-t a:hover{text-decoration:underline;text-underline-offset:4px}
+.ja-au{margin:6px 0 0;font-size:16px;line-height:24px}
+.art-col{max-width:900px}
+.art-head{padding:56px 0 40px;border-bottom:1px solid var(--rule)}
+.art-head h1{margin:10px 0 0;color:var(--head);font:500 44px/52px var(--display);text-wrap:balance}
+.art-au{display:flex;flex-wrap:wrap;gap:14px 36px;margin:26px 0 0;padding:0;list-style:none}
+.art-au li{display:flex;flex-direction:column}
+.au-n{font-weight:600;color:var(--head)}
+.au-a{font-size:15px;line-height:22px;color:var(--muted)}
+.au-o{font-size:14px;line-height:20px}
+.art-doi{margin:22px 0 0;font-size:15px}
+.art-acts{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin:28px 0 0}
+.art-cite{font-size:15px}
+.art-cite a{margin-inline-start:12px}
+.art-main{padding-top:40px;padding-bottom:72px}
+.art-main h2{margin:0 0 12px;color:var(--head);font:600 24px/32px var(--display)}
+.art-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px 32px;margin:40px 0 0;padding-top:28px;border-top:1px solid var(--rule)}
+.art-facts dt{font-size:14px;line-height:20px;font-weight:600;color:var(--muted)}
+.art-facts dd{margin:4px 0 0}
+@media (max-width:900px){.art-head h1{font-size:32px;line-height:40px}}
+/* À la une: the journal's slide, its cover standing on a dark stage at the end side, the text at the start */
+.une-stage{background:radial-gradient(ellipse 58% 72% at 72% 40%,#2d3135 0%,#1a1c1f 56%,#141618 100%)}
+[dir=rtl] .une-stage{background:radial-gradient(ellipse 58% 72% at 28% 40%,#2d3135 0%,#1a1c1f 56%,#141618 100%)}
+.une-cover{position:absolute;margin:0;top:9%;inset-inline-end:max(60px,calc((100% - 1320px) / 2 + 60px));height:min(70%,560px);aspect-ratio:3/4;box-shadow:0 30px 60px rgba(0,0,0,.55),0 2px 8px rgba(0,0,0,.35)}
+.une-cover img{display:block;width:100%;height:100%}
+.une-j::after{display:none}
+.une-j .une-t{max-width:13em}
+.une-j .une-d{max-width:28em}
+@media (max-width:1239px){.une-j .une-t{max-width:10em}.une-j .une-d{max-width:24em}}
+@media (max-width:900px){
+ .une-cover{top:28px;height:42%;inset-inline-end:auto;left:50%;transform:translateX(-50%)}
+ .une-j .une-t{max-width:none}
+ .une-stage,[dir=rtl] .une-stage{background:radial-gradient(ellipse 80% 50% at 50% 24%,#2d3135 0%,#1a1c1f 60%,#141618 100%)}
+}
