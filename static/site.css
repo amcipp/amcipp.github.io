@@ -841,3 +841,22 @@ html:has(dialog.bio[open]){overflow:hidden}
  .une-j .une-t{max-width:none}
  .une-stage,[dir=rtl] .une-stage{background:radial-gradient(ellipse 80% 50% at 50% 24%,#2d3135 0%,#1a1c1f 60%,#141618 100%)}
 }
+/* The association on LinkedIn and Facebook: black and white only. In the footer, round icons that fill white on
+   hover; in the contact block and under the news, the icon with the network's name, filling black on hover. */
+.follow-h{margin:0;font-size:14px;line-height:18px;font-weight:600}
+.social{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0 0;padding:0;list-style:none}
+.social li{line-height:normal}
+.social a{display:inline-flex;align-items:center;justify-content:center;gap:12px;text-decoration:none;transition:background-color .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease)}
+.social svg{flex:none;width:20px;height:20px}
+.site-footer .follow{margin-top:26px}
+.site-footer .follow-h{color:#fff}
+.follow-icons .social a{width:42px;height:42px;border:1px solid rgba(255,255,255,.34);border-radius:50%;color:#fff}
+.follow-icons .social a:hover{background:#fff;border-color:#fff;color:var(--shell);text-decoration:none}
+.follow-icons .social a:focus-visible{outline-color:#fff}
+.follow-named,.follow-band{margin-top:28px}
+.follow-named .follow-h,.follow-band .follow-h{color:var(--head)}
+.follow-named .social a,.follow-band .social a{min-width:168px;padding:13px 20px;border:1px solid var(--head);color:var(--head);font-weight:500;font-size:16px;line-height:20px}
+.follow-named .social a:hover,.follow-band .social a:hover{background:var(--head);color:#fff}
+.follow-band{display:flex;align-items:center;justify-content:space-between;gap:16px 32px;flex-wrap:wrap;margin-top:56px;padding-top:28px;border-top:1px solid var(--rule)}
+.follow-band .follow-h{font:500 22px/30px var(--display)}
+.follow-band .social{margin:0}

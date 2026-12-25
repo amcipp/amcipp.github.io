@@ -5,6 +5,10 @@
 LANGS = ['fr', 'ar', 'en']
 DIR = {'fr': 'ltr', 'ar': 'rtl', 'en': 'ltr'}
 CONTACT = 'contact@amcipp.org'
+# The association's pages on social networks (given by M. Laarabi, 25 Dec 2026): shown in the footer, the contact block
+# and the news page, and named in the home page's Organization data (sameAs).
+SOCIAL = [('linkedin', 'LinkedIn', 'https://www.linkedin.com/in/amcipp'), ('facebook', 'Facebook', 'https://www.facebook.com/assoamcipp/')]
+FOLLOW = {'fr': ('Suivre l’AMCIPP', 'L’AMCIPP sur {net}'), 'ar': ('تابعوا الجمعية', 'الجمعية على {net}'), 'en': ('Follow AMCIPP', 'AMCIPP on {net}')}
 
 # Page keys and their address in each language (the Arabic pages keep the French addresses).
 # Address of the published site, used for link previews and canonical addresses: change it here when the association has its own domain.

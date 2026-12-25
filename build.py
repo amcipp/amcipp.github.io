@@ -1,7 +1,7 @@
 """Build the AMCIPP site: python3 build.py  ->  dist/ (static files, any host)."""
 import datetime, html as H, json, os, re, shutil, urllib.parse
 from PIL import Image
-from content import (INDEXNOW_KEY, LANGS, DIR, CONTACT, SLUG, MONTHS, T, EXTRA_LABEL, NEWS, UNE, EVENTS, NEWSLETTER, SITE_URL, OG_LOCALE, SHARE_ALT, GOATCOUNTER)
+from content import (INDEXNOW_KEY, LANGS, DIR, CONTACT, SLUG, MONTHS, T, EXTRA_LABEL, NEWS, UNE, EVENTS, NEWSLETTER, SITE_URL, OG_LOCALE, SHARE_ALT, GOATCOUNTER, SOCIAL, FOLLOW)
 from pages import DESC, P, RUBRICS, PAGE_RUBRIC, GROUPS, DRAWER_UI, SUBNAVS, LOGO_ALT
 from veille import NOBEL, FOUNDERS, REFORMS, SEED_NEWS
 from blog import TOPICS, UI as BLOG_UI, IMAGES as BLOG_IMAGES, POSTS, NETWORKS, commons_page
@@ -165,7 +165,7 @@ def head(lang, title, desc, frm, early='', og=None, ld_extra=None):
     if frm == f'{lang}/index.html':
         org = {'@context': 'https://schema.org', '@type': 'Organization', 'name': T[lang]['fullname'], 'alternateName': 'AMCIPP',
                'url': url, 'logo': f'{SITE_URL}/assets/img/logo-hd.png', 'foundingDate': '2025-09-03',
-               'foundingLocation': {'@type': 'Place', 'name': 'Rabat'}, 'email': CONTACT, 'description': desc}
+               'foundingLocation': {'@type': 'Place', 'name': 'Rabat'}, 'email': CONTACT, 'description': desc, 'sameAs': [u for _, _, u in SOCIAL]}
         ld = '\n<script type="application/ld+json">' + json.dumps(org, ensure_ascii=False) + '</script>'
     if ld_extra:
         ld += '\n<script type="application/ld+json">' + json.dumps(ld_extra, ensure_ascii=False) + '</script>'
@@ -350,6 +350,15 @@ def header(lang, frm, key, cur=None, alt=None):
 </header>
 {drawer(lang, frm, key, cur, alt)}'''
 
+def social(lang, kind='icons'):
+    """The association's LinkedIn and Facebook pages: round icons in the footer, icon and name elsewhere, in black or white
+    only. They open in a new tab."""
+    head, each = FOLLOW[lang]
+    lis = ''.join(f'<li><a href="{H.escape(u)}" target="_blank" rel="noopener me">{SHARE_ICONS[k]}'
+                  + (f'<span class="so-n">{name}</span>' if kind != 'icons' else f'<span class="sr-only">{each.format(net=name)}</span>') + '</a></li>'
+                  for k, name, u in SOCIAL)
+    return f'<div class="follow follow-{kind}"><p class="follow-h">{head}</p><ul class="social">{lis}</ul></div>'
+
 def footer(lang, frm):
     t, a, f = T[lang], assets(frm), T[lang]['footer']
     short = lambda k: t['nav'].get(k) or (EXTRA_LABEL[lang].get(k) if k != 'actualites' else None) or label_of(lang, k)
@@ -358,7 +367,7 @@ def footer(lang, frm):
     return f'''<footer class="site-footer dark">
  <div class="wrap">
   <div class="top">
-   <div><img src="{a}img/logo-white.png" alt="AMCIPP" width="157" height="40"><p class="name">{t["fullname"]}</p><p class="addr">{f["city"]}<br><a href="mailto:{CONTACT}">{CONTACT}</a></p></div>
+   <div><img src="{a}img/logo-white.png" alt="AMCIPP" width="157" height="40"><p class="name">{t["fullname"]}</p><p class="addr">{f["city"]}<br><a href="mailto:{CONTACT}">{CONTACT}</a></p>{social(lang)}</div>
    {cols}
   </div>
   <div class="bot"><span>© {YEAR} AMCIPP</span><ul>{legal}</ul></div>
@@ -738,7 +747,7 @@ def blog_listing(lang, frm):
            f'<p class="bf-count" role="status" data-forms="{forms}"></p></form>')
     cards = ''.join(post_card(lang, frm, q) for q in posts)
     none = f'<div class="blog-none" hidden><p>{ui["none"]}</p><button class="btn" type="button">{ui["reset"]}</button></div>'
-    return f'<div class="blog">{bar}<ul class="cards blog-cards">{cards}</ul>{none}</div>'
+    return f'<div class="blog">{bar}<ul class="cards blog-cards">{cards}</ul>{none}{social(lang, "band")}</div>'
 
 SHARE_ICONS = {
  'linkedin': '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4.2 9.2h3.3V20H4.2zM5.85 3.9a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.8M9.6 9.2h3.15v1.48h.05c.44-.83 1.51-1.71 3.11-1.71 3.33 0 3.94 2.19 3.94 5.04V20h-3.28v-5.24c0-1.25-.02-2.86-1.74-2.86-1.75 0-2.01 1.36-2.01 2.77V20H9.6z"/></svg>',
@@ -941,7 +950,7 @@ def render_sections(lang, frm, key, secs):
             body += (f'<div class="logos"><figure><img src="{a}img/logo.png" alt="{alt[0]}" width="900" height="230" loading="lazy" decoding="async"></figure>'
                      f'<figure class="dark"><img src="{a}img/logo-white.png" alt="{alt[1]}" width="900" height="230" loading="lazy" decoding="async"></figure></div>')
         if s.get('email'):
-            body += f'<p class="mail"><a class="link" href="mailto:{CONTACT}">{CONTACT}</a></p>'
+            body += f'<p class="mail"><a class="link" href="mailto:{CONTACT}">{CONTACT}</a></p>' + social(lang, 'named')
         if s.get('more'):
             body += f'<p><a class="link" href="{href(lang, frm, s["more"][0])}">{s["more"][1]}</a></p>'
         if s.get('review'):

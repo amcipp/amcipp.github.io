@@ -7,7 +7,7 @@
 
 NAME = 'Applied Economics and Policy Evaluation Review'
 ISSN = ''              # e-ISSN, once assigned by the BNRM
-COVER = ('journal-cover.png', 1200, 1600)   # tools/make_cover.py
+COVER = ('issue-cover.png', 1200, 1600)   # the inaugural issue's cover in the manner of the old society journals, tools/make_issue_cover.py
 
 # Issues, newest first, and their articles. While ISSUES is empty the pages show the first issue as in preparation.
 # An issue:   {'volume': 1, 'number': 1, 'date': '2027-06', 'articles': ['slug', ...]}
