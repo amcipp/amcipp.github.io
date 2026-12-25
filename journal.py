@@ -17,6 +17,29 @@ COVER = ('issue-cover.png', 1200, 1600)   # the inaugural issue's cover in the m
 ISSUES = []
 ARTICLES = {}
 
+# The issue in preparation, shown on the journal home and the issues page while ISSUES is empty: its cover and the
+# themes the president proposed (24 Dec 2026), labelled as themes, since no article is accepted yet.
+FORTHCOMING = {
+ 'volume': 1, 'number': 1,
+ 'label': {'fr': 'Volume 1, numéro 1, numéro inaugural', 'ar': 'المجلد 1، العدد 1، العدد الافتتاحي', 'en': 'Volume 1, issue 1, inaugural issue'},
+ 'status': {'fr': 'En préparation', 'ar': 'قيد الإعداد', 'en': 'In preparation'},
+ 'title': {'fr': 'L’avenir des politiques fondées sur les preuves', 'ar': 'مستقبل السياسات المبنية على الأدلة', 'en': 'The Future of Evidence-Based Policymaking'},
+ 'themes_h': {'fr': 'Thèmes du numéro', 'ar': 'محاور العدد', 'en': 'Themes of the issue'},
+ 'themes': {
+  'fr': [('Résilience macroéconomique et réformes structurelles', 'Évaluer les instruments de politique d’après-crise et l’intégration aux marchés mondiaux'),
+         ('Évaluation des politiques publiques fondée sur les preuves', 'Des cadres empiriques rigoureux pour mesurer l’impact économique et social'),
+         ('Éclairages fondés sur les données pour les économies émergentes', 'Comment une intervention budgétaire ciblée favorise un développement équitable de long terme'),
+         ('Rapport : modélisation économétrique et réforme de la régulation', '')],
+  'ar': [('الصمود الاقتصادي الكلي والإصلاحات الهيكلية', 'تقييم أدوات السياسات في مرحلة ما بعد الأزمات والاندماج في الأسواق العالمية'),
+         ('تقييم السياسات العمومية المبني على الأدلة', 'أطر تجريبية صارمة لقياس الأثر الاقتصادي والاجتماعي'),
+         ('رؤى مستندة إلى البيانات للاقتصادات الصاعدة', 'كيف يدفع التدخل الموازناتي الموجَّه تنمية منصفة على المدى الطويل'),
+         ('تقرير: النمذجة الاقتصادية القياسية وإصلاح التنظيم', '')],
+  'en': [('Macroeconomic resilience and structural reforms', 'Evaluating post-crisis policy instruments and global market integration'),
+         ('Evidence-based public policy evaluation', 'Rigorous empirical frameworks for measuring economic and social impact'),
+         ('Data-driven insights for emerging economies', 'How targeted fiscal intervention drives long-term equitable development'),
+         ('Report: econometric modelling and regulatory reform', '')]},
+}
+
 # The adopted editorial charter: {'fr': [sections], 'ar': [...], 'en': [...]}, same shape as page sections. None until the vote.
 CHARTER = None
 

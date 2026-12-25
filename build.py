@@ -5,7 +5,7 @@ from content import (INDEXNOW_KEY, LANGS, DIR, CONTACT, SLUG, MONTHS, T, EXTRA_L
 from pages import DESC, P, RUBRICS, PAGE_RUBRIC, GROUPS, DRAWER_UI, SUBNAVS, LOGO_ALT
 from veille import NOBEL, FOUNDERS, REFORMS, SEED_NEWS
 from blog import TOPICS, UI as BLOG_UI, IMAGES as BLOG_IMAGES, POSTS, NETWORKS, commons_page
-from journal import NAME as JNAME, UI as JUI, KEYS as JKEYS, BLURB as JBLURB, ISSUES, ARTICLES, CHARTER, COVER, ISSN
+from journal import NAME as JNAME, UI as JUI, KEYS as JKEYS, BLURB as JBLURB, ISSUES, ARTICLES, CHARTER, COVER, ISSN, FORTHCOMING
 VEILLE = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'veille.json'), encoding='utf-8'))
 BUILD_DAY = datetime.date.today()
 
@@ -910,6 +910,8 @@ def render_sections(lang, frm, key, secs):
             body += ''.join(issue_block(lang, frm, x) for x in s['issue_list'])
         elif s.get('current') and ISSUES:
             body += issue_block(lang, frm, ISSUES[0])
+        elif (s.get('current') or s.get('issues')) and FORTHCOMING:
+            body += forthcoming_block(lang, frm) + (f'<p class="fc-more">{s["soon"]["more"]}</p>' if s.get('soon', {}).get('more') else '')
         elif s.get('soon'):
             body += soon(lang, s['soon'])
         if s.get('index'):
@@ -998,6 +1000,14 @@ def journal_sections(lang, key, secs):
     if CHARTER and key == 'revue-politiques':
         return CHARTER['policies'][lang] + [s for s in secs if s['id'] == 'regles']
     return secs
+
+def forthcoming_block(lang, frm):
+    """The issue in preparation: its cover beside its number, its title and its themes."""
+    F, a = FORTHCOMING, assets(frm)
+    th = ''.join(f'<li><span class="fc-t">{t}</span>' + (f'<span class="fc-s">{x}</span>' if x else '') + '</li>' for t, x in F['themes'][lang])
+    return (f'<div class="fc"><figure class="fc-cover"><a href="{a}img/{COVER[0]}"><img src="{a}img/{COVER[0]}" alt="{JUI[lang]["cover_alt"]}" width="{COVER[1]}" height="{COVER[2]}" loading="lazy" decoding="async"></a></figure>'
+            f'<div class="fc-tx"><p class="fc-k"><span>{F["label"][lang]}</span><span class="fc-st">{F["status"][lang]}</span></p>'
+            f'<h3 class="fc-h">{F["title"][lang]}</h3><p class="fc-th">{F["themes_h"][lang]}</p><ul class="fc-l">{th}</ul></div></div>')
 
 def article_path(slug):
     l = ARTICLES[slug].get('lang', 'en')

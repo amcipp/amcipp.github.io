@@ -860,3 +860,19 @@ html:has(dialog.bio[open]){overflow:hidden}
 .follow-band{display:flex;align-items:center;justify-content:space-between;gap:16px 32px;flex-wrap:wrap;margin-top:56px;padding-top:28px;border-top:1px solid var(--rule)}
 .follow-band .follow-h{font:500 22px/30px var(--display)}
 .follow-band .social{margin:0}
+/* The issue in preparation: its cover beside its number, title and themes */
+.fc{display:grid;grid-template-columns:200px minmax(0,1fr);gap:36px;align-items:start}
+.fc-cover{margin:0}
+.fc-cover img{display:block;width:100%;height:auto;box-shadow:0 10px 24px rgba(17,18,20,.16),0 1px 3px rgba(17,18,20,.2)}
+.fc-cover a:focus-visible{outline-offset:4px}
+.fc-k{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0;font-size:15px;line-height:22px;color:var(--muted)}
+.fc-st{padding:2px 10px;border:1px solid var(--head);color:var(--head);font-size:13px;line-height:18px;font-weight:600}
+.fc-h{margin:10px 0 0;color:var(--head);font:500 28px/36px var(--display);text-wrap:balance}
+.fc-th{margin:24px 0 0;font-size:14px;line-height:20px;font-weight:600;color:var(--muted)}
+.fc-l{margin:8px 0 0;padding:0;list-style:none;border-top:1px solid var(--rule)}
+.fc-l li{padding:12px 0;border-bottom:1px solid var(--rule)}
+.fc-t{display:block;color:var(--head);font-weight:600;font-size:17px;line-height:25px}
+.fc-s{display:block;margin-top:2px;font-size:15px;line-height:22px;color:var(--muted)}
+.fc-more{margin:24px 0 0}
+@media (max-width:700px){.fc{grid-template-columns:120px minmax(0,1fr);gap:20px}.fc-h{font-size:22px;line-height:29px}}
+@media (max-width:460px){.fc{grid-template-columns:1fr}.fc-cover{width:150px}}
