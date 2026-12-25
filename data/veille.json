@@ -1,7 +1,15 @@
 {
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "news": [],
  "papers": [
+  {
+   "title": "Mining Student Voices: A Text-Mining Case Application for Evaluating Open-Ended Responses in a First-Generation Student Support Program",
+   "url": "https://doi.org/10.1177/10982140261517672",
+   "doi": "10.1177/10982140261517672",
+   "source": "American Journal of Evaluation",
+   "date": "2026-12-24",
+   "lang": "en"
+  },
   {
    "title": "Landing on Water: Air Interdiction, Drug-Trafficking Displacement, and Violence in the Brazilian Amazon",
    "url": "https://doi.org/10.1257/app.20240737",
@@ -14,46 +22,6 @@
    "title": "Willingness to Pay for Workplace Amenities",
    "url": "https://doi.org/10.1257/app.20250146",
    "doi": "10.1257/app.20250146",
-   "source": "American Economic Journal: Applied Economics",
-   "date": "2026-12-23",
-   "lang": "en"
-  },
-  {
-   "title": "Forward-Looking Labor Supply Responses to Changes in Pension Wealth: Evidence from Germany",
-   "url": "https://doi.org/10.1257/app.20240822",
-   "doi": "10.1257/app.20240822",
-   "source": "American Economic Journal: Applied Economics",
-   "date": "2026-12-23",
-   "lang": "en"
-  },
-  {
-   "title": "Development Effects of Electrification: Evidence from the Topographic Placement of Hydropower Plants in Brazil: Reply",
-   "url": "https://doi.org/10.1257/app.20240791",
-   "doi": "10.1257/app.20240791",
-   "source": "American Economic Journal: Applied Economics",
-   "date": "2026-12-23",
-   "lang": "en"
-  },
-  {
-   "title": "Class Disparities and Discrimination in Traffic Stops and Searches",
-   "url": "https://doi.org/10.1257/app.20250397",
-   "doi": "10.1257/app.20250397",
-   "source": "American Economic Journal: Applied Economics",
-   "date": "2026-12-23",
-   "lang": "en"
-  },
-  {
-   "title": "There Goes the Neighborhood? The Local Impacts of State Policies That Override Municipal Zoning",
-   "url": "https://doi.org/10.1257/app.20250044",
-   "doi": "10.1257/app.20250044",
-   "source": "American Economic Journal: Applied Economics",
-   "date": "2026-12-23",
-   "lang": "en"
-  },
-  {
-   "title": "Who Knows? Information Access and Endogenous Network Formation",
-   "url": "https://doi.org/10.1257/app.20230126",
-   "doi": "10.1257/app.20230126",
    "source": "American Economic Journal: Applied Economics",
    "date": "2026-12-23",
    "lang": "en"
@@ -75,9 +43,41 @@
    "lang": "en"
   },
   {
-   "title": "Time Is Not Money: An Experiment with Community Contribution Requirements in Cash and Labor",
-   "url": "https://doi.org/10.1257/app.20240041",
-   "doi": "10.1257/app.20240041",
+   "title": "Forward-Looking Labor Supply Responses to Changes in Pension Wealth: Evidence from Germany",
+   "url": "https://doi.org/10.1257/app.20240822",
+   "doi": "10.1257/app.20240822",
+   "source": "American Economic Journal: Applied Economics",
+   "date": "2026-12-23",
+   "lang": "en"
+  },
+  {
+   "title": "Who Knows? Information Access and Endogenous Network Formation",
+   "url": "https://doi.org/10.1257/app.20230126",
+   "doi": "10.1257/app.20230126",
+   "source": "American Economic Journal: Applied Economics",
+   "date": "2026-12-23",
+   "lang": "en"
+  },
+  {
+   "title": "Development Effects of Electrification: Evidence from the Topographic Placement of Hydropower Plants in Brazil: Reply",
+   "url": "https://doi.org/10.1257/app.20240791",
+   "doi": "10.1257/app.20240791",
+   "source": "American Economic Journal: Applied Economics",
+   "date": "2026-12-23",
+   "lang": "en"
+  },
+  {
+   "title": "Class Disparities and Discrimination in Traffic Stops and Searches",
+   "url": "https://doi.org/10.1257/app.20250397",
+   "doi": "10.1257/app.20250397",
+   "source": "American Economic Journal: Applied Economics",
+   "date": "2026-12-23",
+   "lang": "en"
+  },
+  {
+   "title": "Development Effects of Electrification: Evidence from the Topographic Placement of Hydropower Plants in Brazil: Comment",
+   "url": "https://doi.org/10.1257/app.20230048",
+   "doi": "10.1257/app.20230048",
    "source": "American Economic Journal: Applied Economics",
    "date": "2026-12-23",
    "lang": "en"
@@ -94,6 +94,14 @@
    "title": "The Geography of Child Penalties and Gender Norms: A Pseudo-Event Study Approach",
    "url": "https://doi.org/10.1257/app.20240026",
    "doi": "10.1257/app.20240026",
+   "source": "American Economic Journal: Applied Economics",
+   "date": "2026-12-23",
+   "lang": "en"
+  },
+  {
+   "title": "There Goes the Neighborhood? The Local Impacts of State Policies That Override Municipal Zoning",
+   "url": "https://doi.org/10.1257/app.20250044",
+   "doi": "10.1257/app.20250044",
    "source": "American Economic Journal: Applied Economics",
    "date": "2026-12-23",
    "lang": "en"
@@ -347,27 +355,11 @@
    "lang": "en"
   },
   {
-   "title": "Rethinking Realist Evaluation of Complex Social Interventions: From Causal Snapshots to Adaptive Causal Learning",
-   "url": "https://doi.org/10.1177/10982140261502408",
-   "doi": "10.1177/10982140261502408",
-   "source": "American Journal of Evaluation",
-   "date": "2026-11-01",
-   "lang": "en"
-  },
-  {
    "title": "Patchworking rigour through Tori Dey: An African bricolage for complex evaluations",
    "url": "https://doi.org/10.1177/13563890261491348",
    "doi": "10.1177/13563890261491348",
    "source": "Evaluation",
    "date": "2026-10-30",
-   "lang": "en"
-  },
-  {
-   "title": "From participation to evaluative authority: Hybrid monitoring and evaluation systems as negotiated architectures in Mauritania",
-   "url": "https://doi.org/10.1177/13563890261493515",
-   "doi": "10.1177/13563890261493515",
-   "source": "Evaluation",
-   "date": "2026-10-29",
    "lang": "en"
   },
   {
@@ -387,11 +379,11 @@
    "lang": "en"
   },
   {
-   "title": "Universal evaluation ethics? A comparative study of ethical guidelines from an Aristotelian perspective",
-   "url": "https://doi.org/10.1177/13563890261486831",
-   "doi": "10.1177/13563890261486831",
+   "title": "From participation to evaluative authority: Hybrid monitoring and evaluation systems as negotiated architectures in Mauritania",
+   "url": "https://doi.org/10.1177/13563890261493515",
+   "doi": "10.1177/13563890261493515",
    "source": "Evaluation",
-   "date": "2026-10-28",
+   "date": "2026-10-29",
    "lang": "en"
   },
   {
@@ -399,6 +391,14 @@
    "url": "https://doi.org/10.1093/wber/lhag038",
    "doi": "10.1093/wber/lhag038",
    "source": "The World Bank Economic Review",
+   "date": "2026-10-28",
+   "lang": "en"
+  },
+  {
+   "title": "Universal evaluation ethics? A comparative study of ethical guidelines from an Aristotelian perspective",
+   "url": "https://doi.org/10.1177/13563890261486831",
+   "doi": "10.1177/13563890261486831",
+   "source": "Evaluation",
    "date": "2026-10-28",
    "lang": "en"
   },
@@ -459,25 +459,25 @@
    "lang": "en"
   },
   {
+   "title": "Effects of promoting conflict management: evidence from Guatemala’s Polochic Valley",
+   "url": "https://doi.org/10.1080/19439342.2026.2712305",
+   "doi": "10.1080/19439342.2026.2712305",
+   "source": "Journal of Development Effectiveness",
+   "date": "2026-09-29",
+   "lang": "en"
+  },
+  {
+   "title": "Rigorously evaluating peacebuilding interventions: a brief review and introduction to the special issue",
+   "url": "https://doi.org/10.1080/19439342.2026.2715933",
+   "doi": "10.1080/19439342.2026.2715933",
+   "source": "Journal of Development Effectiveness",
+   "date": "2026-09-29",
+   "lang": "en"
+  },
+  {
    "title": "Can peace radio shift social cohesion? Experimental evidence from a one-off narrative exposure in rural Sierra Leone",
    "url": "https://doi.org/10.1080/19439342.2026.2714961",
    "doi": "10.1080/19439342.2026.2714961",
-   "source": "Journal of Development Effectiveness",
-   "date": "2026-09-29",
-   "lang": "en"
-  },
-  {
-   "title": "Evaluating the peacebuilding effects of the Juba Peace Agreement on violence against civilians: evidence from an interrupted time series analysis",
-   "url": "https://doi.org/10.1080/19439342.2026.2720018",
-   "doi": "10.1080/19439342.2026.2720018",
-   "source": "Journal of Development Effectiveness",
-   "date": "2026-09-29",
-   "lang": "en"
-  },
-  {
-   "title": "Multilateral peacebuilding in practice: addressing farmer-herder disputes along the border of Sierra Leone and Guinea",
-   "url": "https://doi.org/10.1080/19439342.2026.2713143",
-   "doi": "10.1080/19439342.2026.2713143",
    "source": "Journal of Development Effectiveness",
    "date": "2026-09-29",
    "lang": "en"
@@ -558,5 +558,5 @@
   }
  ],
  "nobel": [],
- "daily": "2026-12-24"
+ "daily": "2026-12-25"
 }
