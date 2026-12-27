@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "news": [],
  "papers": [
   {
@@ -51,25 +51,17 @@
    "lang": "en"
   },
   {
-   "title": "Landing on Water: Air Interdiction, Drug-Trafficking Displacement, and Violence in the Brazilian Amazon",
-   "url": "https://doi.org/10.1257/app.20240737",
-   "doi": "10.1257/app.20240737",
+   "title": "Development Effects of Electrification: Evidence from the Topographic Placement of Hydropower Plants in Brazil: Reply",
+   "url": "https://doi.org/10.1257/app.20240791",
+   "doi": "10.1257/app.20240791",
    "source": "American Economic Journal: Applied Economics",
    "date": "2026-12-23",
    "lang": "en"
   },
   {
-   "title": "Willingness to Pay for Workplace Amenities",
-   "url": "https://doi.org/10.1257/app.20250146",
-   "doi": "10.1257/app.20250146",
-   "source": "American Economic Journal: Applied Economics",
-   "date": "2026-12-23",
-   "lang": "en"
-  },
-  {
-   "title": "Time Is Not Money: An Experiment with Community Contribution Requirements in Cash and Labor",
-   "url": "https://doi.org/10.1257/app.20240041",
-   "doi": "10.1257/app.20240041",
+   "title": "Quantifying the Role of Firms in Intergenerational Mobility",
+   "url": "https://doi.org/10.1257/app.20240450",
+   "doi": "10.1257/app.20240450",
    "source": "American Economic Journal: Applied Economics",
    "date": "2026-12-23",
    "lang": "en"
@@ -99,33 +91,25 @@
    "lang": "en"
   },
   {
-   "title": "There Goes the Neighborhood? The Local Impacts of State Policies That Override Municipal Zoning",
-   "url": "https://doi.org/10.1257/app.20250044",
-   "doi": "10.1257/app.20250044",
-   "source": "American Economic Journal: Applied Economics",
-   "date": "2026-12-23",
-   "lang": "en"
-  },
-  {
-   "title": "Quantifying the Role of Firms in Intergenerational Mobility",
-   "url": "https://doi.org/10.1257/app.20240450",
-   "doi": "10.1257/app.20240450",
-   "source": "American Economic Journal: Applied Economics",
-   "date": "2026-12-23",
-   "lang": "en"
-  },
-  {
-   "title": "Development Effects of Electrification: Evidence from the Topographic Placement of Hydropower Plants in Brazil: Reply",
-   "url": "https://doi.org/10.1257/app.20240791",
-   "doi": "10.1257/app.20240791",
-   "source": "American Economic Journal: Applied Economics",
-   "date": "2026-12-23",
-   "lang": "en"
-  },
-  {
    "title": "Forward-Looking Labor Supply Responses to Changes in Pension Wealth: Evidence from Germany",
    "url": "https://doi.org/10.1257/app.20240822",
    "doi": "10.1257/app.20240822",
+   "source": "American Economic Journal: Applied Economics",
+   "date": "2026-12-23",
+   "lang": "en"
+  },
+  {
+   "title": "Development Effects of Electrification: Evidence from the Topographic Placement of Hydropower Plants in Brazil: Comment",
+   "url": "https://doi.org/10.1257/app.20230048",
+   "doi": "10.1257/app.20230048",
+   "source": "American Economic Journal: Applied Economics",
+   "date": "2026-12-23",
+   "lang": "en"
+  },
+  {
+   "title": "Landing on Water: Air Interdiction, Drug-Trafficking Displacement, and Violence in the Brazilian Amazon",
+   "url": "https://doi.org/10.1257/app.20240737",
+   "doi": "10.1257/app.20240737",
    "source": "American Economic Journal: Applied Economics",
    "date": "2026-12-23",
    "lang": "en"
@@ -139,9 +123,25 @@
    "lang": "en"
   },
   {
-   "title": "Development Effects of Electrification: Evidence from the Topographic Placement of Hydropower Plants in Brazil: Comment",
-   "url": "https://doi.org/10.1257/app.20230048",
-   "doi": "10.1257/app.20230048",
+   "title": "Time Is Not Money: An Experiment with Community Contribution Requirements in Cash and Labor",
+   "url": "https://doi.org/10.1257/app.20240041",
+   "doi": "10.1257/app.20240041",
+   "source": "American Economic Journal: Applied Economics",
+   "date": "2026-12-23",
+   "lang": "en"
+  },
+  {
+   "title": "Willingness to Pay for Workplace Amenities",
+   "url": "https://doi.org/10.1257/app.20250146",
+   "doi": "10.1257/app.20250146",
+   "source": "American Economic Journal: Applied Economics",
+   "date": "2026-12-23",
+   "lang": "en"
+  },
+  {
+   "title": "There Goes the Neighborhood? The Local Impacts of State Policies That Override Municipal Zoning",
+   "url": "https://doi.org/10.1257/app.20250044",
+   "doi": "10.1257/app.20250044",
    "source": "American Economic Journal: Applied Economics",
    "date": "2026-12-23",
    "lang": "en"
@@ -467,9 +467,9 @@
    "lang": "en"
   },
   {
-   "title": "Development of the resistance to recruitment (R2R) scale: a novel measure for children at risk of recruitment by armed forces and armed groups",
-   "url": "https://doi.org/10.1080/19439342.2026.2720017",
-   "doi": "10.1080/19439342.2026.2720017",
+   "title": "Can peace radio shift social cohesion? Experimental evidence from a one-off narrative exposure in rural Sierra Leone",
+   "url": "https://doi.org/10.1080/19439342.2026.2714961",
+   "doi": "10.1080/19439342.2026.2714961",
    "source": "Journal of Development Effectiveness",
    "date": "2026-09-29",
    "lang": "en"
@@ -558,5 +558,5 @@
   }
  ],
  "nobel": [],
- "daily": "2026-12-26"
+ "daily": "2026-12-27"
 }
