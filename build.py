@@ -973,6 +973,8 @@ def render_sections(lang, frm, key, secs):
                      f'<ul class="refs-l"{" dir=" + chr(34) + "ltr" + chr(34) + " lang=" + chr(34) + "en" + chr(34) if lang == "ar" else ""}>' + ''.join(f'<li>{x}</li>' for x in R) + '</ul></details>')
         if s.get('criteria'):
             body += '<ul class="rl">' + ''.join(f'<li>{x}</li>' for x in COL.CRITERIA[lang]) + '</ul>'
+        if s.get('list'):   # a plain list of points (the conference's submission checklist)
+            body += '<ul class="rl">' + ''.join(f'<li>{x}</li>' for x in s['list']) + '</ul>'
         if s.get('people'):
             body += '<ul class="ppl">' + ''.join(f'<li><span class="ppl-n" lang="fr" dir="ltr">{g} {f}</span>' + (f'<span class="ppl-i">{COL.INST[i][lang]}</span>' if i else '') + '</li>'
                                                  for g, f, i in s['people']) + '</ul>'
@@ -1422,6 +1424,8 @@ def fr_typo(html):
     for p in parts:
         if not p.startswith('<'):
             p = re.sub(r' ([?!;:»])', '\u202f\\1', p).replace('« ', '«\u202f').replace('n° ', 'n°\u00a0')
+            for _ in (0, 1):   # thousands stay on one line: 6 000, 23 000, 1 000 000
+                p = re.sub(r'(?<![\d,.])(\d{1,3}) (\d{3})(?!\d)', '\\1\u202f\\2', p)
         out.append(p)
     return ''.join(out)
 

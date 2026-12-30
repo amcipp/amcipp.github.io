@@ -189,23 +189,27 @@ HOME = {  # the hero's two actions ('submit' once PLATFORM is set, 'rules' befor
                   ('text', '8 themes', 'From social protection to evaluation methods')]},
 }
 
-# Fourteen short pages, one subject each. The first row of tabs holds eight; the call's pages and the practical pages
+# Seventeen short pages, one subject each. The first row of tabs holds eight; the call's pages and the practical pages
 # have their own second row (GROUPS), the first page of each group being the one its first-row tab opens.
-KEYS = ['colloque', 'colloque-appel', 'colloque-axes', 'colloque-soumettre', 'colloque-modeles', 'colloque-dates', 'colloque-publication',
+KEYS = ['colloque', 'colloque-appel', 'colloque-axes', 'colloque-soumettre', 'colloque-preparer', 'colloque-modeles', 'colloque-declarations',
+        'colloque-verification', 'colloque-dates', 'colloque-publication',
         'colloque-conferenciers', 'colloque-programme', 'colloque-inscription', 'colloque-pratique', 'colloque-faq',
         'colloque-comites', 'colloque-partenaires']
 NAV = ['colloque', 'colloque-appel', 'colloque-conferenciers', 'colloque-programme', 'colloque-inscription', 'colloque-pratique',
        'colloque-comites', 'colloque-partenaires']
-GROUPS = {'colloque-appel': ['colloque-appel', 'colloque-axes', 'colloque-soumettre', 'colloque-modeles', 'colloque-dates', 'colloque-publication'],
+GROUPS = {'colloque-appel': ['colloque-appel', 'colloque-axes', 'colloque-soumettre', 'colloque-preparer', 'colloque-modeles', 'colloque-declarations',
+                            'colloque-verification', 'colloque-dates', 'colloque-publication'],
           'colloque-pratique': ['colloque-pratique', 'colloque-faq']}
 SLUGS = {'fr': {'colloque': 'colloque-2027', 'colloque-appel': 'colloque-2027/appel-a-contributions', 'colloque-axes': 'colloque-2027/axes',
-                'colloque-soumettre': 'colloque-2027/soumettre', 'colloque-modeles': 'colloque-2027/modeles', 'colloque-dates': 'colloque-2027/dates-importantes',
+                'colloque-soumettre': 'colloque-2027/soumettre', 'colloque-preparer': 'colloque-2027/preparer-le-texte', 'colloque-modeles': 'colloque-2027/modeles',
+                'colloque-declarations': 'colloque-2027/anonymat-et-declarations', 'colloque-verification': 'colloque-2027/avant-le-depot', 'colloque-dates': 'colloque-2027/dates-importantes',
                 'colloque-publication': 'colloque-2027/publication', 'colloque-conferenciers': 'colloque-2027/conferenciers',
                 'colloque-programme': 'colloque-2027/programme', 'colloque-inscription': 'colloque-2027/inscription',
                 'colloque-pratique': 'colloque-2027/informations-pratiques', 'colloque-faq': 'colloque-2027/questions-frequentes',
                 'colloque-comites': 'colloque-2027/comites', 'colloque-partenaires': 'colloque-2027/partenaires'},
          'en': {'colloque': 'conference-2027', 'colloque-appel': 'conference-2027/call-for-papers', 'colloque-axes': 'conference-2027/themes',
-                'colloque-soumettre': 'conference-2027/submission', 'colloque-modeles': 'conference-2027/templates', 'colloque-dates': 'conference-2027/key-dates',
+                'colloque-soumettre': 'conference-2027/submission', 'colloque-preparer': 'conference-2027/preparing-the-paper', 'colloque-modeles': 'conference-2027/templates',
+                'colloque-declarations': 'conference-2027/anonymity-and-declarations', 'colloque-verification': 'conference-2027/submission-checklist', 'colloque-dates': 'conference-2027/key-dates',
                 'colloque-publication': 'conference-2027/publication', 'colloque-conferenciers': 'conference-2027/keynote-speakers',
                 'colloque-programme': 'conference-2027/programme', 'colloque-inscription': 'conference-2027/registration',
                 'colloque-pratique': 'conference-2027/practical-information', 'colloque-faq': 'conference-2027/faq',
@@ -216,21 +220,24 @@ UI = {
         'nav': {'colloque': 'Le colloque', 'colloque-appel': 'Appel à contributions', 'colloque-conferenciers': 'Conférenciers',
                 'colloque-programme': 'Programme', 'colloque-inscription': 'Inscription', 'colloque-pratique': 'Informations pratiques',
                 'colloque-comites': 'Comités', 'colloque-partenaires': 'Partenaires'},
-        'sub': {'colloque-appel': 'Argumentaire', 'colloque-axes': 'Axes', 'colloque-soumettre': 'Soumettre', 'colloque-modeles': 'Modèles', 'colloque-dates': 'Dates importantes',
+        'sub': {'colloque-appel': 'Argumentaire', 'colloque-axes': 'Axes', 'colloque-soumettre': 'Soumettre', 'colloque-preparer': 'Préparer le texte', 'colloque-modeles': 'Modèles',
+                'colloque-declarations': 'Déclarations', 'colloque-verification': 'Avant le dépôt', 'colloque-dates': 'Dates importantes',
                 'colloque-publication': 'Publication', 'colloque-pratique': 'Lieu et accès', 'colloque-faq': 'Questions fréquentes'}},
  'ar': {'tba': 'يُعلَن عنه لاحقًا', 'aria': 'صفحات الندوة', 'aria2': 'صفحات هذا الجزء', 'open': 'فتح منصة الندوة', 'past': 'انقضى',
         'ics': 'إضافة هذه المواعيد إلى مفكرتي', 'ics_s': 'ملف ics.',
         'nav': {'colloque': 'الندوة', 'colloque-appel': 'الدعوة إلى المساهمة', 'colloque-conferenciers': 'المحاضرون المدعوون',
                 'colloque-programme': 'البرنامج', 'colloque-inscription': 'التسجيل', 'colloque-pratique': 'معلومات عملية',
                 'colloque-comites': 'اللجان', 'colloque-partenaires': 'الشركاء'},
-        'sub': {'colloque-appel': 'الورقة التأطيرية', 'colloque-axes': 'المحاور', 'colloque-soumettre': 'تقديم مقترح', 'colloque-modeles': 'النماذج', 'colloque-dates': 'المواعيد المهمة',
+        'sub': {'colloque-appel': 'الورقة التأطيرية', 'colloque-axes': 'المحاور', 'colloque-soumettre': 'تقديم مقترح', 'colloque-preparer': 'إعداد النص', 'colloque-modeles': 'النماذج',
+                'colloque-declarations': 'التصريحات', 'colloque-verification': 'قبل الإيداع', 'colloque-dates': 'المواعيد المهمة',
                 'colloque-publication': 'النشر', 'colloque-pratique': 'المكان والوصول', 'colloque-faq': 'أسئلة متكررة'}},
  'en': {'tba': 'To be announced', 'aria': 'Conference pages', 'aria2': 'Pages in this part', 'open': 'Open the conference platform', 'past': 'passed',
         'ics': 'Add these dates to my calendar', 'ics_s': '.ics file',
         'nav': {'colloque': 'Conference home', 'colloque-appel': 'Call for papers', 'colloque-conferenciers': 'Keynote speakers',
                 'colloque-programme': 'Programme', 'colloque-inscription': 'Registration', 'colloque-pratique': 'Practical information',
                 'colloque-comites': 'Committees', 'colloque-partenaires': 'Partners'},
-        'sub': {'colloque-appel': 'Rationale', 'colloque-axes': 'Themes', 'colloque-soumettre': 'Submission', 'colloque-modeles': 'Templates', 'colloque-dates': 'Key dates',
+        'sub': {'colloque-appel': 'Rationale', 'colloque-axes': 'Themes', 'colloque-soumettre': 'Submission', 'colloque-preparer': 'Preparation', 'colloque-modeles': 'Templates',
+                'colloque-declarations': 'Declarations', 'colloque-verification': 'Checklist', 'colloque-dates': 'Key dates',
                 'colloque-publication': 'Publication', 'colloque-pratique': 'Venue and access', 'colloque-faq': 'FAQ'}},
 }
 
@@ -257,7 +264,10 @@ HUB = {
  'fr': [('colloque-appel', 'Appel à contributions', 'L’argumentaire du colloque et l’appel en PDF, en trois langues.'),
         ('colloque-axes', 'Axes', 'Les contributions attendues et les huit axes de l’appel.'),
         ('colloque-soumettre', 'Soumettre une proposition', 'Le résumé étendu, l’évaluation en double aveugle et le dépôt.'),
+        ('colloque-preparer', 'Préparer le texte', 'La structure du texte complet, les tableaux, les figures, les équations et les références.'),
         ('colloque-modeles', 'Modèles de texte', 'Les modèles Word et LaTeX du résumé étendu et du texte complet.'),
+        ('colloque-declarations', 'Anonymat et déclarations', 'Le fichier anonyme, les informations données au dépôt, l’IA générative et les données.'),
+        ('colloque-verification', 'Avant le dépôt', 'Les dix points à vérifier avant de déposer une proposition.'),
         ('colloque-dates', 'Dates importantes', 'Du 8 février, date limite des résumés, au colloque du 6 mai 2027.'),
         ('colloque-publication', 'Publication', 'Un ouvrage collectif ou un numéro spécial de la revue de l’AMCIPP.'),
         ('colloque-conferenciers', 'Conférenciers invités', 'Les conférences plénières, annoncées prochainement.'),
@@ -270,7 +280,10 @@ HUB = {
  'ar': [('colloque-appel', 'الدعوة إلى تقديم المساهمات', 'الورقة التأطيرية للندوة والدعوة بصيغة PDF، بثلاث لغات.'),
         ('colloque-axes', 'المحاور', 'المساهمات المنتظرة والمحاور الثمانية للدعوة.'),
         ('colloque-soumettre', 'تقديم مقترح', 'الملخص الموسع والتحكيم مزدوج السرية والإيداع.'),
+        ('colloque-preparer', 'إعداد النص', 'بنية النص الكامل والجداول والأشكال والمعادلات والمراجع.'),
         ('colloque-modeles', 'نماذج النصوص', 'نماذج Word وLaTeX للملخص الموسع وللنص الكامل.'),
+        ('colloque-declarations', 'السرية والتصريحات', 'الملف مجهول الهوية والمعلومات المقدَّمة عند الإيداع والذكاء الاصطناعي التوليدي والمعطيات.'),
+        ('colloque-verification', 'قبل الإيداع', 'النقاط العشر التي ينبغي التحقق منها قبل إيداع المقترح.'),
         ('colloque-dates', 'المواعيد المهمة', 'من 8 فبراير، آخر أجل لتقديم الملخصات، إلى انعقاد الندوة يوم 6 ماي 2027.'),
         ('colloque-publication', 'النشر', 'كتاب جماعي أو عدد خاص من مجلة الجمعية.'),
         ('colloque-conferenciers', 'المحاضرون المدعوون', 'المحاضرات العامة، ويُعلَن عنها قريبًا.'),
@@ -283,7 +296,10 @@ HUB = {
  'en': [('colloque-appel', 'Call for papers', 'The conference’s rationale and the call in PDF, in three languages.'),
         ('colloque-axes', 'Themes', 'The expected contributions and the eight themes of the call.'),
         ('colloque-soumettre', 'Submitting a proposal', 'The extended abstract, double-blind review and submission.'),
+        ('colloque-preparer', 'Preparing the paper', 'Structure of the full paper, tables, figures, equations and references.'),
         ('colloque-modeles', 'Templates', 'Word and LaTeX templates for the extended abstract and the full paper.'),
+        ('colloque-declarations', 'Anonymity and declarations', 'The anonymous file, the information given at submission, generative AI and data.'),
+        ('colloque-verification', 'Submission checklist', 'Ten points to check before submitting a proposal.'),
         ('colloque-dates', 'Key dates', 'From the abstract deadline on 8 February to the conference on 6 May 2027.'),
         ('colloque-publication', 'Publication', 'An edited volume or a special issue of AMCIPP’s journal.'),
         ('colloque-conferenciers', 'Keynote speakers', 'The keynote lectures, to be announced soon.'),
@@ -426,11 +442,11 @@ def pages():
         ('fichier', 'Fichier', 'Word ou PDF, anonyme.')], 'more': ('colloque-modeles', 'Modèles Word et LaTeX')},
       {'id': 'evaluation', 'h2': 'Évaluation en double aveugle', 'paras': [
         'Chaque proposition est évaluée en double aveugle par deux membres du comité scientifique. Le fichier est donc anonyme : le nom et l’affiliation des auteurs n’apparaissent ni dans le texte ni dans les propriétés du fichier. Le nom, l’affiliation, le statut et l’adresse électronique de chaque auteur, ainsi que l’auteur correspondant, sont indiqués séparément lors du dépôt.',
-        'Les évaluateurs retiennent cinq critères.'], 'criteria': True},
+        'Les évaluateurs retiennent cinq critères.'], 'criteria': True, 'more': ('colloque-declarations', 'Anonymat et déclarations')},
       {'id': 'depot', 'h2': 'Déposer la proposition', 'platform': True,
-       'soon': {'kind': 'text', 'lead': 'Le dépôt se fait sur la plateforme du colloque, dont le lien sera publié sur cette page.', 'more': 'Les propositions sont attendues au plus tard le lundi 8 février 2027.'}},
+       'soon': {'kind': 'text', 'lead': 'Le dépôt se fait sur la plateforme du colloque, dont le lien sera publié sur cette page.', 'more': 'Les propositions sont attendues au plus tard le lundi 8 février 2027.'}, 'more': ('colloque-verification', 'Avant le dépôt')},
       {'id': 'texte-complet', 'h2': 'Après acceptation', 'paras': [
-        'Les auteurs retenus envoient leur texte complet, de 6 000 à 9 000 mots, références et annexes comprises, au plus tard le lundi 12 avril 2027. Après le colloque, les textes complets font l’objet d’une seconde évaluation en double aveugle en vue de leur publication.']},
+        'Les auteurs retenus envoient leur texte complet, de 6 000 à 9 000 mots, références et annexes comprises, au plus tard le lundi 12 avril 2027. Après le colloque, les textes complets font l’objet d’une seconde évaluation en double aveugle en vue de leur publication.'], 'more': ('colloque-preparer', 'Préparer le texte')},
      ]},
      'ar': {'label': 'ندوة 2027', 'title': 'تقديم مقترح', 'colloque': True, 'dek': 'محتوى المقترح وطريقة تقييمه وكيفية إيداعه.', 'sections': [
       {'id': 'proposition', 'h2': 'المقترح', 'items': [
@@ -441,11 +457,11 @@ def pages():
         ('fichier', 'الملف', 'بصيغة Word أو PDF، دون أي إشارة إلى هوية المؤلفين.')], 'more': ('colloque-modeles', 'نماذج Word وLaTeX')},
       {'id': 'evaluation', 'h2': 'التحكيم مزدوج السرية', 'paras': [
         'يُحكَّم كل مقترح تحكيمًا مزدوج السرية من طرف عضوين في اللجنة العلمية. لذلك يُقدَّم الملف دون أي إشارة إلى هوية المؤلفين، فلا تظهر أسماؤهم ولا انتماءاتهم في النص ولا في خصائص الملف. أما اسم كل مؤلف وانتماؤه وصفته وعنوان بريده الإلكتروني، وكذا اسم المؤلف المراسل، فتُذكَر على حدة عند الإيداع.',
-        'ويعتمد المحكّمون خمسة معايير.'], 'criteria': True},
+        'ويعتمد المحكّمون خمسة معايير.'], 'criteria': True, 'more': ('colloque-declarations', 'السرية والتصريحات')},
       {'id': 'depot', 'h2': 'إيداع المقترح', 'platform': True,
-       'soon': {'kind': 'text', 'lead': 'يتم الإيداع على منصة الندوة، وسيُنشر رابطها في هذه الصفحة.', 'more': 'تُقدَّم المقترحات في أجل أقصاه يوم الاثنين 8 فبراير 2027.'}},
+       'soon': {'kind': 'text', 'lead': 'يتم الإيداع على منصة الندوة، وسيُنشر رابطها في هذه الصفحة.', 'more': 'تُقدَّم المقترحات في أجل أقصاه يوم الاثنين 8 فبراير 2027.'}, 'more': ('colloque-verification', 'قبل الإيداع')},
       {'id': 'texte-complet', 'h2': 'بعد القبول', 'paras': [
-        'يرسل المؤلفون المقبولون نصوصهم الكاملة، من 6000 إلى 9000 كلمة بما فيها المراجع والملاحق، في أجل أقصاه يوم الاثنين 12 أبريل 2027. وبعد الندوة، تخضع النصوص الكاملة لتحكيم ثانٍ مزدوج السرية بهدف نشرها.']},
+        'يرسل المؤلفون المقبولون نصوصهم الكاملة، من 6000 إلى 9000 كلمة بما فيها المراجع والملاحق، في أجل أقصاه يوم الاثنين 12 أبريل 2027. وبعد الندوة، تخضع النصوص الكاملة لتحكيم ثانٍ مزدوج السرية بهدف نشرها.'], 'more': ('colloque-preparer', 'إعداد النص')},
      ]},
      'en': {'label': 'Conference 2027', 'title': 'Submitting a proposal', 'colloque': True, 'dek': 'What a proposal contains, how it is reviewed and how to submit it.', 'sections': [
       {'id': 'proposition', 'h2': 'The proposal', 'items': [
@@ -456,11 +472,11 @@ def pages():
         ('fichier', 'File', 'Word or PDF, anonymous.')], 'more': ('colloque-modeles', 'Word and LaTeX templates')},
       {'id': 'evaluation', 'h2': 'Double-blind review', 'paras': [
         'Each proposal is reviewed double-blind by two members of the scientific committee. The file is therefore anonymous: the authors’ names and affiliations appear neither in the text nor in the file’s properties. Each author’s name, affiliation, position and email address, and the name of the corresponding author, are entered separately at submission.',
-        'Reviewers apply five criteria.'], 'criteria': True},
+        'Reviewers apply five criteria.'], 'criteria': True, 'more': ('colloque-declarations', 'Anonymity and declarations')},
       {'id': 'depot', 'h2': 'Submitting the file', 'platform': True,
-       'soon': {'kind': 'text', 'lead': 'Proposals are deposited on the conference platform, whose link will be published on this page.', 'more': 'Proposals are due by Monday 8 February 2027.'}},
+       'soon': {'kind': 'text', 'lead': 'Proposals are deposited on the conference platform, whose link will be published on this page.', 'more': 'Proposals are due by Monday 8 February 2027.'}, 'more': ('colloque-verification', 'Submission checklist')},
       {'id': 'texte-complet', 'h2': 'After acceptance', 'paras': [
-        'Selected authors send their full paper, of 6,000 to 9,000 words including references and appendices, by Monday 12 April 2027. After the conference, the full papers undergo a second double-blind review with a view to publication.']},
+        'Selected authors send their full paper, of 6,000 to 9,000 words including references and appendices, by Monday 12 April 2027. After the conference, the full papers undergo a second double-blind review with a view to publication.'], 'more': ('colloque-preparer', 'Preparing the paper')},
      ]},
     }
     C['colloque-modeles'] = {
@@ -484,6 +500,120 @@ def pages():
         'The templates give the conference texts a common layout: the conference band with the chosen theme, the title, keywords and JEL codes, the word count, a 12-point Times font with double line spacing, numbered lines and pages, three-rule tables and numbered equations. References follow the seventh edition of the Publication Manual of the American Psychological Association (APA).',
         'The templates are anonymous. The Word template asks Word to remove the author’s name from the file’s properties at every save, and the LaTeX class leaves the PDF’s “Author” field empty. Authors’ names and affiliations are entered separately at submission.',
         'The LaTeX archive holds the amcipp class, a biblatex reference file and an example of each text with its PDF. It compiles with pdfLaTeX or XeLaTeX in French and English, with XeLaTeX in Arabic, and the bibliography with biber.'],
+       'more': ('colloque-soumettre', 'Submitting a proposal')}]),
+    }
+    # Guidance for authors, on the model of Elsevier's guides for authors (Journal of Public Economics, read 30 Dec 2026):
+    # article structure, tables, figures and equations, references and data; anonymity and declarations; a checklist.
+    # Within what the call already sets; eligibility of published work and proposals per author wait for the bureau.
+    C['colloque-preparer'] = {
+     'fr': pg('fr', 'Préparer le texte', 'La structure du texte complet, les tableaux, les figures, les équations et les références.', [
+      {'id': 'structure', 'h2': 'Structure du texte complet', 'paras': [
+        'Le texte complet s’ouvre sur un titre court et précis, sans abréviation, suivi d’un résumé d’un seul paragraphe de 250 mots au plus, de trois à six mots-clés et des codes JEL. Ses sections sont numérotées (1, 1.1, 1.1.1) et appelées par leur numéro dans le texte.',
+        'L’introduction pose la question de recherche, présente la politique ou le programme évalué et la contribution du texte, sans longue revue de littérature, et se termine par un bref plan. Viennent ensuite le contexte institutionnel, les données, la stratégie d’identification et ses hypothèses, les résultats et leur robustesse, puis une conclusion qui en tire les enseignements pour l’action publique. Le résumé étendu suit le même ordre sous une forme plus courte.',
+        'Les annexes sont désignées par des lettres, et leurs tableaux, figures et équations sont numérotés en conséquence (tableau A.1, figure B.2). Elles entrent dans le décompte de 6 000 à 9 000 mots.']},
+      {'id': 'tableaux', 'h2': 'Tableaux, figures et équations', 'paras': [
+        'Les tableaux sont saisis comme du texte modifiable, jamais comme des images. Ils sont numérotés dans l’ordre où le texte les appelle, avec un titre au-dessus, la source et les notes en dessous, et trois filets horizontaux sans filet vertical. Les tableaux de régression indiquent le nombre d’observations, les erreurs types et le niveau auquel elles sont regroupées.',
+        'Les figures sont numérotées et titrées de la même manière. Les graphiques sont fournis en format vectoriel (PDF, EPS ou SVG) et les images à 300 dpi au moins.',
+        'Les équations sont saisies avec l’éditeur d’équations de Word ou en LaTeX, jamais comme des images, et numérotées à droite lorsque le texte y renvoie. Les notes de bas de page restent rares et sont numérotées de façon continue.']},
+      {'id': 'references', 'h2': 'Références et données', 'paras': [
+        'Les références suivent la 7<sup>e</sup> édition des normes de l’APA. Chaque citation du texte figure dans la liste des références, et chaque référence de la liste est citée dans le texte. Le DOI est indiqué, lorsqu’il existe, sous la forme d’une adresse https://doi.org/.',
+        'Les jeux de données et les logiciels sont cités comme les publications, avec leur producteur, leur année, leur titre, leur version et leur adresse. Une enquête du Haut-Commissariat au Plan est ainsi citée par l’institution, l’année et le titre de l’enquête. Les documents de travail indiquent leur collection et leur numéro.'],
+       'more': ('colloque-modeles', 'Modèles Word et LaTeX')}]),
+     'ar': pg('ar', 'إعداد النص', 'بنية النص الكامل والجداول والأشكال والمعادلات والمراجع.', [
+      {'id': 'structure', 'h2': 'بنية النص الكامل', 'paras': [
+        'يُفتتح النص الكامل بعنوان قصير ودقيق خالٍ من الاختصارات، يليه ملخص من فقرة واحدة لا تتجاوز 250 كلمة، ثم من ثلاث إلى ست كلمات مفتاحية مع رموز JEL. وتُرقَّم أقسامه (1، 1.1، 1.1.1) ويُحال إليها في النص بأرقامها.',
+        'تطرح المقدمة سؤال البحث، وتقدّم السياسة أو البرنامج موضوع التقييم وإسهام النص، دون استعراض مطوّل للأدبيات، وتنتهي بعرض موجز لخطة النص. ثم يأتي السياق المؤسساتي، فالمعطيات، فاستراتيجية التعرّف وفرضياتها، فالنتائج ومتانتها، ثم خاتمة تستخلص منها الدروس للعمل العمومي. ويتبع الملخص الموسع الترتيب نفسه في صيغة أقصر.',
+        'تُرمَز الملاحق بالحروف، وتُرقَّم جداولها وأشكالها ومعادلاتها تبعًا لذلك (الجدول أ.1، الشكل ب.2). وتدخل الملاحق في احتساب عدد الكلمات المحدد بين 6000 و9000 كلمة.']},
+      {'id': 'tableaux', 'h2': 'الجداول والأشكال والمعادلات', 'paras': [
+        'تُدرَج الجداول نصًّا قابلًا للتعديل، لا صورًا. وتُرقَّم حسب ترتيب الإحالة إليها في النص، ويوضع عنوانها فوقها، ومصدرها وملاحظاتها تحتها، وتُرسم بثلاثة خطوط أفقية دون خطوط عمودية. وتذكر جداول الانحدار عدد المشاهدات والأخطاء المعيارية والمستوى الذي جُمِّعت عنده.',
+        'وتُرقَّم الأشكال وتُعنوَن بالطريقة نفسها. وتُقدَّم الرسوم البيانية بصيغة متجهية (PDF أو EPS أو SVG)، والصور بدقة لا تقل عن 300 نقطة في البوصة.',
+        'وتُكتب المعادلات بمحرر المعادلات في Word أو بلغة LaTeX، لا في شكل صور، وتُرقَّم إذا أحال إليها النص. وتبقى الهوامش قليلة وتُرقَّم ترقيمًا متسلسلًا.']},
+      {'id': 'references', 'h2': 'المراجع والمعطيات', 'paras': [
+        'تتبع المراجع الطبعة السابعة من معايير الجمعية الأمريكية لعلم النفس (APA). وكل استشهاد في النص يرد في قائمة المراجع، وكل مرجع في القائمة يُستشهد به في النص. ويُذكر المعرّف الرقمي DOI، إن وُجد، في شكل رابط يبدأ بـ <span dir="ltr">https://doi.org/</span>.',
+        'وتُوثَّق قواعد المعطيات والبرمجيات كما توثَّق المنشورات، بذكر الجهة المنتجة والسنة والعنوان والإصدار والرابط. فيُوثَّق بحث ميداني للمندوبية السامية للتخطيط مثلًا باسم المؤسسة وسنة البحث وعنوانه. وتذكر أوراق العمل السلسلة التي تنتمي إليها ورقمها.'],
+       'more': ('colloque-modeles', 'نماذج Word وLaTeX')}]),
+     'en': pg('en', 'Preparing the paper', 'The structure of the full paper, tables, figures, equations and references.', [
+      {'id': 'structure', 'h2': 'Structure of the full paper', 'paras': [
+        'The full paper opens with a short, precise title without abbreviations, followed by a single-paragraph abstract of at most 250 words, three to six keywords and JEL codes. Its sections are numbered (1, 1.1, 1.1.1) and referred to by number in the text.',
+        'The introduction states the research question, presents the policy or programme evaluated and the paper’s contribution, without a long literature review, and ends with a brief outline of the paper. It is followed by the institutional context, the data, the identification strategy and its assumptions, the results and their robustness, and a conclusion that draws the lessons for public policy. The extended abstract follows the same order in shorter form.',
+        'Appendices are lettered, and their tables, figures and equations are numbered accordingly (Table A.1, Figure B.2). They count towards the 6,000 to 9,000 words.']},
+      {'id': 'tableaux', 'h2': 'Tables, figures and equations', 'paras': [
+        'Tables are entered as editable text, never as images. They are numbered in the order in which the text calls them, with a title above, the source and notes below, and three horizontal rules without vertical rules. Regression tables report the number of observations, the standard errors and the level at which they are clustered.',
+        'Figures are numbered and titled in the same way. Charts are supplied in vector format (PDF, EPS or SVG) and images at 300 dpi or more.',
+        'Equations are entered with Word’s equation editor or in LaTeX, never as images, and numbered on the right when the text refers to them. Footnotes are kept few and numbered consecutively.']},
+      {'id': 'references', 'h2': 'References and data', 'paras': [
+        'References follow the seventh edition of APA style. Every citation in the text appears in the reference list, and every entry in the list is cited in the text. The DOI is given, where one exists, as an https://doi.org/ address.',
+        'Datasets and software are cited like publications, with their producer, year, title, version and address. A survey by the Haut-Commissariat au Plan is thus cited by the institution, the year and the title of the survey. Working papers give their series and number.'],
+       'more': ('colloque-modeles', 'Word and LaTeX templates')}]),
+    }
+    C['colloque-declarations'] = {
+     'fr': pg('fr', 'Anonymat et déclarations', 'Ce que le fichier anonyme ne contient pas et ce que les auteurs déclarent lors du dépôt.', [
+      {'id': 'anonyme', 'h2': 'Fichier anonyme', 'paras': [
+        'Le fichier déposé ne contient ni le nom ni l’affiliation des auteurs, ni remerciements, ni mention d’un financement qui permettrait de les reconnaître. Les travaux antérieurs des auteurs sont cités à la troisième personne, comme ceux de tout autre chercheur, et les liens vers une page personnelle ou un dépôt de données à leur nom sont retirés jusqu’à la décision.',
+        'Le nom du fichier ne contient pas celui des auteurs, et ses propriétés ne mentionnent ni auteur ni organisation. Les modèles du colloque retirent d’eux-mêmes le nom de l’auteur des propriétés du fichier.']},
+      {'id': 'depot', 'h2': 'Informations données lors du dépôt', 'paras': [
+        'Lors du dépôt, l’auteur correspondant indique pour chaque auteur son nom, son affiliation, son statut et son adresse électronique. Il indique aussi les sources de financement et le rôle éventuel du financeur dans l’étude, les liens d’intérêts de chaque auteur, ou la mention « aucun lien d’intérêts », ainsi que les remerciements. Ces informations restent hors du fichier anonyme et ne sont pas transmises aux évaluateurs.']},
+      {'id': 'ia', 'h2': 'Intelligence artificielle générative', 'paras': [
+        'Lorsque des outils d’intelligence artificielle générative ont servi à la rédaction, une courte déclaration placée avant les références nomme l’outil et l’usage qui en a été fait. Ces outils ne peuvent figurer parmi les auteurs, et les auteurs restent responsables de l’ensemble du texte. L’usage d’un correcteur d’orthographe ou de grammaire n’a pas à être déclaré.']},
+      {'id': 'donnees', 'h2': 'Données, éthique et préenregistrement', 'paras': [
+        'Le texte complet précise où se trouvent les données et le code utilisés, ou pourquoi ils ne peuvent être diffusés, par exemple lorsque des données administratives sont confidentielles. Les études fondées sur des enquêtes ou des expériences auprès de personnes indiquent, le cas échéant, l’avis du comité d’éthique et la manière dont le consentement des participants a été recueilli. Les essais contrôlés randomisés indiquent leur préenregistrement, par exemple dans l’AEA RCT Registry, lorsqu’il existe.'],
+       'more': ('colloque-verification', 'Avant le dépôt')}]),
+     'ar': pg('ar', 'السرية والتصريحات', 'ما لا يتضمنه الملف مجهول الهوية وما يصرّح به المؤلفون عند الإيداع.', [
+      {'id': 'anonyme', 'h2': 'الملف مجهول الهوية', 'paras': [
+        'لا يتضمن الملف المودَع أسماء المؤلفين ولا انتماءاتهم، ولا كلمات شكر ولا إشارة إلى تمويل قد يكشف هويتهم. ويُستشهد بالأعمال السابقة للمؤلفين بضمير الغائب كما يُستشهد بأعمال أي باحث آخر، وتُحذف الروابط المؤدية إلى صفحة شخصية أو إلى مستودع معطيات باسمهم إلى حين صدور القرار.',
+        'ولا يتضمن اسم الملف أسماء المؤلفين، ولا تذكر خصائصه مؤلفًا ولا مؤسسة. وتحذف نماذج الندوة اسم المؤلف من خصائص الملف تلقائيًا.']},
+      {'id': 'depot', 'h2': 'المعلومات المقدَّمة عند الإيداع', 'paras': [
+        'عند الإيداع، يذكر المؤلف المراسل اسم كل مؤلف وانتماءه وصفته وعنوان بريده الإلكتروني. ويذكر كذلك مصادر التمويل والدور الذي قد يكون للجهة الممولة في الدراسة، وتضارب المصالح لدى كل مؤلف أو عبارة «لا يوجد تضارب في المصالح»، وكلمات الشكر. وتبقى هذه المعلومات خارج الملف مجهول الهوية ولا تُرسَل إلى المحكّمين.']},
+      {'id': 'ia', 'h2': 'الذكاء الاصطناعي التوليدي', 'paras': [
+        'إذا استُعملت أدوات الذكاء الاصطناعي التوليدي في الكتابة، يُدرَج قبل المراجع تصريح قصير يذكر الأداة والغرض الذي استُعملت من أجله. ولا يمكن إدراج هذه الأدوات ضمن المؤلفين، ويظل المؤلفون مسؤولين عن النص كله. ولا يلزم التصريح باستعمال المدقق الإملائي أو النحوي.']},
+      {'id': 'donnees', 'h2': 'المعطيات والأخلاقيات والتسجيل المسبق', 'paras': [
+        'يبيّن النص الكامل مكان وجود المعطيات والشفرة البرمجية المستعملة، أو سبب تعذّر نشرها، كما هو الحال حين تكون المعطيات الإدارية سرية. وتذكر الدراسات القائمة على بحوث ميدانية أو تجارب على أشخاص، عند الاقتضاء، رأي لجنة الأخلاقيات وطريقة الحصول على موافقة المشاركين. وتذكر التجارب العشوائية المضبوطة تسجيلها المسبق، في سجل <span dir="ltr" lang="en">AEA RCT Registry</span> مثلًا، إن وُجد.'],
+       'more': ('colloque-verification', 'قبل الإيداع')}]),
+     'en': pg('en', 'Anonymity and declarations', 'What the anonymous file leaves out and what authors declare at submission.', [
+      {'id': 'anonyme', 'h2': 'Anonymous file', 'paras': [
+        'The file submitted contains neither the authors’ names nor their affiliations, and no acknowledgements or mention of funding that would identify them. The authors’ earlier work is cited in the third person, like that of any other researcher, and links to a personal page or a data repository in their name are removed until the decision.',
+        'The file name does not contain the authors’ names, and its properties name no author or organisation. The conference templates remove the author’s name from the file’s properties by themselves.']},
+      {'id': 'depot', 'h2': 'Information given at submission', 'paras': [
+        'At submission, the corresponding author enters each author’s name, affiliation, position and email address. The corresponding author also gives the sources of funding and any role the funder played in the study, each author’s competing interests, or the statement “no competing interests”, and the acknowledgements. This information stays outside the anonymous file and is not passed on to reviewers.']},
+      {'id': 'ia', 'h2': 'Generative artificial intelligence', 'paras': [
+        'Where generative artificial intelligence tools were used in writing, a short statement placed before the references names the tool and what it was used for. These tools cannot be listed as authors, and the authors remain responsible for the whole text. The use of a spelling or grammar checker need not be declared.']},
+      {'id': 'donnees', 'h2': 'Data, ethics and pre-registration', 'paras': [
+        'The full paper states where the data and code used can be found, or why they cannot be shared, for instance when administrative data are confidential. Studies based on surveys of people or experiments with them report, where relevant, the opinion of the ethics committee and how participants’ consent was obtained. Randomised controlled trials report their pre-registration, for instance in the AEA RCT Registry, where one exists.'],
+       'more': ('colloque-verification', 'Submission checklist')}]),
+    }
+    C['colloque-verification'] = {
+     'fr': pg('fr', 'Avant le dépôt', 'Les points à vérifier avant de déposer une proposition.', [
+      {'id': 'liste', 'h2': 'Liste de vérification', 'paras': ['Avant de déposer une proposition, les auteurs vérifient les points suivants.'], 'list': [
+        'Le résumé étendu compte de 800 à 1 200 mots, hors références.', 'Il indique l’axe choisi, trois à six mots-clés et les codes JEL.',
+        'Il est rédigé en français, en anglais ou en arabe.', 'Le fichier, en Word ou en PDF, est anonyme, jusque dans son nom et ses propriétés.',
+        'Les travaux antérieurs des auteurs sont cités à la troisième personne.',
+        'Chaque citation figure dans la liste des références, au format APA, et chaque référence est citée.',
+        'Les tableaux et les équations sont saisis comme du texte, non comme des images.',
+        'Le nom, l’affiliation, le statut et l’adresse électronique de chaque auteur, l’auteur correspondant, les financements et les liens d’intérêts sont prêts à être indiqués lors du dépôt.',
+        'Une déclaration sur l’usage de l’intelligence artificielle générative figure avant les références si de tels outils ont servi.',
+        'Le dépôt a lieu au plus tard le lundi 8 février 2027.'],
+       'more': ('colloque-soumettre', 'Soumettre une proposition')}]),
+     'ar': pg('ar', 'قبل الإيداع', 'النقاط التي ينبغي التحقق منها قبل إيداع المقترح.', [
+      {'id': 'liste', 'h2': 'قائمة التحقق', 'paras': ['قبل إيداع المقترح، يتحقق المؤلفون من النقاط الآتية.'], 'list': [
+        'يتراوح الملخص الموسع بين 800 و1200 كلمة، دون احتساب المراجع.', 'يذكر المحور المختار، ومن ثلاث إلى ست كلمات مفتاحية، ورموز JEL.',
+        'يُكتب بالعربية أو الفرنسية أو الإنجليزية.', 'الملف، بصيغة Word أو PDF، مجهول الهوية، بما في ذلك اسمه وخصائصه.',
+        'يُستشهد بالأعمال السابقة للمؤلفين بضمير الغائب.',
+        'كل استشهاد يرد في قائمة المراجع وفق معايير APA، وكل مرجع في القائمة يُستشهد به.',
+        'الجداول والمعادلات مكتوبة نصًّا لا صورًا.',
+        'اسم كل مؤلف وانتماؤه وصفته وعنوان بريده الإلكتروني، والمؤلف المراسل، ومصادر التمويل وتضارب المصالح، جاهزة للإدخال عند الإيداع.',
+        'يرد قبل المراجع تصريح باستعمال الذكاء الاصطناعي التوليدي إذا استُعملت أدواته.',
+        'يتم الإيداع في أجل أقصاه يوم الاثنين 8 فبراير 2027.'],
+       'more': ('colloque-soumettre', 'تقديم مقترح')}]),
+     'en': pg('en', 'Submission checklist', 'What to check before submitting a proposal.', [
+      {'id': 'liste', 'h2': 'Checklist', 'paras': ['Before submitting a proposal, authors check the following points.'], 'list': [
+        'The extended abstract is 800 to 1,200 words long, excluding references.', 'It states the chosen theme, three to six keywords and JEL codes.',
+        'It is written in French, English or Arabic.', 'The file, in Word or PDF, is anonymous, down to its name and properties.',
+        'The authors’ earlier work is cited in the third person.',
+        'Every citation appears in the reference list, in APA style, and every reference is cited.',
+        'Tables and equations are entered as text, not as images.',
+        'Each author’s name, affiliation, position and email address, the corresponding author, the funding and the competing interests are ready to be entered at submission.',
+        'A statement on the use of generative artificial intelligence appears before the references if such tools were used.',
+        'The proposal is submitted by Monday 8 February 2027.'],
        'more': ('colloque-soumettre', 'Submitting a proposal')}]),
     }
     C['colloque-inscription'] = {
@@ -611,6 +741,15 @@ BLURB = {
  'colloque-modeles': {'fr': 'Les modèles Word et LaTeX du résumé étendu et du texte complet pour le colloque 2027 de l’AMCIPP, en trois langues.',
                       'ar': 'نماذج Word وLaTeX للملخص الموسع وللنص الكامل في ندوة الجمعية 2027، بثلاث لغات.',
                       'en': 'Word and LaTeX templates for the extended abstract and the full paper of AMCIPP’s 2027 conference, in three languages.'},
+ 'colloque-preparer': {'fr': 'Préparer le texte pour le colloque 2027 de l’AMCIPP : structure du texte complet, tableaux, figures, équations et références.',
+                       'ar': 'إعداد النص لندوة الجمعية 2027: بنية النص الكامل والجداول والأشكال والمعادلات والمراجع.',
+                       'en': 'Preparing the paper for AMCIPP’s 2027 conference: structure of the full paper, tables, figures, equations and references.'},
+ 'colloque-declarations': {'fr': 'Anonymat du fichier et déclarations des auteurs pour le colloque 2027 de l’AMCIPP : financement, liens d’intérêts, IA générative, données.',
+                           'ar': 'سرية الملف وتصريحات المؤلفين في ندوة الجمعية 2027: التمويل وتضارب المصالح والذكاء الاصطناعي التوليدي والمعطيات.',
+                           'en': 'Anonymity and author declarations for AMCIPP’s 2027 conference: funding, competing interests, generative AI, data.'},
+ 'colloque-verification': {'fr': 'Les points à vérifier avant de déposer une proposition au colloque 2027 de l’AMCIPP.',
+                           'ar': 'النقاط التي ينبغي التحقق منها قبل إيداع مقترح في ندوة الجمعية 2027.',
+                           'en': 'What to check before submitting a proposal to AMCIPP’s 2027 conference.'},
  'colloque-inscription': {'fr': 'S’inscrire au colloque 2027 de l’AMCIPP.', 'ar': 'التسجيل في ندوة الجمعية 2027.', 'en': 'Registering for AMCIPP’s 2027 conference.'},
  'colloque-programme': {'fr': 'Le programme du colloque 2027 de l’AMCIPP, le 6 mai 2027 à Rabat.', 'ar': 'برنامج ندوة الجمعية يوم 6 ماي 2027 بالرباط.', 'en': 'The programme of AMCIPP’s 2027 conference, 6 May 2027 in Rabat.'},
  'colloque-comites': {'fr': 'La coordination, le comité scientifique et le comité d’organisation du colloque 2027 de l’AMCIPP.',
