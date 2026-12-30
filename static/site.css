@@ -1158,3 +1158,11 @@ html:has(dialog.bio[open]){overflow:hidden}
 @media (max-width:720px){.cd-row{gap:6px;flex-wrap:nowrap}.cd-card{width:62px;height:64px;font-size:32px;line-height:64px;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%)}
  .cd-d .cd-card{width:80px}.cd-card b{height:64px}.cd-b b,.cd-fb b{margin-top:-32px}.cd-l{font-size:13px}
  [dir=rtl] .cd-card{clip-path:polygon(10px 0,100% 0,100% 100%,0 100%,0 10px)}}
+
+/* Running text is justified across the site, hyphenated in French and English, with the words of headlines, tiles' names
+   and the lines laid over photographs left as they are */
+main p,main dd,main .hub-d,.post-text p{text-align:justify;-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:7 4 4}
+main p.une-t,main .une-meta,main .meta,main .eyebrow,main .cm-when,main .cm-status,main .cm-kick,main .cm-name,main .cd-note,
+main .iq-l,main p.cta,main .soon-lead,main .ics,main .mail{text-align:start;-webkit-hyphens:manual;hyphens:manual}
+[dir=rtl] main p,[dir=rtl] main dd{-webkit-hyphens:manual;hyphens:manual}
+.home-news{padding-top:8px}

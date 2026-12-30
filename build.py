@@ -574,7 +574,7 @@ def claim(lang, frm):
     """The association's question, under the strip: the page's title, a sentence, and the way to the mission."""
     h = T[lang]['hero']
     return f'''<section class="claim" aria-labelledby="hero-h">
- <div class="wrap"><h1 id="hero-h">{h["title"]}</h1><div class="claim-side"><p class="dek">{h["dek"]}</p><p><a class="btn" href="{href(lang, frm, h["href"])}">{h["link"]}</a></p></div></div>
+ <div class="wrap"><h1 id="hero-h">{h["title"]}</h1><div class="claim-side"><p class="dek">{h["dek"]}</p><p><a class="btn" href="{href(lang, frm, "apropos")}">{h["about"]}</a></p></div></div>
 </section>
 '''
 
@@ -664,6 +664,20 @@ def news(lang, frm):
  <div class="wrap">
   <div class="sec-head"><h2 id="news-h">{t["news_h"]}</h2><a class="link" href="{href(lang, frm, "actualites")}">{t["news_all"]}</a></div>
   <div class="news-body">{lead}{tease}</div>
+ </div>
+</section>
+'''
+
+def home_news(lang, frm):
+    """The home page's news: the latest posts of the News page, each with its photograph, and the way to all of them."""
+    t, posts = T[lang], live_posts()[:3]
+    if not posts:
+        return ''
+    cards = ''.join(post_card(lang, frm, q, 'h3') for q in posts)
+    return f'''<section class="section home-news" aria-labelledby="news-h">
+ <div class="wrap">
+  <div class="sec-head"><h2 id="news-h">{t["news_h"]}</h2><a class="link" href="{href(lang, frm, "actualites")}">{t["news_all"]}</a></div>
+  <ul class="cards blog-cards{" two" if len(posts) == 2 else ""}">{cards}</ul>
  </div>
 </section>
 '''
@@ -860,7 +874,7 @@ def write_seo():
 def home(lang):
     frm, t = page_path(lang, 'home'), T[lang]
     doc = (head(lang, t['home_title'], t['home_desc'], frm, INTRO_HEAD) + intro_layer(lang, frm) + header(lang, frm, 'home')
-           + '<main id="main">\n' + une(lang, frm) + claim(lang, frm) + news(lang, frm) + featured(lang, frm) + assoc(lang, frm) + veille_band(lang, frm)
+           + '<main id="main">\n' + une(lang, frm) + claim(lang, frm) + home_news(lang, frm)   # the strip, who we are, the news: nothing more
            + (letter_band(lang, frm) if NEWSLETTER else '') + '</main>\n'
            + footer(lang, frm))
     SEARCH_DOCS[lang].append({'u': frm, 't': t['home_title'], 's': '', 'x': strip(doc)})
