@@ -1114,3 +1114,22 @@ html:has(dialog.bio[open]){overflow:hidden}
 @media (max-width:900px){.col-page .prose-page{padding:36px 26px 44px;clip-path:polygon(0 0,calc(100% - 32px) 0,100% 32px,100% 100%,0 100%)}[dir=rtl] .col-page .prose-page{clip-path:polygon(32px 0,100% 0,100% 100%,0 100%,0 32px)}}
 @media (max-width:720px){.col-page .page-body{padding:20px 0 56px}.col-page .page-body>.wrap{padding:0 14px}.col-page .dl-sheets{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.col-page *,.col-page *::before,.col-page *::after,.col-page .cm-sub{animation:none!important;transition:none!important}.cm-trail{display:none}}
+/* the conference's rows of tabs: shiny black, a light passing across them now and then */
+.col-page{--col-l:#79b8a8}
+.col-page .subnav{position:relative;overflow:hidden;border:0;border-top:1px solid rgba(255,255,255,.07);
+  background:linear-gradient(180deg,#24272b 0,#141619 46%,#0a0b0d 54%,#050607 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -1px 0 rgba(0,0,0,.6)}
+.col-page .subnav::after{content:"";position:absolute;top:0;bottom:0;left:-35%;width:28%;pointer-events:none;
+  background:linear-gradient(105deg,transparent 0,rgba(255,255,255,.05) 40%,rgba(255,255,255,.16) 50%,rgba(255,255,255,.05) 60%,transparent 100%);animation:col-sheen 9s ease-in-out 1.2s infinite}
+[dir=rtl] .col-page .subnav::after{left:auto;right:-35%;animation-name:col-sheen-rtl}
+@keyframes col-sheen{0%{left:-35%}24%{left:115%}100%{left:115%}}
+@keyframes col-sheen-rtl{0%{right:-35%}24%{right:115%}100%{right:115%}}
+.col-page .subnav .wrap,.col-page .subnav ul{position:relative;z-index:1}
+.col-page .subnav a{color:rgba(255,255,255,.72);border-bottom-color:transparent;transition:color .25s,border-color .25s}
+.col-page .subnav a:hover{color:#fff;border-bottom-color:rgba(255,255,255,.35)}
+.col-page .subnav a[aria-current]{color:#fff;border-bottom-color:var(--col-l)}
+.col-page .subnav a:focus-visible{outline-color:#fff}
+.col-page .subnav2{border-top:1px solid rgba(255,255,255,.06);background:linear-gradient(180deg,#1a1c20 0,#101114 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.col-page .subnav2::after{animation-delay:1.9s;opacity:.7}
+.col-page .subnav2 a{color:rgba(255,255,255,.64)}
+.col-page .subnav2 a[aria-current]{color:#fff;border-bottom-color:var(--col-l)}
+@media (prefers-reduced-motion:reduce){.col-page .subnav::after{display:none}}
