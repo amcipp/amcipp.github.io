@@ -96,6 +96,7 @@ INST = {
  'um5-agdal': {'fr': 'FSJES Agdal, Université Mohammed V de Rabat', 'en': 'FSJES Agdal, Mohammed V University in Rabat', 'ar': 'كلية العلوم القانونية والاقتصادية والاجتماعية أكدال، جامعة محمد الخامس بالرباط'},
  'um5-sale': {'fr': 'FSJES Salé, Université Mohammed V de Rabat', 'en': 'FSJES Salé, Mohammed V University in Rabat', 'ar': 'كلية العلوم القانونية والاقتصادية والاجتماعية سلا، جامعة محمد الخامس بالرباط'},
  'um5-souissi': {'fr': 'FSJES Souissi, Université Mohammed V de Rabat', 'en': 'FSJES Souissi, Mohammed V University in Rabat', 'ar': 'كلية العلوم القانونية والاقتصادية والاجتماعية السويسي، جامعة محمد الخامس بالرباط'},
+ 'umi-encg': {'fr': 'ENCG Meknès, Université Moulay Ismaïl', 'en': 'ENCG Meknes, Moulay Ismail University', 'ar': 'المدرسة الوطنية للتجارة والتسيير مكناس، جامعة مولاي إسماعيل'},
  'umi-meknes': {'fr': 'FSJES Meknès, Université Moulay Ismaïl', 'en': 'FSJES Meknes, Moulay Ismail University', 'ar': 'كلية العلوم القانونية والاقتصادية والاجتماعية مكناس، جامعة مولاي إسماعيل'},
  'uit-feg': {'fr': 'FEG Kénitra, Université Ibn Tofaïl', 'en': 'FEG Kenitra, Ibn Tofail University', 'ar': 'كلية الاقتصاد والتدبير القنيطرة، جامعة ابن طفيل'},
  'encg-casa': {'fr': 'ENCG Casablanca, Université Hassan II de Casablanca', 'en': 'ENCG Casablanca, Hassan II University of Casablanca', 'ar': 'المدرسة الوطنية للتجارة والتسيير الدار البيضاء، جامعة الحسن الثاني بالدار البيضاء'},
@@ -119,14 +120,14 @@ INST = {
 # coordination. Added on 30 Dec 2026 from the journal's list ("Comité scientifique / Revue"), at M. Laarabi's request,
 # those awaiting confirmation included: Chidmi (Texas Tech), Uraguchi (BFH-HAFL) and Ibourk (Cadi Ayyad), as their
 # institutions' and RePEc pages write them, Ibourk as "Aomar"; Sadok (FSJES Souissi), written "Sadouk" in the list;
-# Idriss El Abbassi (FSJES Agdal), written "Driss" in the list; Barka (INPT) as the list gives him; Quarquach and
-# El Oubani with no institution, none being given or found.
+# Idriss El Abbassi (FSJES Agdal), written "Driss" in the list; Barka (INPT) as the list gives him; Quarquach
+# with no institution, none being given or found; El Oubani (ENCG Meknès), as M. Laarabi gave it on 30 Dec 2026.
 COORD = [('Redouan', 'Abdenour', 'um5-agdal'), ('Mohammed', 'Bijou', 'um5-agdal')]
 SCI = [
  ('Redouan', 'Abdenour', 'um5-agdal'), ('Hicham', 'Baddi', 'um5-sale'), ('Abdelhafid', 'Barka', 'inpt'),
  ('Mohamed', 'Benchekara', 'umi-meknes'), ('Mohammed', 'Bijou', 'um5-agdal'), ('Abdellatif', 'Chatri', 'um5-agdal'),
  ('Benaissa', 'Chidmi', 'ttu'), ('Atman', 'Dkhissi', 'uit-feg'), ('Ilhame', 'Dkhissi', 'uir'),
- ('Hicham', 'Drissi', 'encg-casa'), ('Idriss', 'El Abbassi', 'um5-agdal'), ('Ahmed', 'El Oubani', None),
+ ('Hicham', 'Drissi', 'encg-casa'), ('Idriss', 'El Abbassi', 'um5-agdal'), ('Ahmed', 'El Oubani', 'umi-encg'),
  ('Nouhaila', 'Ettalibi', 'rbs'), ('Abdellali', 'Fadlallah', 'insea'), ('Laila', 'Frija', 'rbs'),
  ('Aomar', 'Ibourk', 'uca-fsjes'), ('Marouane', 'Ikira', 'ucd-fsjes'), ('Eric', 'Kadio', 'upec'),
  ('Jalal', 'Ktit', 'um5-agdal'), ('Jawad', 'Laamir', 'uh1-feg'), ('Mohamed', 'Laarabi', 'um5-agdal'),
@@ -333,9 +334,9 @@ import json as _json
 CALL = _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'colloque_call.json'), encoding='utf-8'))
 
 # The six PDFs of the call, in static/docs (copied from the audited files of 30 Dec 2026): (language of the document, kind, file, pages)
-DOCS = [('fr', 'full', 'amcipp-2027-appel-a-contributions.pdf', 9), ('fr', 'short', 'amcipp-2027-appel-a-contributions-2-pages.pdf', 2),
-        ('en', 'full', 'amcipp-2027-call-for-papers.pdf', 9), ('en', 'short', 'amcipp-2027-call-for-papers-2-pages.pdf', 2),
-        ('ar', 'full', 'amcipp-2027-call-arabic.pdf', 9), ('ar', 'short', 'amcipp-2027-call-arabic-2-pages.pdf', 2)]
+DOCS = [('fr', 'full', 'amcipp-2027-appel-a-contributions.pdf', 8), ('fr', 'short', 'amcipp-2027-appel-a-contributions-2-pages.pdf', 2),
+        ('en', 'full', 'amcipp-2027-call-for-papers.pdf', 8), ('en', 'short', 'amcipp-2027-call-for-papers-2-pages.pdf', 2),
+        ('ar', 'full', 'amcipp-2027-call-arabic.pdf', 8), ('ar', 'short', 'amcipp-2027-call-arabic-2-pages.pdf', 2)]
 DOCS_UI = {
  'fr': {'lang': {'fr': 'Français', 'en': 'Anglais', 'ar': 'Arabe'}, 'full': 'Appel complet, {n} pages', 'short': 'Version courte, {n} pages',
         'size': 'PDF, {mb} Mo', 'refs': 'Afficher les {n} références'},
