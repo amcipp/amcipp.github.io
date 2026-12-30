@@ -930,13 +930,22 @@ def render_sections(lang, frm, key, secs):
         if s.get('cal'):
             body += colloque_calendar(lang)
         if s.get('axecards'):
-            body += '<ul class="axc">' + ''.join(f'<li><a href="{href(lang, frm, "colloque-appel#axes")}"><span class="axc-k">{COL.AXE[lang].format(n=n)}</span>'
+            body += '<ul class="axc">' + ''.join(f'<li><a href="{href(lang, frm, "colloque-axes")}"><span class="axc-k">{COL.AXE[lang].format(n=n)}</span>'
                                                  f'<span class="axc-t">{x}</span></a></li>' for n, x in enumerate(COL.AXES[lang], 1)) + '</ul>'
         if s.get('axes'):
             body += '<ol class="axes">' + ''.join(f'<li><span class="ax-n">{COL.AXE[lang].format(n=n)}</span><span class="ax-t">{x}</span></li>'
                                                   for n, x in enumerate(COL.AXES[lang], 1)) + '</ol>'
         if s.get('docs'):
             body += colloque_docs(lang, frm)
+        if s.get('hub'):   # the conference home's way to every page
+            body += '<ul class="hub">' + ''.join(f'<li><a href="{href(lang, frm, k)}"><span class="hub-t">{tt}</span><span class="hub-d">{dd}</span></a></li>'
+                                                for k, tt, dd in COL.HUB[lang]) + '</ul>'
+        if s.get('faq'):   # each question opens on its answer
+            body += '<div class="faq">' + ''.join(f'<details><summary>{q}</summary><p>{blog_text(lang, frm, x).replace("{cmail}", cmail)}</p></details>'
+                                                 for q, x in COL.FAQ[lang]) + '</div>'
+        if s.get('ics'):   # the five dates as a calendar file in the page's language
+            body += (f'<p class="ics"><a class="link" href="{assets(frm)}docs/amcipp-2027-{lang}.ics" download type="text/calendar">{COL.UI[lang]["ics"]}</a>'
+                     f' <span class="dl-s">({COL.UI[lang]["ics_s"]})</span></p>')
         if s.get('refs'):
             R = COL.CALL[lang]['refs']
             body += (f'<details class="refs-d"><summary>{COL.DOCS_UI[lang]["refs"].format(n=len(R))}</summary>'
@@ -1238,9 +1247,16 @@ def published_articles():
 def subnav(lang, frm, key):
     """The row of a rubric's pages under the page title, the current one marked, as on McKinsey's About Us."""
     sn = SUBNAVS[PAGE_RUBRIC[key]]
-    ui = sn[lang]
-    items = ''.join(f'<li><a href="{href(lang, frm, k)}"' + (' aria-current="page"' if k == key else '') + f'>{ui[k]}</a></li>' for k in sn['keys'])
-    return f'<nav class="subnav" aria-label="{ui["aria"]}"><div class="wrap"><ul>{items}</ul></div></nav>'
+    ui, groups = sn[lang], sn.get('groups', {})
+    grp = next((g for g, ks in groups.items() if key in ks), None)   # the second row the page belongs to, if any
+    def mark(k):
+        return ' aria-current="page"' if k == key else (' aria-current="true"' if k == grp else '')
+    items = ''.join(f'<li><a href="{href(lang, frm, k)}"{mark(k)}>{ui[k]}</a></li>' for k in sn['keys'])
+    row = f'<nav class="subnav" aria-label="{ui["aria"]}"><div class="wrap"><ul>{items}</ul></div></nav>'
+    if grp:
+        sub = ''.join(f'<li><a href="{href(lang, frm, k)}"' + (' aria-current="page"' if k == key else '') + f'>{ui["sub"][k]}</a></li>' for k in groups[grp])
+        row += f'<nav class="subnav subnav2" aria-label="{ui["aria2"]}"><div class="wrap"><ul>{sub}</ul></div></nav>'
+    return row
 
 def page(lang, key):
     frm, t = page_path(lang, key), T[lang]
@@ -1371,6 +1387,21 @@ def build_assets():
     bg.alpha_composite(sym.resize((140, 140), Image.LANCZOS), (20, 20))
     bg.convert('RGB').save(os.path.join(dst, 'img/apple-touch-icon.png'))
     os.remove(os.path.join(dst, 'img/symbol.png'))
+    if COL.SHOW:  # the five dates of the call as calendar files (RFC 5545), one per language
+        os.makedirs(os.path.join(dst, 'docs'), exist_ok=True)
+        esc = lambda x: x.replace('\\', '\\\\').replace(';', '\\;').replace(',', '\\,')
+        stamp = BUILD_DAY.strftime('%Y%m%dT000000Z')
+        for lg in LANGS:
+            ev = []
+            for n, (d, w) in enumerate(COL.DATES, 1):
+                d0 = datetime.date.fromisoformat(d)
+                ev += ['BEGIN:VEVENT', f'UID:amcipp-2027-{n}-{lg}@amcipp.org', f'DTSTAMP:{stamp}', f'DTSTART;VALUE=DATE:{d0:%Y%m%d}',
+                       f'DTEND;VALUE=DATE:{d0 + datetime.timedelta(days=1):%Y%m%d}', f'SUMMARY:{esc(COL.SHORT[lg] + COMMA[lg] + w[lg])}',
+                       f'URL:{SITE_URL}/{lg}/{SLUG[lg]["colloque-dates"]}/', 'END:VEVENT']
+            cal = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//AMCIPP//Colloque 2027//' + lg.upper(), 'CALSCALE:GREGORIAN',
+                   f'X-WR-CALNAME:{esc(COL.SHORT[lg])}'] + ev + ['END:VCALENDAR']
+            with open(os.path.join(dst, 'docs', f'amcipp-2027-{lg}.ics'), 'w', encoding='utf-8', newline='') as fh:
+                fh.write('\r\n'.join(cal) + '\r\n')
     if not COL.SHOW:  # the conference's pictures go online only with its pages
         for f in glob.glob(os.path.join(dst, 'img/colloque-*')):
             os.remove(f)

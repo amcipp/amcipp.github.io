@@ -187,17 +187,123 @@ HOME = {  # the hero's two actions ('submit' once PLATFORM is set, 'rules' befor
                   ('text', '8 themes', 'From social protection to evaluation methods')]},
 }
 
-KEYS = ['colloque', 'colloque-appel', 'colloque-soumettre', 'colloque-inscription', 'colloque-programme', 'colloque-comites']
+# Thirteen short pages, one subject each. The first row of tabs holds eight; the call's pages and the practical pages
+# have their own second row (GROUPS), the first page of each group being the one its first-row tab opens.
+KEYS = ['colloque', 'colloque-appel', 'colloque-axes', 'colloque-soumettre', 'colloque-dates', 'colloque-publication',
+        'colloque-conferenciers', 'colloque-programme', 'colloque-inscription', 'colloque-pratique', 'colloque-faq',
+        'colloque-comites', 'colloque-partenaires']
+NAV = ['colloque', 'colloque-appel', 'colloque-conferenciers', 'colloque-programme', 'colloque-inscription', 'colloque-pratique',
+       'colloque-comites', 'colloque-partenaires']
+GROUPS = {'colloque-appel': ['colloque-appel', 'colloque-axes', 'colloque-soumettre', 'colloque-dates', 'colloque-publication'],
+          'colloque-pratique': ['colloque-pratique', 'colloque-faq']}
+SLUGS = {'fr': {'colloque': 'colloque-2027', 'colloque-appel': 'colloque-2027/appel-a-contributions', 'colloque-axes': 'colloque-2027/axes',
+                'colloque-soumettre': 'colloque-2027/soumettre', 'colloque-dates': 'colloque-2027/dates-importantes',
+                'colloque-publication': 'colloque-2027/publication', 'colloque-conferenciers': 'colloque-2027/conferenciers',
+                'colloque-programme': 'colloque-2027/programme', 'colloque-inscription': 'colloque-2027/inscription',
+                'colloque-pratique': 'colloque-2027/informations-pratiques', 'colloque-faq': 'colloque-2027/questions-frequentes',
+                'colloque-comites': 'colloque-2027/comites', 'colloque-partenaires': 'colloque-2027/partenaires'},
+         'en': {'colloque': 'conference-2027', 'colloque-appel': 'conference-2027/call-for-papers', 'colloque-axes': 'conference-2027/themes',
+                'colloque-soumettre': 'conference-2027/submission', 'colloque-dates': 'conference-2027/key-dates',
+                'colloque-publication': 'conference-2027/publication', 'colloque-conferenciers': 'conference-2027/keynote-speakers',
+                'colloque-programme': 'conference-2027/programme', 'colloque-inscription': 'conference-2027/registration',
+                'colloque-pratique': 'conference-2027/practical-information', 'colloque-faq': 'conference-2027/faq',
+                'colloque-comites': 'conference-2027/committees', 'colloque-partenaires': 'conference-2027/partners'}}
 UI = {
- 'fr': {'aria': 'Pages du colloque', 'open': 'Ouvrir la plateforme du colloque', 'past': 'passé',
-        'nav': {'colloque': 'Le colloque', 'colloque-appel': 'Appel à contributions', 'colloque-soumettre': 'Soumettre',
-                'colloque-inscription': 'Inscription', 'colloque-programme': 'Programme', 'colloque-comites': 'Comités'}},
- 'ar': {'aria': 'صفحات الندوة', 'open': 'فتح منصة الندوة', 'past': 'انقضى',
-        'nav': {'colloque': 'الندوة', 'colloque-appel': 'الدعوة إلى المساهمة', 'colloque-soumettre': 'تقديم مقترح',
-                'colloque-inscription': 'التسجيل', 'colloque-programme': 'البرنامج', 'colloque-comites': 'اللجان'}},
- 'en': {'aria': 'Conference pages', 'open': 'Open the conference platform', 'past': 'passed',
-        'nav': {'colloque': 'Conference home', 'colloque-appel': 'Call for papers', 'colloque-soumettre': 'Submission',
-                'colloque-inscription': 'Registration', 'colloque-programme': 'Programme', 'colloque-comites': 'Committees'}},
+ 'fr': {'aria': 'Pages du colloque', 'aria2': 'Pages de cette partie', 'open': 'Ouvrir la plateforme du colloque', 'past': 'passé',
+        'ics': 'Ajouter ces dates à mon agenda', 'ics_s': 'fichier .ics',
+        'nav': {'colloque': 'Le colloque', 'colloque-appel': 'Appel à contributions', 'colloque-conferenciers': 'Conférenciers',
+                'colloque-programme': 'Programme', 'colloque-inscription': 'Inscription', 'colloque-pratique': 'Informations pratiques',
+                'colloque-comites': 'Comités', 'colloque-partenaires': 'Partenaires'},
+        'sub': {'colloque-appel': 'Argumentaire', 'colloque-axes': 'Axes', 'colloque-soumettre': 'Soumettre', 'colloque-dates': 'Dates importantes',
+                'colloque-publication': 'Publication', 'colloque-pratique': 'Lieu et accès', 'colloque-faq': 'Questions fréquentes'}},
+ 'ar': {'aria': 'صفحات الندوة', 'aria2': 'صفحات هذا الجزء', 'open': 'فتح منصة الندوة', 'past': 'انقضى',
+        'ics': 'إضافة هذه المواعيد إلى مفكرتي', 'ics_s': 'ملف ics.',
+        'nav': {'colloque': 'الندوة', 'colloque-appel': 'الدعوة إلى المساهمة', 'colloque-conferenciers': 'المحاضرون المدعوون',
+                'colloque-programme': 'البرنامج', 'colloque-inscription': 'التسجيل', 'colloque-pratique': 'معلومات عملية',
+                'colloque-comites': 'اللجان', 'colloque-partenaires': 'الشركاء'},
+        'sub': {'colloque-appel': 'الورقة التأطيرية', 'colloque-axes': 'المحاور', 'colloque-soumettre': 'تقديم مقترح', 'colloque-dates': 'المواعيد المهمة',
+                'colloque-publication': 'النشر', 'colloque-pratique': 'المكان والوصول', 'colloque-faq': 'أسئلة متكررة'}},
+ 'en': {'aria': 'Conference pages', 'aria2': 'Pages in this part', 'open': 'Open the conference platform', 'past': 'passed',
+        'ics': 'Add these dates to my calendar', 'ics_s': '.ics file',
+        'nav': {'colloque': 'Conference home', 'colloque-appel': 'Call for papers', 'colloque-conferenciers': 'Keynote speakers',
+                'colloque-programme': 'Programme', 'colloque-inscription': 'Registration', 'colloque-pratique': 'Practical information',
+                'colloque-comites': 'Committees', 'colloque-partenaires': 'Partners'},
+        'sub': {'colloque-appel': 'Rationale', 'colloque-axes': 'Themes', 'colloque-soumettre': 'Submission', 'colloque-dates': 'Key dates',
+                'colloque-publication': 'Publication', 'colloque-pratique': 'Venue and access', 'colloque-faq': 'FAQ'}},
+}
+
+# The conference home leads to every page through this grid: (page, title, one line)
+HUB = {
+ 'fr': [('colloque-appel', 'Appel à contributions', 'L’argumentaire du colloque et l’appel en PDF, en trois langues.'),
+        ('colloque-axes', 'Axes', 'Les contributions attendues et les huit axes de l’appel.'),
+        ('colloque-soumettre', 'Soumettre une proposition', 'Le résumé étendu, l’évaluation en double aveugle et le dépôt.'),
+        ('colloque-dates', 'Dates importantes', 'Du 8 février, date limite des résumés, au colloque du 6 mai 2027.'),
+        ('colloque-publication', 'Publication', 'Un ouvrage collectif ou un numéro spécial de la revue de l’AMCIPP.'),
+        ('colloque-conferenciers', 'Conférenciers invités', 'Les conférences plénières, annoncées prochainement.'),
+        ('colloque-programme', 'Programme', 'Le programme définitif, publié le lundi 26 avril 2027.'),
+        ('colloque-inscription', 'Inscription', 'Les modalités d’inscription, publiées prochainement.'),
+        ('colloque-pratique', 'Informations pratiques', 'Le lieu, les langues du colloque, l’accès à Rabat et le contact.'),
+        ('colloque-faq', 'Questions fréquentes', 'Les réponses aux questions les plus courantes sur l’appel.'),
+        ('colloque-comites', 'Comités', 'La coordination, le comité scientifique et le comité d’organisation.'),
+        ('colloque-partenaires', 'Partenaires', 'Les partenaires institutionnels et scientifiques du colloque.')],
+ 'ar': [('colloque-appel', 'الدعوة إلى تقديم المساهمات', 'الورقة التأطيرية للندوة والدعوة بصيغة PDF، بثلاث لغات.'),
+        ('colloque-axes', 'المحاور', 'المساهمات المنتظرة والمحاور الثمانية للدعوة.'),
+        ('colloque-soumettre', 'تقديم مقترح', 'الملخص الموسع والتحكيم مزدوج السرية والإيداع.'),
+        ('colloque-dates', 'المواعيد المهمة', 'من 8 فبراير، آخر أجل لتقديم الملخصات، إلى انعقاد الندوة يوم 6 ماي 2027.'),
+        ('colloque-publication', 'النشر', 'كتاب جماعي أو عدد خاص من مجلة الجمعية.'),
+        ('colloque-conferenciers', 'المحاضرون المدعوون', 'المحاضرات العامة، ويُعلَن عنها قريبًا.'),
+        ('colloque-programme', 'البرنامج', 'البرنامج النهائي، ويُنشر يوم الاثنين 26 أبريل 2027.'),
+        ('colloque-inscription', 'التسجيل', 'كيفيات التسجيل، وتُنشر قريبًا.'),
+        ('colloque-pratique', 'معلومات عملية', 'مكان الانعقاد ولغات الندوة والوصول إلى الرباط والاتصال.'),
+        ('colloque-faq', 'أسئلة متكررة', 'أجوبة عن أكثر الأسئلة شيوعًا حول الدعوة.'),
+        ('colloque-comites', 'اللجان', 'التنسيق واللجنة العلمية واللجنة التنظيمية.'),
+        ('colloque-partenaires', 'الشركاء', 'الشركاء المؤسساتيون والعلميون للندوة.')],
+ 'en': [('colloque-appel', 'Call for papers', 'The conference’s rationale and the call in PDF, in three languages.'),
+        ('colloque-axes', 'Themes', 'The expected contributions and the eight themes of the call.'),
+        ('colloque-soumettre', 'Submitting a proposal', 'The extended abstract, double-blind review and submission.'),
+        ('colloque-dates', 'Key dates', 'From the abstract deadline on 8 February to the conference on 6 May 2027.'),
+        ('colloque-publication', 'Publication', 'An edited volume or a special issue of AMCIPP’s journal.'),
+        ('colloque-conferenciers', 'Keynote speakers', 'The keynote lectures, to be announced soon.'),
+        ('colloque-programme', 'Programme', 'The final programme, out on Monday 26 April 2027.'),
+        ('colloque-inscription', 'Registration', 'How to register, to be published soon.'),
+        ('colloque-pratique', 'Practical information', 'The venue, the conference languages, getting to Rabat and the contact.'),
+        ('colloque-faq', 'Frequently asked questions', 'Answers to the most common questions about the call.'),
+        ('colloque-comites', 'Committees', 'The coordination, the scientific committee and the organising committee.'),
+        ('colloque-partenaires', 'Partners', 'The conference’s institutional and scientific partners.')],
+}
+
+# Questions with answers taken from the call alone; [[page|words]] links to a page of the site, {cmail} is the conference address
+FAQ = {
+ 'fr': [('Quelles contributions sont attendues ?', 'Des évaluations de l’impact d’une politique, d’un programme ou d’une réforme mis en œuvre au Maroc, à l’aide de méthodes quantitatives d’inférence causale conformes aux standards internationaux. Les huit axes de l’appel figurent sur la page [[colloque-axes|Axes]].'),
+        ('Sous quelle forme soumettre une proposition ?', 'Sous la forme d’un résumé étendu de 800 à 1 200 mots, hors références, en Word ou en PDF, avec trois à six mots-clés accompagnés des codes JEL et l’axe dans lequel il s’inscrit. La page [[colloque-soumettre|Soumettre]] en donne le détail.'),
+        ('Dans quelle langue rédiger la proposition ?', 'En français, en anglais ou en arabe.'),
+        ('Comment l’anonymat des auteurs est-il garanti ?', 'Chaque proposition est évaluée en double aveugle par deux membres du comité scientifique. Le nom et l’affiliation des auteurs n’apparaissent ni dans le texte ni dans les propriétés du fichier ; ils sont indiqués séparément lors du dépôt.'),
+        ('Quand les décisions seront-elles communiquées ?', 'Le lundi 22 février 2027.'),
+        ('Que doivent envoyer les auteurs retenus ?', 'Leur texte complet, de 6 000 à 9 000 mots, références et annexes comprises, au plus tard le lundi 12 avril 2027.'),
+        ('Les textes seront-ils publiés ?', 'Après le colloque, les textes complets feront l’objet d’une seconde évaluation en double aveugle en vue de leur publication dans un ouvrage collectif ou dans un numéro spécial de la revue <i lang="en">Applied Economics and Policy Evaluation Review</i>. D’autres revues partenaires seront annoncées prochainement.'),
+        ('Où et quand le colloque se tiendra-t-il ?', 'À Rabat, le jeudi 6 mai 2027. Le lieu précis sera communiqué prochainement.'),
+        ('Comment s’inscrire au colloque ?', 'Les modalités d’inscription seront publiées sur la page [[colloque-inscription|Inscription]].'),
+        ('À qui adresser une question ?', 'À l’adresse {cmail}.')],
+ 'ar': [('ما المساهمات المنتظرة؟', 'تقييمات لأثر سياسة أو برنامج أو إصلاح نُفّذ بالمغرب، باستعمال مناهج كمية للاستدلال السببي مطابقة للمعايير الدولية. وتعرض صفحة [[colloque-axes|المحاور]] المحاور الثمانية للدعوة.'),
+        ('في أي شكل يُقدَّم المقترح؟', 'في شكل ملخص موسع من 800 إلى 1200 كلمة، دون احتساب المراجع، بصيغة Word أو PDF، مع ثلاث إلى ست كلمات مفتاحية مرفقة برموز JEL، والمحور الذي يندرج فيه. وتفصّل صفحة [[colloque-soumettre|تقديم مقترح]] ذلك.'),
+        ('بأي لغة يُحرَّر المقترح؟', 'بالعربية أو الفرنسية أو الإنجليزية.'),
+        ('كيف تُضمَن سرية هوية المؤلفين؟', 'يُحكَّم كل مقترح تحكيمًا مزدوج السرية من طرف عضوين في اللجنة العلمية. ولا تظهر أسماء المؤلفين ولا انتماءاتهم في النص ولا في خصائص الملف، بل تُذكَر على حدة عند الإيداع.'),
+        ('متى تُعلَن القرارات؟', 'يوم الاثنين 22 فبراير 2027.'),
+        ('ماذا يرسل المؤلفون المقبولون؟', 'نصوصهم الكاملة، من 6000 إلى 9000 كلمة بما فيها المراجع والملاحق، في أجل أقصاه يوم الاثنين 12 أبريل 2027.'),
+        ('هل ستُنشر النصوص؟', 'بعد الندوة، تخضع النصوص الكاملة لتحكيم ثانٍ مزدوج السرية بهدف نشرها في كتاب جماعي أو في عدد خاص من مجلة <i lang="en" dir="ltr">Applied Economics and Policy Evaluation Review</i>. وسيُعلَن قريبًا عن مجلات شريكة أخرى.'),
+        ('أين ومتى تنعقد الندوة؟', 'بالرباط، يوم الخميس 6 ماي 2027. وسيُعلَن قريبًا عن المكان المحدد.'),
+        ('كيف يتم التسجيل في الندوة؟', 'ستُنشر كيفيات التسجيل في صفحة [[colloque-inscription|التسجيل]].'),
+        ('إلى من تُوجَّه الأسئلة؟', 'إلى العنوان {cmail}.')],
+ 'en': [('What contributions are expected?', 'Evaluations of the impact of a policy, programme or reform implemented in Morocco, using quantitative methods of causal inference that meet international standards. The eight themes of the call are on the [[colloque-axes|Themes]] page.'),
+        ('In what form is a proposal submitted?', 'As an extended abstract of 800 to 1,200 words, excluding references, in Word or PDF format, with three to six keywords and their JEL codes, and the theme of the call under which it falls. The [[colloque-soumettre|Submission]] page gives the details.'),
+        ('In which language may a proposal be written?', 'French, English or Arabic.'),
+        ('How is the authors’ anonymity protected?', 'Each proposal is reviewed double-blind by two members of the scientific committee. The authors’ names and affiliations appear neither in the text nor in the file’s properties; they are entered separately at submission.'),
+        ('When will decisions be sent?', 'On Monday 22 February 2027.'),
+        ('What do selected authors send?', 'Their full paper, of 6,000 to 9,000 words including references and appendices, by Monday 12 April 2027.'),
+        ('Will the papers be published?', 'After the conference, the full papers will undergo a second double-blind review with a view to publication in an edited volume or in a special issue of <i>Applied Economics and Policy Evaluation Review</i>. Other partner journals will be announced soon.'),
+        ('Where and when will the conference take place?', 'In Rabat, on Thursday 6 May 2027. The exact venue will be announced shortly.'),
+        ('How do I register for the conference?', 'Registration details will be published on the [[colloque-inscription|Registration]] page.'),
+        ('Who should questions be sent to?', 'To {cmail}.')],
 }
 
 # The call as the PDFs give it, word for word: the ten paragraphs of the argument and the 52 references, exported from
@@ -222,93 +328,53 @@ DOCS_UI = {
 def pages():
     """The conference's pages, in the shape of pages.P entries ('colloque': True gives them its masthead)."""
     C = {}
+    lab = {'fr': 'Colloque 2027', 'ar': 'ندوة 2027', 'en': 'Conference 2027'}
+    def pg(lang, title, dek, sections):
+        return {'label': lab[lang], 'title': title, 'colloque': True, 'dek': dek, 'sections': sections}
     C['colloque'] = {
      'fr': {'label': 'Colloque 2027', 'title': TITLE['fr'], 'colloque': True, 'dek': 'Le colloque de l’AMCIPP se tient à Rabat le jeudi 6 mai 2027.', 'sections': [
       {'id': 'presentation', 'h2': 'Le colloque', 'paras': [
-        'Le colloque de l’AMCIPP présente et discute des évaluations d’impact rigoureuses de politiques et de programmes mis en œuvre au Maroc. Il entend rendre visible l’offre nationale d’évaluation, en particulier celle des universités, des centres de recherche et des jeunes chercheurs, et nourrir le dialogue entre chercheurs, évaluateurs, administrations, parlementaires et institutions nationales sur l’usage des preuves.'],
-       'more': ('colloque-appel', 'Lire l’appel à contributions')},
-      {'id': 'documents', 'h2': 'Documents', 'docs': True},
-      {'id': 'axes', 'h2': 'Axes', 'axecards': True},
-      {'id': 'calendrier', 'h2': 'Calendrier', 'cal': True},
-      {'id': 'publication', 'h2': 'Publication', 'pubcover': True, 'paras': [
-        f'Les meilleures contributions seront publiées, après une seconde évaluation en double aveugle, dans un ouvrage collectif ou dans un numéro spécial de {_N}, la revue de l’association. D’autres revues partenaires seront annoncées prochainement.'],
-       'more': ('revue', 'La revue de l’AMCIPP')},
-      {'id': 'a-annoncer', 'h2': 'À annoncer', 'items': [
-        ('lieu', 'Lieu', 'Le colloque se tiendra à Rabat. Le lieu sera annoncé sur cette page.'),
-        ('conferences', 'Conférences plénières', 'Les conférenciers invités seront annoncés sur cette page.'),
-        ('partenaires', 'Partenaires', 'Les partenaires du colloque seront annoncés sur cette page.')]},
-      {'id': 'contact', 'h2': 'Contact', 'paras': ['Les questions sur le colloque sont à adresser à {cmail}.']},
-     ]},
+        'Le colloque de l’AMCIPP présente et discute des évaluations d’impact rigoureuses de politiques et de programmes mis en œuvre au Maroc. Il entend rendre visible l’offre nationale d’évaluation, en particulier celle des universités, des centres de recherche et des jeunes chercheurs, et nourrir le dialogue entre chercheurs, évaluateurs, administrations, parlementaires et institutions nationales sur l’usage des preuves.']},
+      {'id': 'pages', 'h2': 'Pages du colloque', 'hub': True}]},
      'ar': {'label': 'ندوة 2027', 'title': TITLE['ar'], 'colloque': True, 'dek': 'تنعقد ندوة الجمعية بالرباط يوم الخميس 6 ماي 2027.', 'sections': [
       {'id': 'presentation', 'h2': 'الندوة', 'paras': [
-        'تعرض ندوة الجمعية وتناقش تقييمات صارمة لأثر سياسات وبرامج نُفّذت بالمغرب. وتسعى إلى إبراز العرض الوطني في مجال التقييم، ولا سيما عرض الجامعات ومراكز البحث والباحثين الشباب، وإلى إغناء الحوار بين الباحثين والمقيّمين والإدارات والبرلمانيين والمؤسسات الوطنية حول استعمال الأدلة.'],
-       'more': ('colloque-appel', 'قراءة الدعوة إلى تقديم المساهمات')},
-      {'id': 'documents', 'h2': 'الوثائق', 'docs': True},
-      {'id': 'axes', 'h2': 'المحاور', 'axecards': True},
-      {'id': 'calendrier', 'h2': 'الجدول الزمني', 'cal': True},
-      {'id': 'publication', 'h2': 'النشر', 'pubcover': True, 'paras': [
-        f'ستُنشر أفضل المساهمات، بعد تحكيم ثانٍ مزدوج السرية، في كتاب جماعي أو في عدد خاص من {_NA}، مجلة الجمعية. وسيُعلَن قريبًا عن مجلات شريكة أخرى.'],
-       'more': ('revue', 'مجلة الجمعية')},
-      {'id': 'a-annoncer', 'h2': 'يُعلَن عنه لاحقًا', 'items': [
-        ('lieu', 'مكان الانعقاد', 'تنعقد الندوة بالرباط، وسيُعلَن عن مكان انعقادها في هذه الصفحة.'),
-        ('conferences', 'المحاضرات العامة', 'سيُعلَن عن المحاضرين المدعوّين في هذه الصفحة.'),
-        ('partenaires', 'الشركاء', 'سيُعلَن عن شركاء الندوة في هذه الصفحة.')]},
-      {'id': 'contact', 'h2': 'الاتصال', 'paras': ['تُوجَّه الأسئلة المتعلقة بالندوة إلى العنوان {cmail}.']},
-     ]},
+        'تعرض ندوة الجمعية وتناقش تقييمات صارمة لأثر سياسات وبرامج نُفّذت بالمغرب. وتسعى إلى إبراز العرض الوطني في مجال التقييم، ولا سيما عرض الجامعات ومراكز البحث والباحثين الشباب، وإلى إغناء الحوار بين الباحثين والمقيّمين والإدارات والبرلمانيين والمؤسسات الوطنية حول استعمال الأدلة.']},
+      {'id': 'pages', 'h2': 'صفحات الندوة', 'hub': True}]},
      'en': {'label': 'Conference 2027', 'title': TITLE['en'], 'colloque': True, 'dek': 'AMCIPP’s conference takes place in Rabat on Thursday 6 May 2027.', 'sections': [
       {'id': 'presentation', 'h2': 'The conference', 'paras': [
-        'AMCIPP’s conference presents and discusses rigorous impact evaluations of policies and programmes implemented in Morocco. It aims to make the national supply of evaluation visible, in particular that of universities, research centres and early-career researchers, and to foster dialogue among researchers, evaluators, government departments, members of parliament and national institutions on the use of evidence.'],
-       'more': ('colloque-appel', 'Read the call for papers')},
-      {'id': 'documents', 'h2': 'Documents', 'docs': True},
-      {'id': 'axes', 'h2': 'Themes', 'axecards': True},
-      {'id': 'calendrier', 'h2': 'Key dates', 'cal': True},
-      {'id': 'publication', 'h2': 'Publication', 'pubcover': True, 'paras': [
-        f'The best contributions will be published, after a second double-blind review, in an edited volume or in a special issue of {_N}, the association’s journal. Other partner journals will be announced soon.'],
-       'more': ('revue', 'AMCIPP’s journal')},
-      {'id': 'a-annoncer', 'h2': 'To be announced', 'items': [
-        ('lieu', 'Venue', 'The conference will take place in Rabat. The venue will be announced on this page.'),
-        ('conferences', 'Keynote lectures', 'The invited speakers will be announced on this page.'),
-        ('partenaires', 'Partners', 'The conference partners will be announced on this page.')]},
-      {'id': 'contact', 'h2': 'Contact', 'paras': ['Questions about the conference can be sent to {cmail}.']},
-     ]},
+        'AMCIPP’s conference presents and discusses rigorous impact evaluations of policies and programmes implemented in Morocco. It aims to make the national supply of evaluation visible, in particular that of universities, research centres and early-career researchers, and to foster dialogue among researchers, evaluators, government departments, parliamentarians and national institutions on the use of evidence.']},
+      {'id': 'pages', 'h2': 'Conference pages', 'hub': True}]},
     }
     C['colloque-appel'] = {
-     'fr': {'label': 'Colloque 2027', 'title': 'Appel à contributions', 'colloque': True, 'dek': 'Le colloque et la publication des meilleurs articles.', 'sections': [
+     'fr': pg('fr', 'Appel à contributions', 'L’argumentaire du colloque, et l’appel complet à télécharger en trois langues.', [
       {'id': 'documents', 'h2': 'Documents', 'docs': True},
       {'id': 'argumentaire', 'h2': 'Argumentaire', 'paras': CALL['fr']['argument']},
-      {'id': 'references', 'h2': 'Références', 'refs': True},
-      {'id': 'axes', 'h2': 'Axes', 'paras': ['Les propositions pourront notamment s’inscrire dans l’un des axes suivants.'], 'axes': True},
-      {'id': 'contributions', 'h2': 'Contributions attendues', 'paras': [
-        'Les contributions doivent évaluer l’impact d’une politique, d’un programme ou d’une réforme mis en œuvre au Maroc à l’aide de méthodes quantitatives d’inférence causale conformes aux standards internationaux. Elles expliciteront leur stratégie d’identification, en discuteront les hypothèses et présenteront des tests de robustesse. Les travaux sur l’hétérogénéité des effets, les mécanismes ou les conditions du passage à l’échelle sont particulièrement bienvenus.'],
-       'more': ('colloque-soumettre', 'Consignes de soumission')},
-      {'id': 'publication', 'h2': 'Publication', 'paras': [
-        f'Après le colloque, les textes complets feront l’objet d’une seconde évaluation en double aveugle en vue de leur publication dans un ouvrage collectif ou dans un numéro spécial de {_N}. Le calendrier de cette phase sera communiqué aux auteurs retenus. D’autres revues partenaires seront annoncées prochainement.'],
-       'more': ('revue', 'La revue de l’AMCIPP')},
-     ]},
-     'ar': {'label': 'ندوة 2027', 'title': 'الدعوة إلى تقديم المساهمات', 'colloque': True, 'dek': 'الندوة ونشر أفضل المقالات.', 'sections': [
+      {'id': 'references', 'h2': 'Références', 'refs': True}]),
+     'ar': pg('ar', 'الدعوة إلى تقديم المساهمات', 'الورقة التأطيرية للندوة، والدعوة كاملة للتحميل بثلاث لغات.', [
       {'id': 'documents', 'h2': 'الوثائق', 'docs': True},
       {'id': 'argumentaire', 'h2': 'الورقة التأطيرية', 'paras': CALL['ar']['argument']},
-      {'id': 'references', 'h2': 'المراجع', 'refs': True},
-      {'id': 'axes', 'h2': 'المحاور', 'paras': ['ويمكن أن تندرج المقترحات، على سبيل المثال لا الحصر، في أحد المحاور التالية.'], 'axes': True},
-      {'id': 'contributions', 'h2': 'المساهمات المنتظرة', 'paras': [
-        'يجب أن تقيّم المساهمات أثر سياسة أو برنامج أو إصلاح نُفّذ بالمغرب باستعمال مناهج كمية للاستدلال السببي مطابقة للمعايير الدولية. وتوضّح استراتيجية التعرّف التي تعتمدها، وتناقش فرضياتها، وتقدّم اختبارات للمتانة. وتلقى الأعمال المتعلقة بتباين الآثار أو بآلياتها أو بشروط تعميم البرامج ترحيبًا خاصًا.'],
-       'more': ('colloque-soumettre', 'توجيهات تقديم المقترحات')},
-      {'id': 'publication', 'h2': 'النشر', 'paras': [
-        f'بعد الندوة، تخضع النصوص الكاملة لتحكيم ثانٍ مزدوج السرية بهدف نشرها في كتاب جماعي أو في عدد خاص من {_NA}. وسيُبلَّغ المؤلفون المقبولون بالجدول الزمني لهذه المرحلة. وسيُعلَن قريبًا عن مجلات شريكة أخرى.'],
-       'more': ('revue', 'مجلة الجمعية')},
-     ]},
-     'en': {'label': 'Conference 2027', 'title': 'Call for papers', 'colloque': True, 'dek': 'The conference and the publication of the best papers.', 'sections': [
+      {'id': 'references', 'h2': 'المراجع', 'refs': True}]),
+     'en': pg('en', 'Call for papers', 'The conference’s rationale, and the full call to download in three languages.', [
       {'id': 'documents', 'h2': 'Documents', 'docs': True},
       {'id': 'argumentaire', 'h2': 'Rationale', 'paras': CALL['en']['argument']},
-      {'id': 'references', 'h2': 'References', 'refs': True},
-      {'id': 'axes', 'h2': 'Themes', 'paras': ['Proposals may fall under one of the following themes, among others.'], 'axes': True},
+      {'id': 'references', 'h2': 'References', 'refs': True}]),
+    }
+    C['colloque-axes'] = {
+     'fr': pg('fr', 'Axes', 'Les contributions attendues et les huit axes de l’appel.', [
+      {'id': 'contributions', 'h2': 'Contributions attendues', 'paras': [
+        'Les contributions doivent évaluer l’impact d’une politique, d’un programme ou d’une réforme mis en œuvre au Maroc à l’aide de méthodes quantitatives d’inférence causale conformes aux standards internationaux. Elles expliciteront leur stratégie d’identification, en discuteront les hypothèses et présenteront des tests de robustesse. Les travaux sur l’hétérogénéité des effets, les mécanismes ou les conditions du passage à l’échelle sont particulièrement bienvenus.']},
+      {'id': 'axes', 'h2': 'Axes', 'paras': ['Les propositions pourront notamment s’inscrire dans l’un des axes suivants.'], 'axes': True,
+       'more': ('colloque-soumettre', 'Soumettre une proposition')}]),
+     'ar': pg('ar', 'المحاور', 'المساهمات المنتظرة والمحاور الثمانية للدعوة.', [
+      {'id': 'contributions', 'h2': 'المساهمات المنتظرة', 'paras': [
+        'يجب أن تقيّم المساهمات أثر سياسة أو برنامج أو إصلاح نُفّذ بالمغرب باستعمال مناهج كمية للاستدلال السببي مطابقة للمعايير الدولية. وتوضّح استراتيجية التعرّف التي تعتمدها، وتناقش فرضياتها، وتقدّم اختبارات للمتانة. وتلقى الأعمال المتعلقة بتباين الآثار أو بآلياتها أو بشروط تعميم البرامج ترحيبًا خاصًا.']},
+      {'id': 'axes', 'h2': 'المحاور', 'paras': ['ويمكن أن تندرج المقترحات، على سبيل المثال لا الحصر، في أحد المحاور التالية.'], 'axes': True,
+       'more': ('colloque-soumettre', 'تقديم مقترح')}]),
+     'en': pg('en', 'Themes', 'The expected contributions and the eight themes of the call.', [
       {'id': 'contributions', 'h2': 'Expected contributions', 'paras': [
-        'Contributions must evaluate the impact of a policy, programme or reform implemented in Morocco using quantitative methods of causal inference that meet international standards. They will set out their identification strategy, discuss its assumptions and present robustness checks. Work on heterogeneous effects, mechanisms or the conditions for scaling up is particularly welcome.'],
-       'more': ('colloque-soumettre', 'Submission guidelines')},
-      {'id': 'publication', 'h2': 'Publication', 'paras': [
-        f'After the conference, the full papers will undergo a second double-blind review with a view to publication in an edited volume or in a special issue of {_N}. The timetable for this stage will be sent to the selected authors. Other partner journals will be announced soon.'],
-       'more': ('revue', 'AMCIPP’s journal')},
-     ]},
+        'Contributions must evaluate the impact of a policy, programme or reform implemented in Morocco using quantitative methods of causal inference that meet international standards. They will set out their identification strategy, discuss its assumptions and present robustness checks. Work on heterogeneous effects, mechanisms or the conditions for scaling up is particularly welcome.']},
+      {'id': 'axes', 'h2': 'Themes', 'paras': ['Proposals may fall under one of the following themes, among others.'], 'axes': True,
+       'more': ('colloque-soumettre', 'Submitting a proposal')}]),
     }
     C['colloque-soumettre'] = {
      'fr': {'label': 'Colloque 2027', 'title': 'Soumettre une proposition', 'colloque': True, 'dek': 'Ce que contient une proposition, comment elle est évaluée et comment la déposer.', 'sections': [
@@ -387,16 +453,95 @@ def pages():
       {'id': 'scientifique', 'h2': 'Scientific committee', 'people': SCI},
       {'id': 'organisation', 'h2': 'Organising committee', 'names': ORG}]},
     }
+    C['colloque-dates'] = {
+     'fr': pg('fr', 'Dates importantes', 'Le calendrier de l’appel et du colloque.', [{'id': 'calendrier', 'h2': 'Calendrier', 'cal': True, 'ics': True}]),
+     'ar': pg('ar', 'المواعيد المهمة', 'الجدول الزمني للدعوة وللندوة.', [{'id': 'calendrier', 'h2': 'الجدول الزمني', 'cal': True, 'ics': True}]),
+     'en': pg('en', 'Key dates', 'The timetable of the call and of the conference.', [{'id': 'calendrier', 'h2': 'Timetable', 'cal': True, 'ics': True}]),
+    }
+    C['colloque-publication'] = {
+     'fr': pg('fr', 'Publication', 'La publication des meilleures contributions.', [
+      {'id': 'publication', 'h2': 'Publication', 'pubcover': True, 'paras': [
+        f'Après le colloque, les textes complets feront l’objet d’une seconde évaluation en double aveugle en vue de leur publication dans un ouvrage collectif ou dans un numéro spécial de la revue {_N}. Le calendrier de cette phase sera communiqué aux auteurs retenus. D’autres revues partenaires seront annoncées prochainement.'],
+       'more': ('revue', 'La revue de l’AMCIPP')}]),
+     'ar': pg('ar', 'النشر', 'نشر أفضل المساهمات.', [
+      {'id': 'publication', 'h2': 'النشر', 'pubcover': True, 'paras': [
+        f'بعد الندوة، تخضع النصوص الكاملة لتحكيم ثانٍ مزدوج السرية بهدف نشرها في كتاب جماعي أو في عدد خاص من مجلة {_NA}. وسيُبلَّغ المؤلفون المقبولون بالجدول الزمني لهذه المرحلة. وسيُعلَن قريبًا عن مجلات شريكة أخرى.'],
+       'more': ('revue', 'مجلة الجمعية')}]),
+     'en': pg('en', 'Publication', 'The publication of the best contributions.', [
+      {'id': 'publication', 'h2': 'Publication', 'pubcover': True, 'paras': [
+        f'After the conference, the full papers will undergo a second double-blind review with a view to publication in an edited volume or in a special issue of {_N}. The timetable for this stage will be sent to the selected authors. Other partner journals will be announced soon.'],
+       'more': ('revue', 'AMCIPP’s journal')}]),
+    }
+    C['colloque-conferenciers'] = {
+     'fr': pg('fr', 'Conférenciers invités', 'Les conférences plénières du colloque.', [
+      {'id': 'pleniere', 'h2': 'Conférences plénières', 'soon': {'kind': 'list', 'lead': 'Les conférenciers invités seront annoncés sur cette page.'}}]),
+     'ar': pg('ar', 'المحاضرون المدعوون', 'المحاضرات العامة للندوة.', [
+      {'id': 'pleniere', 'h2': 'المحاضرات العامة', 'soon': {'kind': 'list', 'lead': 'سيُعلَن عن المحاضرين المدعوّين في هذه الصفحة.'}}]),
+     'en': pg('en', 'Keynote speakers', 'The conference’s keynote lectures.', [
+      {'id': 'pleniere', 'h2': 'Keynote lectures', 'soon': {'kind': 'list', 'lead': 'The invited speakers will be announced on this page.'}}]),
+    }
+    C['colloque-pratique'] = {
+     'fr': pg('fr', 'Informations pratiques', 'Le lieu, les langues du colloque, l’accès à Rabat et le contact.', [
+      {'id': 'essentiel', 'h2': 'L’essentiel', 'items': [
+        ('lieu', 'Lieu', 'Rabat, le jeudi 6 mai 2027. Le lieu précis sera communiqué prochainement.'),
+        ('langues', 'Langues', 'Les langues du colloque sont le français, l’anglais et l’arabe.'),
+        ('acces', 'Accès à Rabat', 'L’aéroport de Rabat-Salé se trouve à environ 8 km de la ville, à laquelle des bus et des taxis le relient (<a href="https://www.onda.ma" rel="noopener">onda.ma</a>). En train, Rabat est desservie par les gares de Rabat-Ville et de Rabat-Agdal ; la seconde accueille le train à grande vitesse Al Boraq entre Tanger et Casablanca (<a href="https://www.oncf.ma" rel="noopener">oncf.ma</a>).'),
+        ('hebergement', 'Hébergement', 'Les informations sur l’hébergement seront publiées sur cette page avec le lieu du colloque.'),
+        ('contact', 'Contact', 'Pour toute question : {cmail}.')]}]),
+     'ar': pg('ar', 'معلومات عملية', 'مكان الانعقاد ولغات الندوة والوصول إلى الرباط والاتصال.', [
+      {'id': 'essentiel', 'h2': 'الأساسي', 'items': [
+        ('lieu', 'المكان', 'الرباط، يوم الخميس 6 ماي 2027. وسيُعلَن قريبًا عن المكان المحدد.'),
+        ('langues', 'اللغات', 'لغات الندوة هي العربية والفرنسية والإنجليزية.'),
+        ('acces', 'الوصول إلى الرباط', 'يقع مطار الرباط سلا على بعد نحو 8 كيلومترات من المدينة، وتربطه بها الحافلات وسيارات الأجرة (<a href="https://www.onda.ma" rel="noopener" dir="ltr">onda.ma</a>). وبالقطار، تخدم الرباطَ محطتا الرباط المدينة والرباط أكدال، وتستقبل الثانيةُ القطار فائق السرعة «البراق» الرابط بين طنجة والدار البيضاء (<a href="https://www.oncf.ma" rel="noopener" dir="ltr">oncf.ma</a>).'),
+        ('hebergement', 'الإقامة', 'ستُنشر المعلومات المتعلقة بالإقامة في هذه الصفحة مع مكان انعقاد الندوة.'),
+        ('contact', 'الاتصال', 'للاستفسار: {cmail}.')]}]),
+     'en': pg('en', 'Practical information', 'The venue, the conference languages, getting to Rabat and the contact.', [
+      {'id': 'essentiel', 'h2': 'At a glance', 'items': [
+        ('lieu', 'Venue', 'Rabat, on Thursday 6 May 2027. The exact venue will be announced shortly.'),
+        ('langues', 'Languages', 'The languages of the conference are French, English and Arabic.'),
+        ('acces', 'Getting to Rabat', 'Rabat–Salé airport is about 8 km from the city and linked to it by bus and taxi (<a href="https://www.onda.ma" rel="noopener">onda.ma</a>). By train, Rabat is served by the Rabat-Ville and Rabat-Agdal stations; Rabat-Agdal is a stop of the Al Boraq high-speed train between Tangier and Casablanca (<a href="https://www.oncf.ma" rel="noopener">oncf.ma</a>).'),
+        ('hebergement', 'Accommodation', 'Information on accommodation will be published on this page with the venue.'),
+        ('contact', 'Contact', 'Questions may be sent to {cmail}.')]}]),
+    }
+    C['colloque-faq'] = {
+     'fr': pg('fr', 'Questions fréquentes', 'Les réponses aux questions les plus courantes sur l’appel et le colloque.', [{'id': 'questions', 'h2': 'Questions', 'faq': True}]),
+     'ar': pg('ar', 'أسئلة متكررة', 'أجوبة عن أكثر الأسئلة شيوعًا حول الدعوة والندوة.', [{'id': 'questions', 'h2': 'الأسئلة', 'faq': True}]),
+     'en': pg('en', 'Frequently asked questions', 'Answers to the most common questions about the call and the conference.', [{'id': 'questions', 'h2': 'Questions', 'faq': True}]),
+    }
+    C['colloque-partenaires'] = {
+     'fr': pg('fr', 'Partenaires', 'Les partenaires institutionnels et scientifiques du colloque.', [
+      {'id': 'partenaires', 'h2': 'Partenaires', 'soon': {'kind': 'text', 'lead': 'Les partenaires du colloque seront présentés sur cette page.'}}]),
+     'ar': pg('ar', 'الشركاء', 'الشركاء المؤسساتيون والعلميون للندوة.', [
+      {'id': 'partenaires', 'h2': 'الشركاء', 'soon': {'kind': 'text', 'lead': 'سيُقدَّم شركاء الندوة في هذه الصفحة.'}}]),
+     'en': pg('en', 'Partners', 'The conference’s institutional and scientific partners.', [
+      {'id': 'partenaires', 'h2': 'Partners', 'soon': {'kind': 'text', 'lead': 'The conference partners will be presented on this page.'}}]),
+    }
     return C
 
 
 BLURB = {
+ 'colloque-axes': {'fr': 'Les contributions attendues et les huit axes de l’appel à contributions du colloque 2027 de l’AMCIPP.',
+                  'ar': 'المساهمات المنتظرة والمحاور الثمانية للدعوة إلى المساهمة في ندوة الجمعية 2027.',
+                  'en': 'The expected contributions and the eight themes of the call for papers for AMCIPP’s 2027 conference.'},
+ 'colloque-dates': {'fr': 'Les dates importantes du colloque 2027 de l’AMCIPP, du 8 février au 6 mai 2027.',
+                   'ar': 'المواعيد المهمة لندوة الجمعية 2027، من 8 فبراير إلى 6 ماي 2027.',
+                   'en': 'Key dates of AMCIPP’s 2027 conference, from 8 February to 6 May 2027.'},
+ 'colloque-publication': {'fr': 'La publication des meilleures contributions du colloque 2027 de l’AMCIPP.',
+                         'ar': 'نشر أفضل مساهمات ندوة الجمعية 2027.', 'en': 'The publication of the best contributions to AMCIPP’s 2027 conference.'},
+ 'colloque-conferenciers': {'fr': 'Les conférenciers invités du colloque 2027 de l’AMCIPP.', 'ar': 'المحاضرون المدعوون في ندوة الجمعية 2027.',
+                           'en': 'The keynote speakers of AMCIPP’s 2027 conference.'},
+ 'colloque-pratique': {'fr': 'Informations pratiques sur le colloque 2027 de l’AMCIPP : lieu, langues, accès à Rabat, contact.',
+                      'ar': 'معلومات عملية عن ندوة الجمعية 2027: المكان واللغات والوصول إلى الرباط والاتصال.',
+                      'en': 'Practical information on AMCIPP’s 2027 conference: venue, languages, getting to Rabat, contact.'},
+ 'colloque-faq': {'fr': 'Questions fréquentes sur l’appel à contributions et le colloque 2027 de l’AMCIPP.',
+                 'ar': 'أسئلة متكررة حول الدعوة إلى المساهمة وندوة الجمعية 2027.', 'en': 'Frequently asked questions about the call for papers and AMCIPP’s 2027 conference.'},
+ 'colloque-partenaires': {'fr': 'Les partenaires du colloque 2027 de l’AMCIPP.', 'ar': 'شركاء ندوة الجمعية 2027.', 'en': 'The partners of AMCIPP’s 2027 conference.'},
  'colloque': {'fr': 'Le colloque 2027 de l’AMCIPP à Rabat, le 6 mai 2027 : évaluations d’impact de politiques et de programmes mis en œuvre au Maroc.',
               'ar': 'ندوة الجمعية بالرباط يوم 6 ماي 2027: تقييمات أثر سياسات وبرامج نُفّذت بالمغرب.',
               'en': 'AMCIPP’s 2027 conference in Rabat on 6 May 2027: impact evaluations of policies and programmes implemented in Morocco.'},
- 'colloque-appel': {'fr': 'L’appel à contributions du colloque 2027 de l’AMCIPP : argumentaire, axes et publication.',
-                    'ar': 'الدعوة إلى تقديم المساهمات في ندوة الجمعية 2027: الورقة التأطيرية والمحاور والنشر.',
-                    'en': 'The call for papers for AMCIPP’s 2027 conference: rationale, themes and publication.'},
+ 'colloque-appel': {'fr': 'L’appel à contributions du colloque 2027 de l’AMCIPP : argumentaire, références et documents à télécharger.',
+                    'ar': 'الدعوة إلى تقديم المساهمات في ندوة الجمعية 2027: الورقة التأطيرية والمراجع والوثائق.',
+                    'en': 'The call for papers for AMCIPP’s 2027 conference: rationale, references and documents to download.'},
  'colloque-soumettre': {'fr': 'Soumettre une proposition au colloque 2027 de l’AMCIPP : résumé étendu, évaluation en double aveugle, dépôt.',
                         'ar': 'تقديم مقترح لندوة الجمعية 2027: الملخص الموسع والتحكيم مزدوج السرية والإيداع.',
                         'en': 'Submitting a proposal to AMCIPP’s 2027 conference: extended abstract, double-blind review, submission.'},

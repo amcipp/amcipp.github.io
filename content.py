@@ -35,11 +35,9 @@ SLUG = {
            'mentions': 'legal-notice', 'confidentialite': 'privacy', 'accessibilite': 'accessibility'},
 }
 import colloque as _COL
-if _COL.SHOW:  # the 2027 conference section (colloque.py)
-    SLUG['fr'].update({'colloque': 'colloque-2027', 'colloque-appel': 'colloque-2027/appel-a-contributions', 'colloque-soumettre': 'colloque-2027/soumettre',
-                       'colloque-inscription': 'colloque-2027/inscription', 'colloque-programme': 'colloque-2027/programme', 'colloque-comites': 'colloque-2027/comites'})
-    SLUG['en'].update({'colloque': 'conference-2027', 'colloque-appel': 'conference-2027/call-for-papers', 'colloque-soumettre': 'conference-2027/submission',
-                       'colloque-inscription': 'conference-2027/registration', 'colloque-programme': 'conference-2027/programme', 'colloque-comites': 'conference-2027/committees'})
+if _COL.SHOW:  # the 2027 conference section (colloque.py): its thirteen pages
+    SLUG['fr'].update(_COL.SLUGS['fr'])
+    SLUG['en'].update(_COL.SLUGS['en'])
 SLUG['ar'] = dict(SLUG['fr'])
 
 # The menu (top bar and drawer) is pages.RUBRICS.

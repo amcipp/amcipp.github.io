@@ -866,4 +866,6 @@ SUBNAVS = {'apropos': SUBNAV,
   'en': {'aria': 'Pages in Publications', 'publications': 'Our publications', 'veille': 'Evaluation watch'}},
 }
 if _CSHOW:
-    SUBNAVS['colloque'] = {'keys': CKEYS, **{_l: {'aria': CUI[_l]['aria'], **CUI[_l]['nav']} for _l in ('fr', 'ar', 'en')}}
+    from colloque import NAV as _CNAV, GROUPS as _CGROUPS
+    SUBNAVS['colloque'] = {'keys': _CNAV, 'groups': _CGROUPS,
+                           **{_l: {'aria': CUI[_l]['aria'], 'aria2': CUI[_l]['aria2'], 'sub': CUI[_l]['sub'], **CUI[_l]['nav']} for _l in ('fr', 'ar', 'en')}}
