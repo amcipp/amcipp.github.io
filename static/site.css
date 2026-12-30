@@ -1133,3 +1133,28 @@ html:has(dialog.bio[open]){overflow:hidden}
 .col-page .subnav2 a{color:rgba(255,255,255,.64)}
 .col-page .subnav2 a[aria-current]{color:#fff;border-bottom-color:var(--col-l)}
 @media (prefers-reduced-motion:reduce){.col-page .subnav::after{display:none}}
+/* the countdown: four split-flap panels in shiny black, the seconds ticking */
+.cd-row{display:flex;flex-wrap:wrap;gap:14px}
+.cd-u{display:flex;flex-direction:column;align-items:center;gap:10px}
+.cd-card{position:relative;width:118px;height:108px;perspective:520px;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%);
+  font:500 62px/108px var(--display);font-variant-numeric:tabular-nums;letter-spacing:.01em;color:#fff;background:#08090a}
+.cd-d .cd-card{width:150px}
+[dir=rtl] .cd-card{clip-path:polygon(16px 0,100% 0,100% 100%,0 100%,0 16px);font-family:var(--display)}
+.cd-card>span{position:absolute;left:0;right:0;height:50%;overflow:hidden;backface-visibility:hidden}
+.cd-card b{display:block;height:108px;font-weight:inherit;text-align:center}
+.cd-t,.cd-ft{top:0;background:linear-gradient(180deg,#2a2d31 0,#191b1e 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+.cd-b,.cd-fb{bottom:0;background:linear-gradient(180deg,#0f1012 0,#050607 100%)}
+.cd-b b,.cd-fb b{margin-top:-54px}
+.cd-t::after,.cd-ft::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(0,0,0,.85)}
+.cd-ft{z-index:2;transform-origin:50% 100%}
+.cd-fb{z-index:2;transform-origin:50% 0;transform:rotateX(90deg)}
+.cd-card.flip .cd-ft{animation:cd-down .26s cubic-bezier(.55,0,.75,.5) both}
+.cd-card.flip .cd-fb{animation:cd-up .26s .26s cubic-bezier(.2,.6,.35,1) both}
+@keyframes cd-down{from{transform:rotateX(0)}to{transform:rotateX(-90deg)}}
+@keyframes cd-up{from{transform:rotateX(90deg)}to{transform:rotateX(0)}}
+.cd-s .cd-card{color:#9fd3c4}
+.cd-l{font-size:15px;line-height:20px;color:var(--muted)}
+.cd-note{margin:18px 0 0!important;font-size:15px!important;line-height:22px!important;color:var(--muted)}
+@media (max-width:720px){.cd-row{gap:6px;flex-wrap:nowrap}.cd-card{width:62px;height:64px;font-size:32px;line-height:64px;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%)}
+ .cd-d .cd-card{width:80px}.cd-card b{height:64px}.cd-b b,.cd-fb b{margin-top:-32px}.cd-l{font-size:13px}
+ [dir=rtl] .cd-card{clip-path:polygon(10px 0,100% 0,100% 100%,0 100%,0 10px)}}

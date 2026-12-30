@@ -725,3 +725,46 @@
     });
   });
 })();
+
+// The conference home's countdown: a split-flap clock in days, hours, minutes and seconds to the conference day in Rabat.
+// A digit that changes flips like the panels of an old station board; with reduced motion it simply changes.
+(function () {
+  var box = document.querySelector('.cd');
+  if (!box) return;
+  var to = Date.parse(box.getAttribute('data-to')), reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var note = document.querySelector('.cd-left'), units = {};
+  ['d', 'h', 'm', 's'].forEach(function (k) {
+    var u = box.querySelector('.cd-' + k + ' .cd-card');
+    units[k] = {card: u, t: u.querySelector('.cd-t b'), b: u.querySelector('.cd-b b'), ft: u.querySelector('.cd-ft b'), fb: u.querySelector('.cd-fb b'), v: null};
+  });
+  function show(k, v) {
+    var u = units[k];
+    if (u.v === v) return;
+    if (u.v === null || reduce) {
+      u.t.textContent = u.b.textContent = u.ft.textContent = u.fb.textContent = v;
+    } else {
+      u.ft.textContent = u.v; u.b.textContent = u.v;     // the old value folds away from the top
+      u.t.textContent = v; u.fb.textContent = v;         // the new one falls into the bottom half
+      u.card.classList.remove('flip'); void u.card.offsetWidth; u.card.classList.add('flip');
+    }
+    u.v = v;
+  }
+  function done() { box.hidden = true; if (note) note.textContent = box.getAttribute('data-today'); }
+  Object.keys(units).forEach(function (k) {
+    units[k].card.querySelector('.cd-fb').addEventListener('animationend', function () { var u = units[k]; u.b.textContent = u.ft.textContent = u.v; u.card.classList.remove('flip'); });
+  });
+  var pad = function (n) { return n < 10 ? '0' + n : String(n); }, timer;
+  function tick() {
+    var left = Math.floor((to - Date.now()) / 1000);
+    if (left <= 0) { clearInterval(timer); done(); return; }
+    var d = Math.floor(left / 86400); left -= d * 86400;
+    var h = Math.floor(left / 3600); left -= h * 3600;
+    var m = Math.floor(left / 60), s = left - m * 60;
+    show('d', d < 10 ? '0' + d : String(d)); show('h', pad(h)); show('m', pad(m)); show('s', pad(s));
+  }
+  if (to - Date.now() <= 0) { done(); return; }
+  box.hidden = false;
+  if (note) note.hidden = true;
+  tick();
+  timer = setInterval(tick, 1000);
+})();

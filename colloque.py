@@ -232,6 +232,21 @@ UI = {
                 'colloque-publication': 'Publication', 'colloque-pratique': 'Venue and access', 'colloque-faq': 'FAQ'}},
 }
 
+# The countdown on the conference home runs to the first minute of the conference day in Rabat: 6 May 2027, 00:00, Moroccan
+# time (UTC+1; Ramadan, when Morocco returns to UTC, ends in March 2027), i.e. 5 May 2027 at 23:00 UTC.
+COUNT_TO = '2027-05-05T23:00:00Z'
+COUNT = {
+ 'fr': {'h2': 'Jusqu’au colloque', 'units': ['jours', 'heures', 'minutes', 'secondes'], 'note': 'Jusqu’au jeudi 6 mai 2027, heure de Rabat.',
+        'today': 'Le colloque se tient aujourd’hui à Rabat.', 'left': 'Il reste {n} jours avant le colloque.', 'one': 'Il reste un jour avant le colloque.',
+        'aria': 'Compte à rebours jusqu’au colloque'},
+ 'ar': {'h2': 'حتى انعقاد الندوة', 'units': ['الأيام', 'الساعات', 'الدقائق', 'الثواني'], 'note': 'حتى يوم الخميس 6 ماي 2027، بتوقيت الرباط.',
+        'today': 'تنعقد الندوة اليوم بالرباط.', 'left': 'تفصلنا {n} يومًا عن انعقاد الندوة.', 'one': 'يفصلنا يوم واحد عن انعقاد الندوة.',
+        'aria': 'العد التنازلي حتى انعقاد الندوة'},
+ 'en': {'h2': 'Until the conference', 'units': ['days', 'hours', 'minutes', 'seconds'], 'note': 'Until Thursday 6 May 2027, Rabat time.',
+        'today': 'The conference takes place in Rabat today.', 'left': '{n} days to go before the conference.', 'one': 'One day to go before the conference.',
+        'aria': 'Countdown to the conference'},
+}
+
 # Pages with nothing in them yet; their tile on the conference home says so
 TBA = ['colloque-conferenciers', 'colloque-inscription', 'colloque-partenaires']   # the programme has its date
 
@@ -336,14 +351,17 @@ def pages():
         return {'label': lab[lang], 'title': title, 'colloque': True, 'dek': dek, 'sections': sections}
     C['colloque'] = {
      'fr': {'label': 'Colloque 2027', 'title': TITLE['fr'], 'colloque': True, 'dek': 'Le colloque de l’AMCIPP se tient à Rabat le jeudi 6 mai 2027.', 'sections': [
+      {'id': 'compte', 'h2': COUNT['fr']['h2'], 'countdown': True},
       {'id': 'presentation', 'h2': 'Le colloque', 'paras': [
         'Le colloque de l’AMCIPP présente et discute des évaluations d’impact rigoureuses de politiques et de programmes mis en œuvre au Maroc. Il entend rendre visible l’offre nationale d’évaluation, en particulier celle des universités, des centres de recherche et des jeunes chercheurs, et nourrir le dialogue entre chercheurs, évaluateurs, administrations, parlementaires et institutions nationales sur l’usage des preuves.']},
       {'id': 'pages', 'h2': 'Pages du colloque', 'hub': True}]},
      'ar': {'label': 'ندوة 2027', 'title': TITLE['ar'], 'colloque': True, 'dek': 'تنعقد ندوة الجمعية بالرباط يوم الخميس 6 ماي 2027.', 'sections': [
+      {'id': 'compte', 'h2': COUNT['ar']['h2'], 'countdown': True},
       {'id': 'presentation', 'h2': 'الندوة', 'paras': [
         'تعرض ندوة الجمعية وتناقش تقييمات صارمة لأثر سياسات وبرامج نُفّذت بالمغرب. وتسعى إلى إبراز العرض الوطني في مجال التقييم، ولا سيما عرض الجامعات ومراكز البحث والباحثين الشباب، وإلى إغناء الحوار بين الباحثين والمقيّمين والإدارات والبرلمانيين والمؤسسات الوطنية حول استعمال الأدلة.']},
       {'id': 'pages', 'h2': 'صفحات الندوة', 'hub': True}]},
      'en': {'label': 'Conference 2027', 'title': TITLE['en'], 'colloque': True, 'dek': 'AMCIPP’s conference takes place in Rabat on Thursday 6 May 2027.', 'sections': [
+      {'id': 'compte', 'h2': COUNT['en']['h2'], 'countdown': True},
       {'id': 'presentation', 'h2': 'The conference', 'paras': [
         'AMCIPP’s conference presents and discusses rigorous impact evaluations of policies and programmes implemented in Morocco. It aims to make the national supply of evaluation visible, in particular that of universities, research centres and early-career researchers, and to foster dialogue among researchers, evaluators, government departments, parliamentarians and national institutions on the use of evidence.']},
       {'id': 'pages', 'h2': 'Conference pages', 'hub': True}]},

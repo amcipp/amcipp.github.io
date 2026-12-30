@@ -912,6 +912,8 @@ def render_sections(lang, frm, key, secs):
     for s in secs:
         if s.get('events') and not EVENTS:
             continue
+        if s.get('countdown') and BUILD_DAY.isoformat() > COL.DAY:   # the clock leaves the page once the conference is over
+            continue
         body = ''
         paras = t['mission_text'] if s.get('paras') == 'MISSION_TEXT' else s.get('paras', [])
         body += ''.join(f'<p>{x.replace("{email}", mail).replace("{cmail}", cmail)}</p>' for x in paras)
@@ -935,6 +937,8 @@ def render_sections(lang, frm, key, secs):
         if s.get('axes'):
             body += '<ol class="axes">' + ''.join(f'<li><span class="ax-n">{COL.AXE[lang].format(n=n)}</span><span class="ax-t">{x}</span></li>'
                                                   for n, x in enumerate(COL.AXES[lang], 1)) + '</ol>'
+        if s.get('countdown'):
+            body += colloque_countdown(lang)
         if s.get('docs'):
             body += colloque_docs(lang, frm)
         if s.get('hub'):   # the conference home's way to every page
@@ -1044,6 +1048,18 @@ def colloque_docs(lang, frm):
                          f'<span class="dl-s">{U["size"].format(mb=mb)}</span></a>')
         cards.append(f'<li class="dl-c" lang="{lang}"><span class="dl-l">{U["lang"][dl]}</span>{"".join(links)}</li>')
     return '<ul class="dl dl-sheets">' + ''.join(cards) + '</ul>'
+
+def colloque_countdown(lang):
+    """A split-flap clock counting down to the conference day (site.js runs it). Without scripts, the sentence under it
+    gives the number of days left, as counted on the day the site was built (it is rebuilt every day)."""
+    K = COL.COUNT[lang]
+    n = (datetime.date.fromisoformat(COL.DAY) - BUILD_DAY).days
+    left = K['today'] if n <= 0 else (K['one'] if n == 1 else K['left'].format(n=n))
+    card = lambda: ''.join(f'<span class="cd-{p}"><b>00</b></span>' for p in ('t', 'b', 'ft', 'fb'))
+    units = ''.join(f'<div class="cd-u cd-{k}"><div class="cd-card" aria-hidden="true">{card()}</div><span class="cd-l">{lab}</span></div>'
+                    for k, lab in zip(('d', 'h', 'm', 's'), K['units']))
+    return (f'<div class="cd" role="timer" aria-label="{K["aria"]}" data-to="{COL.COUNT_TO}" data-today="{H.escape(K["today"], quote=True)}" hidden>'
+            f'<div class="cd-row">{units}</div></div><p class="cd-note"><span class="cd-left">{left}</span> {K["note"]}</p>')
 
 def colloque_mast(lang, frm, key):
     when = f'{COL.PLACE[lang]}{COMMA[lang]}{COL.day(lang, COL.DAY, fmt_date)}'
