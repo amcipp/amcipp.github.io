@@ -1026,3 +1026,91 @@ html:has(dialog.bio[open]){overflow:hidden}
 @media (max-width:900px){.ch-facts dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:720px){.ch .ch-in{padding-top:44px;padding-bottom:40px}.axc{grid-template-columns:1fr}.pubc{grid-template-columns:96px 1fr;gap:18px}.ch-facts dt{font-size:19px;line-height:26px}}
 @media (prefers-reduced-motion:reduce){.axc a{transition:none}}
+
+/* ===== The conference pages: their own shape and movement =====
+   One motif, taken from the association's mark: a square cut on the diagonal. Buttons, tiles, sheets and panels lose
+   their upper outer corner on that diagonal. One colour beside black and white, the green of the Mausoleum roof that the
+   call's PDFs carry. The inner pages sit as a white sheet on a grey ground; the band over them shows the night picture,
+   blurred, drifting slowly, with a light that runs across it now and then like the cars' trails below the mausoleum. */
+.col-page{--col:#306459;--col-d:#244c43;--col-t:#e7efec;--cut:22px}
+/* the band over the inner pages */
+.col-page .cm-sub{position:relative;overflow:hidden;background:#0f1113 url(img/colloque-rabat-wide-sober-1600.jpg) 50% 62%/cover no-repeat;animation:cm-drift 38s ease-in-out infinite alternate}
+.col-page .cm-sub::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,13,15,.86) 0,rgba(12,13,15,.55) 55%,rgba(12,13,15,.25) 100%)}
+.col-page .cm-sub .cm-in{position:relative;padding-top:22px;padding-bottom:22px}
+.col-page .cm-sub .cm-name a{color:#fff}
+.col-page .cm-sub .cm-when,.col-page .cm-sub .cm-status{color:var(--on-dark-muted)}
+.cm-trail{position:absolute;left:-40%;bottom:4px;width:34%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.85) 70%,transparent);opacity:0;animation:cm-run 11s cubic-bezier(.4,0,.2,1) 2s infinite;pointer-events:none}
+.cm-trail2{bottom:9px;width:22%;height:1px;background:linear-gradient(90deg,transparent,rgba(214,72,72,.8) 70%,transparent);animation-delay:6.5s;animation-duration:13s}
+[dir=rtl] .cm-trail{left:auto;right:-40%;animation-name:cm-run-rtl;transform:scaleX(-1)}
+@keyframes cm-drift{from{background-position:44% 60%}to{background-position:58% 66%}}
+@keyframes cm-run{0%{left:-40%;opacity:0}6%{opacity:1}22%{left:110%;opacity:0}100%{left:110%;opacity:0}}
+@keyframes cm-run-rtl{0%{right:-40%;opacity:0}6%{opacity:1}22%{right:110%;opacity:0}100%{right:110%;opacity:0}}
+/* the conference home: the photograph breathes */
+.col-page .ch-img{animation:ch-breathe 32s ease-in-out infinite alternate;transform-origin:70% 40%}
+@keyframes ch-breathe{from{transform:scale(1)}to{transform:scale(1.06)}}
+/* buttons cut on the diagonal; green comes in from the start side on hover */
+.col-page .btn,.col-page .ch-btn{position:relative;border:0;padding:15px 30px 15px 24px;
+  clip-path:polygon(0 0,calc(100% - 13px) 0,100% 13px,100% 100%,0 100%);
+  background:linear-gradient(var(--col),var(--col)) no-repeat 0 0/0 100%,var(--head);color:#fff;transition:background-size .45s var(--ease),color .3s}
+.col-page .btn:hover,.col-page .ch-btn:hover{background-size:100% 100%;color:#fff}
+.col-page .ch-btn{background:linear-gradient(var(--col),var(--col)) no-repeat 0 0/0 100%,#fff;color:var(--head)}
+[dir=rtl] .col-page .btn,[dir=rtl] .col-page .ch-btn{padding:15px 24px 15px 30px;clip-path:polygon(13px 0,100% 0,100% 100%,0 100%,0 13px);background-position:100% 0}
+.col-page .link,.col-page .ch-link{background:linear-gradient(currentColor,currentColor) no-repeat 0 100%/0 1px;text-decoration-color:currentColor;transition:background-size .35s var(--ease)}
+.col-page .link:hover{text-decoration-color:transparent;background-size:100% 1.5px}
+/* the cut corners would clip a focus ring, so keyboard focus is drawn inside the shape */
+.col-page .btn:focus-visible,.col-page .ch-btn:focus-visible{outline:0;box-shadow:inset 0 0 0 2px var(--col),inset 0 0 0 4px #fff}
+.col-page .hub a:focus-visible{outline:0;box-shadow:inset 0 0 0 2px var(--head)}
+/* the page title: a short green stroke draws itself above it */
+.col-page .jph h1{position:relative;padding-top:22px}
+.col-page .jph h1::before{content:"";position:absolute;top:0;inset-inline-start:0;width:64px;height:3px;background:var(--col);transform-origin:0 50%;animation:col-stroke .9s .15s var(--ease) both}
+[dir=rtl] .col-page .jph h1::before{transform-origin:100% 50%}
+@keyframes col-stroke{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+/* the inner pages as a white sheet on a grey ground, its upper outer corner cut */
+.col-page .page-body{background:var(--mist);padding:44px 0 88px}
+.col-page .prose-page{background:#fff;padding:52px 56px 60px;clip-path:polygon(0 0,calc(100% - 48px) 0,100% 48px,100% 100%,0 100%);animation:col-rise .7s var(--ease) both}
+[dir=rtl] .col-page .prose-page{clip-path:polygon(48px 0,100% 0,100% 100%,0 100%,0 48px)}
+@keyframes col-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.col-page .psec:first-child{padding-top:0}
+/* the conference home's tiles: grey, cut, dark when the pointer is on them */
+.col-page .hub a{position:relative;border:0;background:var(--mist);padding:22px 26px 24px;clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,0 100%);transition:background-color .3s var(--ease)}
+[dir=rtl] .col-page .hub a{clip-path:polygon(var(--cut) 0,100% 0,100% 100%,0 100%,0 var(--cut))}
+.col-page .hub a::after{content:"";position:absolute;inset-inline-start:0;bottom:0;height:3px;width:0;background:var(--col);transition:width .45s var(--ease)}
+.col-page .hub a:hover{background:var(--head)}
+.col-page .hub a:hover::after{width:100%}
+.col-page .hub a:hover .hub-t{color:#fff}
+.col-page .hub a:hover .hub-d{color:var(--on-dark-muted)}
+.col-page .hub-t,.col-page .hub-d{transition:color .3s}
+.hub-s{align-self:flex-start;margin-top:6px;padding:1px 9px;border:1px solid currentColor;font-size:13px;line-height:20px;font-weight:500;color:var(--col);transition:color .3s}
+.col-page .hub a:hover .hub-s{color:#b8d4cc}
+/* the six PDFs as three sheets of paper, the corner folded */
+.col-page .dl-sheets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;border:0}
+.col-page .dl-sheets .dl-c{position:relative;display:flex;flex-direction:column;gap:14px;padding:22px 24px 24px;border:0;background:var(--mist);clip-path:polygon(0 0,calc(100% - 30px) 0,100% 30px,100% 100%,0 100%)}
+.col-page .dl-sheets .dl-c::after{content:"";position:absolute;top:0;inset-inline-end:0;width:30px;height:30px;background:linear-gradient(225deg,transparent 50%,var(--rule) 50%)}
+[dir=rtl] .col-page .dl-sheets .dl-c{clip-path:polygon(30px 0,100% 0,100% 100%,0 100%,0 30px)}
+[dir=rtl] .col-page .dl-sheets .dl-c::after{background:linear-gradient(135deg,transparent 50%,var(--rule) 50%)}
+.col-page .dl-sheets .dl-l{font:500 20px/26px var(--display)}
+.col-page .dl-a .dl-t{text-decoration-color:var(--rule)}
+.col-page .dl-a:hover .dl-t{text-decoration-color:var(--col);text-decoration-thickness:2px}
+/* the dates as a line that time runs along: green up to today, the next date breathing */
+.col-page .cal li{position:relative;border:0;padding:16px 0 16px 0;padding-inline-start:34px}
+.col-page .cal li:last-child{border:0}
+.col-page .cal li::before{content:"";position:absolute;inset-inline-start:5px;top:0;bottom:0;width:1px;background:var(--rule)}
+.col-page .cal li:first-child::before{top:26px}.col-page .cal li:last-child::before{bottom:auto;height:26px}
+.col-page .cal li::after{content:"";position:absolute;inset-inline-start:0;top:21px;width:11px;height:11px;border:1.5px solid var(--head);border-radius:50%;background:#fff;box-sizing:border-box}
+.col-page .cal li.done::before{background:var(--col)}
+.col-page .cal li.done::after{background:var(--col);border-color:var(--col)}
+.col-page .cal li.next::after{border-color:var(--col);background:var(--col);box-shadow:0 0 0 0 rgba(48,100,89,.45);animation:col-pulse 2.4s ease-out infinite}
+@keyframes col-pulse{0%{box-shadow:0 0 0 0 rgba(48,100,89,.45)}70%{box-shadow:0 0 0 10px rgba(48,100,89,0)}100%{box-shadow:0 0 0 0 rgba(48,100,89,0)}}
+.col-page .cal-n{border-color:var(--col);color:var(--col)}
+/* the panels of pages still to come, cut like the rest */
+.col-page .soon{clip-path:polygon(0 0,calc(100% - 30px) 0,100% 30px,100% 100%,0 100%)}
+[dir=rtl] .col-page .soon{clip-path:polygon(30px 0,100% 0,100% 100%,0 100%,0 30px)}
+/* the questions open softly */
+.col-page .faq summary::before{color:var(--col)}
+.col-page .faq details[open] p{animation:col-rise .35s var(--ease) both}
+.col-page .faq summary:hover{color:var(--col-d)}
+/* the second row of tabs takes the green under the current page */
+.col-page .subnav2 a[aria-current]{border-bottom-color:var(--col)}
+@media (max-width:900px){.col-page .prose-page{padding:36px 26px 44px;clip-path:polygon(0 0,calc(100% - 32px) 0,100% 32px,100% 100%,0 100%)}[dir=rtl] .col-page .prose-page{clip-path:polygon(32px 0,100% 0,100% 100%,0 100%,0 32px)}}
+@media (max-width:720px){.col-page .page-body{padding:20px 0 56px}.col-page .page-body>.wrap{padding:0 14px}.col-page .dl-sheets{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.col-page *,.col-page *::before,.col-page *::after,.col-page .cm-sub{animation:none!important;transition:none!important}.cm-trail{display:none}}

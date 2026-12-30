@@ -938,8 +938,9 @@ def render_sections(lang, frm, key, secs):
         if s.get('docs'):
             body += colloque_docs(lang, frm)
         if s.get('hub'):   # the conference home's way to every page
-            body += '<ul class="hub">' + ''.join(f'<li><a href="{href(lang, frm, k)}"><span class="hub-t">{tt}</span><span class="hub-d">{dd}</span></a></li>'
-                                                for k, tt, dd in COL.HUB[lang]) + '</ul>'
+            body += '<ul class="hub">' + ''.join(
+                f'<li><a href="{href(lang, frm, k)}"><span class="hub-t">{tt}</span><span class="hub-d">{dd}</span>'
+                + (f'<span class="hub-s">{COL.UI[lang]["tba"]}</span>' if k in COL.TBA else '') + '</a></li>' for k, tt, dd in COL.HUB[lang]) + '</ul>'
         if s.get('faq'):   # each question opens on its answer
             body += '<div class="faq">' + ''.join(f'<details><summary>{q}</summary><p>{blog_text(lang, frm, x).replace("{cmail}", cmail)}</p></details>'
                                                  for q, x in COL.FAQ[lang]) + '</div>'
@@ -1028,10 +1029,11 @@ def colloque_calendar(lang):
     return '<ol class="cal">' + ''.join(row(d, w) for d, w in COL.DATES) + '</ol>'
 
 def colloque_docs(lang, frm):
-    """The six PDFs of the call: one row per language, the page's own language first, each with its length and weight."""
+    """The six PDFs of the call: one sheet per language, the page's own language first, each sheet holding the full call and
+    the two-page version with their length and weight."""
     U, a = COL.DOCS_UI[lang], assets(frm)
     order = [lang] + [x for x in ('fr', 'en', 'ar') if x != lang]
-    rows = []
+    cards = []
     for dl in order:
         links = []
         for kind in ('full', 'short'):
@@ -1040,8 +1042,8 @@ def colloque_docs(lang, frm):
             mb = f'{mb:.1f}'.replace('.', ',') if lang == 'fr' else f'{mb:.1f}'
             links.append(f'<a class="dl-a" href="{a}docs/{fn}" hreflang="{dl}" type="application/pdf"><span class="dl-t">{U[kind].format(n=n)}</span>'
                          f'<span class="dl-s">{U["size"].format(mb=mb)}</span></a>')
-        rows.append(f'<li><span class="dl-l">{U["lang"][dl]}</span><span class="dl-x">{"".join(links)}</span></li>')
-    return '<ul class="dl">' + ''.join(rows) + '</ul>'
+        cards.append(f'<li class="dl-c" lang="{lang}"><span class="dl-l">{U["lang"][dl]}</span>{"".join(links)}</li>')
+    return '<ul class="dl dl-sheets">' + ''.join(cards) + '</ul>'
 
 def colloque_mast(lang, frm, key):
     when = f'{COL.PLACE[lang]}{COMMA[lang]}{COL.day(lang, COL.DAY, fmt_date)}'
@@ -1075,7 +1077,7 @@ def colloque_mast(lang, frm, key):
         if COL.HERO:  # the dates sit on the picture, inside the band
             return f'<div class="cm ch ch-pano">{art}{head}{facts}</div>'
         return f'<div class="cm ch">{head}</div>{facts}'
-    return (f'<div class="cm cm-sub"><div class="wrap cm-in"><p class="cm-name"><a href="{href(lang, frm, "colloque")}">{COL.SHORT[lang]}</a></p>'
+    return (f'<div class="cm cm-sub"><span class="cm-trail" aria-hidden="true"></span><span class="cm-trail cm-trail2" aria-hidden="true"></span><div class="wrap cm-in"><p class="cm-name"><a href="{href(lang, frm, "colloque")}">{COL.SHORT[lang]}</a></p>'
             f'<p class="cm-when">{when}</p><p class="cm-status">{st}</p></div></div>')
 
 def colloque_event(lang, frm):
@@ -1302,7 +1304,8 @@ def page(lang, key):
         doc_title = (f'{COL.SHORT[lang]}{COMMA[lang]}{COL.PLACE[lang]}{COMMA[lang]}{fmt_date(lang, COL.DAY)}' if key == 'colloque'
                      else f'{title}{COMMA[lang]}{COL.SHORT[lang]}')
     doc = (head(lang, doc_title, desc or dek or t['home_desc'], frm, og=og, ld_extra=ld) + header(lang, frm, key, cur)
-           + f'<main id="main">\n{head_html}\n{subnav(lang, frm, key) if PAGE_RUBRIC.get(key) in SUBNAVS and not journal else ""}<div class="page-body"><div class="wrap">{body}{note}</div></div>\n</main>\n'
+           + '<main id="main">\n' + (lambda inner: f'<div class="col-page">{inner}</div>' if PAGE_RUBRIC.get(key) == 'colloque' else inner)(
+               f'{head_html}\n{subnav(lang, frm, key) if PAGE_RUBRIC.get(key) in SUBNAVS and not journal else ""}<div class="page-body"><div class="wrap">{body}{note}</div></div>') + '\n</main>\n'
            + footer(lang, frm))
     x = strip(doc)
     for lead in (label, title):  # the result shows the title already; its snippet starts after it

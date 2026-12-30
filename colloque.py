@@ -209,21 +209,21 @@ SLUGS = {'fr': {'colloque': 'colloque-2027', 'colloque-appel': 'colloque-2027/ap
                 'colloque-pratique': 'conference-2027/practical-information', 'colloque-faq': 'conference-2027/faq',
                 'colloque-comites': 'conference-2027/committees', 'colloque-partenaires': 'conference-2027/partners'}}
 UI = {
- 'fr': {'aria': 'Pages du colloque', 'aria2': 'Pages de cette partie', 'open': 'Ouvrir la plateforme du colloque', 'past': 'passé',
+ 'fr': {'tba': 'À annoncer', 'aria': 'Pages du colloque', 'aria2': 'Pages de cette partie', 'open': 'Ouvrir la plateforme du colloque', 'past': 'passé',
         'ics': 'Ajouter ces dates à mon agenda', 'ics_s': 'fichier .ics',
         'nav': {'colloque': 'Le colloque', 'colloque-appel': 'Appel à contributions', 'colloque-conferenciers': 'Conférenciers',
                 'colloque-programme': 'Programme', 'colloque-inscription': 'Inscription', 'colloque-pratique': 'Informations pratiques',
                 'colloque-comites': 'Comités', 'colloque-partenaires': 'Partenaires'},
         'sub': {'colloque-appel': 'Argumentaire', 'colloque-axes': 'Axes', 'colloque-soumettre': 'Soumettre', 'colloque-dates': 'Dates importantes',
                 'colloque-publication': 'Publication', 'colloque-pratique': 'Lieu et accès', 'colloque-faq': 'Questions fréquentes'}},
- 'ar': {'aria': 'صفحات الندوة', 'aria2': 'صفحات هذا الجزء', 'open': 'فتح منصة الندوة', 'past': 'انقضى',
+ 'ar': {'tba': 'يُعلَن عنه لاحقًا', 'aria': 'صفحات الندوة', 'aria2': 'صفحات هذا الجزء', 'open': 'فتح منصة الندوة', 'past': 'انقضى',
         'ics': 'إضافة هذه المواعيد إلى مفكرتي', 'ics_s': 'ملف ics.',
         'nav': {'colloque': 'الندوة', 'colloque-appel': 'الدعوة إلى المساهمة', 'colloque-conferenciers': 'المحاضرون المدعوون',
                 'colloque-programme': 'البرنامج', 'colloque-inscription': 'التسجيل', 'colloque-pratique': 'معلومات عملية',
                 'colloque-comites': 'اللجان', 'colloque-partenaires': 'الشركاء'},
         'sub': {'colloque-appel': 'الورقة التأطيرية', 'colloque-axes': 'المحاور', 'colloque-soumettre': 'تقديم مقترح', 'colloque-dates': 'المواعيد المهمة',
                 'colloque-publication': 'النشر', 'colloque-pratique': 'المكان والوصول', 'colloque-faq': 'أسئلة متكررة'}},
- 'en': {'aria': 'Conference pages', 'aria2': 'Pages in this part', 'open': 'Open the conference platform', 'past': 'passed',
+ 'en': {'tba': 'To be announced', 'aria': 'Conference pages', 'aria2': 'Pages in this part', 'open': 'Open the conference platform', 'past': 'passed',
         'ics': 'Add these dates to my calendar', 'ics_s': '.ics file',
         'nav': {'colloque': 'Conference home', 'colloque-appel': 'Call for papers', 'colloque-conferenciers': 'Keynote speakers',
                 'colloque-programme': 'Programme', 'colloque-inscription': 'Registration', 'colloque-pratique': 'Practical information',
@@ -231,6 +231,9 @@ UI = {
         'sub': {'colloque-appel': 'Rationale', 'colloque-axes': 'Themes', 'colloque-soumettre': 'Submission', 'colloque-dates': 'Key dates',
                 'colloque-publication': 'Publication', 'colloque-pratique': 'Venue and access', 'colloque-faq': 'FAQ'}},
 }
+
+# Pages with nothing in them yet; their tile on the conference home says so
+TBA = ['colloque-conferenciers', 'colloque-inscription', 'colloque-partenaires']   # the programme has its date
 
 # The conference home leads to every page through this grid: (page, title, one line)
 HUB = {
