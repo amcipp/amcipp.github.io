@@ -1,5 +1,5 @@
 """Build the AMCIPP site: python3 build.py  ->  dist/ (static files, any host)."""
-import datetime, glob, html as H, json, os, re, shutil, urllib.parse
+import base64, datetime, glob, hashlib, html as H, json, os, re, shutil, urllib.parse
 from PIL import Image
 from content import (INDEXNOW_KEY, LANGS, DIR, CONTACT, SLUG, MONTHS, T, EXTRA_LABEL, NEWS, UNE, EVENTS, NEWSLETTER, SITE_URL, OG_LOCALE, SHARE_ALT, GOATCOUNTER, SOCIAL, FOLLOW)
 from pages import DESC, P, RUBRICS, PAGE_RUBRIC, GROUPS, DRAWER_UI, SUBNAVS, LOGO_ALT
@@ -1467,9 +1467,33 @@ def build_assets():
     card.convert('RGB').save(os.path.join(dst, 'img/share.jpg'), quality=90)
 
 
+# A Content-Security-Policy on every page: the browser runs only the site's own script, the two inline scripts it
+# writes (allowed by their hash) and GoatCounter's counter (script from gc.zgo.at, counts sent to amcipp.goatcounter.com,
+# as GoatCounter's own CSP page asks), so that text slipped into a page could not run as a script. Inline style
+# attributes stay allowed. A newsletter service, if it returns, must be added to connect-src.
+CSP = ("default-src 'self'; script-src 'self' https://gc.zgo.at{h}; style-src 'self' 'unsafe-inline'; "
+       "img-src 'self' data: https://amcipp.goatcounter.com; connect-src 'self' https://amcipp.goatcounter.com; font-src 'self'; "
+       "object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests")
+
+def with_csp(html):
+    hashes = []
+    for attrs, body in re.findall(r'<script([^>]*)>(.*?)</script>', html, flags=re.S):
+        kind = re.search(r'type="([^"]+)"', attrs)
+        if 'src=' in attrs or (kind and kind.group(1) not in ('text/javascript', 'module')):
+            continue   # outside scripts are allowed by host; JSON-LD is data and never runs
+        h = "'sha256-" + base64.b64encode(hashlib.sha256(body.encode('utf-8')).digest()).decode() + "'"
+        if h not in hashes:
+            hashes.append(h)
+    meta = f'<meta http-equiv="Content-Security-Policy" content="{CSP.format(h="".join(" " + x for x in hashes))}">'
+    assert '<meta charset="utf-8">' in html
+    return html.replace('<meta charset="utf-8">', '<meta charset="utf-8">' + meta, 1)
+
+
 def write(path, html, lang):
     if lang == 'fr':
         html = fr_typo(html)
+    if path.endswith('.html'):
+        html = with_csp(html)
     full = os.path.join(DIST, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
     with open(full, 'w', encoding='utf-8') as f:
