@@ -261,7 +261,7 @@ TBA = ['colloque-conferenciers', 'colloque-inscription', 'colloque-partenaires']
 
 # The conference home leads to every page through this grid: (page, title, one line)
 HUB = {
- 'fr': [('colloque-appel', 'Appel à contributions', 'L’argumentaire du colloque et l’appel en PDF, en trois langues.'),
+ 'fr': [('colloque-appel', 'Appel à contributions', 'L’argumentaire du colloque et l’appel en PDF, en français et en anglais.'),
         ('colloque-axes', 'Axes', 'Les contributions attendues et les huit axes de l’appel.'),
         ('colloque-soumettre', 'Soumettre une proposition', 'Le résumé étendu, l’évaluation en double aveugle et le dépôt.'),
         ('colloque-preparer', 'Préparer le texte', 'La structure du texte complet, les tableaux, les figures, les équations et les références.'),
@@ -277,7 +277,7 @@ HUB = {
         ('colloque-faq', 'Questions fréquentes', 'Les réponses aux questions les plus courantes sur l’appel.'),
         ('colloque-comites', 'Comités', 'La coordination, le comité scientifique et le comité d’organisation.'),
         ('colloque-partenaires', 'Partenaires', 'Les partenaires institutionnels et scientifiques du colloque.')],
- 'ar': [('colloque-appel', 'الدعوة إلى تقديم المساهمات', 'الورقة التأطيرية للندوة والدعوة بصيغة PDF، بثلاث لغات.'),
+ 'ar': [('colloque-appel', 'الدعوة إلى تقديم المساهمات', 'الورقة التأطيرية للندوة والدعوة بصيغة PDF، بالفرنسية والإنجليزية.'),
         ('colloque-axes', 'المحاور', 'المساهمات المنتظرة والمحاور الثمانية للدعوة.'),
         ('colloque-soumettre', 'تقديم مقترح', 'الملخص الموسع والتحكيم مزدوج السرية والإيداع.'),
         ('colloque-preparer', 'إعداد النص', 'بنية النص الكامل والجداول والأشكال والمعادلات والمراجع.'),
@@ -293,7 +293,7 @@ HUB = {
         ('colloque-faq', 'أسئلة متكررة', 'أجوبة عن أكثر الأسئلة شيوعًا حول الدعوة.'),
         ('colloque-comites', 'اللجان', 'التنسيق واللجنة العلمية واللجنة التنظيمية.'),
         ('colloque-partenaires', 'الشركاء', 'الشركاء المؤسساتيون والعلميون للندوة.')],
- 'en': [('colloque-appel', 'Call for papers', 'The conference’s rationale and the call in PDF, in three languages.'),
+ 'en': [('colloque-appel', 'Call for papers', 'The conference’s rationale and the call in PDF, in French and English.'),
         ('colloque-axes', 'Themes', 'The expected contributions and the eight themes of the call.'),
         ('colloque-soumettre', 'Submitting a proposal', 'The extended abstract, double-blind review and submission.'),
         ('colloque-preparer', 'Preparing the paper', 'Structure of the full paper, tables, figures, equations and references.'),
@@ -315,7 +315,7 @@ HUB = {
 FAQ = {
  'fr': [('Quelles contributions sont attendues ?', 'Des évaluations de l’impact d’une politique, d’un programme ou d’une réforme mis en œuvre au Maroc, à l’aide de méthodes quantitatives d’inférence causale conformes aux standards internationaux. Les huit axes de l’appel figurent sur la page [[colloque-axes|Axes]].'),
         ('Sous quelle forme soumettre une proposition ?', 'Sous la forme d’un résumé étendu de 800 à 1 200 mots, hors références, en Word ou en PDF, avec trois à six mots-clés accompagnés des codes JEL et l’axe dans lequel il s’inscrit. La page [[colloque-soumettre|Soumettre]] en donne le détail.'),
-        ('Dans quelle langue rédiger la proposition ?', 'En français, en anglais ou en arabe.'),
+        ('Dans quelle langue rédiger la proposition ?', 'En français ou en anglais.'),
         ('Comment l’anonymat des auteurs est-il garanti ?', 'Chaque proposition est évaluée en double aveugle par deux membres du comité scientifique. Le nom et l’affiliation des auteurs n’apparaissent ni dans le texte ni dans les propriétés du fichier ; ils sont indiqués séparément lors du dépôt.'),
         ('Quand les décisions seront-elles communiquées ?', 'Le lundi 22 février 2027.'),
         ('Que doivent envoyer les auteurs retenus ?', 'Leur texte complet, de 6 000 à 9 000 mots, références et annexes comprises, au plus tard le lundi 12 avril 2027.'),
@@ -325,7 +325,7 @@ FAQ = {
         ('À qui adresser une question ?', 'À l’adresse {cmail}.')],
  'ar': [('ما المساهمات المنتظرة؟', 'تقييمات لأثر سياسة أو برنامج أو إصلاح نُفّذ بالمغرب، باستعمال مناهج كمية للاستدلال السببي مطابقة للمعايير الدولية. وتعرض صفحة [[colloque-axes|المحاور]] المحاور الثمانية للدعوة.'),
         ('في أي شكل يُقدَّم المقترح؟', 'في شكل ملخص موسع من 800 إلى 1200 كلمة، دون احتساب المراجع، بصيغة Word أو PDF، مع ثلاث إلى ست كلمات مفتاحية مرفقة برموز JEL، والمحور الذي يندرج فيه. وتفصّل صفحة [[colloque-soumettre|تقديم مقترح]] ذلك.'),
-        ('بأي لغة يُحرَّر المقترح؟', 'بالعربية أو الفرنسية أو الإنجليزية.'),
+        ('بأي لغة يُحرَّر المقترح؟', 'بالفرنسية أو الإنجليزية.'),
         ('كيف تُضمَن سرية هوية المؤلفين؟', 'يُحكَّم كل مقترح تحكيمًا مزدوج السرية من طرف عضوين في اللجنة العلمية. ولا تظهر أسماء المؤلفين ولا انتماءاتهم في النص ولا في خصائص الملف، بل تُذكَر على حدة عند الإيداع.'),
         ('متى تُعلَن القرارات؟', 'يوم الاثنين 22 فبراير 2027.'),
         ('ماذا يرسل المؤلفون المقبولون؟', 'نصوصهم الكاملة، من 6000 إلى 9000 كلمة بما فيها المراجع والملاحق، في أجل أقصاه يوم الاثنين 12 أبريل 2027.'),
@@ -335,7 +335,7 @@ FAQ = {
         ('إلى من تُوجَّه الأسئلة؟', 'إلى العنوان {cmail}.')],
  'en': [('What contributions are expected?', 'Evaluations of the impact of a policy, programme or reform implemented in Morocco, using quantitative methods of causal inference that meet international standards. The eight themes of the call are on the [[colloque-axes|Themes]] page.'),
         ('In what form is a proposal submitted?', 'As an extended abstract of 800 to 1,200 words, excluding references, in Word or PDF format, with three to six keywords and their JEL codes, and the theme of the call under which it falls. The [[colloque-soumettre|Submission]] page gives the details.'),
-        ('In which language may a proposal be written?', 'French, English or Arabic.'),
+        ('In which language may a proposal be written?', 'French or English.'),
         ('How is the authors’ anonymity protected?', 'Each proposal is reviewed double-blind by two members of the scientific committee. The authors’ names and affiliations appear neither in the text nor in the file’s properties; they are entered separately at submission.'),
         ('When will decisions be sent?', 'On Monday 22 February 2027.'),
         ('What do selected authors send?', 'Their full paper, of 6,000 to 9,000 words including references and appendices, by Monday 12 April 2027.'),
@@ -350,10 +350,9 @@ FAQ = {
 import json as _json
 CALL = _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'colloque_call.json'), encoding='utf-8'))
 
-# The six PDFs of the call, in static/docs (copied from the audited files of 30 Dec 2026): (language of the document, kind, file, pages)
+# The four PDFs of the call, in French and English (the call has no Arabic version since 31 Dec 2026), in static/docs (copied from the audited files of 30 Dec 2026): (language of the document, kind, file, pages)
 DOCS = [('fr', 'full', 'amcipp-2027-appel-a-contributions.pdf', 8), ('fr', 'short', 'amcipp-2027-appel-a-contributions-2-pages.pdf', 2),
-        ('en', 'full', 'amcipp-2027-call-for-papers.pdf', 8), ('en', 'short', 'amcipp-2027-call-for-papers-2-pages.pdf', 2),
-        ('ar', 'full', 'amcipp-2027-call-arabic.pdf', 8), ('ar', 'short', 'amcipp-2027-call-arabic-2-pages.pdf', 2)]
+        ('en', 'full', 'amcipp-2027-call-for-papers.pdf', 8), ('en', 'short', 'amcipp-2027-call-for-papers-2-pages.pdf', 2)]
 DOCS_UI = {
  'fr': {'lang': {'fr': 'Français', 'en': 'Anglais', 'ar': 'Arabe'}, 'full': 'Appel complet, {n} pages', 'short': 'Version courte, {n} pages',
         'size': 'PDF, {mb} Mo', 'refs': 'Afficher les {n} références'},
@@ -368,9 +367,7 @@ DOCS_UI = {
 TPL = [('fr', 'resume', 'amcipp-2027-modele-resume-etendu.docx'), ('fr', 'texte', 'amcipp-2027-modele-texte-complet.docx'),
        ('fr', 'latex', 'amcipp-2027-modele-latex.zip'),
        ('en', 'resume', 'amcipp-2027-template-extended-abstract.docx'), ('en', 'texte', 'amcipp-2027-template-full-paper.docx'),
-       ('en', 'latex', 'amcipp-2027-latex-template.zip'),
-       ('ar', 'resume', 'amcipp-2027-template-extended-abstract-arabic.docx'), ('ar', 'texte', 'amcipp-2027-template-full-paper-arabic.docx'),
-       ('ar', 'latex', 'amcipp-2027-latex-template-arabic.zip')]
+       ('en', 'latex', 'amcipp-2027-latex-template.zip')]
 TPL_UI = {
  'fr': {'resume': 'Résumé étendu, Word', 'texte': 'Texte complet, Word', 'latex': 'LaTeX, les deux textes', 'docx': 'DOCX, {kb} Ko', 'zip': 'ZIP, {kb} Ko'},
  'ar': {'resume': 'الملخص الموسع، Word', 'texte': 'النص الكامل، Word', 'latex': 'LaTeX، النصان معًا', 'docx': 'DOCX، {kb} كيلوبايت', 'zip': 'ZIP، {kb} كيلوبايت'},
@@ -402,15 +399,15 @@ def pages():
       {'id': 'pages', 'h2': 'Conference pages', 'hub': True}]},
     }
     C['colloque-appel'] = {
-     'fr': pg('fr', 'Appel à contributions', 'L’argumentaire du colloque, et l’appel complet à télécharger en trois langues.', [
+     'fr': pg('fr', 'Appel à contributions', 'L’argumentaire du colloque, et l’appel complet à télécharger en français et en anglais.', [
       {'id': 'documents', 'h2': 'Documents', 'docs': True},
       {'id': 'argumentaire', 'h2': 'Argumentaire', 'paras': CALL['fr']['argument']},
       {'id': 'references', 'h2': 'Références', 'refs': True}]),
-     'ar': pg('ar', 'الدعوة إلى تقديم المساهمات', 'الورقة التأطيرية للندوة، والدعوة كاملة للتحميل بثلاث لغات.', [
+     'ar': pg('ar', 'الدعوة إلى تقديم المساهمات', 'الورقة التأطيرية للندوة، والدعوة كاملة للتحميل بالفرنسية والإنجليزية.', [
       {'id': 'documents', 'h2': 'الوثائق', 'docs': True},
       {'id': 'argumentaire', 'h2': 'الورقة التأطيرية', 'paras': CALL['ar']['argument']},
       {'id': 'references', 'h2': 'المراجع', 'refs': True}]),
-     'en': pg('en', 'Call for papers', 'The conference’s rationale, and the full call to download in three languages.', [
+     'en': pg('en', 'Call for papers', 'The conference’s rationale, and the full call to download in French and English.', [
       {'id': 'documents', 'h2': 'Documents', 'docs': True},
       {'id': 'argumentaire', 'h2': 'Rationale', 'paras': CALL['en']['argument']},
       {'id': 'references', 'h2': 'References', 'refs': True}]),
@@ -438,7 +435,7 @@ def pages():
         ('resume', 'Résumé étendu', 'De 800 à 1 200 mots, hors références. Il précise la question de recherche et sa contribution au regard des lacunes identifiées, la politique ou le programme évalué, les données, la stratégie d’identification, les principaux résultats, préliminaires le cas échéant, et leur intérêt pour l’action publique.'),
         ('mots-cles', 'Mots-clés', 'Trois à six, accompagnés des codes JEL.'),
         ('axe', 'Axe', 'L’un des huit axes de l’appel.'),
-        ('langue', 'Langue', 'Français, anglais ou arabe.'),
+        ('langue', 'Langue', 'Français ou anglais.'),
         ('fichier', 'Fichier', 'Word ou PDF, anonyme.')], 'more': ('colloque-modeles', 'Modèles Word et LaTeX')},
       {'id': 'evaluation', 'h2': 'Évaluation en double aveugle', 'paras': [
         'Chaque proposition est évaluée en double aveugle par deux membres du comité scientifique. Le fichier est donc anonyme : le nom et l’affiliation des auteurs n’apparaissent ni dans le texte ni dans les propriétés du fichier. Le nom, l’affiliation, le statut et l’adresse électronique de chaque auteur, ainsi que l’auteur correspondant, sont indiqués séparément lors du dépôt.',
@@ -453,7 +450,7 @@ def pages():
         ('resume', 'الملخص الموسع', 'من 800 إلى 1200 كلمة، دون احتساب المراجع. ويحدد سؤال البحث وإسهامه في ضوء الثغرات المحددة، والسياسة أو البرنامج موضوع التقييم، والمعطيات، واستراتيجية التعرّف، وأهم النتائج، الأولية منها عند الاقتضاء، وأهميتها للعمل العمومي.'),
         ('mots-cles', 'الكلمات المفتاحية', 'من ثلاث إلى ست كلمات، مرفقة برموز JEL.'),
         ('axe', 'المحور', 'أحد المحاور الثمانية للدعوة.'),
-        ('langue', 'اللغة', 'العربية أو الفرنسية أو الإنجليزية.'),
+        ('langue', 'اللغة', 'الفرنسية أو الإنجليزية.'),
         ('fichier', 'الملف', 'بصيغة Word أو PDF، دون أي إشارة إلى هوية المؤلفين.')], 'more': ('colloque-modeles', 'نماذج Word وLaTeX')},
       {'id': 'evaluation', 'h2': 'التحكيم مزدوج السرية', 'paras': [
         'يُحكَّم كل مقترح تحكيمًا مزدوج السرية من طرف عضوين في اللجنة العلمية. لذلك يُقدَّم الملف دون أي إشارة إلى هوية المؤلفين، فلا تظهر أسماؤهم ولا انتماءاتهم في النص ولا في خصائص الملف. أما اسم كل مؤلف وانتماؤه وصفته وعنوان بريده الإلكتروني، وكذا اسم المؤلف المراسل، فتُذكَر على حدة عند الإيداع.',
@@ -468,7 +465,7 @@ def pages():
         ('resume', 'Extended abstract', '800 to 1,200 words, excluding references. It states the research question and its contribution in light of the gaps identified, the policy or programme evaluated, the data, the identification strategy, the main results, preliminary where relevant, and their relevance for public policy.'),
         ('mots-cles', 'Keywords', 'Three to six, with JEL codes.'),
         ('axe', 'Theme', 'One of the eight themes of the call.'),
-        ('langue', 'Language', 'French, English or Arabic.'),
+        ('langue', 'Language', 'French or English.'),
         ('fichier', 'File', 'Word or PDF, anonymous.')], 'more': ('colloque-modeles', 'Word and LaTeX templates')},
       {'id': 'evaluation', 'h2': 'Double-blind review', 'paras': [
         'Each proposal is reviewed double-blind by two members of the scientific committee. The file is therefore anonymous: the authors’ names and affiliations appear neither in the text nor in the file’s properties. Each author’s name, affiliation, position and email address, and the name of the corresponding author, are entered separately at submission.',
@@ -480,26 +477,26 @@ def pages():
      ]},
     }
     C['colloque-modeles'] = {
-     'fr': pg('fr', 'Modèles de texte', 'Les modèles Word et LaTeX du résumé étendu et du texte complet, en français, en arabe et en anglais.', [
+     'fr': pg('fr', 'Modèles de texte', 'Les modèles Word et LaTeX du résumé étendu et du texte complet, en français et en anglais.', [
       {'id': 'fichiers', 'h2': 'Fichiers', 'tpl': True},
       {'id': 'contenu', 'h2': 'Contenu des modèles', 'paras': [
         'Les modèles donnent aux textes du colloque une présentation commune : le bandeau du colloque avec l’axe choisi, le titre, les mots-clés et les codes JEL, le nombre de mots, une police Times de 12 points à double interligne, des lignes et des pages numérotées, des tableaux à trois filets et des équations numérotées. Les références suivent la 7<sup>e</sup> édition des normes de l’American Psychological Association (APA).',
         'Les modèles sont anonymes. Le modèle Word demande à Word de retirer le nom de l’auteur des propriétés du fichier à chaque enregistrement, et la classe LaTeX laisse vide le champ « Auteur » du PDF. Le nom et l’affiliation des auteurs sont indiqués séparément lors du dépôt.',
-        'L’archive LaTeX contient la classe amcipp, un fichier de références au format biblatex et un exemple de chaque texte avec son PDF. Elle se compile avec pdfLaTeX ou XeLaTeX en français et en anglais, avec XeLaTeX en arabe, et la bibliographie avec biber.'],
+        'L’archive LaTeX contient la classe amcipp, un fichier de références au format biblatex et un exemple de chaque texte avec son PDF. Elle se compile avec pdfLaTeX ou XeLaTeX, et la bibliographie avec biber.'],
        'more': ('colloque-soumettre', 'Soumettre une proposition')}]),
-     'ar': pg('ar', 'نماذج النصوص', 'نماذج Word وLaTeX للملخص الموسع وللنص الكامل، بالعربية والفرنسية والإنجليزية.', [
+     'ar': pg('ar', 'نماذج النصوص', 'نماذج Word وLaTeX للملخص الموسع وللنص الكامل، بالفرنسية والإنجليزية.', [
       {'id': 'fichiers', 'h2': 'الملفات', 'tpl': True},
       {'id': 'contenu', 'h2': 'محتوى النماذج', 'paras': [
         'تمنح النماذج نصوص الندوة تقديمًا موحدًا: ترويسة الندوة مع المحور المختار، والعنوان، والكلمات المفتاحية ورموز JEL، وعدد الكلمات، وخط Times بحجم 12 نقطة مع تباعد مزدوج بين الأسطر، وترقيم الأسطر والصفحات، وجداول بثلاثة خطوط أفقية، ومعادلات مرقمة. وتتبع المراجع الطبعة السابعة من معايير الجمعية الأمريكية لعلم النفس (APA).',
         'والنماذج مجهولة الهوية: يطلب نموذج Word من البرنامج حذف اسم المؤلف من خصائص الملف عند كل حفظ، ويترك صنف LaTeX حقل «المؤلف» فارغًا في ملف PDF. ويُذكر اسم المؤلفين وانتماؤهم على حدة عند الإيداع.',
-        'ويضم أرشيف LaTeX صنف المستند amcipp، وملف المراجع بصيغة biblatex، ومثالًا لكل نص مع ملف PDF الخاص به. ويُجمَّع بمحرك pdfLaTeX أو XeLaTeX بالفرنسية والإنجليزية، وبمحرك XeLaTeX بالعربية، وتُجمَّع قائمة المراجع ببرنامج biber.'],
+        'ويضم أرشيف LaTeX صنف المستند amcipp، وملف المراجع بصيغة biblatex، ومثالًا لكل نص مع ملف PDF الخاص به. ويُجمَّع بمحرك pdfLaTeX أو XeLaTeX، وتُجمَّع قائمة المراجع ببرنامج biber.'],
        'more': ('colloque-soumettre', 'تقديم مقترح')}]),
-     'en': pg('en', 'Templates', 'Word and LaTeX templates for the extended abstract and the full paper, in French, Arabic and English.', [
+     'en': pg('en', 'Templates', 'Word and LaTeX templates for the extended abstract and the full paper, in French and English.', [
       {'id': 'fichiers', 'h2': 'Files', 'tpl': True},
       {'id': 'contenu', 'h2': 'Template contents', 'paras': [
         'The templates give the conference texts a common layout: the conference band with the chosen theme, the title, keywords and JEL codes, the word count, a 12-point Times font with double line spacing, numbered lines and pages, three-rule tables and numbered equations. References follow the seventh edition of the Publication Manual of the American Psychological Association (APA).',
         'The templates are anonymous. The Word template asks Word to remove the author’s name from the file’s properties at every save, and the LaTeX class leaves the PDF’s “Author” field empty. Authors’ names and affiliations are entered separately at submission.',
-        'The LaTeX archive holds the amcipp class, a biblatex reference file and an example of each text with its PDF. It compiles with pdfLaTeX or XeLaTeX in French and English, with XeLaTeX in Arabic, and the bibliography with biber.'],
+        'The LaTeX archive holds the amcipp class, a biblatex reference file and an example of each text with its PDF. It compiles with pdfLaTeX or XeLaTeX, and the bibliography with biber.'],
        'more': ('colloque-soumettre', 'Submitting a proposal')}]),
     }
     # Guidance for authors, on the model of Elsevier's guides for authors (Journal of Public Economics, read 30 Dec 2026):
@@ -585,7 +582,7 @@ def pages():
      'fr': pg('fr', 'Avant le dépôt', 'Les points à vérifier avant de déposer une proposition.', [
       {'id': 'liste', 'h2': 'Liste de vérification', 'paras': ['Avant de déposer une proposition, les auteurs vérifient les points suivants.'], 'list': [
         'Le résumé étendu compte de 800 à 1 200 mots, hors références.', 'Il indique l’axe choisi, trois à six mots-clés et les codes JEL.',
-        'Il est rédigé en français, en anglais ou en arabe.', 'Le fichier, en Word ou en PDF, est anonyme, jusque dans son nom et ses propriétés.',
+        'Il est rédigé en français ou en anglais.', 'Le fichier, en Word ou en PDF, est anonyme, jusque dans son nom et ses propriétés.',
         'Les travaux antérieurs des auteurs sont cités à la troisième personne.',
         'Chaque citation figure dans la liste des références, au format APA, et chaque référence est citée.',
         'Les tableaux et les équations sont saisis comme du texte, non comme des images.',
@@ -596,7 +593,7 @@ def pages():
      'ar': pg('ar', 'قبل الإيداع', 'النقاط التي ينبغي التحقق منها قبل إيداع المقترح.', [
       {'id': 'liste', 'h2': 'قائمة التحقق', 'paras': ['قبل إيداع المقترح، يتحقق المؤلفون من النقاط الآتية.'], 'list': [
         'يتراوح الملخص الموسع بين 800 و1200 كلمة، دون احتساب المراجع.', 'يذكر المحور المختار، ومن ثلاث إلى ست كلمات مفتاحية، ورموز JEL.',
-        'يُكتب بالعربية أو الفرنسية أو الإنجليزية.', 'الملف، بصيغة Word أو PDF، مجهول الهوية، بما في ذلك اسمه وخصائصه.',
+        'يُكتب بالفرنسية أو الإنجليزية.', 'الملف، بصيغة Word أو PDF، مجهول الهوية، بما في ذلك اسمه وخصائصه.',
         'يُستشهد بالأعمال السابقة للمؤلفين بضمير الغائب.',
         'كل استشهاد يرد في قائمة المراجع وفق معايير APA، وكل مرجع في القائمة يُستشهد به.',
         'الجداول والمعادلات مكتوبة نصًّا لا صورًا.',
@@ -607,7 +604,7 @@ def pages():
      'en': pg('en', 'Submission checklist', 'What to check before submitting a proposal.', [
       {'id': 'liste', 'h2': 'Checklist', 'paras': ['Before submitting a proposal, authors check the following points.'], 'list': [
         'The extended abstract is 800 to 1,200 words long, excluding references.', 'It states the chosen theme, three to six keywords and JEL codes.',
-        'It is written in French, English or Arabic.', 'The file, in Word or PDF, is anonymous, down to its name and properties.',
+        'It is written in French or English.', 'The file, in Word or PDF, is anonymous, down to its name and properties.',
         'The authors’ earlier work is cited in the third person.',
         'Every citation appears in the reference list, in APA style, and every reference is cited.',
         'Tables and equations are entered as text, not as images.',
@@ -654,15 +651,15 @@ def pages():
     C['colloque-publication'] = {
      'fr': pg('fr', 'Publication', 'La publication des meilleures contributions.', [
       {'id': 'publication', 'h2': 'Publication', 'pubcover': True, 'paras': [
-        f'Après le colloque, les textes complets feront l’objet d’une seconde évaluation en double aveugle en vue de leur publication dans un ouvrage collectif ou dans un numéro spécial de la revue {_N}. Le calendrier de cette phase sera communiqué aux auteurs retenus. D’autres revues partenaires seront annoncées prochainement.'],
+        f'Après le colloque, les textes complets feront l’objet d’une seconde évaluation en double aveugle en vue de leur publication dans un ouvrage collectif ou dans un numéro spécial de la revue {_N}. L’ouvrage collectif paraît en anglais et ne réunit que des textes originaux, ni publiés ni soumis ailleurs. Le calendrier de cette phase sera communiqué aux auteurs retenus. D’autres revues partenaires seront annoncées prochainement.'],
        'more': ('revue', 'La revue de l’AMCIPP')}]),
      'ar': pg('ar', 'النشر', 'نشر أفضل المساهمات.', [
       {'id': 'publication', 'h2': 'النشر', 'pubcover': True, 'paras': [
-        f'بعد الندوة، تخضع النصوص الكاملة لتحكيم ثانٍ مزدوج السرية بهدف نشرها في كتاب جماعي أو في عدد خاص من مجلة {_NA}. وسيُبلَّغ المؤلفون المقبولون بالجدول الزمني لهذه المرحلة. وسيُعلَن قريبًا عن مجلات شريكة أخرى.'],
+        f'بعد الندوة، تخضع النصوص الكاملة لتحكيم ثانٍ مزدوج السرية بهدف نشرها في كتاب جماعي أو في عدد خاص من مجلة {_NA}. ويصدر الكتاب الجماعي باللغة الإنجليزية، ولا يضم إلا نصوصًا أصيلة لم تُنشر ولم تُقدَّم للنشر في مكان آخر. وسيُبلَّغ المؤلفون المقبولون بالجدول الزمني لهذه المرحلة. وسيُعلَن قريبًا عن مجلات شريكة أخرى.'],
        'more': ('revue', 'مجلة الجمعية')}]),
      'en': pg('en', 'Publication', 'The publication of the best contributions.', [
       {'id': 'publication', 'h2': 'Publication', 'pubcover': True, 'paras': [
-        f'After the conference, the full papers will undergo a second double-blind review with a view to publication in an edited volume or in a special issue of {_N}. The timetable for this stage will be sent to the selected authors. Other partner journals will be announced soon.'],
+        f'After the conference, the full papers will undergo a second double-blind review with a view to publication in an edited volume or in a special issue of {_N}. The edited volume is published in English and contains only original papers, neither published nor submitted elsewhere. The timetable for this stage will be sent to the selected authors. Other partner journals will be announced soon.'],
        'more': ('revue', 'AMCIPP’s journal')}]),
     }
     C['colloque-conferenciers'] = {
@@ -677,21 +674,21 @@ def pages():
      'fr': pg('fr', 'Informations pratiques', 'Le lieu, les langues du colloque, l’accès à Rabat et le contact.', [
       {'id': 'essentiel', 'h2': 'L’essentiel', 'items': [
         ('lieu', 'Lieu', 'Rabat, le jeudi 6 mai 2027. Le lieu précis sera communiqué prochainement.'),
-        ('langues', 'Langues', 'Les langues du colloque sont le français, l’anglais et l’arabe.'),
+        ('langues', 'Langues', 'Les langues du colloque sont le français et l’anglais.'),
         ('acces', 'Accès à Rabat', 'L’aéroport de Rabat-Salé se trouve à environ 8 km de la ville, à laquelle des bus et des taxis le relient (<a href="https://www.onda.ma" rel="noopener">onda.ma</a>). En train, Rabat est desservie par les gares de Rabat-Ville et de Rabat-Agdal ; la seconde accueille le train à grande vitesse Al Boraq entre Tanger et Casablanca (<a href="https://www.oncf.ma" rel="noopener">oncf.ma</a>).'),
         ('hebergement', 'Hébergement', 'Les informations sur l’hébergement seront publiées sur cette page avec le lieu du colloque.'),
         ('contact', 'Contact', 'Pour toute question : {cmail}.')]}]),
      'ar': pg('ar', 'معلومات عملية', 'مكان الانعقاد ولغات الندوة والوصول إلى الرباط والاتصال.', [
       {'id': 'essentiel', 'h2': 'الأساسي', 'items': [
         ('lieu', 'المكان', 'الرباط، يوم الخميس 6 ماي 2027. وسيُعلَن قريبًا عن المكان المحدد.'),
-        ('langues', 'اللغات', 'لغات الندوة هي العربية والفرنسية والإنجليزية.'),
+        ('langues', 'اللغات', 'لغتا الندوة هما الفرنسية والإنجليزية.'),
         ('acces', 'الوصول إلى الرباط', 'يقع مطار الرباط سلا على بعد نحو 8 كيلومترات من المدينة، وتربطه بها الحافلات وسيارات الأجرة (<a href="https://www.onda.ma" rel="noopener" dir="ltr">onda.ma</a>). وبالقطار، تخدم الرباطَ محطتا الرباط المدينة والرباط أكدال، وتستقبل الثانيةُ القطار فائق السرعة «البراق» الرابط بين طنجة والدار البيضاء (<a href="https://www.oncf.ma" rel="noopener" dir="ltr">oncf.ma</a>).'),
         ('hebergement', 'الإقامة', 'ستُنشر المعلومات المتعلقة بالإقامة في هذه الصفحة مع مكان انعقاد الندوة.'),
         ('contact', 'الاتصال', 'للاستفسار: {cmail}.')]}]),
      'en': pg('en', 'Practical information', 'The venue, the conference languages, getting to Rabat and the contact.', [
       {'id': 'essentiel', 'h2': 'At a glance', 'items': [
         ('lieu', 'Venue', 'Rabat, on Thursday 6 May 2027. The exact venue will be announced shortly.'),
-        ('langues', 'Languages', 'The languages of the conference are French, English and Arabic.'),
+        ('langues', 'Languages', 'The languages of the conference are French and English.'),
         ('acces', 'Getting to Rabat', 'Rabat–Salé airport is about 8 km from the city and linked to it by bus and taxi (<a href="https://www.onda.ma" rel="noopener">onda.ma</a>). By train, Rabat is served by the Rabat-Ville and Rabat-Agdal stations; Rabat-Agdal is a stop of the Al Boraq high-speed train between Tangier and Casablanca (<a href="https://www.oncf.ma" rel="noopener">oncf.ma</a>).'),
         ('hebergement', 'Accommodation', 'Information on accommodation will be published on this page with the venue.'),
         ('contact', 'Contact', 'Questions may be sent to {cmail}.')]}]),
@@ -738,9 +735,9 @@ BLURB = {
  'colloque-soumettre': {'fr': 'Soumettre une proposition au colloque 2027 de l’AMCIPP : résumé étendu, évaluation en double aveugle, dépôt.',
                         'ar': 'تقديم مقترح لندوة الجمعية 2027: الملخص الموسع والتحكيم مزدوج السرية والإيداع.',
                         'en': 'Submitting a proposal to AMCIPP’s 2027 conference: extended abstract, double-blind review, submission.'},
- 'colloque-modeles': {'fr': 'Les modèles Word et LaTeX du résumé étendu et du texte complet pour le colloque 2027 de l’AMCIPP, en trois langues.',
-                      'ar': 'نماذج Word وLaTeX للملخص الموسع وللنص الكامل في ندوة الجمعية 2027، بثلاث لغات.',
-                      'en': 'Word and LaTeX templates for the extended abstract and the full paper of AMCIPP’s 2027 conference, in three languages.'},
+ 'colloque-modeles': {'fr': 'Les modèles Word et LaTeX du résumé étendu et du texte complet pour le colloque 2027 de l’AMCIPP, en français et en anglais.',
+                      'ar': 'نماذج Word وLaTeX للملخص الموسع وللنص الكامل في ندوة الجمعية 2027، بالفرنسية والإنجليزية.',
+                      'en': 'Word and LaTeX templates for the extended abstract and the full paper of AMCIPP’s 2027 conference, in French and English.'},
  'colloque-preparer': {'fr': 'Préparer le texte pour le colloque 2027 de l’AMCIPP : structure du texte complet, tableaux, figures, équations et références.',
                        'ar': 'إعداد النص لندوة الجمعية 2027: بنية النص الكامل والجداول والأشكال والمعادلات والمراجع.',
                        'en': 'Preparing the paper for AMCIPP’s 2027 conference: structure of the full paper, tables, figures, equations and references.'},

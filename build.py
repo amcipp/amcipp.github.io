@@ -1051,10 +1051,11 @@ def colloque_calendar(lang):
     return '<ol class="cal">' + ''.join(row(d, w) for d, w in COL.DATES) + '</ol>'
 
 def colloque_docs(lang, frm):
-    """The six PDFs of the call: one sheet per language, the page's own language first, each sheet holding the full call and
-    the two-page version with their length and weight."""
+    """The PDFs of the call: one sheet per language of the call (French and English), the page's own language first when the
+    call exists in it, each sheet holding the full call and the two-page version with their length and weight."""
     U, a = COL.DOCS_UI[lang], assets(frm)
-    order = [lang] + [x for x in ('fr', 'en', 'ar') if x != lang]
+    have = list(dict.fromkeys(l for l, *_ in COL.DOCS))
+    order = [x for x in have if x == lang] + [x for x in have if x != lang]
     cards = []
     for dl in order:
         links = []
@@ -1073,7 +1074,8 @@ def colloque_templates(lang, frm):
     U, L, a = COL.TPL_UI[lang], COL.DOCS_UI[lang]['lang'], assets(frm)
     mime = {'docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'zip': 'application/zip'}
     cards = []
-    for dl in [lang] + [x for x in ('fr', 'en', 'ar') if x != lang]:
+    have = list(dict.fromkeys(l for l, *_ in COL.TPL))
+    for dl in [x for x in have if x == lang] + [x for x in have if x != lang]:
         links = []
         for kind in ('resume', 'texte', 'latex'):
             fn = next(f for l, k, f in COL.TPL if l == dl and k == kind)
