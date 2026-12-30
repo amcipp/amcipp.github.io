@@ -375,7 +375,7 @@ EVENTS = []
 # The newsletter form, its menu and footer links and its privacy item return when this is True:
 # set it only once the sending service (Brevo) and the CNDP declaration are in place.
 if _COL.SHOW:  # the call for papers opens the À la une strip, on the conference picture, and the footer names the conference
-    NEWS.insert(0, {'date': _COL.LAUNCH, 'slug': 'colloque-2027-appel', 'img': 'colloque', 'href': 'colloque',
+    NEWS.insert(0, {'date': _COL.ANNOUNCED, 'slug': 'colloque-2027-appel', 'img': 'colloque', 'href': 'colloque',
      'fr': ('Colloque 2027', 'Appel à contributions : colloque de l’AMCIPP à Rabat, le jeudi 6 mai 2027',
             'Les résumés étendus sont attendus au plus tard le lundi 8 février 2027. Les meilleures contributions seront publiées.'),
      'ar': ('ندوة 2027', 'دعوة للمساهمة في ندوة الجمعية بالرباط يوم الخميس 6 ماي 2027',

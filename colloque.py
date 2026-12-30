@@ -9,12 +9,13 @@ import datetime, os
 
 # The section stays out of the built site until LIVE is True, so that no other publication can put it online by
 # accident. AMCIPP_COLLOQUE_PREVIEW=1 builds it for local review only.
-LIVE = False
+LIVE = True           # switched on by M. Laarabi on 30 Dec 2026
 SHOW = LIVE or os.environ.get('AMCIPP_COLLOQUE_PREVIEW') == '1'
 
 PLATFORM = ''          # https://<short name>.sciencesconf.org once validated by the CCSD
 MAIL = 'colloque@amcipp.org'  # forwarding address, created in Porkbun (M. Laarabi, 30 Dec 2026)
 LAUNCH = '2027-01-04'  # the call goes out on this day
+ANNOUNCED = '2026-12-30'  # the section went online, and the news item is dated, on this day
 DAY = '2027-05-06'     # the conference
 DATES = [  # (date, what happens), in the call's order
  ('2027-02-08', {'fr': 'Date limite de soumission des résumés étendus', 'ar': 'آخر أجل لتقديم الملخصات الموسعة', 'en': 'Deadline for extended abstracts'}),
