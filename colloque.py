@@ -187,23 +187,23 @@ HOME = {  # the hero's two actions ('submit' once PLATFORM is set, 'rules' befor
                   ('text', '8 themes', 'From social protection to evaluation methods')]},
 }
 
-# Thirteen short pages, one subject each. The first row of tabs holds eight; the call's pages and the practical pages
+# Fourteen short pages, one subject each. The first row of tabs holds eight; the call's pages and the practical pages
 # have their own second row (GROUPS), the first page of each group being the one its first-row tab opens.
-KEYS = ['colloque', 'colloque-appel', 'colloque-axes', 'colloque-soumettre', 'colloque-dates', 'colloque-publication',
+KEYS = ['colloque', 'colloque-appel', 'colloque-axes', 'colloque-soumettre', 'colloque-modeles', 'colloque-dates', 'colloque-publication',
         'colloque-conferenciers', 'colloque-programme', 'colloque-inscription', 'colloque-pratique', 'colloque-faq',
         'colloque-comites', 'colloque-partenaires']
 NAV = ['colloque', 'colloque-appel', 'colloque-conferenciers', 'colloque-programme', 'colloque-inscription', 'colloque-pratique',
        'colloque-comites', 'colloque-partenaires']
-GROUPS = {'colloque-appel': ['colloque-appel', 'colloque-axes', 'colloque-soumettre', 'colloque-dates', 'colloque-publication'],
+GROUPS = {'colloque-appel': ['colloque-appel', 'colloque-axes', 'colloque-soumettre', 'colloque-modeles', 'colloque-dates', 'colloque-publication'],
           'colloque-pratique': ['colloque-pratique', 'colloque-faq']}
 SLUGS = {'fr': {'colloque': 'colloque-2027', 'colloque-appel': 'colloque-2027/appel-a-contributions', 'colloque-axes': 'colloque-2027/axes',
-                'colloque-soumettre': 'colloque-2027/soumettre', 'colloque-dates': 'colloque-2027/dates-importantes',
+                'colloque-soumettre': 'colloque-2027/soumettre', 'colloque-modeles': 'colloque-2027/modeles', 'colloque-dates': 'colloque-2027/dates-importantes',
                 'colloque-publication': 'colloque-2027/publication', 'colloque-conferenciers': 'colloque-2027/conferenciers',
                 'colloque-programme': 'colloque-2027/programme', 'colloque-inscription': 'colloque-2027/inscription',
                 'colloque-pratique': 'colloque-2027/informations-pratiques', 'colloque-faq': 'colloque-2027/questions-frequentes',
                 'colloque-comites': 'colloque-2027/comites', 'colloque-partenaires': 'colloque-2027/partenaires'},
          'en': {'colloque': 'conference-2027', 'colloque-appel': 'conference-2027/call-for-papers', 'colloque-axes': 'conference-2027/themes',
-                'colloque-soumettre': 'conference-2027/submission', 'colloque-dates': 'conference-2027/key-dates',
+                'colloque-soumettre': 'conference-2027/submission', 'colloque-modeles': 'conference-2027/templates', 'colloque-dates': 'conference-2027/key-dates',
                 'colloque-publication': 'conference-2027/publication', 'colloque-conferenciers': 'conference-2027/keynote-speakers',
                 'colloque-programme': 'conference-2027/programme', 'colloque-inscription': 'conference-2027/registration',
                 'colloque-pratique': 'conference-2027/practical-information', 'colloque-faq': 'conference-2027/faq',
@@ -214,21 +214,21 @@ UI = {
         'nav': {'colloque': 'Le colloque', 'colloque-appel': 'Appel à contributions', 'colloque-conferenciers': 'Conférenciers',
                 'colloque-programme': 'Programme', 'colloque-inscription': 'Inscription', 'colloque-pratique': 'Informations pratiques',
                 'colloque-comites': 'Comités', 'colloque-partenaires': 'Partenaires'},
-        'sub': {'colloque-appel': 'Argumentaire', 'colloque-axes': 'Axes', 'colloque-soumettre': 'Soumettre', 'colloque-dates': 'Dates importantes',
+        'sub': {'colloque-appel': 'Argumentaire', 'colloque-axes': 'Axes', 'colloque-soumettre': 'Soumettre', 'colloque-modeles': 'Modèles', 'colloque-dates': 'Dates importantes',
                 'colloque-publication': 'Publication', 'colloque-pratique': 'Lieu et accès', 'colloque-faq': 'Questions fréquentes'}},
  'ar': {'tba': 'يُعلَن عنه لاحقًا', 'aria': 'صفحات الندوة', 'aria2': 'صفحات هذا الجزء', 'open': 'فتح منصة الندوة', 'past': 'انقضى',
         'ics': 'إضافة هذه المواعيد إلى مفكرتي', 'ics_s': 'ملف ics.',
         'nav': {'colloque': 'الندوة', 'colloque-appel': 'الدعوة إلى المساهمة', 'colloque-conferenciers': 'المحاضرون المدعوون',
                 'colloque-programme': 'البرنامج', 'colloque-inscription': 'التسجيل', 'colloque-pratique': 'معلومات عملية',
                 'colloque-comites': 'اللجان', 'colloque-partenaires': 'الشركاء'},
-        'sub': {'colloque-appel': 'الورقة التأطيرية', 'colloque-axes': 'المحاور', 'colloque-soumettre': 'تقديم مقترح', 'colloque-dates': 'المواعيد المهمة',
+        'sub': {'colloque-appel': 'الورقة التأطيرية', 'colloque-axes': 'المحاور', 'colloque-soumettre': 'تقديم مقترح', 'colloque-modeles': 'النماذج', 'colloque-dates': 'المواعيد المهمة',
                 'colloque-publication': 'النشر', 'colloque-pratique': 'المكان والوصول', 'colloque-faq': 'أسئلة متكررة'}},
  'en': {'tba': 'To be announced', 'aria': 'Conference pages', 'aria2': 'Pages in this part', 'open': 'Open the conference platform', 'past': 'passed',
         'ics': 'Add these dates to my calendar', 'ics_s': '.ics file',
         'nav': {'colloque': 'Conference home', 'colloque-appel': 'Call for papers', 'colloque-conferenciers': 'Keynote speakers',
                 'colloque-programme': 'Programme', 'colloque-inscription': 'Registration', 'colloque-pratique': 'Practical information',
                 'colloque-comites': 'Committees', 'colloque-partenaires': 'Partners'},
-        'sub': {'colloque-appel': 'Rationale', 'colloque-axes': 'Themes', 'colloque-soumettre': 'Submission', 'colloque-dates': 'Key dates',
+        'sub': {'colloque-appel': 'Rationale', 'colloque-axes': 'Themes', 'colloque-soumettre': 'Submission', 'colloque-modeles': 'Templates', 'colloque-dates': 'Key dates',
                 'colloque-publication': 'Publication', 'colloque-pratique': 'Venue and access', 'colloque-faq': 'FAQ'}},
 }
 
@@ -255,6 +255,7 @@ HUB = {
  'fr': [('colloque-appel', 'Appel à contributions', 'L’argumentaire du colloque et l’appel en PDF, en trois langues.'),
         ('colloque-axes', 'Axes', 'Les contributions attendues et les huit axes de l’appel.'),
         ('colloque-soumettre', 'Soumettre une proposition', 'Le résumé étendu, l’évaluation en double aveugle et le dépôt.'),
+        ('colloque-modeles', 'Modèles de texte', 'Les modèles Word et LaTeX du résumé étendu et du texte complet.'),
         ('colloque-dates', 'Dates importantes', 'Du 8 février, date limite des résumés, au colloque du 6 mai 2027.'),
         ('colloque-publication', 'Publication', 'Un ouvrage collectif ou un numéro spécial de la revue de l’AMCIPP.'),
         ('colloque-conferenciers', 'Conférenciers invités', 'Les conférences plénières, annoncées prochainement.'),
@@ -267,6 +268,7 @@ HUB = {
  'ar': [('colloque-appel', 'الدعوة إلى تقديم المساهمات', 'الورقة التأطيرية للندوة والدعوة بصيغة PDF، بثلاث لغات.'),
         ('colloque-axes', 'المحاور', 'المساهمات المنتظرة والمحاور الثمانية للدعوة.'),
         ('colloque-soumettre', 'تقديم مقترح', 'الملخص الموسع والتحكيم مزدوج السرية والإيداع.'),
+        ('colloque-modeles', 'نماذج النصوص', 'نماذج Word وLaTeX للملخص الموسع وللنص الكامل.'),
         ('colloque-dates', 'المواعيد المهمة', 'من 8 فبراير، آخر أجل لتقديم الملخصات، إلى انعقاد الندوة يوم 6 ماي 2027.'),
         ('colloque-publication', 'النشر', 'كتاب جماعي أو عدد خاص من مجلة الجمعية.'),
         ('colloque-conferenciers', 'المحاضرون المدعوون', 'المحاضرات العامة، ويُعلَن عنها قريبًا.'),
@@ -279,6 +281,7 @@ HUB = {
  'en': [('colloque-appel', 'Call for papers', 'The conference’s rationale and the call in PDF, in three languages.'),
         ('colloque-axes', 'Themes', 'The expected contributions and the eight themes of the call.'),
         ('colloque-soumettre', 'Submitting a proposal', 'The extended abstract, double-blind review and submission.'),
+        ('colloque-modeles', 'Templates', 'Word and LaTeX templates for the extended abstract and the full paper.'),
         ('colloque-dates', 'Key dates', 'From the abstract deadline on 8 February to the conference on 6 May 2027.'),
         ('colloque-publication', 'Publication', 'An edited volume or a special issue of AMCIPP’s journal.'),
         ('colloque-conferenciers', 'Keynote speakers', 'The keynote lectures, to be announced soon.'),
@@ -340,6 +343,20 @@ DOCS_UI = {
         'size': 'PDF، {mb} ميغابايت', 'refs': 'عرض المراجع ({n})'},
  'en': {'lang': {'fr': 'French', 'en': 'English', 'ar': 'Arabic'}, 'full': 'Full call, {n} pages', 'short': 'Two-page version',
         'size': 'PDF, {mb} MB', 'refs': 'Show the {n} references'},
+}
+
+# The templates for the texts, in static/docs (built by tpl/word/build_docx.js and the LaTeX class amcipp.cls, 30 Dec 2026):
+# (language of the template, kind, file); 'latex' is one archive holding the class and both texts of that language
+TPL = [('fr', 'resume', 'amcipp-2027-modele-resume-etendu.docx'), ('fr', 'texte', 'amcipp-2027-modele-texte-complet.docx'),
+       ('fr', 'latex', 'amcipp-2027-modele-latex.zip'),
+       ('en', 'resume', 'amcipp-2027-template-extended-abstract.docx'), ('en', 'texte', 'amcipp-2027-template-full-paper.docx'),
+       ('en', 'latex', 'amcipp-2027-latex-template.zip'),
+       ('ar', 'resume', 'amcipp-2027-template-extended-abstract-arabic.docx'), ('ar', 'texte', 'amcipp-2027-template-full-paper-arabic.docx'),
+       ('ar', 'latex', 'amcipp-2027-latex-template-arabic.zip')]
+TPL_UI = {
+ 'fr': {'resume': 'Résumé étendu, Word', 'texte': 'Texte complet, Word', 'latex': 'LaTeX, les deux textes', 'docx': 'DOCX, {kb} Ko', 'zip': 'ZIP, {kb} Ko'},
+ 'ar': {'resume': 'الملخص الموسع، Word', 'texte': 'النص الكامل، Word', 'latex': 'LaTeX، النصان معًا', 'docx': 'DOCX، {kb} كيلوبايت', 'zip': 'ZIP، {kb} كيلوبايت'},
+ 'en': {'resume': 'Extended abstract, Word', 'texte': 'Full paper, Word', 'latex': 'LaTeX, both texts', 'docx': 'DOCX, {kb} KB', 'zip': 'ZIP, {kb} KB'},
 }
 
 
@@ -404,7 +421,7 @@ def pages():
         ('mots-cles', 'Mots-clés', 'Trois à six, accompagnés des codes JEL.'),
         ('axe', 'Axe', 'L’un des huit axes de l’appel.'),
         ('langue', 'Langue', 'Français, anglais ou arabe.'),
-        ('fichier', 'Fichier', 'Word ou PDF, anonyme.')]},
+        ('fichier', 'Fichier', 'Word ou PDF, anonyme.')], 'more': ('colloque-modeles', 'Modèles Word et LaTeX')},
       {'id': 'evaluation', 'h2': 'Évaluation en double aveugle', 'paras': [
         'Chaque proposition est évaluée en double aveugle par deux membres du comité scientifique. Le fichier est donc anonyme : le nom et l’affiliation des auteurs n’apparaissent ni dans le texte ni dans les propriétés du fichier. Le nom, l’affiliation, le statut et l’adresse électronique de chaque auteur, ainsi que l’auteur correspondant, sont indiqués séparément lors du dépôt.',
         'Les évaluateurs retiennent cinq critères.'], 'criteria': True},
@@ -419,7 +436,7 @@ def pages():
         ('mots-cles', 'الكلمات المفتاحية', 'من ثلاث إلى ست كلمات، مرفقة برموز JEL.'),
         ('axe', 'المحور', 'أحد المحاور الثمانية للدعوة.'),
         ('langue', 'اللغة', 'العربية أو الفرنسية أو الإنجليزية.'),
-        ('fichier', 'الملف', 'بصيغة Word أو PDF، دون أي إشارة إلى هوية المؤلفين.')]},
+        ('fichier', 'الملف', 'بصيغة Word أو PDF، دون أي إشارة إلى هوية المؤلفين.')], 'more': ('colloque-modeles', 'نماذج Word وLaTeX')},
       {'id': 'evaluation', 'h2': 'التحكيم مزدوج السرية', 'paras': [
         'يُحكَّم كل مقترح تحكيمًا مزدوج السرية من طرف عضوين في اللجنة العلمية. لذلك يُقدَّم الملف دون أي إشارة إلى هوية المؤلفين، فلا تظهر أسماؤهم ولا انتماءاتهم في النص ولا في خصائص الملف. أما اسم كل مؤلف وانتماؤه وصفته وعنوان بريده الإلكتروني، وكذا اسم المؤلف المراسل، فتُذكَر على حدة عند الإيداع.',
         'ويعتمد المحكّمون خمسة معايير.'], 'criteria': True},
@@ -434,7 +451,7 @@ def pages():
         ('mots-cles', 'Keywords', 'Three to six, with JEL codes.'),
         ('axe', 'Theme', 'One of the eight themes of the call.'),
         ('langue', 'Language', 'French, English or Arabic.'),
-        ('fichier', 'File', 'Word or PDF, anonymous.')]},
+        ('fichier', 'File', 'Word or PDF, anonymous.')], 'more': ('colloque-modeles', 'Word and LaTeX templates')},
       {'id': 'evaluation', 'h2': 'Double-blind review', 'paras': [
         'Each proposal is reviewed double-blind by two members of the scientific committee. The file is therefore anonymous: the authors’ names and affiliations appear neither in the text nor in the file’s properties. Each author’s name, affiliation, position and email address, and the name of the corresponding author, are entered separately at submission.',
         'Reviewers apply five criteria.'], 'criteria': True},
@@ -443,6 +460,29 @@ def pages():
       {'id': 'texte-complet', 'h2': 'After acceptance', 'paras': [
         'Selected authors send their full paper, of 6,000 to 9,000 words including references and appendices, by Monday 12 April 2027. After the conference, the full papers undergo a second double-blind review with a view to publication.']},
      ]},
+    }
+    C['colloque-modeles'] = {
+     'fr': pg('fr', 'Modèles de texte', 'Les modèles Word et LaTeX du résumé étendu et du texte complet, en français, en arabe et en anglais.', [
+      {'id': 'fichiers', 'h2': 'Fichiers', 'tpl': True},
+      {'id': 'contenu', 'h2': 'Contenu des modèles', 'paras': [
+        'Les modèles donnent aux textes du colloque une présentation commune : le bandeau du colloque avec l’axe choisi, le titre, les mots-clés et les codes JEL, le nombre de mots, une police Times de 12 points à double interligne, des lignes et des pages numérotées, des tableaux à trois filets et des équations numérotées. Les références suivent la 7<sup>e</sup> édition des normes de l’American Psychological Association (APA).',
+        'Les modèles sont anonymes. Le modèle Word demande à Word de retirer le nom de l’auteur des propriétés du fichier à chaque enregistrement, et la classe LaTeX laisse vide le champ « Auteur » du PDF. Le nom et l’affiliation des auteurs sont indiqués séparément lors du dépôt.',
+        'L’archive LaTeX contient la classe amcipp, un fichier de références au format biblatex et un exemple de chaque texte avec son PDF. Elle se compile avec pdfLaTeX ou XeLaTeX en français et en anglais, avec XeLaTeX en arabe, et la bibliographie avec biber.'],
+       'more': ('colloque-soumettre', 'Soumettre une proposition')}]),
+     'ar': pg('ar', 'نماذج النصوص', 'نماذج Word وLaTeX للملخص الموسع وللنص الكامل، بالعربية والفرنسية والإنجليزية.', [
+      {'id': 'fichiers', 'h2': 'الملفات', 'tpl': True},
+      {'id': 'contenu', 'h2': 'محتوى النماذج', 'paras': [
+        'تمنح النماذج نصوص الندوة تقديمًا موحدًا: ترويسة الندوة مع المحور المختار، والعنوان، والكلمات المفتاحية ورموز JEL، وعدد الكلمات، وخط Times بحجم 12 نقطة مع تباعد مزدوج بين الأسطر، وترقيم الأسطر والصفحات، وجداول بثلاثة خطوط أفقية، ومعادلات مرقمة. وتتبع المراجع الطبعة السابعة من معايير الجمعية الأمريكية لعلم النفس (APA).',
+        'والنماذج مجهولة الهوية: يطلب نموذج Word من البرنامج حذف اسم المؤلف من خصائص الملف عند كل حفظ، ويترك صنف LaTeX حقل «المؤلف» فارغًا في ملف PDF. ويُذكر اسم المؤلفين وانتماؤهم على حدة عند الإيداع.',
+        'ويضم أرشيف LaTeX صنف المستند amcipp، وملف المراجع بصيغة biblatex، ومثالًا لكل نص مع ملف PDF الخاص به. ويُجمَّع بمحرك pdfLaTeX أو XeLaTeX بالفرنسية والإنجليزية، وبمحرك XeLaTeX بالعربية، وتُجمَّع قائمة المراجع ببرنامج biber.'],
+       'more': ('colloque-soumettre', 'تقديم مقترح')}]),
+     'en': pg('en', 'Templates', 'Word and LaTeX templates for the extended abstract and the full paper, in French, Arabic and English.', [
+      {'id': 'fichiers', 'h2': 'Files', 'tpl': True},
+      {'id': 'contenu', 'h2': 'Template contents', 'paras': [
+        'The templates give the conference texts a common layout: the conference band with the chosen theme, the title, keywords and JEL codes, the word count, a 12-point Times font with double line spacing, numbered lines and pages, three-rule tables and numbered equations. References follow the seventh edition of the Publication Manual of the American Psychological Association (APA).',
+        'The templates are anonymous. The Word template asks Word to remove the author’s name from the file’s properties at every save, and the LaTeX class leaves the PDF’s “Author” field empty. Authors’ names and affiliations are entered separately at submission.',
+        'The LaTeX archive holds the amcipp class, a biblatex reference file and an example of each text with its PDF. It compiles with pdfLaTeX or XeLaTeX in French and English, with XeLaTeX in Arabic, and the bibliography with biber.'],
+       'more': ('colloque-soumettre', 'Submitting a proposal')}]),
     }
     C['colloque-inscription'] = {
      'fr': {'label': 'Colloque 2027', 'title': 'Inscription', 'colloque': True, 'dek': 'S’inscrire pour participer au colloque.', 'sections': [
@@ -566,6 +606,9 @@ BLURB = {
  'colloque-soumettre': {'fr': 'Soumettre une proposition au colloque 2027 de l’AMCIPP : résumé étendu, évaluation en double aveugle, dépôt.',
                         'ar': 'تقديم مقترح لندوة الجمعية 2027: الملخص الموسع والتحكيم مزدوج السرية والإيداع.',
                         'en': 'Submitting a proposal to AMCIPP’s 2027 conference: extended abstract, double-blind review, submission.'},
+ 'colloque-modeles': {'fr': 'Les modèles Word et LaTeX du résumé étendu et du texte complet pour le colloque 2027 de l’AMCIPP, en trois langues.',
+                      'ar': 'نماذج Word وLaTeX للملخص الموسع وللنص الكامل في ندوة الجمعية 2027، بثلاث لغات.',
+                      'en': 'Word and LaTeX templates for the extended abstract and the full paper of AMCIPP’s 2027 conference, in three languages.'},
  'colloque-inscription': {'fr': 'S’inscrire au colloque 2027 de l’AMCIPP.', 'ar': 'التسجيل في ندوة الجمعية 2027.', 'en': 'Registering for AMCIPP’s 2027 conference.'},
  'colloque-programme': {'fr': 'Le programme du colloque 2027 de l’AMCIPP, le 6 mai 2027 à Rabat.', 'ar': 'برنامج ندوة الجمعية يوم 6 ماي 2027 بالرباط.', 'en': 'The programme of AMCIPP’s 2027 conference, 6 May 2027 in Rabat.'},
  'colloque-comites': {'fr': 'La coordination, le comité scientifique et le comité d’organisation du colloque 2027 de l’AMCIPP.',

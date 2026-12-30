@@ -955,6 +955,8 @@ def render_sections(lang, frm, key, secs):
             body += colloque_countdown(lang)
         if s.get('docs'):
             body += colloque_docs(lang, frm)
+        if s.get('tpl'):
+            body += colloque_templates(lang, frm)
         if s.get('hub'):   # the conference home's way to every page
             body += '<ul class="hub">' + ''.join(
                 f'<li><a href="{href(lang, frm, k)}"><span class="hub-t">{tt}</span><span class="hub-d">{dd}</span>'
@@ -1061,6 +1063,23 @@ def colloque_docs(lang, frm):
             links.append(f'<a class="dl-a" href="{a}docs/{fn}" hreflang="{dl}" type="application/pdf"><span class="dl-t">{U[kind].format(n=n)}</span>'
                          f'<span class="dl-s">{U["size"].format(mb=mb)}</span></a>')
         cards.append(f'<li class="dl-c" lang="{lang}"><span class="dl-l">{U["lang"][dl]}</span>{"".join(links)}</li>')
+    return '<ul class="dl dl-sheets">' + ''.join(cards) + '</ul>'
+
+def colloque_templates(lang, frm):
+    """The templates of the texts: one sheet per language, the page's own language first, each holding the two Word files and
+    the LaTeX archive with their weight."""
+    U, L, a = COL.TPL_UI[lang], COL.DOCS_UI[lang]['lang'], assets(frm)
+    mime = {'docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'zip': 'application/zip'}
+    cards = []
+    for dl in [lang] + [x for x in ('fr', 'en', 'ar') if x != lang]:
+        links = []
+        for kind in ('resume', 'texte', 'latex'):
+            fn = next(f for l, k, f in COL.TPL if l == dl and k == kind)
+            ext = fn.rsplit('.', 1)[1]
+            kb = round(os.path.getsize(os.path.join(ROOT, 'static', 'docs', fn)) / 1024)
+            links.append(f'<a class="dl-a" href="{a}docs/{fn}" hreflang="{dl}" type="{mime[ext]}" download><span class="dl-t">{U[kind]}</span>'
+                         f'<span class="dl-s">{U[ext].format(kb=kb)}</span></a>')
+        cards.append(f'<li class="dl-c" lang="{lang}"><span class="dl-l">{L[dl]}</span>{"".join(links)}</li>')
     return '<ul class="dl dl-sheets">' + ''.join(cards) + '</ul>'
 
 def colloque_countdown(lang):
