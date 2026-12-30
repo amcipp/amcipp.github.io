@@ -1,10 +1,11 @@
 """Build the AMCIPP site: python3 build.py  ->  dist/ (static files, any host)."""
-import datetime, html as H, json, os, re, shutil, urllib.parse
+import datetime, glob, html as H, json, os, re, shutil, urllib.parse
 from PIL import Image
 from content import (INDEXNOW_KEY, LANGS, DIR, CONTACT, SLUG, MONTHS, T, EXTRA_LABEL, NEWS, UNE, EVENTS, NEWSLETTER, SITE_URL, OG_LOCALE, SHARE_ALT, GOATCOUNTER, SOCIAL, FOLLOW)
 from pages import DESC, P, RUBRICS, PAGE_RUBRIC, GROUPS, DRAWER_UI, SUBNAVS, LOGO_ALT
 from veille import NOBEL, FOUNDERS, REFORMS, SEED_NEWS
 from blog import TOPICS, UI as BLOG_UI, IMAGES as BLOG_IMAGES, POSTS, NETWORKS, commons_page
+import colloque as COL
 from journal import NAME as JNAME, UI as JUI, KEYS as JKEYS, BLURB as JBLURB, ISSUES, ARTICLES, CHARTER, COVER, ISSN, FORTHCOMING
 VEILLE = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'veille.json'), encoding='utf-8'))
 BUILD_DAY = datetime.date.today()
@@ -545,6 +546,13 @@ def une(lang, frm):
             # the journal's cover standing on a dark stage; the stage takes the photographs' slow zoom (site.js)
             pic = (f'<div class="une-img une-stage"><figure class="une-cover"><img src="{a}img/{COVER[0]}" alt="{u["alt"]["journal"]}" '
                    f'width="{COVER[1]}" height="{COVER[2]}"{load}></figure></div>')
+        elif n['img'] == 'colloque':
+            # the conference's photomontage, the wide picture on screens and the tall one on phones, as on its own banner
+            P = COL.HERO; wide, tall = P['wide'], P['tall']
+            ss = lambda k: ', '.join(f'{a}img/{f} {w}w' for f, w in P[k]['srcset'])
+            pic = (f'<picture><source media="(max-width:719px)" srcset="{ss("tall")}" sizes="100vw" width="{tall["w"]}" height="{tall["h"]}">'
+                   f'<img class="une-img une-colloque" src="{a}img/{wide["srcset"][0][0]}" srcset="{ss("wide")}" sizes="100vw" alt="{u["alt"]["colloque"]}" '
+                   f'width="{wide["w"]}" height="{wide["h"]}"{load}></picture>')
         else:
             w, ht = Image.open(os.path.join(ROOT, 'static/img', n['img'] + '.jpg')).size
             pic = f'<img class="une-img une-{n["img"]}" src="{a}img/{n["img"]}.jpg" alt="{u["alt"][n["img"]]}" width="{w}" height="{ht}"{load}>'
@@ -900,12 +908,17 @@ def render_sections(lang, frm, key, secs):
     t = T[lang]
     out = []
     mail = f'<a href="mailto:{CONTACT}">{CONTACT}</a>'
+    cmail = f'<a href="mailto:{COL.MAIL or CONTACT}">{COL.MAIL or CONTACT}</a>'
     for s in secs:
         if s.get('events') and not EVENTS:
             continue
         body = ''
         paras = t['mission_text'] if s.get('paras') == 'MISSION_TEXT' else s.get('paras', [])
-        body += ''.join(f'<p>{x.replace("{email}", mail)}</p>' for x in paras)
+        body += ''.join(f'<p>{x.replace("{email}", mail).replace("{cmail}", cmail)}</p>' for x in paras)
+        if s.get('platform') and COL.PLATFORM:
+            body += ('<ol class="steps">' + ''.join(f'<li>{x}</li>' for x in COL.STEPS[lang]) + '</ol>'
+                     f'<p class="cta"><a class="btn" href="{COL.PLATFORM}" rel="noopener">{COL.UI[lang]["open"]}</a></p>')
+            s = {k: v for k, v in s.items() if k != 'soon'}
         if s.get('issue_list'):
             body += ''.join(issue_block(lang, frm, x) for x in s['issue_list'])
         elif s.get('current') and ISSUES:
@@ -914,6 +927,27 @@ def render_sections(lang, frm, key, secs):
             body += forthcoming_block(lang, frm) + (f'<p class="fc-more">{s["soon"]["more"]}</p>' if s.get('soon', {}).get('more') else '')
         elif s.get('soon'):
             body += soon(lang, s['soon'])
+        if s.get('cal'):
+            body += colloque_calendar(lang)
+        if s.get('axecards'):
+            body += '<ul class="axc">' + ''.join(f'<li><a href="{href(lang, frm, "colloque-appel#axes")}"><span class="axc-k">{COL.AXE[lang].format(n=n)}</span>'
+                                                 f'<span class="axc-t">{x}</span></a></li>' for n, x in enumerate(COL.AXES[lang], 1)) + '</ul>'
+        if s.get('axes'):
+            body += '<ol class="axes">' + ''.join(f'<li><span class="ax-n">{COL.AXE[lang].format(n=n)}</span><span class="ax-t">{x}</span></li>'
+                                                  for n, x in enumerate(COL.AXES[lang], 1)) + '</ol>'
+        if s.get('docs'):
+            body += colloque_docs(lang, frm)
+        if s.get('refs'):
+            R = COL.CALL[lang]['refs']
+            body += (f'<details class="refs-d"><summary>{COL.DOCS_UI[lang]["refs"].format(n=len(R))}</summary>'
+                     f'<ul class="refs-l"{" dir=" + chr(34) + "ltr" + chr(34) + " lang=" + chr(34) + "en" + chr(34) if lang == "ar" else ""}>' + ''.join(f'<li>{x}</li>' for x in R) + '</ul></details>')
+        if s.get('criteria'):
+            body += '<ul class="rl">' + ''.join(f'<li>{x}</li>' for x in COL.CRITERIA[lang]) + '</ul>'
+        if s.get('people'):
+            body += '<ul class="ppl">' + ''.join(f'<li><span class="ppl-n" lang="fr" dir="ltr">{g} {f}</span>' + (f'<span class="ppl-i">{COL.INST[i][lang]}</span>' if i else '') + '</li>'
+                                                 for g, f, i in s['people']) + '</ul>'
+        if s.get('names'):
+            body += '<ul class="ppl ppl-o">' + ''.join(f'<li><span class="ppl-n" lang="fr" dir="ltr">{g} {f}</span></li>' for g, f in s['names']) + '</ul>'
         if s.get('index'):
             nav = JUI[lang]['nav']
             body += ('<ul class="jx">' + ''.join(f'<li><a href="{href(lang, frm, x)}"><span class="jx-t">{nav[x]}</span>'
@@ -925,7 +959,7 @@ def render_sections(lang, frm, key, secs):
         if s.get('values'):
             body += values_grid(s['items'])
         if s.get('items') and not s.get('values'):
-            body += '<dl class="defs">' + ''.join(f'<div id="{i}"><dt>{n}</dt>{"<dd>" + x.replace("{email}", mail) + "</dd>" if x else ""}</div>' for i, n, x in s['items']) + '</dl>'
+            body += '<dl class="defs">' + ''.join(f'<div id="{i}"><dt>{n}</dt>{"<dd>" + x.replace("{email}", mail).replace("{cmail}", cmail) + "</dd>" if x else ""}</div>' for i, n, x in s['items']) + '</dl>'
         if s.get('links'):
             body += '<ul class="link-list">' + ''.join(f'<li><a href="{href(lang, frm, x)}">{label_of(lang, x)}</a></li>' for x in s['links']) + '</ul>'
         if s.get('steps'):
@@ -957,6 +991,10 @@ def render_sections(lang, frm, key, secs):
             body += f'<p><a class="link" href="{href(lang, frm, s["more"][0])}">{s["more"][1]}</a></p>'
         if s.get('review'):
             body += f'<p class="draft-note">{s["review"]}</p>'
+        if s.get('pubcover'):  # the journal's cover beside the text and its link
+            a = assets(frm)
+            body = (f'<div class="pubc"><a class="pubc-cover" href="{href(lang, frm, "revue")}" tabindex="-1" aria-hidden="true"><img src="{a}img/{COVER[0]}" alt="" '
+                    f'width="{COVER[1]}" height="{COVER[2]}" loading="lazy" decoding="async"></a><div class="pubc-tx">{body}</div></div>')
         h2 = f'<h2 id="{s["id"]}-h">{s["h2"]}</h2>'
         if s.get('img'):
             src, w, ht, alt = s['img']
@@ -964,6 +1002,80 @@ def render_sections(lang, frm, key, secs):
                   f' loading="lazy" decoding="async"></figure></div>')
         out.append(f'<section class="psec" id="{s["id"]}" aria-labelledby="{s["id"]}-h">{h2}<div class="psec-body">{body}</div></section>')
     return ''.join(out)
+
+
+# ---------- the conference ----------
+# Its own masthead on every page of its rubric (title, date and place, a status line that follows the calendar), its
+# own row of pages, and the dates as a list where the passed ones are marked. Event data for Google on its home page.
+def colloque_calendar(lang):
+    today = BUILD_DAY.isoformat()
+    nxt = next((d for d, _ in COL.DATES if d >= today), None)
+    def row(d, w):
+        cls = 'done' if d < today else ('next' if d == nxt else '')
+        tag = (f'<span class="cal-p">{COL.UI[lang]["past"]}</span>' if d < today else
+               f'<span class="cal-n">{COL.HOME[lang]["next"]}</span>' if d == nxt else '')
+        return (f'<li{" class=" + chr(34) + cls + chr(34) if cls else ""}><time class="cal-d" datetime="{d}">{COL.day(lang, d, fmt_date)}</time>'
+                f'<span class="cal-t">{w[lang]}{tag}</span></li>')
+    return '<ol class="cal">' + ''.join(row(d, w) for d, w in COL.DATES) + '</ol>'
+
+def colloque_docs(lang, frm):
+    """The six PDFs of the call: one row per language, the page's own language first, each with its length and weight."""
+    U, a = COL.DOCS_UI[lang], assets(frm)
+    order = [lang] + [x for x in ('fr', 'en', 'ar') if x != lang]
+    rows = []
+    for dl in order:
+        links = []
+        for kind in ('full', 'short'):
+            fn, n = next((f, n) for l, k, f, n in COL.DOCS if l == dl and k == kind)
+            mb = os.path.getsize(os.path.join(ROOT, 'static', 'docs', fn)) / 1e6
+            mb = f'{mb:.1f}'.replace('.', ',') if lang == 'fr' else f'{mb:.1f}'
+            links.append(f'<a class="dl-a" href="{a}docs/{fn}" hreflang="{dl}" type="application/pdf"><span class="dl-t">{U[kind].format(n=n)}</span>'
+                         f'<span class="dl-s">{U["size"].format(mb=mb)}</span></a>')
+        rows.append(f'<li><span class="dl-l">{U["lang"][dl]}</span><span class="dl-x">{"".join(links)}</span></li>')
+    return '<ul class="dl">' + ''.join(rows) + '</ul>'
+
+def colloque_mast(lang, frm, key):
+    when = f'{COL.PLACE[lang]}{COMMA[lang]}{COL.day(lang, COL.DAY, fmt_date)}'
+    st = COL.status(lang, BUILD_DAY, fmt_date)
+    if key == 'colloque':
+        H, a = COL.HOME[lang], assets(frm)
+        art = ''
+        if COL.HERO:  # the picture across the band, and under the text its blurred, dark twin (see site.css)
+            P = COL.HERO
+            ss = lambda k: ', '.join(f'{a}img/{f} {w}w' for f, w in P[k]['srcset'])
+            wide, tall = P['wide'], P['tall']
+            art = (f'<div class="ch-art"><picture><source media="(max-width:719px)" srcset="{ss("tall")}" sizes="100vw" width="{tall["w"]}" height="{tall["h"]}">'
+                   f'<img class="ch-img" src="{a}img/{wide["srcset"][0][0]}" srcset="{ss("wide")}" sizes="100vw" alt="{P["alt"][lang]}" '
+                   f'width="{wide["w"]}" height="{wide["h"]}" decoding="async" fetchpriority="high"></picture>'
+                   f'<picture><source media="(max-width:719px)" srcset="{a}img/{tall["sober_long"][0]}" width="{tall["sober_long"][1]}" height="{tall["sober_long"][2]}">'
+                   f'<source media="(max-width:1023px)" srcset="{a}img/{wide["sober_long"][0]}" width="{wide["sober_long"][1]}" height="{wide["sober_long"][2]}">'
+                   f'<img class="ch-sober" src="{a}img/{wide["sober"][0]}" alt="" width="{wide["sober"][1]}" height="{wide["sober"][2]}" decoding="async"></picture></div>')
+        facts = ''.join(
+            f'<div><dt>{fmt_date(lang, COL.DATES[v][0]) if k == "date" else v}</dt><dd>{lab}</dd></div>' for k, v, lab in H['facts'])
+        facts = f'<div class="ch-facts"><div class="wrap"><dl>{facts}</dl></div></div>'
+        kick = f'<p class="cm-kick">{COL.SHORT[lang]}</p>'
+        if COL.LOGO:  # the conference mark in place of the small name line; its alt text is that name
+            L = COL.LOGO
+            kick = (f'<p class="cm-kick ch-logo"><img src="{a}img/{L["srcset"][0][0]}" srcset="{", ".join(f"{a}img/{f} {w}w" for f, w in L["srcset"])}" '
+                    f'sizes="(max-width:719px) 340px, 485px" width="{L["w"]}" height="{L["h"]}" alt="{COL.SHORT[lang]}"></p>')
+        act = (f'<a class="btn ch-btn" href="{COL.PLATFORM}" rel="noopener">{H["submit"]}</a>' if COL.PLATFORM else
+               f'<a class="btn ch-btn" href="{href(lang, frm, "colloque-soumettre")}">{H["rules"]}</a>')
+        head = (f'<div class="wrap ch-in">{kick}'
+                f'<h1 class="cm-title">{COL.TITLE[lang]}</h1><p class="cm-when">{when}</p><p class="cm-status">{st}</p>'
+                f'<p class="ch-acts">{act}<a class="ch-link" href="{href(lang, frm, "colloque-appel")}">{H["read"]}</a></p></div>')
+        if COL.HERO:  # the dates sit on the picture, inside the band
+            return f'<div class="cm ch ch-pano">{art}{head}{facts}</div>'
+        return f'<div class="cm ch">{head}</div>{facts}'
+    return (f'<div class="cm cm-sub"><div class="wrap cm-in"><p class="cm-name"><a href="{href(lang, frm, "colloque")}">{COL.SHORT[lang]}</a></p>'
+            f'<p class="cm-when">{when}</p><p class="cm-status">{st}</p></div></div>')
+
+def colloque_event(lang, frm):
+    return {'@context': 'https://schema.org', '@type': 'Event', 'name': f'{COL.SHORT[lang]}{COMMA[lang]}{COL.TITLE[lang]}',
+            'startDate': COL.DAY, 'endDate': COL.DAY, 'eventStatus': 'https://schema.org/EventScheduled',
+            'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode', 'inLanguage': lang,
+            'url': SITE_URL + '/' + frm[:-len('index.html')], 'description': DESC['colloque'][lang],
+            'location': {'@type': 'Place', 'name': COL.PLACE[lang], 'address': {'@type': 'PostalAddress', 'addressLocality': 'Rabat', 'addressCountry': 'MA'}},
+            'organizer': {'@type': 'Organization', 'name': T[lang]['fullname'], 'alternateName': 'AMCIPP', 'url': SITE_URL}}
 
 
 # ---------- the journal ----------
@@ -1155,13 +1267,25 @@ def page(lang, key):
             if ISSN:
                 ld['issn'] = ISSN
         head_html = journal_mast(lang, frm, key) + subnav(lang, frm, key) + sub
+    if key in P and P[key][lang].get('colloque'):
+        journal = True  # the same layout as the journal's pages: masthead, row of pages, then the page title
+        sub = '' if key == 'colloque' else f'<div class="page-head jph"><div class="wrap"><h1>{title}</h1>{"<p class=" + chr(34) + "dek" + chr(34) + ">" + dek + "</p>" if dek else ""}</div></div>'
+        head_html = colloque_mast(lang, frm, key) + subnav(lang, frm, key) + sub
+        ld = colloque_event(lang, frm) if key == 'colloque' else None
     note = f'<p class="draft-note">{t["draft"]}</p>' if draft else ''
     if key in P and P[key][lang].get('review'):
         note = f'<p class="draft-note">{t["review"]}</p>'
     cur = PAGE_RUBRIC.get(key)
+    if cur == 'colloque':
+        cur = 'activites'
     desc = DESC.get(key, {}).get(lang, '')
     og = {'type': 'website', 'image': f'{SITE_URL}/assets/img/journal-share.jpg', 'w': 1200, 'h': 630, 'alt': JUI[lang]['cover_alt']} if journal else None
-    doc = (head(lang, f'{title}{COMMA[lang]}AMCIPP', desc or dek or t['home_desc'], frm, og=og, ld_extra=ld) + header(lang, frm, key, cur)
+    doc_title = f'{title}{COMMA[lang]}AMCIPP'
+    if PAGE_RUBRIC.get(key) == 'colloque':  # the Rabat picture with the 2027 mark; short titles that Google shows whole
+        og = {'type': 'website', 'image': f'{SITE_URL}/assets/img/colloque-share.jpg', 'w': 1200, 'h': 630, 'alt': COL.HERO['alt'][lang]}
+        doc_title = (f'{COL.SHORT[lang]}{COMMA[lang]}{COL.PLACE[lang]}{COMMA[lang]}{fmt_date(lang, COL.DAY)}' if key == 'colloque'
+                     else f'{title}{COMMA[lang]}{COL.SHORT[lang]}')
+    doc = (head(lang, doc_title, desc or dek or t['home_desc'], frm, og=og, ld_extra=ld) + header(lang, frm, key, cur)
            + f'<main id="main">\n{head_html}\n{subnav(lang, frm, key) if PAGE_RUBRIC.get(key) in SUBNAVS and not journal else ""}<div class="page-body"><div class="wrap">{body}{note}</div></div>\n</main>\n'
            + footer(lang, frm))
     x = strip(doc)
@@ -1237,7 +1361,7 @@ def fr_typo(html):
 # ---------- assets ----------
 def build_assets():
     dst = os.path.join(DIST, 'assets')
-    shutil.copytree(os.path.join(ROOT, 'static'), dst)
+    shutil.copytree(os.path.join(ROOT, 'static'), dst, ignore=None if COL.SHOW else shutil.ignore_patterns('docs'))
     logo = Image.open(os.path.join(ROOT, 'static/img/logo.png')).convert('RGBA')
     logo.resize((344, 88), Image.LANCZOS).save(os.path.join(dst, 'img/logo.png'))
     Image.open(os.path.join(ROOT, 'static/img/logo-white.png')).resize((314, 80), Image.LANCZOS).save(os.path.join(dst, 'img/logo-white.png'))
@@ -1247,6 +1371,9 @@ def build_assets():
     bg.alpha_composite(sym.resize((140, 140), Image.LANCZOS), (20, 20))
     bg.convert('RGB').save(os.path.join(dst, 'img/apple-touch-icon.png'))
     os.remove(os.path.join(dst, 'img/symbol.png'))
+    if not COL.SHOW:  # the conference's pictures go online only with its pages
+        for f in glob.glob(os.path.join(dst, 'img/colloque-*')):
+            os.remove(f)
     card = Image.new('RGBA', (1200, 630), (255, 255, 255, 255))
     big = logo.resize((780, round(780 * logo.height / logo.width)), Image.LANCZOS)
     card.alpha_composite(big, ((1200 - big.width) // 2, (630 - big.height) // 2))

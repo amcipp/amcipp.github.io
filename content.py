@@ -34,6 +34,12 @@ SLUG = {
            'commanditaires': 'commissioning', 'actualites': 'news', 'adhesion': 'membership',
            'mentions': 'legal-notice', 'confidentialite': 'privacy', 'accessibilite': 'accessibility'},
 }
+import colloque as _COL
+if _COL.SHOW:  # the 2027 conference section (colloque.py)
+    SLUG['fr'].update({'colloque': 'colloque-2027', 'colloque-appel': 'colloque-2027/appel-a-contributions', 'colloque-soumettre': 'colloque-2027/soumettre',
+                       'colloque-inscription': 'colloque-2027/inscription', 'colloque-programme': 'colloque-2027/programme', 'colloque-comites': 'colloque-2027/comites'})
+    SLUG['en'].update({'colloque': 'conference-2027', 'colloque-appel': 'conference-2027/call-for-papers', 'colloque-soumettre': 'conference-2027/submission',
+                       'colloque-inscription': 'conference-2027/registration', 'colloque-programme': 'conference-2027/programme', 'colloque-comites': 'conference-2027/committees'})
 SLUG['ar'] = dict(SLUG['fr'])
 
 # The menu (top bar and drawer) is pages.RUBRICS.
@@ -326,6 +332,9 @@ EXTRA_LABEL = {
     'en': {'veille': 'Evaluation watch', '#lettre': 'Newsletter', 'contact': 'Contact', 'adhesion': 'Membership', 'revue': 'Scientific journal', 'actualites': 'All news',
            'mentions': 'Legal notice', 'confidentialite': 'Privacy', 'accessibilite': 'Accessibility'},
 }
+if _COL.SHOW:
+    for _l in ('fr', 'ar', 'en'):
+        EXTRA_LABEL[_l]['colloque'] = {'fr': 'Colloque 2027', 'ar': 'ندوة 2027', 'en': 'Conference 2027'}[_l]
 
 # Dated news. The home shows the two most recent. Newest first after sorting.
 # The RI's adoption on 28 Nov 2026 and the statutes' amendment on 14 May 2026 were confirmed by M. Laarabi on 18 Dec 2026.
@@ -367,6 +376,20 @@ EVENTS = []
 
 # The newsletter form, its menu and footer links and its privacy item return when this is True:
 # set it only once the sending service (Brevo) and the CNDP declaration are in place.
+if _COL.SHOW:  # the call for papers opens the À la une strip, on the conference picture, and the footer names the conference
+    NEWS.insert(0, {'date': _COL.LAUNCH, 'slug': 'colloque-2027-appel', 'img': 'colloque', 'href': 'colloque',
+     'fr': ('Colloque 2027', 'Appel à contributions : colloque de l’AMCIPP à Rabat, le jeudi 6 mai 2027',
+            'Les résumés étendus sont attendus au plus tard le lundi 8 février 2027. Les meilleures contributions seront publiées.'),
+     'ar': ('ندوة 2027', 'دعوة للمساهمة في ندوة الجمعية بالرباط يوم الخميس 6 ماي 2027',
+            'آخر أجل لتقديم الملخصات الموسعة هو يوم الاثنين 8 فبراير 2027، وستُنشر أفضل المساهمات.'),
+     'en': ('Conference 2027', 'Call for papers: AMCIPP’s conference in Rabat on Thursday 6 May 2027',
+            'Extended abstracts are due by Monday 8 February 2027. The best contributions will be published.')})
+    UNE.insert(0, 'colloque-2027-appel')
+    for _l in ('fr', 'ar', 'en'):
+        T[_l]['une']['alt']['colloque'] = _COL.HERO['alt'][_l]
+        _cols = T[_l]['footer']['cols']
+        _cols[2] = (_cols[2][0], ['colloque'] + _cols[2][1])
+
 NEWSLETTER = False
 
 # Modules that stay off the home page until they have real content.

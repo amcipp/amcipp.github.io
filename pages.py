@@ -837,6 +837,21 @@ for _k in ('gouvernance', 'engagements', 'medias'):
     PAGE_RUBRIC[_k] = 'apropos'
 for _k in JKEYS:
     PAGE_RUBRIC[_k] = 'revue'
+from colloque import pages as _colloque_pages, UI as CUI, KEYS as CKEYS, BLURB as CBLURB, SHOW as _CSHOW
+if _CSHOW:  # the 2027 conference section, its entry on the Activities page and its links in the Activities menu
+    P.update(_colloque_pages())
+    DESC.update(CBLURB)
+    for _k in CKEYS:
+        PAGE_RUBRIC[_k] = 'colloque'
+    for _l, _h2, _p, _more in (
+        ('fr', 'Colloque 2027', 'Le colloque de l’AMCIPP se tiendra à Rabat le jeudi 6 mai 2027. Il réunira des évaluations d’impact rigoureuses de politiques et de programmes mis en œuvre au Maroc.', 'Le colloque 2027'),
+        ('ar', 'ندوة 2027', 'تنعقد ندوة الجمعية بالرباط يوم الخميس 6 ماي 2027، وتجمع تقييمات صارمة لأثر سياسات وبرامج نُفّذت بالمغرب.', 'ندوة 2027'),
+        ('en', 'Conference 2027', 'AMCIPP’s conference will take place in Rabat on Thursday 6 May 2027. It will bring together rigorous impact evaluations of policies and programmes implemented in Morocco.', 'The 2027 conference')):
+        P['activites'][_l]['sections'][0] = {'id': 'colloque', 'h2': _h2, 'paras': [_p], 'more': ('colloque', _more)}
+    for _i, _r in enumerate(RUBRICS):
+        if _r[0] == 'activites':
+            _g = [(g, ['colloque', 'colloque-appel', 'colloque-soumettre'] + [x for x in xs if x != 'activites#colloque']) if g == 'reunir' else (g, xs) for g, xs in _r[4]]
+            RUBRICS[_i] = _r[:4] + (_g, ['colloque', 'commanditaires'])
 
 # The same row on the other rubrics that have several pages
 SUBNAVS = {'apropos': SUBNAV,
@@ -850,3 +865,5 @@ SUBNAVS = {'apropos': SUBNAV,
   'ar': {'aria': 'صفحات ركن المنشورات', 'publications': 'منشورات الجمعية', 'veille': 'الرصد'},
   'en': {'aria': 'Pages in Publications', 'publications': 'Our publications', 'veille': 'Evaluation watch'}},
 }
+if _CSHOW:
+    SUBNAVS['colloque'] = {'keys': CKEYS, **{_l: {'aria': CUI[_l]['aria'], **CUI[_l]['nav']} for _l in ('fr', 'ar', 'en')}}
