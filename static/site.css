@@ -1048,6 +1048,11 @@ html:has(dialog.bio[open]){overflow:hidden}
 /* the conference home: the photograph breathes */
 .col-page .ch-img{animation:ch-breathe 32s ease-in-out infinite alternate;transform-origin:70% 40%}
 @keyframes ch-breathe{from{transform:scale(1)}to{transform:scale(1.06)}}
+/* in Arabic the photograph is mirrored: the mirror turns about the centre, so the picture stays in its frame, and the
+   breathing keeps the mirror */
+@media (min-width:1024px){[dir=rtl] .col-page .ch-img{transform-origin:50% 40%;animation-name:ch-breathe-rtl}
+ [dir=rtl] .ch-art{transform-origin:22% 40%}}
+@keyframes ch-breathe-rtl{from{transform:scaleX(-1)}to{transform:scale(-1.06,1.06)}}
 /* buttons cut on the diagonal; green comes in from the start side on hover */
 .col-page .btn,.col-page .ch-btn{position:relative;border:0;padding:15px 30px 15px 24px;
   clip-path:polygon(0 0,calc(100% - 13px) 0,100% 13px,100% 100%,0 100%);
