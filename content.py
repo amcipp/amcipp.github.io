@@ -7,7 +7,10 @@ DIR = {'fr': 'ltr', 'ar': 'rtl', 'en': 'ltr'}
 CONTACT = 'contact@amcipp.org'
 # The association's pages on social networks (given by M. Laarabi, 25 Dec 2026): shown in the footer, the contact block
 # and the news page, and named in the home page's Organization data (sameAs).
-SOCIAL = [('linkedin', 'LinkedIn', 'https://www.linkedin.com/in/amcipp'), ('facebook', 'Facebook', 'https://www.facebook.com/assoamcipp/')]
+# LinkedIn is left out until its true address is known: linkedin.com/in/amcipp gives LinkedIn's "page not found"
+# (reported 31 Dec 2026). Paste the page's own address between the quotes and the icon returns everywhere.
+LINKEDIN = ''
+SOCIAL = [x for x in [('linkedin', 'LinkedIn', LINKEDIN), ('facebook', 'Facebook', 'https://www.facebook.com/assoamcipp/')] if x[2]]
 FOLLOW = {'fr': ('Suivre l’AMCIPP', 'L’AMCIPP sur {net}'), 'ar': ('تابعوا الجمعية', 'الجمعية على {net}'), 'en': ('Follow AMCIPP', 'AMCIPP on {net}')}
 
 # Page keys and their address in each language (the Arabic pages keep the French addresses).
