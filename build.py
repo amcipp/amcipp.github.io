@@ -289,7 +289,7 @@ def rub_featured(lang, frm, featured):
 def drawer(lang, frm, key, cur, alt=None):
     """The menu that opens from the side: rubrics on a dark column, the chosen rubric's links, two featured items."""
     t, ui, a = T[lang], DRAWER_UI[lang], assets(frm)
-    sel = cur or RUBRICS[0][0]
+    sel = cur if cur in {r[0] for r in RUBRICS} else RUBRICS[0][0]   # the conference's pages have a button, not a rubric
     rubs, layers, feats = [], [], []
     for rid, short, title, over, groups, featured in RUBRICS:
         on = rid == sel
@@ -305,7 +305,7 @@ def drawer(lang, frm, key, cur, alt=None):
   <div class="dr-head"><button class="dr-close" type="button">{CROSS}<span class="sr-only">{t["close"]}</span></button><a class="dr-logo" href="{href(lang, frm, "home")}"><img src="{a}img/logo-white.png" alt="{t["logo_alt"]}" width="157" height="40"></a></div>
   <form class="dr-search" role="search" action="#" data-none="{t["search_none"]}"><label class="sr-only" for="dq-{lang}">{t["search_label"]}</label><input id="dq-{lang}" type="search" placeholder="{t["search_label"]}" autocomplete="off">{SEARCH_ICON}</form>
   <ul class="dr-rubs">{"".join(rubs)}</ul>
-  <a class="dr-join" href="{href(lang, frm, "adhesion")}"{' aria-current="page"' if key == 'adhesion' else ''}>{P["adhesion"][lang]["label"]}</a>
+  {colloque_button(lang, frm, key, "dr-col")}<a class="dr-join" href="{href(lang, frm, "adhesion")}"{' aria-current="page"' if key == 'adhesion' else ''}>{P["adhesion"][lang]["label"]}</a>
   <div class="dr-langs">{langs(lang, frm, key, alt)}</div>
  </div>
  <div class="dr-main">{"".join(layers)}<section class="dr-layer dr-res" id="dl-search" aria-label="{ui["results"]}" hidden><button class="dr-back" type="button">{CHEV_R}{ui["back"]}</button><ul class="search-results" aria-live="polite"></ul></section></div>
@@ -322,6 +322,13 @@ def mega(lang, frm, rid, title, over, groups, featured):
             f'<div class="mega-feat dr-feat"><p class="dr-feat-h">{ui["featured"]}</p>{rub_featured(lang, frm, featured)}</div>'
             '</div></div>')
 
+def colloque_button(lang, frm, key, cls):
+    """The conference's own button, green, right before Adhésion: in the bar (nav-col) and in the drawer (dr-col)."""
+    if not COL.SHOW:
+        return ''
+    here = ' aria-current="page"' if key == 'colloque' else (' aria-current="true"' if PAGE_RUBRIC.get(key) == 'colloque' else '')
+    return f'<a class="{cls}" href="{href(lang, frm, "colloque")}"{here}>{EXTRA_LABEL[lang]["colloque"]}</a>'
+
 def header(lang, frm, key, cur=None, alt=None):
     t, a = T[lang], assets(frm)
     items = []
@@ -329,6 +336,8 @@ def header(lang, frm, key, cur=None, alt=None):
         here = ' aria-current="true"' if rid == cur else ''
         items.append(f'<li class="nav-item"><button class="nav-rub" type="button" data-rubric="{rid}" aria-expanded="false" aria-controls="mm-{rid}"{here}>{short[lang]}{CHEV_D}</button>'
                      f'{mega(lang, frm, rid, title, over, groups, featured)}</li>')
+    if COL.SHOW:
+        items.append(f'<li class="nav-join-item nav-col-item">{colloque_button(lang, frm, key, "nav-col")}</li>')
     join_here = ' aria-current="page"' if key == 'adhesion' else ''
     items.append(f'<li class="nav-join-item"><a class="nav-join" href="{href(lang, frm, "adhesion")}"{join_here}>{P["adhesion"][lang]["label"]}</a></li>')
     return f'''<a class="skip" href="#main">{t["skip"]}</a>
@@ -1346,9 +1355,7 @@ def page(lang, key):
     note = f'<p class="draft-note">{t["draft"]}</p>' if draft else ''
     if key in P and P[key][lang].get('review'):
         note = f'<p class="draft-note">{t["review"]}</p>'
-    cur = PAGE_RUBRIC.get(key)
-    if cur == 'colloque':
-        cur = 'activites'
+    cur = PAGE_RUBRIC.get(key)                 # the conference's pages mark their own button, Colloque 2027
     desc = DESC.get(key, {}).get(lang, '')
     og = {'type': 'website', 'image': f'{SITE_URL}/assets/img/journal-share.jpg', 'w': 1200, 'h': 630, 'alt': JUI[lang]['cover_alt']} if journal else None
     doc_title = f'{title}{COMMA[lang]}AMCIPP'

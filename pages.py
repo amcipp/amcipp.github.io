@@ -838,7 +838,7 @@ for _k in ('gouvernance', 'engagements', 'medias'):
 for _k in JKEYS:
     PAGE_RUBRIC[_k] = 'revue'
 from colloque import pages as _colloque_pages, UI as CUI, KEYS as CKEYS, BLURB as CBLURB, SHOW as _CSHOW
-if _CSHOW:  # the 2027 conference section, its entry on the Activities page and its links in the Activities menu
+if _CSHOW:  # the 2027 conference section, its entry on the Activities page and its own button in the menu
     P.update(_colloque_pages())
     DESC.update(CBLURB)
     for _k in CKEYS:
@@ -848,10 +848,12 @@ if _CSHOW:  # the 2027 conference section, its entry on the Activities page and 
         ('ar', 'ندوة 2027', 'تنعقد ندوة الجمعية بالرباط يوم الخميس 6 ماي 2027، وتجمع تقييمات صارمة لأثر سياسات وبرامج نُفّذت بالمغرب.', 'ندوة 2027'),
         ('en', 'Conference 2027', 'AMCIPP’s conference will take place in Rabat on Thursday 6 May 2027. It will bring together rigorous impact evaluations of policies and programmes implemented in Morocco.', 'The 2027 conference')):
         P['activites'][_l]['sections'][0] = {'id': 'colloque', 'h2': _h2, 'paras': [_p], 'more': ('colloque', _more)}
+    # The conference is no longer inside Activités (the president's wish, 31 Dec 2026): it has its own green button in
+    # the bar and in the drawer, right before Adhésion (build.py, header and drawer)
     for _i, _r in enumerate(RUBRICS):
         if _r[0] == 'activites':
-            _g = [(g, ['colloque', 'colloque-appel', 'colloque-soumettre'] + [x for x in xs if x != 'activites#colloque']) if g == 'reunir' else (g, xs) for g, xs in _r[4]]
-            RUBRICS[_i] = _r[:4] + (_g, ['colloque', 'commanditaires'])
+            _g = [(g, [x for x in xs if x != 'activites#colloque']) for g, xs in _r[4]]
+            RUBRICS[_i] = _r[:4] + (_g, ['commanditaires', 'projets#projets'])
 
 # The same row on the other rubrics that have several pages
 SUBNAVS = {'apropos': SUBNAV,
