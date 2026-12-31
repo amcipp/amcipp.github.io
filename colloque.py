@@ -25,9 +25,8 @@ DATES = [  # (date, what happens), in the call's order
  ('2027-05-06', {'fr': 'Tenue du colloque à Rabat', 'ar': 'انعقاد الندوة بالرباط', 'en': 'Conference in Rabat'}),
 ]
 
-from journal import NAME as JNAME
-_N = f'<i lang="en">{JNAME}</i>'
-_NA = f'<i lang="en" dir="ltr">{JNAME}</i>'
+# The association's journal is not named in the conference (1 Jan 2027): its papers go to an edited volume or to
+# partner journals, to be announced.
 
 def _c(text):
     """A citation or a Latin-script name inside Arabic text, kept left to right."""
@@ -275,7 +274,7 @@ HUB = {
         ('colloque-declarations', 'Anonymat et déclarations', 'Le fichier anonyme, les informations données au dépôt, l’IA générative et les données.'),
         ('colloque-verification', 'Avant le dépôt', 'Les dix points à vérifier avant de déposer une proposition.'),
         ('colloque-dates', 'Dates importantes', 'Du 8 février, date limite des résumés, au colloque du 6 mai 2027.'),
-        ('colloque-publication', 'Publication', 'Un ouvrage collectif ou un numéro spécial de la revue de l’AMCIPP.'),
+        ('colloque-publication', 'Publication', 'Un ouvrage collectif ou des revues partenaires, annoncées prochainement.'),
         ('colloque-conferenciers', 'Conférenciers invités', 'Les conférences plénières, annoncées prochainement.'),
         ('colloque-programme', 'Programme', 'Le programme définitif, publié le lundi 26 avril 2027.'),
         ('colloque-inscription', 'Inscription', 'Les modalités d’inscription, publiées prochainement.'),
@@ -291,7 +290,7 @@ HUB = {
         ('colloque-declarations', 'السرية والتصريحات', 'الملف مجهول الهوية والمعلومات المقدَّمة عند الإيداع والذكاء الاصطناعي التوليدي والمعطيات.'),
         ('colloque-verification', 'قبل الإيداع', 'النقاط العشر التي ينبغي التحقق منها قبل إيداع المقترح.'),
         ('colloque-dates', 'المواعيد المهمة', 'من 8 فبراير، آخر أجل لتقديم الملخصات، إلى انعقاد الندوة يوم 6 ماي 2027.'),
-        ('colloque-publication', 'النشر', 'كتاب جماعي أو عدد خاص من مجلة الجمعية.'),
+        ('colloque-publication', 'النشر', 'كتاب جماعي أو مجلات شريكة يُعلَن عنها قريبًا.'),
         ('colloque-conferenciers', 'المحاضرون المدعوون', 'المحاضرات العامة، ويُعلَن عنها قريبًا.'),
         ('colloque-programme', 'البرنامج', 'البرنامج النهائي، ويُنشر يوم الاثنين 26 أبريل 2027.'),
         ('colloque-inscription', 'التسجيل', 'كيفيات التسجيل، وتُنشر قريبًا.'),
@@ -307,7 +306,7 @@ HUB = {
         ('colloque-declarations', 'Anonymity and declarations', 'The anonymous file, the information given at submission, generative AI and data.'),
         ('colloque-verification', 'Submission checklist', 'Ten points to check before submitting a proposal.'),
         ('colloque-dates', 'Key dates', 'From the abstract deadline on 8 February to the conference on 6 May 2027.'),
-        ('colloque-publication', 'Publication', 'An edited volume or a special issue of AMCIPP’s journal.'),
+        ('colloque-publication', 'Publication', 'An edited volume or partner journals, to be announced soon.'),
         ('colloque-conferenciers', 'Keynote speakers', 'The keynote lectures, to be announced soon.'),
         ('colloque-programme', 'Programme', 'The final programme, out on Monday 26 April 2027.'),
         ('colloque-inscription', 'Registration', 'How to register, to be published soon.'),
@@ -325,7 +324,7 @@ FAQ = {
         ('Comment l’anonymat des auteurs est-il garanti ?', 'Chaque proposition est évaluée en double aveugle par deux membres du comité scientifique. Le nom et l’affiliation des auteurs n’apparaissent ni dans le texte ni dans les propriétés du fichier ; ils sont indiqués séparément lors du dépôt.'),
         ('Quand les décisions seront-elles communiquées ?', 'Le lundi 22 février 2027.'),
         ('Que doivent envoyer les auteurs retenus ?', 'Leur texte complet, de 6 000 à 9 000 mots, références et annexes comprises, au plus tard le lundi 12 avril 2027.'),
-        ('Les textes seront-ils publiés ?', 'Après le colloque, les textes complets feront l’objet d’une seconde évaluation en double aveugle en vue de leur publication dans un ouvrage collectif ou dans un numéro spécial de la revue <i lang="en">Applied Economics and Policy Evaluation Review</i>. D’autres revues partenaires seront annoncées prochainement.'),
+        ('Les textes seront-ils publiés ?', 'Après le colloque, les textes complets feront l’objet d’une seconde évaluation en double aveugle en vue de leur publication dans un ouvrage collectif ou dans des revues partenaires, qui seront annoncées prochainement.'),
         ('Où et quand le colloque se tiendra-t-il ?', 'À Rabat, le jeudi 6 mai 2027. Le lieu précis sera communiqué prochainement.'),
         ('Comment s’inscrire au colloque ?', 'Les modalités d’inscription seront publiées sur la page [[colloque-inscription|Inscription]].'),
         ('À qui adresser une question ?', 'À l’adresse {cmail}.')],
@@ -335,7 +334,7 @@ FAQ = {
         ('كيف تُضمَن سرية هوية المؤلفين؟', 'يُحكَّم كل مقترح تحكيمًا مزدوج السرية من طرف عضوين في اللجنة العلمية. ولا تظهر أسماء المؤلفين ولا انتماءاتهم في النص ولا في خصائص الملف، بل تُذكَر على حدة عند الإيداع.'),
         ('متى تُعلَن القرارات؟', 'يوم الاثنين 22 فبراير 2027.'),
         ('ماذا يرسل المؤلفون المقبولون؟', 'نصوصهم الكاملة، من 6000 إلى 9000 كلمة بما فيها المراجع والملاحق، في أجل أقصاه يوم الاثنين 12 أبريل 2027.'),
-        ('هل ستُنشر النصوص؟', 'بعد الندوة، تخضع النصوص الكاملة لتحكيم ثانٍ مزدوج السرية بهدف نشرها في كتاب جماعي أو في عدد خاص من مجلة <i lang="en" dir="ltr">Applied Economics and Policy Evaluation Review</i>. وسيُعلَن قريبًا عن مجلات شريكة أخرى.'),
+        ('هل ستُنشر النصوص؟', 'بعد الندوة، تخضع النصوص الكاملة لتحكيم ثانٍ مزدوج السرية بهدف نشرها في كتاب جماعي أو في مجلات شريكة سيُعلَن عنها قريبًا.'),
         ('أين ومتى تنعقد الندوة؟', 'بالرباط، يوم الخميس 6 ماي 2027. وسيُعلَن قريبًا عن المكان المحدد.'),
         ('كيف يتم التسجيل في الندوة؟', 'ستُنشر كيفيات التسجيل في صفحة [[colloque-inscription|التسجيل]].'),
         ('إلى من تُوجَّه الأسئلة؟', 'إلى العنوان {cmail}.')],
@@ -345,7 +344,7 @@ FAQ = {
         ('How is the authors’ anonymity protected?', 'Each proposal is reviewed double-blind by two members of the scientific committee. The authors’ names and affiliations appear neither in the text nor in the file’s properties; they are entered separately at submission.'),
         ('When will decisions be sent?', 'On Monday 22 February 2027.'),
         ('What do selected authors send?', 'Their full paper, of 6,000 to 9,000 words including references and appendices, by Monday 12 April 2027.'),
-        ('Will the papers be published?', 'After the conference, the full papers will undergo a second double-blind review with a view to publication in an edited volume or in a special issue of <i>Applied Economics and Policy Evaluation Review</i>. Other partner journals will be announced soon.'),
+        ('Will the papers be published?', 'After the conference, the full papers will undergo a second double-blind review with a view to publication in an edited volume or in partner journals, to be announced soon.'),
         ('Where and when will the conference take place?', 'In Rabat, on Thursday 6 May 2027. The exact venue will be announced shortly.'),
         ('How do I register for the conference?', 'Registration details will be published on the [[colloque-inscription|Registration]] page.'),
         ('Who should questions be sent to?', 'To {cmail}.')],
@@ -656,17 +655,14 @@ def pages():
     }
     C['colloque-publication'] = {
      'fr': pg('fr', 'Publication', 'La publication des meilleures contributions.', [
-      {'id': 'publication', 'h2': 'Publication', 'pubcover': True, 'paras': [
-        f'Après le colloque, les textes complets feront l’objet d’une seconde évaluation en double aveugle en vue de leur publication dans un ouvrage collectif ou dans un numéro spécial de la revue {_N}. L’ouvrage collectif paraît en anglais et ne réunit que des textes originaux, ni publiés ni soumis ailleurs. Le calendrier de cette phase sera communiqué aux auteurs retenus. D’autres revues partenaires seront annoncées prochainement.'],
-       'more': ('revue', 'La revue de l’AMCIPP')}]),
+      {'id': 'publication', 'h2': 'Publication', 'paras': [
+        'Après le colloque, les textes complets feront l’objet d’une seconde évaluation en double aveugle en vue de leur publication dans un ouvrage collectif ou dans des revues partenaires, qui seront annoncées prochainement. L’ouvrage collectif paraît en anglais et ne réunit que des textes originaux, ni publiés ni soumis ailleurs. Le calendrier de cette phase sera communiqué aux auteurs retenus.']}]),
      'ar': pg('ar', 'النشر', 'نشر أفضل المساهمات.', [
-      {'id': 'publication', 'h2': 'النشر', 'pubcover': True, 'paras': [
-        f'بعد الندوة، تخضع النصوص الكاملة لتحكيم ثانٍ مزدوج السرية بهدف نشرها في كتاب جماعي أو في عدد خاص من مجلة {_NA}. ويصدر الكتاب الجماعي باللغة الإنجليزية، ولا يضم إلا نصوصًا أصيلة لم تُنشر ولم تُقدَّم للنشر في مكان آخر. وسيُبلَّغ المؤلفون المقبولون بالجدول الزمني لهذه المرحلة. وسيُعلَن قريبًا عن مجلات شريكة أخرى.'],
-       'more': ('revue', 'مجلة الجمعية')}]),
+      {'id': 'publication', 'h2': 'النشر', 'paras': [
+        'بعد الندوة، تخضع النصوص الكاملة لتحكيم ثانٍ مزدوج السرية بهدف نشرها في كتاب جماعي أو في مجلات شريكة سيُعلَن عنها قريبًا. ويصدر الكتاب الجماعي باللغة الإنجليزية، ولا يضم إلا نصوصًا أصيلة لم تُنشر ولم تُقدَّم للنشر في مكان آخر. وسيُبلَّغ المؤلفون المقبولون بالجدول الزمني لهذه المرحلة.']}]),
      'en': pg('en', 'Publication', 'The publication of the best contributions.', [
-      {'id': 'publication', 'h2': 'Publication', 'pubcover': True, 'paras': [
-        f'After the conference, the full papers will undergo a second double-blind review with a view to publication in an edited volume or in a special issue of {_N}. The edited volume is published in English and contains only original papers, neither published nor submitted elsewhere. The timetable for this stage will be sent to the selected authors. Other partner journals will be announced soon.'],
-       'more': ('revue', 'AMCIPP’s journal')}]),
+      {'id': 'publication', 'h2': 'Publication', 'paras': [
+        'After the conference, the full papers will undergo a second double-blind review with a view to publication in an edited volume or in partner journals, to be announced soon. The edited volume is published in English and contains only original papers, neither published nor submitted elsewhere. The timetable for this stage will be sent to the selected authors.']}]),
     }
     C['colloque-conferenciers'] = {
      'fr': pg('fr', 'Conférenciers invités', 'Les conférences plénières du colloque.', [
