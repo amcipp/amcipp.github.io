@@ -975,11 +975,11 @@ html:has(dialog.bio[open]){overflow:hidden}
  .ch-art .ch-sober{bottom:auto;height:auto}
 }
 @media (max-width:719px){
- .ch-art .ch-img{bottom:auto;height:auto;aspect-ratio:1240/1618;-webkit-mask-image:linear-gradient(#000 0,#000 62%,transparent 82%);mask-image:linear-gradient(#000 0,#000 62%,transparent 82%)}
- .ch.ch-pano>.ch-in{padding-top:calc(100vw * 1618 / 1240 * .8)}
+ .ch-art .ch-img{bottom:auto;height:auto;aspect-ratio:1240/1259;-webkit-mask-image:linear-gradient(#000 0,#000 62%,transparent 82%);mask-image:linear-gradient(#000 0,#000 62%,transparent 82%)}
+ .ch.ch-pano>.ch-in{padding-top:calc(100vw * 1259 / 1240 * .8)}
 }
 @media (min-width:720px) and (max-width:1023px){
- /* the right 70 per cent of the wide montage at full height, so the mausoleum fills half the picture; the dark twin
+ /* the right 70 per cent of the wide montage at full height, so the monuments fill half the picture; the dark twin
     is scaled and aligned the same way (its first 3/4 of the width in height match the picture exactly) */
  .ch-art .ch-img{bottom:auto;height:auto;aspect-ratio:4/3;object-position:100% 0;-webkit-mask-image:linear-gradient(#000 0,#000 66%,transparent 96%);mask-image:linear-gradient(#000 0,#000 66%,transparent 96%)}
  .ch-art .ch-sober{left:auto;right:0;width:calc(100% * 2880 / 1516 * 3 / 4)}
@@ -989,8 +989,8 @@ html:has(dialog.bio[open]){overflow:hidden}
  .ch-pano{min-height:clamp(600px,calc(100vw / 1.9),960px)}  /* the band keeps the montage's own proportion, so the road stays in view */
  .ch.ch-pano>.ch-in{flex:1;display:flex;flex-direction:column;justify-content:center;padding-top:64px;padding-bottom:48px}
  .ch-pano .cm-title,.ch-pano .cm-when{max-width:min(980px,calc(60vw - max(60px,(100vw - 1320px) / 2 + 60px)))}  /* the text ends at 60% of the width, on the dark side */
- .ch-art img{object-position:100% 0}
- .ch-sober{-webkit-mask-image:linear-gradient(90deg,#000 0,#000 58%,transparent 78%),linear-gradient(0deg,#000 0,#000 130px,transparent 280px);mask-image:linear-gradient(90deg,#000 0,#000 58%,transparent 78%),linear-gradient(0deg,#000 0,#000 130px,transparent 280px)}
+ .ch-art img{object-position:0 0}  /* the picture keeps its left edge, where the tower stands; narrower bands lose some of its right */
+ .ch-sober{-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 5%,#000 7.5%,#000 48%,transparent 58%),linear-gradient(0deg,#000 0,#000 130px,transparent 280px);mask-image:linear-gradient(90deg,transparent 0,transparent 5%,#000 7.5%,#000 48%,transparent 58%),linear-gradient(0deg,#000 0,#000 130px,transparent 280px)}  /* sharp at the far left, where the Mohammed VI Tower stands, and from 58% on */
  [dir=rtl] .ch-art img{transform:scaleX(-1)}
 }
 @media (min-width:1024px) and (max-width:1279px){.ch-pano .cm-title{font-size:36px;line-height:44px}[dir=rtl] .ch-pano .cm-title{font-size:34px;line-height:50px}}
@@ -1031,7 +1031,7 @@ html:has(dialog.bio[open]){overflow:hidden}
    One motif, taken from the association's mark: a square cut on the diagonal. Buttons, tiles, sheets and panels lose
    their upper outer corner on that diagonal. One colour beside black and white, the green of the Mausoleum roof that the
    call's PDFs carry. The inner pages sit as a white sheet on a grey ground; the band over them shows the night picture,
-   blurred, drifting slowly, with a light that runs across it now and then like the cars' trails below the mausoleum. */
+   blurred, drifting slowly, with a light that runs across it now and then like the cars' trails below the ramparts. */
 .col-page{--col:#306459;--col-d:#244c43;--col-t:#e7efec;--cut:22px}
 /* the band over the inner pages */
 .col-page .cm-sub{position:relative;overflow:hidden;background:#0f1113 url(img/colloque-rabat-wide-sober-1600.jpg) 50% 62%/cover no-repeat;animation:cm-drift 38s ease-in-out infinite alternate}

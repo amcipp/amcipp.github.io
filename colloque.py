@@ -33,21 +33,27 @@ def _c(text):
     """A citation or a Latin-script name inside Arabic text, kept left to right."""
     return f'<span dir="ltr" lang="en">{text}</span>'
 
-# The home's picture, across the whole banner: a photomontage of two Pexels photographs (licence: free use, editing
-# allowed, no attribution required; not credited on the page, at the bureau's wish), built by hero_scripts/montage.py
-# with classical editing only. Sources: Adam Boudari, pexels.com/photo/36733012 (the mausoleum);
-# HamZa Nouasria, pexels.com/photo/8141163 (the road). 'wide' fills the banner from 720 px, 'tall' on phones;
+# The conference's picture: a photomontage built by hero_scripts/montage_chellah.py with classical editing only (crop,
+# scale, curves, a feathered seam, sharpening, the road's own grain; no generative model).
+# Upper part: the Chellah ramparts and the Mohammed VI Tower at night, a photograph supplied by the association on
+# 31 December 2026 as a 1308-pixel copy (author and permission to be recorded here). It spans the full width and the
+# full upper part. On the conference's own banner ('wide') the trees left of the Mohammed VI Tower are cut away, so the
+# tower stands at the left edge, beside the text, where site.css leaves it sharp; on the home page's carousel ('une')
+# the whole photograph shows; on phones ('tall') it runs from the tower to the gate.
+# Lower part, unchanged: HamZa Nouasria, pexels.com/photo/8141163 (the road; Pexels licence: free use, editing allowed,
+# no attribution required; not credited on the page, at the bureau's wish). 'wide' fills the banner from 720 px, 'tall' on phones;
 # 'sober' is the same picture blurred and darkened, shown under the text ('sober_long' continues below the picture,
 # for screens under 1024 px where the text sits under it). None: a plain dark band.
 HERO = {
  'wide': {'srcset': [('colloque-rabat-wide-1600.jpg', 1600), ('colloque-rabat-wide-2880.jpg', 2880)], 'w': 2880, 'h': 1516,
           'sober': ('colloque-rabat-wide-sober-1600.jpg', 1600, 842), 'sober_long': ('colloque-rabat-wide-sober-long-1200.jpg', 1200, 1893)},
- 'tall': {'srcset': [('colloque-rabat-720.jpg', 720), ('colloque-rabat-1240.jpg', 1240)], 'w': 1240, 'h': 1618,
-          'sober_long': ('colloque-rabat-sober-long-720.jpg', 720, 2726)},
+ 'une': {'srcset': [('colloque-une-1600.jpg', 1600), ('colloque-une-2880.jpg', 2880)], 'w': 2880, 'h': 1516},
+ 'tall': {'srcset': [('colloque-rabat-720.jpg', 720), ('colloque-rabat-1240.jpg', 1240)], 'w': 1240, 'h': 1259,
+          'sober_long': ('colloque-rabat-sober-long-720.jpg', 720, 2120)},
  'alt': {
-  'fr': 'Photomontage nocturne de Rabat : le mausolée Mohammed V et les colonnes de l’esplanade Hassan, au-dessus d’une route où les phares des voitures tracent des lignes de lumière jusqu’à un tunnel',
-  'ar': 'تركيب فوتوغرافي ليلي للرباط: ضريح محمد الخامس وأعمدة ساحة حسان فوق طريق ترسم فيه أضواء السيارات خطوطًا من النور حتى مدخل نفق',
-  'en': 'Night photomontage of Rabat: the Mausoleum of Mohammed V and the columns of the Hassan esplanade above a road where car lights draw lines of light into a tunnel'},
+  'fr': 'Photomontage nocturne de Rabat : les remparts du Chellah et la tour Mohammed VI, au-dessus d’une route où les phares des voitures tracent des lignes de lumière jusqu’à un tunnel',
+  'ar': 'تركيب فوتوغرافي ليلي للرباط: أسوار شالة وبرج محمد السادس فوق طريق ترسم فيه أضواء السيارات خطوطًا من النور حتى مدخل نفق',
+  'en': 'Night photomontage of Rabat: the Chellah ramparts and the Mohammed VI Tower above a road where car lights draw lines of light into a tunnel'},
 }
 
 # The conference mark (hero_scripts/logo_A_engraved.py): the association's symbol and its Montserrat lettering, AMCIPP

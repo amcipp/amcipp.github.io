@@ -548,8 +548,8 @@ def une(lang, frm):
                    f'width="{COVER[1]}" height="{COVER[2]}"{load}></figure></div>')
         elif n['img'] == 'colloque':
             # the conference's photomontage, the wide picture on screens and the tall one on phones, as on its own banner
-            P = COL.HERO; wide, tall = P['wide'], P['tall']
-            ss = lambda k: ', '.join(f'{a}img/{f} {w}w' for f, w in P[k]['srcset'])
+            P = COL.HERO; wide, tall = P.get('une', P['wide']), P['tall']    # the full-width montage when there is one
+            ss = lambda k: ', '.join(f'{a}img/{f} {w}w' for f, w in (wide if k == 'wide' else P[k])['srcset'])
             pic = (f'<picture><source media="(max-width:719px)" srcset="{ss("tall")}" sizes="100vw" width="{tall["w"]}" height="{tall["h"]}">'
                    f'<img class="une-img une-colloque" src="{a}img/{wide["srcset"][0][0]}" srcset="{ss("wide")}" sizes="100vw" alt="{u["alt"]["colloque"]}" '
                    f'width="{wide["w"]}" height="{wide["h"]}"{load}></picture>')
