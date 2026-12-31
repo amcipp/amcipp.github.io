@@ -37,7 +37,7 @@ def _c(text):
 # scale, curves, a feathered seam, sharpening, the road's own grain; no generative model).
 # Upper part: the Chellah ramparts and the Mohammed VI Tower at night, a photograph supplied by the association on
 # 31 December 2026 as a 1308-pixel copy (author and permission to be recorded here). It spans the full width and the
-# full upper part. On the conference's own banner ('wide') the trees left of the Mohammed VI Tower are cut away, so the
+# upper three quarters (the road below keeps its tunnel and trails). On the conference's own banner ('wide') the trees left of the Mohammed VI Tower are cut away, so the
 # tower stands at the left edge, beside the text, where site.css leaves it sharp; on the home page's carousel ('une')
 # the whole photograph shows; on phones ('tall') it runs from the tower to the gate.
 # Lower part, unchanged: HamZa Nouasria, pexels.com/photo/8141163 (the road; Pexels licence: free use, editing allowed,
