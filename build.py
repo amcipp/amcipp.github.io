@@ -1450,6 +1450,21 @@ def fr_typo(html):
 
 
 # ---------- assets ----------
+ICS_PLACE = {'fr': 'Rabat, Maroc', 'ar': 'الرباط، المغرب', 'en': 'Rabat, Morocco'}   # the conference day's place, in the calendar files
+
+
+def ics_fold(line):
+    """RFC 5545, 3.1: a content line longer than 75 octets is folded, each further part opening on a space, without
+    cutting a character's UTF-8 bytes apart"""
+    out, cur = [], ''
+    for ch in line:
+        if len((cur + ch).encode('utf-8')) > 75:
+            out.append(cur)
+            cur = ' '
+        cur += ch
+    return '\r\n'.join(out + [cur])
+
+
 def build_assets():
     dst = os.path.join(DIST, 'assets')
     shutil.copytree(os.path.join(ROOT, 'static'), dst, ignore=None if COL.SHOW else shutil.ignore_patterns('docs'))
@@ -1472,11 +1487,11 @@ def build_assets():
                 d0 = datetime.date.fromisoformat(d)
                 ev += ['BEGIN:VEVENT', f'UID:amcipp-2027-{n}-{lg}@amcipp.org', f'DTSTAMP:{stamp}', f'DTSTART;VALUE=DATE:{d0:%Y%m%d}',
                        f'DTEND;VALUE=DATE:{d0 + datetime.timedelta(days=1):%Y%m%d}', f'SUMMARY:{esc(COL.SHORT[lg] + COMMA[lg] + w[lg])}',
-                       f'URL:{SITE_URL}/{lg}/{SLUG[lg]["colloque-dates"]}/', 'END:VEVENT']
+                       f'URL:{SITE_URL}/{lg}/{SLUG[lg]["colloque-dates"]}/'] + ([f'LOCATION:{esc(ICS_PLACE[lg])}'] if d == COL.DAY else []) + ['END:VEVENT']
             cal = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//AMCIPP//Colloque 2027//' + lg.upper(), 'CALSCALE:GREGORIAN',
                    f'X-WR-CALNAME:{esc(COL.SHORT[lg])}'] + ev + ['END:VCALENDAR']
             with open(os.path.join(dst, 'docs', f'amcipp-2027-{lg}.ics'), 'w', encoding='utf-8', newline='') as fh:
-                fh.write('\r\n'.join(cal) + '\r\n')
+                fh.write('\r\n'.join(ics_fold(x) for x in cal) + '\r\n')
     if not COL.SHOW:  # the conference's pictures go online only with its pages
         for f in glob.glob(os.path.join(dst, 'img/colloque-*')):
             os.remove(f)

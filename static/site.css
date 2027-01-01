@@ -1032,7 +1032,8 @@ html:has(dialog.bio[open]){overflow:hidden}
 .ch-facts dd{margin:4px 0 0;font-size:15px;line-height:22px;color:var(--muted)}
 .ch-facts+.subnav{border-top:0}
 .cal .next .cal-d{font-weight:600}
-.cal-n{display:inline-block;margin-inline-start:12px;padding:1px 8px;border:1px solid var(--head);font-size:13px;line-height:20px;font-weight:600;color:var(--head)}
+/* the next deadline's tag sits on its own line under the label, flush with it */
+.cal-n{display:table;margin:6px 0 0;padding:1px 8px;border:1px solid var(--head);font-size:13px;line-height:20px;font-weight:600;color:var(--head)}
 .axc{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .axc a{display:block;height:100%;padding:18px 20px 20px;border:1px solid var(--rule);color:inherit;text-decoration:none;transition:border-color .2s var(--ease)}
 .axc a:hover{border-color:var(--head)}
