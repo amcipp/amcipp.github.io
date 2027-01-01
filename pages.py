@@ -18,7 +18,7 @@ P['apropos'] = {
     'L’association ne défend aucune politique et n’appartient à aucun parti. Elle répond aux institutions qui veulent savoir ce que leurs programmes changent réellement, et elle tient à publier ses résultats, même lorsqu’ils déçoivent.',
     'L’AMCIPP est ouverte aux chercheurs comme aux praticiens de l’évaluation, et elle fait une place particulière à celles et ceux qui préparent une thèse ou un master dans ce domaine.'],
    'sign': ('Abdellatif Chatri', 'Président de l’AMCIPP'),
-   'img': ('apropos-president-300.jpg', 300, 269, 'Abdellatif Chatri, président de l’AMCIPP', 'apropos-president-600.jpg'),
+   'img': ('apropos-president-300.jpg', 380, 341, 'Abdellatif Chatri, président de l’AMCIPP', 'apropos-president-600.jpg'),
    'hold': not PRESIDENT_WORD_VALIDATED},
   {'id': 'presentation', 'h2': 'Membres', 'paras': [
     'Ouverte au-delà du monde académique, l’AMCIPP accueille les chercheurs comme les praticiens de l’évaluation, ainsi que des membres institutionnels liés par convention.',
@@ -26,7 +26,7 @@ P['apropos'] = {
   {'id': 'objet', 'h2': 'Objet', 'paras': [
     'Selon l’article 3 de ses statuts, l’association promeut la recherche en économie du développement et en évaluation des impacts des politiques, programmes et projets de développement. Elle contribue à diffuser la culture des politiques fondées sur des preuves.',
     'Elle assure des formations, apporte son expertise et réalise des études sur le suivi et l’évaluation des politiques publiques, sectorielles et territoriales. Elle organise des manifestations scientifiques et entretient le dialogue entre chercheurs, décideurs et praticiens.']},
-  {'id': 'histoire', 'h2': 'Histoire', 'img': ('apropos-assemblee-350.jpg', 350, 262, 'Les membres fondateurs de l’AMCIPP le jour de l’assemblée générale constitutive, à Rabat, le 3 septembre 2025', 'apropos-assemblee-700.jpg'), 'timeline': [
+  {'id': 'histoire', 'h2': 'Histoire', 'img': ('apropos-assemblee-350.jpg', 380, 285, 'Les membres fondateurs de l’AMCIPP le jour de l’assemblée générale constitutive, à Rabat, le 3 septembre 2025', 'apropos-assemblee-700.jpg'), 'timeline': [
     ('2025-09-03', 'L’assemblée générale constitutive, réunie à Rabat, adopte les statuts de l’association.'),
     ('2026-05-14', 'Les statuts de l’association sont modifiés.'),
     ('2026-11-28', 'Le bureau adopte le règlement intérieur, qui organise l’adhésion, la gouvernance, la conduite des projets d’évaluation et la déontologie.')]},
@@ -40,7 +40,7 @@ P['apropos'] = {
     'لا تدافع الجمعية عن أي سياسة ولا تنتمي إلى أي حزب. وهي تستجيب للمؤسسات التي تريد أن تعرف ما تغيّره برامجها فعلًا، وتحرص على نشر نتائجها حتى حين تأتي مخيِّبة.',
     'والجمعية مفتوحة للباحثين ولممارسي التقييم، وتخصص مكانًا خاصًا لمن يُعدّون أطروحة أو ماستر في هذا المجال.'],
    'sign': ('عبد اللطيف الشطري', 'رئيس الجمعية'),
-   'img': ('apropos-president-300.jpg', 300, 269, 'عبد اللطيف الشطري، رئيس الجمعية', 'apropos-president-600.jpg'),
+   'img': ('apropos-president-300.jpg', 380, 341, 'عبد اللطيف الشطري، رئيس الجمعية', 'apropos-president-600.jpg'),
    'hold': not PRESIDENT_WORD_VALIDATED},
   {'id': 'presentation', 'h2': 'الأعضاء', 'paras': [
     'تنفتح الجمعية على ما هو أبعد من الوسط الأكاديمي، فهي تستقبل الباحثين وممارسي التقييم، وكذلك أعضاء مؤسساتيين تربطهم بها اتفاقيات.',
@@ -48,7 +48,7 @@ P['apropos'] = {
   {'id': 'objet', 'h2': 'أهداف الجمعية', 'paras': [
     'تنص المادة الثالثة من القانون الأساسي على أن الجمعية تنهض بالبحث في اقتصاد التنمية وفي تقييم آثار السياسات والبرامج والمشاريع التنموية، وتساهم في نشر ثقافة السياسات المبنية على الأدلة.',
     'وتقوم الجمعية بالتكوين وتقديم الخبرة وإنجاز الدراسات حول تتبع وتقييم السياسات العمومية والقطاعية والترابية، كما تنظم التظاهرات العلمية وتفتح باب الحوار بين الباحثين وصناع القرار والممارسين.']},
-  {'id': 'histoire', 'h2': 'تاريخ الجمعية', 'img': ('apropos-assemblee-350.jpg', 350, 262, 'الأعضاء المؤسسون للجمعية يوم الجمع العام التأسيسي بالرباط، 3 شتنبر 2025', 'apropos-assemblee-700.jpg'), 'timeline': [
+  {'id': 'histoire', 'h2': 'تاريخ الجمعية', 'img': ('apropos-assemblee-350.jpg', 380, 285, 'الأعضاء المؤسسون للجمعية يوم الجمع العام التأسيسي بالرباط، 3 شتنبر 2025', 'apropos-assemblee-700.jpg'), 'timeline': [
     ('2025-09-03', 'صادق الجمع العام التأسيسي المنعقد بالرباط على القانون الأساسي للجمعية.'),
     ('2026-05-14', 'عُدِّل القانون الأساسي للجمعية.'),
     ('2026-11-28', 'صادق المكتب على النظام الداخلي الذي ينظم الانخراط والحكامة وتدبير مشاريع التقييم وأخلاقيات العمل.')]},
@@ -62,7 +62,7 @@ P['apropos'] = {
     'The association defends no policy and belongs to no party. It answers institutions that want to know what their programmes actually change, and it is committed to publishing its results, even when they disappoint.',
     'AMCIPP is open to researchers and evaluation practitioners alike, and it keeps a special place for those preparing a doctorate or a master’s degree in the field.'],
    'sign': ('Abdellatif Chatri', 'President of AMCIPP'),
-   'img': ('apropos-president-300.jpg', 300, 269, 'Abdellatif Chatri, President of AMCIPP', 'apropos-president-600.jpg'),
+   'img': ('apropos-president-300.jpg', 380, 341, 'Abdellatif Chatri, President of AMCIPP', 'apropos-president-600.jpg'),
    'hold': not PRESIDENT_WORD_VALIDATED},
   {'id': 'presentation', 'h2': 'Members', 'paras': [
     'AMCIPP reaches beyond academia. It welcomes researchers and evaluation practitioners alike, as well as institutional members bound to it by agreement.',
@@ -70,7 +70,7 @@ P['apropos'] = {
   {'id': 'objet', 'h2': 'Purpose', 'paras': [
     'Under article 3 of its statutes, the association promotes research in development economics and in the evaluation of the impacts of development policies, programmes and projects. It helps to spread a culture of evidence-based policy.',
     'It provides training and expert advice and carries out studies on the monitoring and evaluation of public, sectoral and territorial policies. It organises scientific events and brings researchers, decision-makers and practitioners together.']},
-  {'id': 'histoire', 'h2': 'History', 'img': ('apropos-assemblee-350.jpg', 350, 262, 'AMCIPP’s founding members on the day of the constituent general assembly, Rabat, 3 September 2025', 'apropos-assemblee-700.jpg'), 'timeline': [
+  {'id': 'histoire', 'h2': 'History', 'img': ('apropos-assemblee-350.jpg', 380, 285, 'AMCIPP’s founding members on the day of the constituent general assembly, Rabat, 3 September 2025', 'apropos-assemblee-700.jpg'), 'timeline': [
     ('2025-09-03', 'The constituent general assembly, held in Rabat, adopted the association’s statutes.'),
     ('2026-05-14', 'The association’s statutes were amended.'),
     ('2026-11-28', 'The executive board adopted the internal rules, which govern membership, governance, the conduct of evaluation projects and professional ethics.')]},
