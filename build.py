@@ -331,6 +331,21 @@ def dd_panel(lang, frm, rid, groups):
                     f'<div class="dd-fly"><ul aria-label="{group_heading(lang, h)}">{links}</ul></div></li>')
     return f'<div class="mega dd" id="mm-{rid}" hidden><ul class="dd-list">{"".join(rows)}</ul></div>'
 
+
+def cards_block(lang, frm, cards):
+    """The overview of the committees: each one's picture in a circle, its name and coordinator beneath, the whole a link to its page."""
+    a = assets(frm)
+    v = lambda f: f'{a}img/{f}?v={hashlib.sha256(open(os.path.join(ROOT, "static", "img", f), "rb").read()).hexdigest()[:10]}'
+    out = []
+    for anchor, k in cards:
+        d, slug = P[k][lang], k[4:]
+        ext = 'png' if slug in ('projets', 'evenements', 'digital') else 'jpg'
+        n = d['coord'][0]
+        out.append(f'<li id="{anchor}"><a class="circ" href="{href(lang, frm, k)}"><span class="circ-img">'
+                   f'<img src="{v(f"circle-{slug}-200.{ext}")}" srcset="{v(f"circle-{slug}-400.{ext}")} 2x" width="200" height="200" alt="" loading="lazy" decoding="async"></span>'
+                   f'<span class="circ-t">{d["title"]}</span>' + (f'<span class="circ-c">{n}</span>' if n else '') + '</a></li>')
+    return f'<ul class="circles" style="--n:{len(cards)}">' + ''.join(out) + '</ul>'
+
 def colloque_button(lang, frm, key, cls):
     """The conference's own button, green, right before Adhésion: in the bar (nav-col) and in the drawer (dr-col)."""
     if not COL.SHOW:
@@ -1068,8 +1083,9 @@ def render_sections(lang, frm, key, secs):
             cap = f'<figcaption>{s["img_credit"]}</figcaption>' if s.get('img_credit') else ''
             h2 = (f'<div class="psec-side">{h2}<figure class="side-fig"><img src="{v(src)}"{srcset} alt="{H.escape(alt)}" width="{w}" height="{ht}"'
                   f'{lazy} decoding="async">{cap}</figure></div>')
-        wide = ' psec-wide' if s.get('hub') else ''   # the conference's tiles take the panel's full width
-        out.append(f'<section class="psec{wide}" id="{s["id"]}" aria-labelledby="{s["id"]}-h">{h2}<div class="psec-body">{body}</div></section>')
+        wide = ' psec-wide' if s.get('hub') else (' psec-circles' if s.get('cards') else '')   # the conference's tiles take the panel's full width; the committees' circles run under it
+        after = cards_block(lang, frm, s['cards']) if s.get('cards') else ''
+        out.append(f'<section class="psec{wide}" id="{s["id"]}" aria-labelledby="{s["id"]}-h">{h2}<div class="psec-body">{body}</div>{after}</section>')
     return ''.join(out)
 
 
@@ -1360,6 +1376,8 @@ def page(lang, key):
         if key in seq[:-1] and secs:
             secs = secs[:-1] + [{**secs[-1], 'next': seq[seq.index(key) + 1]}]
         com = ''
+        if d.get('overview'):   # the committees' overview: the same white panel and ribbons, without a coordinator
+            com = f'<header class="com-head"><p class="eyebrow">{label}</p><h1>{title}</h1><p class="dek">{dek}</p></header>'
         if d.get('commission'):   # a commission's page: its name and coordinator open the white panel
             n, role, inst = d['coord']
             com = (f'<header class="com-head"><p class="eyebrow">{label}</p><h1>{title}</h1><p class="dek">{dek}</p>'
@@ -1389,7 +1407,7 @@ def page(lang, key):
         sub = '' if key == 'colloque' else f'<div class="page-head jph"><div class="wrap"><h1>{title}</h1>{"<p class=" + chr(34) + "dek" + chr(34) + ">" + dek + "</p>" if dek else ""}</div></div>'
         head_html = colloque_mast(lang, frm, key) + subnav(lang, frm, key) + sub
         ld = colloque_event(lang, frm) if key == 'colloque' else None
-    if key in P and P[key][lang].get('commission'):
+    if key in P and (P[key][lang].get('commission') or P[key][lang].get('overview')):
         head_html = ''   # the title is inside the panel (com-head)
     note = f'<p class="draft-note">{t["draft"]}</p>' if draft else ''
     if key in P and P[key][lang].get('review'):
@@ -1403,7 +1421,7 @@ def page(lang, key):
         doc_title = (f'{COL.SHORT[lang]}{COMMA[lang]}{COL.PLACE[lang]}{COMMA[lang]}{fmt_date(lang, COL.DAY)}' if key == 'colloque'
                      else f'{title}{COMMA[lang]}{COL.SHORT[lang]}')
     doc = (head(lang, doc_title, desc or dek or t['home_desc'], frm, og=og, ld_extra=ld) + header(lang, frm, key, cur)
-           + '<main id="main">\n' + (lambda inner: f'<div class="col-page">{inner}</div>' if PAGE_RUBRIC.get(key) == 'colloque' else (f'<div class="com-page">{inner}</div>' if key in P and P[key][lang].get('commission') else inner))(
+           + '<main id="main">\n' + (lambda inner: f'<div class="col-page">{inner}</div>' if PAGE_RUBRIC.get(key) == 'colloque' else (f'<div class="com-page{" com-ov" if P[key][lang].get("overview") else ""}">{inner}</div>' if key in P and (P[key][lang].get('commission') or P[key][lang].get('overview')) else inner))(
                f'{head_html}\n{subnav(lang, frm, key) if PAGE_RUBRIC.get(key) in SUBNAVS and not journal else ""}<div class="page-body"><div class="wrap">{body}{note}</div></div>') + '\n</main>\n'
            + footer(lang, frm))
     x = strip(doc)

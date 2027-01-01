@@ -1267,6 +1267,15 @@ P['com-evenements'] = {
  ]},
 }
 
+import re as _re
+_SECT = ['com-gouvernance', 'com-secteurs', 'com-digital', 'com-capital', 'com-pauvrete', 'com-climat']   # sectoral committees in the order the president set (1 Jan 2027)
+for _l in ('fr', 'ar', 'en'):   # the overview shows each committee as a picture card; its old anchors stay on the cards
+    P['commissions'][_l]['overview'] = True
+    for _s in P['commissions'][_l]['sections']:
+        if _s['id'] in ('transversales', 'sectorielles'):
+            _s['cards'] = [(_i, _re.search(r'\[\[(com-[a-z]+)\|', _x).group(1)) for _i, _n, _x in _s.pop('items')]
+            if _s['id'] == 'sectorielles':   # the order the president set on 1 Jan 2027
+                _s['cards'].sort(key=lambda c: _SECT.index(c[1]))
 _TRANSV = ['com-projets', 'com-formation', 'com-evenements', 'com-donnees']   # the cross-cutting committees' pages
 _DOMAINS = ['com-capital', 'com-pauvrete', 'com-climat',
             'com-secteurs', 'com-gouvernance', 'com-digital' if COM_DIGITAL_READY else 'commissions#digitalisation-ia']
@@ -1464,7 +1473,7 @@ RUBRICS = [
   ['mission', 'apropos#histoire']),
  ('domaines', {'fr': 'Domaines', 'ar': 'المجالات', 'en': 'Fields'},
   {'fr': 'Domaines d’évaluation', 'ar': 'مجالات التقييم', 'en': 'Fields of evaluation'}, 'commissions',
-  [('commissions#transversales', _TRANSV), ('commissions#sectorielles', _DOMAINS)],   # the bar shows only the two groups, each opening its committees to the side
+  [('commissions#transversales', _TRANSV), ('commissions#sectorielles', _SECT)],   # the bar shows only the two groups, each opening its committees to the side
   [('revue-apropos#champ', {'fr': 'Les domaines de la revue', 'ar': 'مجالات المجلة', 'en': 'The journal’s fields'}), 'veille#publications']),
  ('activites', {'fr': 'Activités', 'ar': 'الأنشطة', 'en': 'Activities'},
   {'fr': 'Activités', 'ar': 'الأنشطة', 'en': 'Activities'}, 'activites',
@@ -1800,16 +1809,16 @@ if _CSHOW:  # the 2027 conference section, its entry on the Activities page and 
 
 # The same row on the other rubrics that have several pages
 SUBNAVS = {'apropos': SUBNAV,
- 'domaines': {'keys': ['commissions', 'com-projets', 'com-capital'],   # two groups, cross-cutting first, each opening a second row of its committees
-  'groups': {'com-capital': ['com-capital', 'com-pauvrete', 'com-climat', 'com-secteurs', 'com-gouvernance'] + (['com-digital'] if COM_DIGITAL_READY else []),
+ 'domaines': {'keys': ['commissions', 'com-projets', 'com-gouvernance'],   # two groups, cross-cutting first, each opening a second row of its committees
+  'groups': {'com-gouvernance': _SECT,
              'com-projets': ['com-projets', 'com-formation', 'com-evenements', 'com-donnees']},
-  'fr': {'aria': 'Pages des commissions', 'aria2': 'Commissions de ce groupe', 'commissions': 'Vue d’ensemble', 'com-capital': 'Commissions sectorielles', 'com-projets': 'Commissions transversales',
+  'fr': {'aria': 'Pages des commissions', 'aria2': 'Commissions de ce groupe', 'commissions': 'Vue d’ensemble', 'com-gouvernance': 'Commissions sectorielles', 'com-projets': 'Commissions transversales',
          'sub': {'com-capital': 'Capital humain', 'com-pauvrete': 'Pauvreté, inégalités et inclusion', 'com-climat': 'Climat et territoires', 'com-secteurs': 'Secteurs productifs',
                  'com-gouvernance': 'Gouvernance', 'com-digital': 'Digitalisation et IA', 'com-donnees': 'Données et données ouvertes', 'com-formation': 'Formation', 'com-projets': 'Projets et partenariats', 'com-evenements': 'Événements et publications'}},
-  'ar': {'aria': 'صفحات اللجان', 'aria2': 'لجان هذه المجموعة', 'commissions': 'نظرة عامة', 'com-capital': 'اللجان القطاعية', 'com-projets': 'اللجان الأفقية',
+  'ar': {'aria': 'صفحات اللجان', 'aria2': 'لجان هذه المجموعة', 'commissions': 'نظرة عامة', 'com-gouvernance': 'اللجان القطاعية', 'com-projets': 'اللجان الأفقية',
          'sub': {'com-capital': 'الرأسمال البشري', 'com-pauvrete': 'الفقر والفوارق والإدماج', 'com-climat': 'المناخ والتنمية الترابية', 'com-secteurs': 'القطاعات الإنتاجية',
                  'com-gouvernance': 'الحكامة', 'com-digital': 'الرقمنة والذكاء الاصطناعي', 'com-donnees': 'المعطيات والمعطيات المفتوحة', 'com-formation': 'التكوين', 'com-projets': 'المشاريع والشراكات', 'com-evenements': 'التظاهرات والنشر'}},
-  'en': {'aria': 'Committee pages', 'aria2': 'Committees in this group', 'commissions': 'Overview', 'com-capital': 'Sectoral committees', 'com-projets': 'Cross-cutting committees',
+  'en': {'aria': 'Committee pages', 'aria2': 'Committees in this group', 'commissions': 'Overview', 'com-gouvernance': 'Sectoral committees', 'com-projets': 'Cross-cutting committees',
          'sub': {'com-capital': 'Human capital', 'com-pauvrete': 'Poverty, inequality and inclusion', 'com-climat': 'Climate and territories', 'com-secteurs': 'Productive sectors',
                  'com-gouvernance': 'Governance', 'com-digital': 'Digitalisation and AI', 'com-donnees': 'Data and open data', 'com-formation': 'Training', 'com-projets': 'Projects and partnerships', 'com-evenements': 'Events and publications'}}},
  'revue': {'keys': JKEYS, **{_l: {'aria': JUI[_l]['aria'], **JUI[_l]['nav']} for _l in ('fr', 'ar', 'en')}},
