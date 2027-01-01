@@ -656,14 +656,14 @@ def pages():
     }
     C['colloque-publication'] = {
      'fr': pg('fr', 'Publication', 'La publication des meilleures contributions.', [
-      {'id': 'publication', 'h2': 'Publication', 'paras': [
-        'Après le colloque, les textes complets feront l’objet d’une seconde évaluation en double aveugle en vue de leur publication dans un ouvrage collectif ou dans des revues partenaires, qui seront annoncées prochainement. L’ouvrage collectif paraît en anglais et ne réunit que des textes originaux, ni publiés ni soumis ailleurs. Le calendrier de cette phase sera communiqué aux auteurs retenus.']}]),
+      {'id': 'publication', 'h2': 'Seconde évaluation et publication', 'paras': [
+        'Après le colloque, les textes complets feront l’objet d’une seconde évaluation en double aveugle en vue de leur publication dans un ouvrage collectif ou dans des revues partenaires, qui seront annoncées prochainement. L’ouvrage collectif paraît en anglais et ne réunit que des textes originaux, ni publiés ni soumis ailleurs. Le calendrier de cette phase sera communiqué aux auteurs retenus.'], 'more': ('colloque-preparer', 'Préparer le texte complet')}]),
      'ar': pg('ar', 'النشر', 'نشر أفضل المساهمات.', [
-      {'id': 'publication', 'h2': 'النشر', 'paras': [
-        'بعد الندوة، تخضع النصوص الكاملة لتحكيم ثانٍ مزدوج السرية بهدف نشرها في كتاب جماعي أو في مجلات شريكة سيُعلَن عنها قريبًا. ويصدر الكتاب الجماعي باللغة الإنجليزية، ولا يضم إلا نصوصًا أصيلة لم تُنشر ولم تُقدَّم للنشر في مكان آخر. وسيُبلَّغ المؤلفون المقبولون بالجدول الزمني لهذه المرحلة.']}]),
+      {'id': 'publication', 'h2': 'التحكيم الثاني والنشر', 'paras': [
+        'بعد الندوة، تخضع النصوص الكاملة لتحكيم ثانٍ مزدوج السرية بهدف نشرها في كتاب جماعي أو في مجلات شريكة سيُعلَن عنها قريبًا. ويصدر الكتاب الجماعي باللغة الإنجليزية، ولا يضم إلا نصوصًا أصيلة لم تُنشر ولم تُقدَّم للنشر في مكان آخر. وسيُبلَّغ المؤلفون المقبولون بالجدول الزمني لهذه المرحلة.'], 'more': ('colloque-preparer', 'إعداد النص الكامل')}]),
      'en': pg('en', 'Publication', 'The publication of the best contributions.', [
-      {'id': 'publication', 'h2': 'Publication', 'paras': [
-        'After the conference, the full papers will undergo a second double-blind review with a view to publication in an edited volume or in partner journals, to be announced soon. The edited volume is published in English and contains only original papers, neither published nor submitted elsewhere. The timetable for this stage will be sent to the selected authors.']}]),
+      {'id': 'publication', 'h2': 'Second review and publication', 'paras': [
+        'After the conference, the full papers will undergo a second double-blind review with a view to publication in an edited volume or in partner journals, to be announced soon. The edited volume is published in English and contains only original papers, neither published nor submitted elsewhere. The timetable for this stage will be sent to the selected authors.'], 'more': ('colloque-preparer', 'Preparing the full paper')}]),
     }
     C['colloque-conferenciers'] = {
      'fr': pg('fr', 'Conférenciers invités', 'Les conférences plénières du colloque.', [
