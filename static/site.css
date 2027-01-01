@@ -456,7 +456,7 @@ html.intro .intro-layer:not(.on){animation:intro-off .45s 7s forwards}
 .page-head{padding:72px 0 44px;border-bottom:1px solid var(--rule)}
 .page-head h1{margin:10px 0 0;font:500 52px/60px var(--display);text-wrap:balance}
 [dir=rtl] .page-head h1{font-size:44px;line-height:70px}
-.page-head .dek{margin:20px 0 0;max-width:760px;font-size:20px;line-height:32px;color:#43474b}
+.page-head .dek{margin:20px 0 0;max-width:760px;font-size:20px;line-height:32px;color:#43474b;text-wrap:balance}
 .page-body{padding:48px 0 96px}
 .page-body p{max-width:760px}
 .prose p{margin:0 0 22px;font-size:19px;line-height:31px}
