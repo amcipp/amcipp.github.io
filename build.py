@@ -1089,7 +1089,8 @@ def render_sections(lang, frm, key, secs):
         if s.get('word'):
             name, role = s['sign']
             body += ('<div class="word">' + ''.join(f'<p>{x}</p>' for x in s['word'])
-                     + '<p class="sign">' + (f'<span class="name">{name}</span>' if name else '') + f'<span class="role">{role}</span></p></div>')
+                     + '<p class="sign">' + (f'<span class="name">{name}</span>' if name else '') + f'<span class="role">{role}</span></p>'
+                     + ''.join(f'<p class="bio">{x}</p>' for x in s.get('bio', [])) + '</div>')   # his biography, under his name
         if s.get('values'):
             body += values_grid(s['items'])
         if s.get('items') and not s.get('values'):

@@ -582,6 +582,9 @@ html.intro .intro-layer:not(.on){animation:intro-off .45s 7s forwards}
 .word p.sign{margin:32px 0 0;padding-top:20px;border-top:1px solid var(--rule)}
 .sign .name{display:block;font:500 22px/30px var(--display);color:var(--head)}
 .sign .role{display:block;margin-top:2px;font-size:15px;line-height:22px;color:var(--muted)}
+.word p.bio{margin:14px 0 0;font-size:15.5px;line-height:25px;color:var(--muted)}
+.word p.sign+p.bio{margin-top:16px}
+[dir=rtl] .word p.bio{font-size:16.5px;line-height:29px}
 .link-list{list-style:none;margin:8px 0 0;padding:0;columns:2;column-gap:40px}
 .link-list li{break-inside:avoid;padding:12px 0;border-top:1px solid var(--rule)}
 .link-list a{font:500 19px/26px var(--display);color:var(--head);text-decoration:none}
