@@ -31,12 +31,14 @@ SLUG = {
            'revue-apropos': 'revue/a-propos', 'revue-numeros': 'revue/numeros', 'revue-comite': 'revue/comite-de-redaction', 'revue-auteurs': 'revue/auteurs', 'revue-politiques': 'revue/politiques',
            'commanditaires': 'commanditaires', 'actualites': 'actualites', 'adhesion': 'adhesion',
            'com-pauvrete': 'commissions/pauvrete-inegalites-inclusion',
+           'com-secteurs': 'commissions/secteurs-productifs-investissements',
            'mentions': 'mentions-legales', 'confidentialite': 'confidentialite', 'accessibilite': 'accessibilite'},
     'en': {'home': '', 'apropos': 'about', 'veille': 'evaluation-watch', 'mission': 'mission', 'gouvernance': 'governance', 'engagements': 'our-commitments', 'medias': 'media', 'commissions': 'committees', 'activites': 'events',
            'publications': 'publications', 'ressources': 'teaching-resources', 'revue': 'journal', 'projets': 'projects',
            'revue-apropos': 'journal/about', 'revue-numeros': 'journal/issues', 'revue-comite': 'journal/editorial-board', 'revue-auteurs': 'journal/authors', 'revue-politiques': 'journal/policies',
            'commanditaires': 'commissioning', 'actualites': 'news', 'adhesion': 'membership',
            'com-pauvrete': 'committees/poverty-inequality-inclusion',
+           'com-secteurs': 'committees/productive-sectors-investment',
            'mentions': 'legal-notice', 'confidentialite': 'privacy', 'accessibilite': 'accessibility'},
 }
 import colloque as _COL

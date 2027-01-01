@@ -121,7 +121,7 @@ P['commissions'] = {
    'items': [('capital-humain', 'Capital humain et marché du travail', 'Coordination à désigner.'),
              ('pauvrete-inegalites', 'Pauvreté, inégalités et inclusion', 'Coordination : Mohamed Laarabi. [[com-pauvrete|Page de la commission]]'),
              ('climat-territoires', 'Climat, énergie et développement territorial', 'Coordination : Meryem Bouaoud.'),
-             ('secteurs-productifs', 'Secteurs productifs, investissements et politiques économiques', 'Coordination : Hicham Baddi.'),
+             ('secteurs-productifs', 'Secteurs productifs, investissements et politiques économiques', 'Coordination : Hicham Baddi. [[com-secteurs|Page de la commission]]'),
              ('gouvernance-institutions', 'Gouvernance et institutions', 'Coordination à désigner.'),
              ('digitalisation-ia', 'Digitalisation et intelligence artificielle', 'Coordination : Amina Nafid.')]},
   {'id': 'fonctionnement', 'h2': 'Fonctionnement', 'paras': [
@@ -141,7 +141,7 @@ P['commissions'] = {
    'items': [('capital-humain', 'الرأسمال البشري وسوق الشغل', 'المنسق في طور التعيين.'),
              ('pauvrete-inegalites', 'الفقر والفوارق والإدماج', 'التنسيق: Mohamed Laarabi. [[com-pauvrete|صفحة اللجنة]]'),
              ('climat-territoires', 'المناخ والطاقة والتنمية الترابية', 'التنسيق: Meryem Bouaoud.'),
-             ('secteurs-productifs', 'القطاعات الإنتاجية والاستثمار والسياسات الاقتصادية', 'التنسيق: Hicham Baddi.'),
+             ('secteurs-productifs', 'القطاعات الإنتاجية والاستثمار والسياسات الاقتصادية', 'التنسيق: Hicham Baddi. [[com-secteurs|صفحة اللجنة]]'),
              ('gouvernance-institutions', 'الحكامة والمؤسسات', 'المنسق في طور التعيين.'),
              ('digitalisation-ia', 'الرقمنة والذكاء الاصطناعي', 'التنسيق: Amina Nafid.')]},
   {'id': 'fonctionnement', 'h2': 'سير عمل اللجان', 'paras': [
@@ -161,7 +161,7 @@ P['commissions'] = {
    'items': [('capital-humain', 'Human capital and the labour market', 'Coordinator to be appointed.'),
              ('pauvrete-inegalites', 'Poverty, inequality and inclusion', 'Coordinator: Mohamed Laarabi. [[com-pauvrete|The committee’s page]]'),
              ('climat-territoires', 'Climate, energy and territorial development', 'Coordinator: Meryem Bouaoud.'),
-             ('secteurs-productifs', 'Productive sectors, investment and economic policy', 'Coordinator: Hicham Baddi.'),
+             ('secteurs-productifs', 'Productive sectors, investment and economic policy', 'Coordinator: Hicham Baddi. [[com-secteurs|The committee’s page]]'),
              ('gouvernance-institutions', 'Governance and institutions', 'Coordinator to be appointed.'),
              ('digitalisation-ia', 'Digitalisation and artificial intelligence', 'Coordinator: Amina Nafid.')]},
   {'id': 'fonctionnement', 'h2': 'How committees work', 'paras': [
@@ -480,8 +480,98 @@ P['com-pauvrete'] = {
  ]},
 }
 
+P['com-secteurs'] = {
+ 'fr': {'label': 'Commission sectorielle', 'title': 'Secteurs productifs, investissements et politiques économiques', 'commission': True,
+        'coord': ('Hicham Baddi', 'Coordinateur', _INST['um5-sale']['fr']),
+        'dek': 'La commission réunit les membres de l’AMCIPP qui évaluent les politiques de soutien à l’investissement, aux entreprises et à la transformation des structures productives.',
+        'sections': [
+  {'id': 'champ', 'h2': 'Champ',
+   'img': ('commission-secteurs-380.jpg', 380, 292, 'Atelier d’épinglier : des ouvriers tirent, coupent et affûtent le fil ; en dessous, les outils de chaque opération.', 'commission-secteurs-760.jpg'),
+   'img_credit': 'Planche « Épinglier » (II), gravée par Defehrt d’après Goussier. <i>Encyclopédie</i> de Diderot et d’Alembert.',
+   'paras': [
+    'Subventions à l’investissement, zones économiques spéciales, promotion des exportations, appui aux petites et moyennes entreprises : les politiques industrielles reviennent au premier plan dans de nombreux pays. Longtemps jugées à partir de corrélations difficiles à interpréter, elles font désormais l’objet d’évaluations rigoureuses, qui en donnent une image plus nuancée que les débats d’autrefois.',
+    'Au Maroc, ces politiques occupent une place centrale, du Plan d’accélération industrielle lancé en 2014 à la charte de l’investissement adoptée en 2022 (loi-cadre n° 03-22), qui a remplacé celle de 1995. La commission s’attache à mesurer ce que ces instruments produisent en investissement, en emplois, en productivité et en exportations, et à rendre ces résultats utiles à ceux qui les conçoivent.']},
+  {'id': 'themes', 'h2': 'Thèmes de travail', 'items': [
+    ('politique-industrielle', 'Politique industrielle et investissement', 'Primes à l’investissement, zones économiques spéciales, stratégies sectorielles ; au Maroc, la charte de l’investissement et les zones d’accélération industrielle.'),
+    ('entreprises', 'Entreprises et productivité', 'Pratiques de gestion, formation des entrepreneurs, accès des petites et moyennes entreprises au financement.'),
+    ('commerce', 'Commerce et exportations', 'Promotion des exportations, intégration aux chaînes de valeur mondiales, accords commerciaux.'),
+    ('agriculture', 'Agriculture et filières agroalimentaires', 'Productivité agricole, irrigation, organisation des filières ; au Maroc, le Plan Maroc Vert puis la stratégie Génération Green.'),
+    ('concurrence', 'Concurrence, prix et régulation', 'Structure des marchés, politique de la concurrence, régulation des prix et des secteurs de réseau.')]},
+  {'id': 'references', 'h2': 'Évaluations de référence', 'paras': [
+    'Quelques évaluations rigoureuses, dans le monde et en Afrique du Nord, montrent ce que la commission entend par évaluation d’impact.'], 'list': [
+    'Subventions régionales à l’investissement au Royaume-Uni : Criscuolo et al. (2019), <i lang="en">American Economic Review</i>, <a href="https://doi.org/10.1257/aer.20160034">doi.org/10.1257/aer.20160034</a>',
+    'Conseil en gestion offert à des usines textiles en Inde : Bloom et al. (2013), <i lang="en">Quarterly Journal of Economics</i>, <a href="https://doi.org/10.1093/qje/qjs044">doi.org/10.1093/qje/qjs044</a>',
+    'Subventions aux lauréats d’un concours de plans d’affaires au Nigeria : McKenzie (2017), <i lang="en">American Economic Review</i>, <a href="https://doi.org/10.1257/aer.20151404">doi.org/10.1257/aer.20151404</a>',
+    'Commandes à l’exportation pour de petits producteurs de tapis en Égypte : Atkin, Khandelwal et Osman (2017), <i lang="en">Quarterly Journal of Economics</i>, <a href="https://doi.org/10.1093/qje/qjx002">doi.org/10.1093/qje/qjx002</a>',
+    'Formation à l’entrepreneuriat pour les diplômés universitaires en Tunisie : Premand et al. (2016), <i lang="en">World Development</i>, <a href="https://doi.org/10.1016/j.worlddev.2015.08.028">doi.org/10.1016/j.worlddev.2015.08.028</a>']},
+  {'id': 'notes', 'h2': 'Notes de politique', 'soon': {'kind': 'text', 'lead': 'Les notes de politique de la commission seront publiées sur cette page.',
+                                                       'more': 'Le bureau a invité chaque commission sectorielle à en préparer dans son domaine.'}},
+  {'id': 'rejoindre', 'h2': 'Rejoindre la commission', 'paras': [
+    'La commission est ouverte à tous les membres de l’AMCIPP qui travaillent sur ces questions. Pour la rejoindre, il suffit d’écrire à {email}.'],
+   'more': ('commissions', 'Toutes les commissions')},
+ ]},
+ 'ar': {'label': 'لجنة قطاعية', 'title': 'القطاعات الإنتاجية والاستثمار والسياسات الاقتصادية', 'commission': True,
+        'coord': ('Hicham Baddi', 'المنسق', _INST['um5-sale']['ar']),
+        'dek': 'تجمع اللجنة أعضاء الجمعية الذين يقيّمون سياسات دعم الاستثمار والمقاولات وتحوّل البنيات الإنتاجية.',
+        'sections': [
+  {'id': 'champ', 'h2': 'مجال اللجنة',
+   'img': ('commission-secteurs-380.jpg', 380, 292, 'ورشة لصناعة الدبابيس: عمال يسحبون السلك ويقطعونه ويشحذونه، وفي الأسفل أدوات كل مرحلة.', 'commission-secteurs-760.jpg'),
+   'img_credit': 'لوحة «صانع الدبابيس» (II)، نقشها دوفير عن رسم غوسييه. موسوعة ديدرو ودالمبير.',
+   'paras': [
+    'منح الاستثمار، والمناطق الاقتصادية الخاصة، وإنعاش الصادرات، ودعم المقاولات الصغرى والمتوسطة: عادت السياسات الصناعية إلى الواجهة في بلدان كثيرة. وبعدما ظل الحكم عليها طويلًا قائمًا على ارتباطات يصعب تأويلها، أصبحت اليوم موضوع تقييمات صارمة ترسم لها صورة أدق من نقاشات الماضي.',
+    'وتحتل هذه السياسات مكانة مركزية في المغرب، من مخطط التسريع الصناعي الذي أُطلق سنة 2014 إلى ميثاق الاستثمار الذي اعتُمد سنة 2022 (القانون الإطار رقم 03.22) وحلّ محل ميثاق 1995. وتسعى اللجنة إلى قياس ما تحققه هذه الأدوات من استثمار وتشغيل وإنتاجية وصادرات، وإلى جعل هذه النتائج مفيدة لمن يصممونها.']},
+  {'id': 'themes', 'h2': 'محاور العمل', 'items': [
+    ('politique-industrielle', 'السياسة الصناعية والاستثمار', 'منح الاستثمار، والمناطق الاقتصادية الخاصة، والاستراتيجيات القطاعية؛ وبالمغرب، ميثاق الاستثمار ومناطق التسريع الصناعي.'),
+    ('entreprises', 'المقاولات والإنتاجية', 'ممارسات التدبير، وتكوين المقاولين، وولوج المقاولات الصغرى والمتوسطة إلى التمويل.'),
+    ('commerce', 'التجارة والصادرات', 'إنعاش الصادرات، والاندماج في سلاسل القيمة العالمية، والاتفاقيات التجارية.'),
+    ('agriculture', 'الفلاحة والسلاسل الغذائية', 'الإنتاجية الفلاحية، والسقي، وتنظيم السلاسل؛ وبالمغرب، مخطط المغرب الأخضر ثم استراتيجية الجيل الأخضر.'),
+    ('concurrence', 'المنافسة والأسعار والتقنين', 'بنية الأسواق، وسياسة المنافسة، وتقنين الأسعار وقطاعات الشبكات.')]},
+  {'id': 'references', 'h2': 'تقييمات مرجعية', 'paras': [
+    'بعض التقييمات الصارمة، في العالم وفي شمال إفريقيا، تبيّن ما تعنيه اللجنة بتقييم الأثر.'], 'list': [
+    'منح الاستثمار الجهوية بالمملكة المتحدة: <span dir="ltr" lang="en">Criscuolo et al. (2019), <i>American Economic Review</i>, <a href="https://doi.org/10.1257/aer.20160034">doi.org/10.1257/aer.20160034</a></span>',
+    'الاستشارة في التدبير لفائدة مصانع النسيج بالهند: <span dir="ltr" lang="en">Bloom et al. (2013), <i>Quarterly Journal of Economics</i>, <a href="https://doi.org/10.1093/qje/qjs044">doi.org/10.1093/qje/qjs044</a></span>',
+    'منح للفائزين في مسابقة لمخططات الأعمال بنيجيريا: <span dir="ltr" lang="en">McKenzie (2017), <i>American Economic Review</i>, <a href="https://doi.org/10.1257/aer.20151404">doi.org/10.1257/aer.20151404</a></span>',
+    'طلبيات التصدير لصغار منتجي الزرابي بمصر: <span dir="ltr" lang="en">Atkin, Khandelwal &amp; Osman (2017), <i>Quarterly Journal of Economics</i>, <a href="https://doi.org/10.1093/qje/qjx002">doi.org/10.1093/qje/qjx002</a></span>',
+    'تكوين خريجي الجامعات في المقاولة بتونس: <span dir="ltr" lang="en">Premand et al. (2016), <i>World Development</i>, <a href="https://doi.org/10.1016/j.worlddev.2015.08.028">doi.org/10.1016/j.worlddev.2015.08.028</a></span>']},
+  {'id': 'notes', 'h2': 'مذكرات السياسات', 'soon': {'kind': 'text', 'lead': 'ستُنشر مذكرات السياسات الخاصة باللجنة في هذه الصفحة.',
+                                                    'more': 'دعا المكتب كل لجنة قطاعية إلى إعدادها في مجالها.'}},
+  {'id': 'rejoindre', 'h2': 'الانضمام إلى اللجنة', 'paras': [
+    'اللجنة مفتوحة في وجه جميع أعضاء الجمعية الذين يشتغلون على هذه القضايا، ويكفي للانضمام إليها مراسلة {email}.'],
+   'more': ('commissions', 'جميع اللجان')},
+ ]},
+ 'en': {'label': 'Sectoral committee', 'title': 'Productive sectors, investment and economic policy', 'commission': True,
+        'coord': ('Hicham Baddi', 'Coordinator', _INST['um5-sale']['en']),
+        'dek': 'The committee brings together AMCIPP members who evaluate policies that support investment, firms and structural transformation.',
+        'sections': [
+  {'id': 'champ', 'h2': 'Scope',
+   'img': ('commission-secteurs-380.jpg', 380, 292, 'A pin-maker’s workshop: workers draw, cut and point the wire; below, the tools for each operation.', 'commission-secteurs-760.jpg'),
+   'img_credit': 'Plate “Épinglier” (pin-maker), II, engraved by Defehrt after Goussier. Diderot and d’Alembert’s <i>Encyclopédie</i>.',
+   'paras': [
+    'Investment subsidies, special economic zones, export promotion and support for small and medium-sized firms: industrial policy is back on the agenda in many countries. Long judged on correlations that were hard to interpret, these policies are now the subject of rigorous evaluations, which give a more nuanced picture than the old debates.',
+    'In Morocco these policies hold a central place, from the Industrial Acceleration Plan launched in 2014 to the investment charter adopted in 2022 (framework law 03-22), which replaced the 1995 charter. The committee sets out to measure what these instruments deliver in investment, jobs, productivity and exports, and to make those results useful to the people who design them.']},
+  {'id': 'themes', 'h2': 'Themes', 'items': [
+    ('politique-industrielle', 'Industrial policy and investment', 'Investment grants, special economic zones, sectoral strategies; in Morocco, the investment charter and the industrial acceleration zones.'),
+    ('entreprises', 'Firms and productivity', 'Management practices, training for entrepreneurs, access to finance for small and medium-sized firms.'),
+    ('commerce', 'Trade and exports', 'Export promotion, integration into global value chains, trade agreements.'),
+    ('agriculture', 'Agriculture and agri-food chains', 'Agricultural productivity, irrigation, organisation of value chains; in Morocco, the Green Morocco Plan and then the Generation Green strategy.'),
+    ('concurrence', 'Competition, prices and regulation', 'Market structure, competition policy, regulation of prices and network industries.')]},
+  {'id': 'references', 'h2': 'Reference evaluations', 'paras': [
+    'A few rigorous evaluations, around the world and in North Africa, show what the committee means by impact evaluation.'], 'list': [
+    'Regional investment subsidies in the United Kingdom: Criscuolo et al. (2019), <i>American Economic Review</i>, <a href="https://doi.org/10.1257/aer.20160034">doi.org/10.1257/aer.20160034</a>',
+    'Management consulting for textile plants in India: Bloom et al. (2013), <i>Quarterly Journal of Economics</i>, <a href="https://doi.org/10.1093/qje/qjs044">doi.org/10.1093/qje/qjs044</a>',
+    'Grants to the winners of a business plan competition in Nigeria: McKenzie (2017), <i>American Economic Review</i>, <a href="https://doi.org/10.1257/aer.20151404">doi.org/10.1257/aer.20151404</a>',
+    'Export orders for small rug producers in Egypt: Atkin, Khandelwal and Osman (2017), <i>Quarterly Journal of Economics</i>, <a href="https://doi.org/10.1093/qje/qjx002">doi.org/10.1093/qje/qjx002</a>',
+    'Entrepreneurship training for university graduates in Tunisia: Premand et al. (2016), <i>World Development</i>, <a href="https://doi.org/10.1016/j.worlddev.2015.08.028">doi.org/10.1016/j.worlddev.2015.08.028</a>']},
+  {'id': 'notes', 'h2': 'Policy notes', 'soon': {'kind': 'text', 'lead': 'The committee’s policy notes will be published on this page.',
+                                                'more': 'The executive board has invited each sectoral committee to prepare them in its field.'}},
+  {'id': 'rejoindre', 'h2': 'Joining the committee', 'paras': [
+    'The committee is open to all AMCIPP members who work on these questions. To join, write to {email}.'],
+   'more': ('commissions', 'All committees')},
+ ]},
+}
+
 _DOMAINS = ['commissions#capital-humain', 'com-pauvrete', 'commissions#climat-territoires',
-            'commissions#secteurs-productifs', 'commissions#gouvernance-institutions', 'commissions#digitalisation-ia']
+            'com-secteurs', 'commissions#gouvernance-institutions', 'commissions#digitalisation-ia']
 
 # The journal: its own pages, masthead and sub-navigation (journal.py).
 from journal import pages as _journal_pages, UI as JUI, KEYS as JKEYS, BLURB as JBLURB
@@ -701,7 +791,7 @@ RUBRICS = [
   'news'),
 ]
 # Which rubric a page belongs to, for the mark under the bar's label.
-PAGE_RUBRIC = {'ressources': 'ressources', 'commissions': 'domaines', 'com-pauvrete': 'domaines', 'activites': 'activites', 'commanditaires': 'activites', 'projets': 'activites',
+PAGE_RUBRIC = {'ressources': 'ressources', 'commissions': 'domaines', 'com-pauvrete': 'domaines', 'com-secteurs': 'domaines', 'activites': 'activites', 'commanditaires': 'activites', 'projets': 'activites',
                'revue': 'revue', 'publications': 'publications', 'veille': 'publications',
                'apropos': 'apropos', 'mission': 'apropos', 'actualites': 'actualites'}
 GROUPS = {
@@ -927,9 +1017,12 @@ P['medias'] = {
 LOGO_ALT = {'fr': ('Logo de l’AMCIPP en couleurs', 'Logo de l’AMCIPP en blanc'), 'ar': ('شعار الجمعية بالألوان', 'شعار الجمعية بالأبيض'),
             'en': ('AMCIPP logo in colour', 'AMCIPP logo in white')}
 
-DESC['com-pauvrete'] = {'fr': 'La commission Pauvreté, inégalités et inclusion de l’AMCIPP : son champ, ses thèmes de travail, des évaluations de référence au Maroc et comment la rejoindre.',
-                        'ar': 'لجنة الفقر والفوارق والإدماج بالجمعية: مجالها ومحاور عملها وتقييمات مرجعية بالمغرب وكيفية الانضمام إليها.',
-                        'en': 'AMCIPP’s committee on poverty, inequality and inclusion: its scope, its themes, reference evaluations in Morocco and how to join it.'}
+DESC['com-pauvrete'] = {'fr': 'La commission Pauvreté, inégalités et inclusion de l’AMCIPP : son champ, ses thèmes de travail, des évaluations de référence dans le monde et au Maroc, et comment la rejoindre.',
+                        'ar': 'لجنة الفقر والفوارق والإدماج بالجمعية: مجالها ومحاور عملها وتقييمات مرجعية في العالم وبالمغرب، وكيفية الانضمام إليها.',
+                        'en': 'AMCIPP’s committee on poverty, inequality and inclusion: its scope, its themes, reference evaluations around the world and in Morocco, and how to join it.'}
+DESC['com-secteurs'] = {'fr': 'La commission Secteurs productifs, investissements et politiques économiques de l’AMCIPP : son champ, ses thèmes de travail, des évaluations de référence et comment la rejoindre.',
+                        'ar': 'لجنة القطاعات الإنتاجية والاستثمار والسياسات الاقتصادية بالجمعية: مجالها ومحاور عملها وتقييمات مرجعية وكيفية الانضمام إليها.',
+                        'en': 'AMCIPP’s committee on productive sectors, investment and economic policy: its scope, its themes, reference evaluations and how to join it.'}
 DESC['gouvernance'] = {'fr': 'Comment l’AMCIPP est gouvernée : assemblée générale, bureau exécutif, conseil scientifique et d’éthique, commissions et contrôle financier.',
                        'ar': 'كيف تُدبَّر الجمعية: الجمع العام والمكتب المسير والمجلس العلمي والأخلاقي واللجان والمراقبة المالية.',
                        'en': 'How AMCIPP is governed: general assembly, executive board, scientific and ethics council, committees and financial control.'}
@@ -969,10 +1062,10 @@ if _CSHOW:  # the 2027 conference section, its entry on the Activities page and 
 
 # The same row on the other rubrics that have several pages
 SUBNAVS = {'apropos': SUBNAV,
- 'domaines': {'keys': ['commissions', 'com-pauvrete'],   # a commission joins the row once its page is done
-  'fr': {'aria': 'Pages des commissions', 'commissions': 'Vue d’ensemble', 'com-pauvrete': 'Pauvreté, inégalités et inclusion'},
-  'ar': {'aria': 'صفحات اللجان', 'commissions': 'نظرة عامة', 'com-pauvrete': 'الفقر والفوارق والإدماج'},
-  'en': {'aria': 'Committee pages', 'commissions': 'Overview', 'com-pauvrete': 'Poverty, inequality and inclusion'}},
+ 'domaines': {'keys': ['commissions', 'com-pauvrete', 'com-secteurs'],   # a commission joins the row once its page is done
+  'fr': {'aria': 'Pages des commissions', 'commissions': 'Vue d’ensemble', 'com-pauvrete': 'Pauvreté, inégalités et inclusion', 'com-secteurs': 'Secteurs productifs'},
+  'ar': {'aria': 'صفحات اللجان', 'commissions': 'نظرة عامة', 'com-pauvrete': 'الفقر والفوارق والإدماج', 'com-secteurs': 'القطاعات الإنتاجية'},
+  'en': {'aria': 'Committee pages', 'commissions': 'Overview', 'com-pauvrete': 'Poverty, inequality and inclusion', 'com-secteurs': 'Productive sectors'}},
  'revue': {'keys': JKEYS, **{_l: {'aria': JUI[_l]['aria'], **JUI[_l]['nav']} for _l in ('fr', 'ar', 'en')}},
  'activites': {'keys': ['activites', 'commanditaires', 'projets'],
   'fr': {'aria': 'Pages de la rubrique Activités', 'activites': 'Vue d’ensemble', 'commanditaires': 'Évaluations sur commande', 'projets': 'Projets et partenariats'},
