@@ -1049,9 +1049,13 @@ def render_sections(lang, frm, key, secs):
         if s.get('img'):
             src, w, ht, alt, *big = s['img']   # a fifth item: the same picture at twice the size, for sharp screens
             a = assets(frm)
-            srcset = f' srcset="{a}img/{src} 1x, {a}img/{big[0]} 2x"' if big else ''
-            h2 = (f'<div class="psec-side">{h2}<figure class="side-fig"><img src="{a}img/{src}"{srcset} alt="{H.escape(alt)}" width="{w}" height="{ht}"'
-                  f' loading="lazy" decoding="async"></figure></div>')
+            # each file's address carries its content's fingerprint, so a replaced picture shows at once instead of
+            # the copy a browser or GitHub's servers kept under the same name
+            v = lambda f: f'{a}img/{f}?v={hashlib.sha256(open(os.path.join(ROOT, "static", "img", f), "rb").read()).hexdigest()[:10]}'
+            srcset = f' srcset="{v(src)} 1x, {v(big[0])} 2x"' if big else ''
+            lazy = '' if s is secs[0] else ' loading="lazy"'   # the first section's picture is on screen when the page opens
+            h2 = (f'<div class="psec-side">{h2}<figure class="side-fig"><img src="{v(src)}"{srcset} alt="{H.escape(alt)}" width="{w}" height="{ht}"'
+                  f'{lazy} decoding="async"></figure></div>')
         wide = ' psec-wide' if s.get('hub') else ''   # the conference's tiles take the panel's full width
         out.append(f'<section class="psec{wide}" id="{s["id"]}" aria-labelledby="{s["id"]}-h">{h2}<div class="psec-body">{body}</div></section>')
     return ''.join(out)
