@@ -1177,7 +1177,8 @@ html:has(dialog.bio[open]){overflow:hidden}
    and the lines laid over photographs left as they are */
 main p,main dd,main .hub-d,.post-text p{text-align:justify;-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:7 4 4}
 main p.une-t,main .une-meta,main .meta,main .eyebrow,main .cm-when,main .cm-status,main .cm-kick,main .cm-name,main .cd-note,
-main .iq-l,main p.cta,main .soon-lead,main .ics,main .mail{text-align:start;-webkit-hyphens:manual;hyphens:manual}
+main .iq-l,main p.cta,main .soon-lead,main .ics,main .mail,main .hub-d,main .ch-facts dd{text-align:start;-webkit-hyphens:manual;hyphens:manual}
+/* the conference tiles' two-line captions and the key-dates strip are labels, not running text: justified in such narrow columns they opened wide gaps */
 [dir=rtl] main p,[dir=rtl] main dd{-webkit-hyphens:manual;hyphens:manual}
 /* the large lead under a page title keeps even spaces on phones; a superscript (7e) does not open its line */
 @media (max-width:720px){main p.dek{text-align:start}}

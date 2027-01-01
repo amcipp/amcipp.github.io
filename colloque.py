@@ -390,17 +390,20 @@ def pages():
      'fr': {'label': 'Colloque 2027', 'title': TITLE['fr'], 'colloque': True, 'dek': 'Le colloque de l’AMCIPP se tient à Rabat le jeudi 6 mai 2027.', 'sections': [
       {'id': 'compte', 'h2': COUNT['fr']['h2'], 'countdown': True},
       {'id': 'presentation', 'h2': 'Le colloque', 'paras': [
-        'Le colloque de l’AMCIPP présente et discute des évaluations d’impact rigoureuses de politiques et de programmes mis en œuvre au Maroc. Il entend rendre visible l’offre nationale d’évaluation, en particulier celle des universités, des centres de recherche et des jeunes chercheurs, et nourrir le dialogue entre chercheurs, évaluateurs, administrations, parlementaires et institutions nationales sur l’usage des preuves.']},
+        'Le colloque de l’AMCIPP présente et discute des évaluations d’impact rigoureuses de politiques et de programmes mis en œuvre au Maroc. Il entend rendre visible l’offre nationale d’évaluation, en particulier celle des universités, des centres de recherche et des jeunes chercheurs, et nourrir le dialogue entre chercheurs, évaluateurs, administrations, parlementaires et institutions nationales sur l’usage des preuves.',
+        f'Les propositions, rédigées en français ou en anglais, prennent la forme d’un résumé étendu évalué en double aveugle par deux membres d’un [[colloque-comites|comité scientifique]] de {len(SCI)} chercheurs du Maroc et de l’étranger. Après le colloque, les textes complets font l’objet d’une seconde évaluation en double aveugle en vue de leur publication dans un ouvrage collectif ou dans des revues partenaires, qui seront annoncées prochainement.']},
       {'id': 'pages', 'h2': 'Pages du colloque', 'hub': True}]},
      'ar': {'label': 'ندوة 2027', 'title': TITLE['ar'], 'colloque': True, 'dek': 'تنعقد ندوة الجمعية بالرباط يوم الخميس 6 ماي 2027.', 'sections': [
       {'id': 'compte', 'h2': COUNT['ar']['h2'], 'countdown': True},
       {'id': 'presentation', 'h2': 'الندوة', 'paras': [
-        'تعرض ندوة الجمعية وتناقش تقييمات صارمة لأثر سياسات وبرامج نُفّذت بالمغرب. وتسعى إلى إبراز العرض الوطني في مجال التقييم، ولا سيما عرض الجامعات ومراكز البحث والباحثين الشباب، وإلى إغناء الحوار بين الباحثين والمقيّمين والإدارات والبرلمانيين والمؤسسات الوطنية حول استعمال الأدلة.']},
+        'تعرض ندوة الجمعية وتناقش تقييمات صارمة لأثر سياسات وبرامج نُفّذت بالمغرب. وتسعى إلى إبراز العرض الوطني في مجال التقييم، ولا سيما عرض الجامعات ومراكز البحث والباحثين الشباب، وإلى إغناء الحوار بين الباحثين والمقيّمين والإدارات والبرلمانيين والمؤسسات الوطنية حول استعمال الأدلة.',
+        f'تُحرَّر المقترحات بالفرنسية أو الإنجليزية في شكل ملخص موسع، يُحكَّم تحكيمًا مزدوج السرية من طرف عضوين في [[colloque-comites|اللجنة العلمية]] التي تضم {len(SCI)} باحثًا من المغرب وخارجه. وبعد الندوة، تخضع النصوص الكاملة لتحكيم ثانٍ مزدوج السرية بهدف نشرها في كتاب جماعي أو في مجلات شريكة سيُعلَن عنها قريبًا.']},
       {'id': 'pages', 'h2': 'صفحات الندوة', 'hub': True}]},
      'en': {'label': 'Conference 2027', 'title': TITLE['en'], 'colloque': True, 'dek': 'AMCIPP’s conference takes place in Rabat on Thursday 6 May 2027.', 'sections': [
       {'id': 'compte', 'h2': COUNT['en']['h2'], 'countdown': True},
       {'id': 'presentation', 'h2': 'The conference', 'paras': [
-        'AMCIPP’s conference presents and discusses rigorous impact evaluations of policies and programmes implemented in Morocco. It aims to make the national supply of evaluation visible, in particular that of universities, research centres and early-career researchers, and to foster dialogue among researchers, evaluators, government departments, parliamentarians and national institutions on the use of evidence.']},
+        'AMCIPP’s conference presents and discusses rigorous impact evaluations of policies and programmes implemented in Morocco. It aims to make the national supply of evaluation visible, in particular that of universities, research centres and early-career researchers, and to foster dialogue among researchers, evaluators, government departments, parliamentarians and national institutions on the use of evidence.',
+        f'Proposals, written in French or English, take the form of an extended abstract reviewed double-blind by two members of a [[colloque-comites|scientific committee]] of {len(SCI)} researchers from Morocco and abroad. After the conference, the full papers undergo a second double-blind review with a view to publication in an edited volume or in partner journals, to be announced soon.']},
       {'id': 'pages', 'h2': 'Conference pages', 'hub': True}]},
     }
     C['colloque-appel'] = {

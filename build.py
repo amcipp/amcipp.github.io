@@ -939,7 +939,7 @@ def render_sections(lang, frm, key, secs):
             continue
         body = ''
         paras = t['mission_text'] if s.get('paras') == 'MISSION_TEXT' else s.get('paras', [])
-        body += ''.join(f'<p>{x.replace("{email}", mail).replace("{cmail}", cmail)}</p>' for x in paras)
+        body += ''.join(f'<p>{(blog_text(lang, frm, x) if "[[" in x else x).replace("{email}", mail).replace("{cmail}", cmail)}</p>' for x in paras)  # [[page|words]] links, as in the FAQ
         if s.get('platform') and COL.PLATFORM:
             body += ('<ol class="steps">' + ''.join(f'<li>{x}</li>' for x in COL.STEPS[lang]) + '</ol>'
                      f'<p class="cta"><a class="btn" href="{COL.PLATFORM}" rel="noopener">{COL.UI[lang]["open"]}</a></p>')
