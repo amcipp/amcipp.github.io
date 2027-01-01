@@ -620,15 +620,17 @@
     setPlaying(playing);
   })();
 
-  // À propos sub-navigation: on a narrow screen, bring the current page's link into the visible part of the row,
-  // without moving the page itself (only when the row is on screen and no section anchor was asked for)
+  // Sub-navigation rows (À propos, the conference and its second row of tabs): on a narrow screen, bring the current
+  // page's link into the visible part of each row, without moving the page itself (only when the row is on screen and
+  // no section anchor was asked for)
   (function () {
-    var cur = document.querySelector('.subnav [aria-current]');
-    if (!cur || location.hash) return;
-    var row = cur.closest('ul'), r = row.getBoundingClientRect();
-    if (row.scrollWidth <= row.clientWidth || r.top < 0 || r.bottom > window.innerHeight) return;
-    var c = cur.getBoundingClientRect();
-    row.scrollLeft += (c.left + c.width / 2) - (r.left + r.width / 2);
+    if (location.hash) return;
+    Array.prototype.forEach.call(document.querySelectorAll('.subnav [aria-current]'), function (cur) {
+      var row = cur.closest('ul'), r = row.getBoundingClientRect();
+      if (row.scrollWidth <= row.clientWidth || r.top < 0 || r.bottom > window.innerHeight) return;
+      var c = cur.getBoundingClientRect();
+      row.scrollLeft += (c.left + c.width / 2) - (r.left + r.width / 2);
+    });
   })();
 
   // Values on Mission et valeurs: the stylesheet draws them in on load, which a value below the fold (on a phone, or

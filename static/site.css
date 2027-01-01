@@ -893,7 +893,7 @@ html:has(dialog.bio[open]){overflow:hidden}
 .cm-title{margin:14px 0 0;max-width:1000px;font:500 44px/52px var(--display);letter-spacing:-.01em;text-wrap:balance;color:var(--head)}
 [dir=rtl] .cm-title{font-size:40px;line-height:56px;letter-spacing:0}
 .cm-when{margin:30px 0 0;padding-top:16px;border-top:3px double var(--head);font:500 20px/28px var(--display);color:var(--head)}
-.cm-status{margin:4px 0 0;font-size:17px;line-height:24px;color:var(--muted)}
+.cm-status{margin:4px 0 0;font-size:17px;line-height:24px;color:var(--muted);text-wrap:balance}
 .cm-sub .cm-in{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:baseline;padding-top:16px;padding-bottom:16px}
 .cm-name{margin:0;font:600 18px/26px var(--display)}
 .cm-name a{color:var(--head);text-decoration:none}

@@ -1028,9 +1028,9 @@ def render_sections(lang, frm, key, secs):
                      f'<figure class="dark"><img src="{a}img/logo-white.png" alt="{alt[1]}" width="900" height="230" loading="lazy" decoding="async"></figure></div>')
         if s.get('email'):
             body += f'<p class="mail"><a class="link" href="mailto:{CONTACT}">{CONTACT}</a></p>' + social(lang, 'named')
-        if s.get('more'):
+        if s.get('more') and s['more'][0] != s.get('next'):
             body += f'<p><a class="link" href="{href(lang, frm, s["more"][0])}">{s["more"][1]}</a></p>'
-        if s.get('next') and s.get('more', ('',))[0] != s['next']:   # the call's pages read in order, as in the PDF: each ends on the next one, unless its own last link already leads there
+        if s.get('next'):   # the call's pages read in order, as in the PDF: each ends on a signpost to the next one, which replaces its own last link when that link already leads there
             body += (f'<p class="cnext"><a href="{href(lang, frm, s["next"])}"><span class="cnext-k">{COL.NEXT_CALL[lang]}</span>'
                      f'<span class="cnext-t">{COL.UI[lang]["sub"][s["next"]]}{ARROW}</span></a></p>')
         if s.get('review'):
