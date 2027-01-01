@@ -1031,7 +1031,8 @@ def render_sections(lang, frm, key, secs):
         if s.get('more'):
             body += f'<p><a class="link" href="{href(lang, frm, s["more"][0])}">{s["more"][1]}</a></p>'
         if s.get('next') and s.get('more', ('',))[0] != s['next']:   # the call's pages read in order, as in the PDF: each ends on the next one, unless its own last link already leads there
-            body += f'<p class="cnext"><a class="link" href="{href(lang, frm, s["next"])}">{COL.NEXT_CALL[lang].format(t=COL.UI[lang]["sub"][s["next"]])}</a></p>'
+            body += (f'<p class="cnext"><a href="{href(lang, frm, s["next"])}"><span class="cnext-k">{COL.NEXT_CALL[lang]}</span>'
+                     f'<span class="cnext-t">{COL.UI[lang]["sub"][s["next"]]}{ARROW}</span></a></p>')
         if s.get('review'):
             body += f'<p class="draft-note">{s["review"]}</p>'
         if s.get('pubcover'):  # the journal's cover beside the text and its link
@@ -1043,7 +1044,8 @@ def render_sections(lang, frm, key, secs):
             src, w, ht, alt = s['img']
             h2 = (f'<div class="psec-side">{h2}<figure class="side-fig"><img src="{assets(frm)}img/{src}" alt="{alt}" width="{w}" height="{ht}"'
                   f' loading="lazy" decoding="async"></figure></div>')
-        out.append(f'<section class="psec" id="{s["id"]}" aria-labelledby="{s["id"]}-h">{h2}<div class="psec-body">{body}</div></section>')
+        wide = ' psec-wide' if s.get('hub') else ''   # the conference's tiles take the panel's full width
+        out.append(f'<section class="psec{wide}" id="{s["id"]}" aria-labelledby="{s["id"]}-h">{h2}<div class="psec-body">{body}</div></section>')
     return ''.join(out)
 
 

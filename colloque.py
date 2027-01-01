@@ -219,7 +219,7 @@ SLUGS = {'fr': {'colloque': 'colloque-2027', 'colloque-appel': 'colloque-2027/ap
                 'colloque-programme': 'conference-2027/programme', 'colloque-inscription': 'conference-2027/registration',
                 'colloque-pratique': 'conference-2027/practical-information', 'colloque-faq': 'conference-2027/faq',
                 'colloque-comites': 'conference-2027/committees', 'colloque-partenaires': 'conference-2027/partners'}}
-NEXT_CALL = {'fr': 'Suite de l’appel : {t}', 'ar': 'التالي في الدعوة: {t}', 'en': 'Next in the call: {t}'}  # ends each page of the call but the last
+NEXT_CALL = {'fr': 'Suite de l’appel', 'ar': 'التالي في الدعوة', 'en': 'Next in the call'}  # ends each page of the call but the last
 UI = {
  'fr': {'tba': 'À annoncer', 'aria': 'Pages du colloque', 'aria2': 'Pages de cette partie', 'open': 'Ouvrir la plateforme du colloque', 'past': 'passé',
         'ics': 'Ajouter ces dates à mon agenda', 'ics_s': 'fichier .ics',
