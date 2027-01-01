@@ -157,7 +157,7 @@ ORG = {
         'com': ('اللجان', 'أربع لجان أفقية وست لجان قطاعية'), 'side': 'يعيّن المكتب المجلس العلمي والأخلاقي، ويبدي المجلس رأيه للمكتب.'},
  'en': {'caption': 'AMCIPP’s bodies and how they are linked',
         'members': ('Members', 'Active, junior, institutional and honorary'), 'make': 'make up',
-        'ag': ('General assembly', 'Highest body, meets every four years'), 'elects': 'elects the board', 'reports': 'moral and financial reports',
+        'ag': ('General assembly', 'Highest body, meets every four years'), 'elects': 'elects the board', 'reports': 'activity and financial reports',
         'bureau': ('Executive board', 'Thirteen members at most, meets at least once a quarter'), 'appoints': 'appoints', 'advises': 'advice',
         'conseil': ('Scientific and ethics council', 'The president and four to six members, at least two from outside'),
         'creates': 'sets up the committees and appoints their coordinators', 'semester': 'activity report every six months',
@@ -1480,9 +1480,9 @@ DESC = {
  'revue': {'fr': 'Applied Economics and Policy Evaluation Review, la revue scientifique de l’AMCIPP : économie appliquée et évaluation des politiques publiques et des programmes de développement.',
            'ar': 'Applied Economics and Policy Evaluation Review، المجلة العلمية للجمعية: الاقتصاد التطبيقي وتقييم السياسات العمومية وبرامج التنمية.',
            'en': 'Applied Economics and Policy Evaluation Review, AMCIPP’s scientific journal: applied economics and the evaluation of public policies and development programmes.'},
- 'mission': {'fr': 'La mission de l’AMCIPP et les valeurs qui guident ses évaluations.',
-             'ar': 'رسالة الجمعية والقيم التي توجّه تقييماتها.',
-             'en': 'AMCIPP’s mission and the values that guide its evaluations.'},
+ 'mission': {'fr': 'La mission de l’AMCIPP et les quatre valeurs sur lesquelles elle fonde son action.',
+             'ar': 'رسالة الجمعية والقيم الأربع التي تقوم عليها.',
+             'en': 'AMCIPP’s mission and the four values on which it bases its work.'},
  'actualites': {'fr': 'Les nouvelles de l’AMCIPP et l’actualité de l’évaluation des politiques publiques, au Maroc et dans le monde.',
                 'ar': 'أخبار الجمعية ومستجدات تقييم السياسات العمومية في المغرب والعالم.',
                 'en': 'News from AMCIPP and on the evaluation of public policies, in Morocco and abroad.'},
@@ -1620,20 +1620,20 @@ P['gouvernance'] = {
   {'id': 'assemblee', 'articles': 'Statuts, article 11 ; règlement intérieur, articles 5, 13 et 14.', 'h2': 'Assemblée générale', 'paras': [
     'L’assemblée générale réunit tous les membres inscrits au registre de l’association. Les membres actifs et juniors y votent, chaque membre institutionnel y dispose d’une voix exprimée par son représentant, et les membres honoraires y ont voix consultative.',
     'Instance suprême de l’association, elle approuve les rapports moral et financier, adopte les modifications des statuts et élit le bureau exécutif. Elle se réunit tous les quatre ans, et une assemblée extraordinaire peut être convoquée par le bureau ou à la demande des deux tiers des membres.',
-    'Le président la convoque au moins quinze jours à l’avance. Elle délibère valablement lorsque la majorité absolue des membres est présente ou représentée ; à défaut, une seconde assemblée, réunie au moins dix jours plus tard, délibère quel que soit le nombre de présents. Les décisions sont prises à la majorité simple, et la modification des statuts requiert les deux tiers des membres présents ou représentés.']},
+    'Le président convoque l’assemblée générale au moins quinze jours à l’avance. Elle délibère valablement lorsque la majorité absolue des membres est présente ou représentée ; à défaut, une seconde assemblée, réunie au moins dix jours plus tard, délibère quel que soit le nombre de présents. Les décisions sont prises à la majorité simple, et la modification des statuts requiert les deux tiers des membres présents ou représentés.']},
   {'id': 'bureau', 'articles': 'Statuts, article 12 ; règlement intérieur, articles 17 à 19.', 'h2': 'Bureau exécutif', 'paras': [
     'Élu par l’assemblée générale, le bureau exécutif dirige l’association. Il réunit le président, les vice-présidents, le secrétaire général, le trésorier, leurs adjoints et jusqu’à six conseillers, soit treize membres au plus.',
     'Le président représente l’association et en est le porte-parole ; il signe les conventions et cosigne les paiements avec le trésorier. Son mandat est de quatre ans, renouvelable une fois. Le secrétaire général rédige les procès-verbaux et tient les registres de l’association, et le trésorier tient sa comptabilité et prépare son budget.',
     'Le bureau se réunit au moins une fois par trimestre et décide à la majorité simple, la voix du président étant prépondérante en cas de partage. Ses membres exercent leurs fonctions bénévolement.']},
   {'id': 'conseil', 'articles': 'Règlement intérieur, article 24.', 'h2': 'Conseil scientifique et d’éthique', 'paras': [
-    'Le bureau peut s’appuyer sur un conseil scientifique et d’éthique. Outre le président, ce conseil compte quatre à six membres reconnus pour leur compétence en économie du développement et en évaluation des politiques publiques, dont au moins deux personnalités extérieures à l’association, désignés par le bureau pour la durée du mandat.',
+    'Le bureau peut s’appuyer sur un conseil scientifique et d’éthique. Outre le président, ce conseil compte quatre à six membres reconnus pour leur compétence en économie du développement et en évaluation des politiques publiques, dont au moins deux personnalités extérieures à l’association. Le bureau les désigne pour la durée du mandat.',
     'Le conseil donne son avis sur l’engagement de l’association dans chaque projet, organise la relecture des livrables par les pairs, instruit les déclarations de conflit d’intérêts et les saisines éthiques, et veille au respect de la charte de déontologie et à la protection des données. Ses avis sont motivés et consignés, et chacun de ses membres se déporte des projets auxquels il participe.']},
   {'id': 'commissions', 'articles': 'Règlement intérieur, articles 20 à 23.', 'h2': 'Commissions', 'paras': [
     'Le bureau crée les commissions, désigne leurs coordinateurs et peut y mettre fin. Quatre commissions transversales et six commissions sectorielles portent les activités de l’association. Chacune adresse au bureau un rapport d’activité au moins tous les six mois, et aucune n’engage l’association envers les tiers.'],
    'more': ('commissions', 'Les commissions')},
   {'id': 'finances', 'articles': 'Statuts, article 13 ; règlement intérieur, articles 34, 35, 42 et 44.', 'h2': 'Ressources et contrôle financier', 'paras': [
-    'Les ressources de l’association proviennent des cotisations de ses membres, de subventions, de dons et des revenus de ses activités, déposés sur un compte bancaire à son nom.',
-    'L’exercice coïncide avec l’année civile. Les comptes annuels sont arrêtés par le bureau avant le 31 mars et soumis à l’assemblée générale, et tout paiement requiert la double signature du président et du trésorier, ou de leurs suppléants désignés par écrit. Le bureau peut faire procéder à tout moment à un audit externe, et toute aide reçue d’un bailleur étranger est déclarée au Secrétariat général du gouvernement dans les trente jours.']},
+    'Les ressources de l’association proviennent des cotisations de ses membres, de subventions, de dons et des revenus de ses activités. Elles sont déposées sur un compte bancaire ouvert à son nom.',
+    'L’exercice coïncide avec l’année civile. Les comptes annuels sont arrêtés par le bureau avant le 31 mars et soumis à l’assemblée générale. Tout paiement requiert la double signature du président et du trésorier, ou de leurs suppléants désignés par écrit. Le bureau peut faire procéder à tout moment à un audit externe, et toute aide reçue d’un bailleur étranger est déclarée au Secrétariat général du gouvernement dans les trente jours.']},
   {'id': 'textes', 'articles': 'Statuts, article 15.', 'h2': 'Statuts et règlement intérieur', 'paras': [
     'Les statuts ont été adoptés par l’assemblée générale constitutive, réunie à Rabat le 3 septembre 2025, puis modifiés le 14 mai 2026. Le règlement intérieur, adopté par le bureau le 28 novembre 2026, en précise l’application ; en cas de contradiction, les statuts prévalent.',
     'Tout membre peut proposer une modification des statuts. Le bureau l’examine avant de la soumettre à l’assemblée générale, et il est tenu de le faire lorsque la proposition émane du tiers des membres.']},
@@ -1649,14 +1649,14 @@ P['gouvernance'] = {
     'يمثل الرئيس الجمعية ويعد الناطق الرسمي باسمها، ويوقع الاتفاقيات ويوقع الأداءات إلى جانب أمين المال، ومدة ولايته أربع سنوات قابلة للتجديد مرة واحدة. ويتولى الكاتب العام تحرير المحاضر ومسك سجلات الجمعية، ويتولى أمين المال مسك محاسبتها وإعداد ميزانيتها.',
     'يجتمع المكتب مرة كل ثلاثة أشهر على الأقل، ويتخذ قراراته بالأغلبية البسيطة، ويرجح صوت الرئيس عند تعادل الأصوات. ويمارس أعضاؤه مهامهم تطوعًا.']},
   {'id': 'conseil', 'articles': 'النظام الداخلي، المادة 24.', 'h2': 'المجلس العلمي والأخلاقي', 'paras': [
-    'يمكن للمكتب أن يستعين بمجلس علمي وأخلاقي يضم، إضافة إلى الرئيس، من أربعة إلى ستة أعضاء مشهود لهم بالكفاءة في اقتصاد التنمية وتقييم السياسات العمومية، منهم شخصيتان على الأقل من خارج الجمعية، يعيّنهم المكتب لمدة الولاية.',
+    'يمكن للمكتب أن يستعين بمجلس علمي وأخلاقي يضم، إضافة إلى الرئيس، من أربعة إلى ستة أعضاء مشهود لهم بالكفاءة في اقتصاد التنمية وتقييم السياسات العمومية، منهم شخصيتان على الأقل من خارج الجمعية. ويعيّنهم المكتب لمدة الولاية.',
     'يبدي المجلس رأيه في التزام الجمعية بكل مشروع، وينظم مراجعة المخرجات من طرف الأقران، ويدرس التصريحات بتضارب المصالح والإحالات الأخلاقية، ويسهر على احترام ميثاق الأخلاقيات وحماية المعطيات. وتكون آراؤه معللة ومدوّنة، ويمتنع كل عضو من أعضائه عن النظر في المشاريع التي يشارك فيها.']},
   {'id': 'commissions', 'articles': 'النظام الداخلي، المواد من 20 إلى 23.', 'h2': 'اللجان', 'paras': [
     'يُحدث المكتب اللجان ويعيّن منسقيها ويمكنه إنهاء عملها. وتتولى أربع لجان أفقية وست لجان قطاعية أنشطة الجمعية، وترفع كل لجنة إلى المكتب تقريرًا عن نشاطها كل ستة أشهر على الأقل، ولا تُلزم أيٌّ منها الجمعية تجاه الغير.'],
    'more': ('commissions', 'لجان الجمعية')},
   {'id': 'finances', 'articles': 'القانون الأساسي، المادة 13؛ النظام الداخلي، المواد 34 و35 و42 و44.', 'h2': 'الموارد والمراقبة المالية', 'paras': [
     'تتكون موارد الجمعية من اشتراكات أعضائها والإعانات والهبات ومداخيل أنشطتها، وتودع في حساب بنكي مفتوح باسمها.',
-    'تتطابق السنة المالية مع السنة الميلادية. ويحصر المكتب الحسابات السنوية قبل 31 مارس ويعرضها على الجمع العام، ويستلزم كل أداء توقيعي الرئيس وأمين المال معًا، أو من ينوب عنهما بتفويض كتابي. ويمكن للمكتب أن يُخضع الحسابات لافتحاص خارجي في أي وقت، ويُصرَّح بكل دعم من جهة مانحة أجنبية لدى الأمانة العامة للحكومة داخل أجل ثلاثين يومًا.']},
+    'تتطابق السنة المالية مع السنة الميلادية. ويحصر المكتب الحسابات السنوية قبل 31 مارس ويعرضها على الجمع العام. ويستلزم كل أداء توقيعي الرئيس وأمين المال معًا، أو من ينوب عنهما بتفويض كتابي. ويمكن للمكتب أن يُخضع الحسابات لافتحاص خارجي في أي وقت، ويُصرَّح بكل دعم من جهة مانحة أجنبية لدى الأمانة العامة للحكومة داخل أجل ثلاثين يومًا.']},
   {'id': 'textes', 'articles': 'القانون الأساسي، المادة 15.', 'h2': 'القانون الأساسي والنظام الداخلي', 'paras': [
     'صادق الجمع العام التأسيسي المنعقد بالرباط يوم 3 شتنبر 2025 على القانون الأساسي للجمعية، ثم عُدّل يوم 14 ماي 2026. ويحدد النظام الداخلي، الذي صادق عليه المكتب يوم 28 نونبر 2026، كيفيات تطبيقه، وعند التعارض يسود القانون الأساسي.',
     'يحق لكل عضو اقتراح تعديل القانون الأساسي، ويدرس المكتب الاقتراح قبل عرضه على الجمع العام، ويلزمه عرضه إذا تقدم به ثلث الأعضاء.']},
@@ -1665,23 +1665,23 @@ P['gouvernance'] = {
   {'id': 'organes', 'h2': 'Bodies', 'orgchart': True},
   {'id': 'assemblee', 'articles': 'Statutes, article 11; internal rules, articles 5, 13 and 14.', 'h2': 'General assembly', 'paras': [
     'The general assembly brings together all members entered in the association’s register. Active and junior members vote, each institutional member has one vote cast by its representative, and honorary members take part in an advisory capacity.',
-    'As the association’s highest body, it approves the moral and financial reports, adopts amendments to the statutes and elects the executive board. It meets every four years, and an extraordinary assembly may be called by the board or at the request of two thirds of the members.',
-    'The president convenes it at least fifteen days in advance. It may deliberate when an absolute majority of members is present or represented; failing that, a second assembly, held at least ten days later, deliberates whatever the number present. Decisions are taken by simple majority, and amending the statutes requires two thirds of the members present or represented.']},
+    'As the association’s highest body, it approves the activity and financial reports, adopts amendments to the statutes and elects the executive board. It meets every four years, and an extraordinary assembly may be called by the board or at the request of two thirds of the members.',
+    'The president convenes the general assembly at least fifteen days in advance. It may deliberate when an absolute majority of members is present or represented; failing that, a second assembly, held at least ten days later, deliberates whatever the number present. Decisions are taken by simple majority, and amending the statutes requires two thirds of the members present or represented.']},
   {'id': 'bureau', 'articles': 'Statutes, article 12; internal rules, articles 17 to 19.', 'h2': 'Executive board', 'paras': [
-    'Elected by the general assembly, the executive board runs the association. It comprises the president, the vice-presidents, the secretary-general, the treasurer, their deputies and up to six advisers, thirteen members at most.',
-    'The president represents the association and is its spokesperson, signs agreements and co-signs payments with the treasurer, for a term of four years renewable once. The secretary-general writes the minutes and keeps the association’s registers, and the treasurer keeps its accounts and prepares its budget.',
+    'Elected by the general assembly, the executive board runs the association. It comprises the president, the vice-presidents, the secretary-general, the treasurer, their deputies and up to six advisers, or thirteen members at most.',
+    'The president represents the association and is its spokesperson, signs agreements and co-signs payments with the treasurer. The president’s term is four years, renewable once. The secretary-general writes the minutes and keeps the association’s registers, and the treasurer keeps its accounts and prepares its budget.',
     'The board meets at least once a quarter and decides by simple majority, the president having the casting vote in a tie. Its members serve without pay.']},
   {'id': 'conseil', 'articles': 'Internal rules, article 24.', 'h2': 'Scientific and ethics council', 'paras': [
-    'The board may draw on a scientific and ethics council. Besides the president, the council has four to six members recognised for their expertise in development economics and public policy evaluation, at least two of them from outside the association, appointed by the board for the length of the term.',
+    'The board may draw on a scientific and ethics council. Besides the president, the council has four to six members recognised for their expertise in development economics and public policy evaluation, at least two of them from outside the association. The board appoints them for the length of the term.',
     'The council gives its opinion on whether the association should take on each project, organises peer review of deliverables, examines declarations of conflicts of interest and ethics referrals, and sees that the ethics charter and the protection of data are respected. Its opinions are reasoned and recorded, and each member stands aside from any project in which they take part.']},
   {'id': 'commissions', 'articles': 'Internal rules, articles 20 to 23.', 'h2': 'Committees', 'paras': [
     'The board sets up the committees, appoints their coordinators and may wind them up. Four cross-cutting committees and six sectoral committees carry the association’s work. Each reports to the board on its activity at least every six months, and none can commit the association to third parties.'],
    'more': ('commissions', 'The committees')},
   {'id': 'finances', 'articles': 'Statutes, article 13; internal rules, articles 34, 35, 42 and 44.', 'h2': 'Resources and financial control', 'paras': [
     'The association’s resources come from members’ fees, grants, donations and income from its activities, and are held in a bank account in its name.',
-    'The financial year is the calendar year. The board closes the annual accounts before 31 March and submits them to the general assembly, and every payment requires the signatures of both the president and the treasurer, or of their deputies designated in writing. The board may order an external audit at any time, and any support from a foreign funder is declared to the Secretariat General of the Government within thirty days.']},
+    'The financial year is the calendar year. The board closes the annual accounts before 31 March and submits them to the general assembly. Every payment requires the signatures of both the president and the treasurer, or of their deputies designated in writing. The board may order an external audit at any time, and any support from a foreign funder is declared to the Secretariat General of the Government within thirty days.']},
   {'id': 'textes', 'articles': 'Statutes, article 15.', 'h2': 'Statutes and internal rules', 'paras': [
-    'The statutes were adopted by the founding general assembly, held in Rabat on 3 September 2025, and amended on 14 May 2026. The internal rules, adopted by the board on 28 November 2026, set out how they apply; where the two conflict, the statutes prevail.',
+    'The statutes were adopted by the constituent general assembly, held in Rabat on 3 September 2025, and amended on 14 May 2026. The internal rules, adopted by the board on 28 November 2026, set out how they apply; where the two conflict, the statutes prevail.',
     'Any member may propose an amendment to the statutes. The board examines it before putting it to the general assembly, and must do so when the proposal comes from a third of the members.']},
  ]},
 }
