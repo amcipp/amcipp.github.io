@@ -112,18 +112,18 @@ P['commissions'] = {
         'dek': 'Les activités de l’AMCIPP sont portées par quatre commissions transversales et six commissions sectorielles.', 'sections': [
   {'id': 'transversales', 'h2': 'Commissions transversales', 'paras': [
     'Les commissions transversales sont permanentes. Elles sont créées dès l’adoption du règlement intérieur, dont l’article 21 fixe leurs attributions.'],
-   'items': [('projets-partenariats', 'Projets et partenariats', 'Veille sur les appels d’offres, montage des réponses, relations avec les commanditaires et les bailleurs.'),
-             ('formation', 'Formation et développement des capacités', 'Écoles d’été, ateliers méthodologiques, séminaires de formation, parcours de développement et de certification des compétences.'),
-             ('evenements-publications', 'Événements scientifiques, publications et communication', 'Colloques et conférences, cahiers de recherche, notes de politique, site internet, lettres d’information et communication institutionnelle.'),
-             ('donnees-ouvertes', 'Données et données ouvertes', 'Bases de données, éthique, collecte, traitement, documentation et reproduction, qualité et données ouvertes.')]},
+   'items': [('projets-partenariats', 'Projets et partenariats', 'Veille sur les appels d’offres, montage des réponses, relations avec les commanditaires et les bailleurs. Coordination : Redouan Abdenour.'),
+             ('formation', 'Formation et développement des capacités', 'Écoles d’été, ateliers méthodologiques, séminaires de formation, parcours de développement et de certification des compétences. Coordination : Mohammed Bijou.'),
+             ('evenements-publications', 'Événements scientifiques, publications et communication', 'Colloques et conférences, cahiers de recherche, notes de politique, site internet, lettres d’information et communication institutionnelle. Coordination : Selma Sidki.'),
+             ('donnees-ouvertes', 'Données et données ouvertes', 'Bases de données, éthique, collecte, traitement, documentation et reproduction, qualité et données ouvertes. Coordination : Rachid Maataoui.')]},
   {'id': 'sectorielles', 'h2': 'Commissions sectorielles', 'paras': [
     'Les commissions sectorielles reflètent les compétences et les domaines d’intérêt des membres. Elles développent les activités scientifiques et les travaux de recherche de leur domaine, en complémentarité avec les commissions transversales.'],
-   'items': [('capital-humain', 'Capital humain et marché du travail', ''),
-             ('pauvrete-inegalites', 'Pauvreté, inégalités et inclusion', ''),
-             ('climat-territoires', 'Climat, énergie et développement territorial', ''),
-             ('secteurs-productifs', 'Secteurs productifs, investissements et politiques économiques', ''),
-             ('gouvernance-institutions', 'Gouvernance et institutions', ''),
-             ('digitalisation-ia', 'Digitalisation et intelligence artificielle', '')]},
+   'items': [('capital-humain', 'Capital humain et marché du travail', 'Coordination à désigner.'),
+             ('pauvrete-inegalites', 'Pauvreté, inégalités et inclusion', 'Coordination : Mohamed Laarabi. [[com-pauvrete|Page de la commission]]'),
+             ('climat-territoires', 'Climat, énergie et développement territorial', 'Coordination : Meryem Bouaoud.'),
+             ('secteurs-productifs', 'Secteurs productifs, investissements et politiques économiques', 'Coordination : Hicham Baddi.'),
+             ('gouvernance-institutions', 'Gouvernance et institutions', 'Coordination à désigner.'),
+             ('digitalisation-ia', 'Digitalisation et intelligence artificielle', 'Coordination : Amina Nafid.')]},
   {'id': 'fonctionnement', 'h2': 'Fonctionnement', 'paras': [
     'Le coordinateur de chaque commission est un membre actif ou un membre junior désigné par le bureau. Des experts extérieurs peuvent participer aux travaux, sans voix délibérative.',
     'Chaque commission adresse un rapport d’activité au bureau au moins tous les six mois. Lorsqu’une activité mobilise plusieurs commissions, le bureau coordonne leur collaboration.']},
@@ -132,18 +132,18 @@ P['commissions'] = {
         'dek': 'تتولى أربع لجان أفقية وست لجان قطاعية أنشطة الجمعية.', 'sections': [
   {'id': 'transversales', 'h2': 'اللجان الأفقية', 'paras': [
     'اللجان الأفقية لجان دائمة، أُحدثت بمجرد المصادقة على النظام الداخلي الذي تحدد مادته الحادية والعشرون اختصاصاتها.'],
-   'items': [('projets-partenariats', 'المشاريع والشراكات', 'رصد طلبات العروض، وإعداد الأجوبة عنها، والعلاقات مع الجهات صاحبة الطلب والجهات المانحة.'),
-             ('formation', 'التكوين وتنمية القدرات', 'المدارس الصيفية والورشات المنهجية وحلقات التكوين ومسارات تطوير الكفاءات والإشهاد عليها.'),
-             ('evenements-publications', 'التظاهرات العلمية والنشر والتواصل', 'الندوات والمؤتمرات، ودفاتر البحث، ومذكرات السياسات، والموقع الإلكتروني، والنشرات الإخبارية، والتواصل المؤسساتي.'),
-             ('donnees-ouvertes', 'المعطيات والمعطيات المفتوحة', 'قواعد المعطيات، والأخلاقيات، والجمع والمعالجة، والتوثيق وإعادة الإنتاج، والجودة، والمعطيات المفتوحة.')]},
+   'items': [('projets-partenariats', 'المشاريع والشراكات', 'رصد طلبات العروض، وإعداد الأجوبة عنها، والعلاقات مع الجهات صاحبة الطلب والجهات المانحة. التنسيق: Redouan Abdenour.'),
+             ('formation', 'التكوين وتنمية القدرات', 'المدارس الصيفية والورشات المنهجية وحلقات التكوين ومسارات تطوير الكفاءات والإشهاد عليها. التنسيق: Mohammed Bijou.'),
+             ('evenements-publications', 'التظاهرات العلمية والنشر والتواصل', 'الندوات والمؤتمرات، ودفاتر البحث، ومذكرات السياسات، والموقع الإلكتروني، والنشرات الإخبارية، والتواصل المؤسساتي. التنسيق: Selma Sidki.'),
+             ('donnees-ouvertes', 'المعطيات والمعطيات المفتوحة', 'قواعد المعطيات، والأخلاقيات، والجمع والمعالجة، والتوثيق وإعادة الإنتاج، والجودة، والمعطيات المفتوحة. التنسيق: Rachid Maataoui.')]},
   {'id': 'sectorielles', 'h2': 'اللجان القطاعية', 'paras': [
     'تعكس اللجان القطاعية كفاءات الأعضاء ومجالات اهتمامهم، وتطوّر الأنشطة العلمية وأعمال البحث في مجالاتها، في تكامل مع اللجان الأفقية.'],
-   'items': [('capital-humain', 'الرأسمال البشري وسوق الشغل', ''),
-             ('pauvrete-inegalites', 'الفقر والفوارق والإدماج', ''),
-             ('climat-territoires', 'المناخ والطاقة والتنمية الترابية', ''),
-             ('secteurs-productifs', 'القطاعات الإنتاجية والاستثمار والسياسات الاقتصادية', ''),
-             ('gouvernance-institutions', 'الحكامة والمؤسسات', ''),
-             ('digitalisation-ia', 'الرقمنة والذكاء الاصطناعي', '')]},
+   'items': [('capital-humain', 'الرأسمال البشري وسوق الشغل', 'المنسق في طور التعيين.'),
+             ('pauvrete-inegalites', 'الفقر والفوارق والإدماج', 'التنسيق: Mohamed Laarabi. [[com-pauvrete|صفحة اللجنة]]'),
+             ('climat-territoires', 'المناخ والطاقة والتنمية الترابية', 'التنسيق: Meryem Bouaoud.'),
+             ('secteurs-productifs', 'القطاعات الإنتاجية والاستثمار والسياسات الاقتصادية', 'التنسيق: Hicham Baddi.'),
+             ('gouvernance-institutions', 'الحكامة والمؤسسات', 'المنسق في طور التعيين.'),
+             ('digitalisation-ia', 'الرقمنة والذكاء الاصطناعي', 'التنسيق: Amina Nafid.')]},
   {'id': 'fonctionnement', 'h2': 'سير عمل اللجان', 'paras': [
     'ينسق كل لجنة عضو عامل أو عضو شاب يعيّنه المكتب، ويمكن لخبراء من خارج الجمعية المشاركة في أشغالها دون صوت تقريري.',
     'ترفع كل لجنة تقرير نشاط إلى المكتب مرة كل ستة أشهر على الأقل، وحين يتطلب نشاط ما تدخّل عدة لجان، يتولى المكتب تنسيق عملها المشترك.']},
@@ -152,18 +152,18 @@ P['commissions'] = {
         'dek': 'AMCIPP’s work is carried by four cross-cutting committees and six sectoral committees.', 'sections': [
   {'id': 'transversales', 'h2': 'Cross-cutting committees', 'paras': [
     'The cross-cutting committees are permanent. They were created on the adoption of the internal rules, whose article 21 sets out their remit.'],
-   'items': [('projets-partenariats', 'Projects and partnerships', 'Monitoring calls for tenders, preparing bids, and relations with commissioning bodies and funders.'),
-             ('formation', 'Training and capacity development', 'Summer schools, methods workshops, training seminars, and skills development and certification tracks.'),
-             ('evenements-publications', 'Scientific events, publications and communication', 'Conferences, research papers, policy briefs, the website, newsletters and institutional communication.'),
-             ('donnees-ouvertes', 'Data and open data', 'Databases, ethics, collection, processing, documentation and replication, quality and open data.')]},
+   'items': [('projets-partenariats', 'Projects and partnerships', 'Monitoring calls for tenders, preparing bids, and relations with commissioning bodies and funders. Coordinator: Redouan Abdenour.'),
+             ('formation', 'Training and capacity development', 'Summer schools, methods workshops, training seminars, and skills development and certification tracks. Coordinator: Mohammed Bijou.'),
+             ('evenements-publications', 'Scientific events, publications and communication', 'Conferences, research papers, policy briefs, the website, newsletters and institutional communication. Coordinator: Selma Sidki.'),
+             ('donnees-ouvertes', 'Data and open data', 'Databases, ethics, collection, processing, documentation and replication, quality and open data. Coordinator: Rachid Maataoui.')]},
   {'id': 'sectorielles', 'h2': 'Sectoral committees', 'paras': [
     'The sectoral committees reflect the members’ expertise and interests. They develop scientific activities and research in their fields, in step with the cross-cutting committees.'],
-   'items': [('capital-humain', 'Human capital and the labour market', ''),
-             ('pauvrete-inegalites', 'Poverty, inequality and inclusion', ''),
-             ('climat-territoires', 'Climate, energy and territorial development', ''),
-             ('secteurs-productifs', 'Productive sectors, investment and economic policy', ''),
-             ('gouvernance-institutions', 'Governance and institutions', ''),
-             ('digitalisation-ia', 'Digitalisation and artificial intelligence', '')]},
+   'items': [('capital-humain', 'Human capital and the labour market', 'Coordinator to be appointed.'),
+             ('pauvrete-inegalites', 'Poverty, inequality and inclusion', 'Coordinator: Mohamed Laarabi. [[com-pauvrete|The committee’s page]]'),
+             ('climat-territoires', 'Climate, energy and territorial development', 'Coordinator: Meryem Bouaoud.'),
+             ('secteurs-productifs', 'Productive sectors, investment and economic policy', 'Coordinator: Hicham Baddi.'),
+             ('gouvernance-institutions', 'Governance and institutions', 'Coordinator to be appointed.'),
+             ('digitalisation-ia', 'Digitalisation and artificial intelligence', 'Coordinator: Amina Nafid.')]},
   {'id': 'fonctionnement', 'h2': 'How committees work', 'paras': [
     'Each committee is coordinated by an active or junior member appointed by the executive board. Outside experts may take part in its work without a vote.',
     'Each committee reports to the executive board at least every six months. When an activity involves several committees, the board coordinates their work together.']},
@@ -381,7 +381,106 @@ P['veille'] = {
 
 # ---------------------------------------------------------------- S14: journal and legal pages (review: True shows the
 # "to be approved by the board" note until the bureau validates the text)
-_DOMAINS = ['commissions#capital-humain', 'commissions#pauvrete-inegalites', 'commissions#climat-territoires',
+
+# ---------- the commissions, one page each (bureau meeting of 28 Nov 2026 for the coordinators) ----------
+# Each page sits on the grey backdrop with the two ribbons of the journal's cover, in a white panel: the commission's
+# name, its coordinator, its field, its themes, reference evaluations, its policy notes to come, how to join.
+# Built one commission at a time; a commission joins the row of tabs (SUBNAVS['domaines']) when its page is done.
+from colloque import INST as _INST
+P['com-pauvrete'] = {
+ 'fr': {'label': 'Commission sectorielle', 'title': 'Pauvreté, inégalités et inclusion', 'commission': True,
+        'coord': ('Mohamed Laarabi', 'Coordinateur', _INST['um5-agdal']['fr']),
+        'dek': 'La commission réunit les membres de l’AMCIPP qui évaluent les politiques de lutte contre la pauvreté, de réduction des inégalités et d’inclusion sociale et financière.',
+        'sections': [
+  {'id': 'champ', 'h2': 'Champ',
+   'img': ('commission-pauvrete-380.jpg', 380, 284, 'Trois glaneuses ramassent les épis laissés après la moisson ; au fond, les meules du grand domaine.', 'commission-pauvrete-760.jpg'),
+   'img_credit': 'Jean-François Millet, <i>Des glaneuses</i>, 1857. Musée d’Orsay, Paris.',
+   'paras': [
+    'L’extrême pauvreté a fortement reculé dans le monde depuis 1990, mais ce recul s’est presque arrêté ces dernières années, et la pauvreté se concentre désormais dans les pays fragiles et à faible croissance, dans les campagnes et parmi ceux que la croissance laisse de côté. Pour y répondre, les États ont multiplié les politiques : transferts monétaires, protection sociale, microfinance, programmes de développement local et accès aux services de base.',
+    'Ces politiques mobilisent des ressources publiques considérables, et leurs effets restent souvent mal connus. La commission s’attache à les mesurer par des méthodes d’évaluation d’impact rigoureuses, en s’appuyant sur l’expérience internationale comme sur le cas marocain, de l’Initiative nationale pour le développement humain, lancée en 2005, à l’aide sociale directe versée aux ménages depuis décembre 2023. Elle veut rendre ces résultats utiles à ceux qui conçoivent et financent ces politiques.']},
+  {'id': 'themes', 'h2': 'Thèmes de travail', 'items': [
+    ('protection-sociale', 'Protection sociale et transferts monétaires', 'Transferts conditionnels et inconditionnels, ciblage des ménages pauvres et couverture maladie ; au Maroc, le Registre social unifié et l’aide sociale directe.'),
+    ('sortie-pauvrete', 'Programmes de sortie de la pauvreté', 'Programmes multidimensionnels pour les plus pauvres, développement local et communautaire ; au Maroc, l’INDH.'),
+    ('services-de-base', 'Accès aux services de base', 'Eau potable, électricité, logement et assainissement.'),
+    ('inclusion-financiere', 'Inclusion financière', 'Microcrédit, épargne, paiement mobile, accès des ménages modestes aux services financiers.'),
+    ('mesure', 'Mesure de la pauvreté et des inégalités', 'Pauvreté monétaire et multidimensionnelle, inégalités de revenu et de consommation, enquêtes auprès des ménages.')]},
+  {'id': 'references', 'h2': 'Évaluations de référence', 'paras': [
+    'Quelques évaluations par assignation aléatoire, dans le monde et au Maroc, donnent la mesure de ce que la commission entend par évaluation rigoureuse.'], 'list': [
+    'Subventions scolaires du programme Progresa au Mexique : Schultz (2004), <i lang="en">Journal of Development Economics</i>, <a href="https://doi.org/10.1016/j.jdeveco.2003.12.009">doi.org/10.1016/j.jdeveco.2003.12.009</a>',
+    'Programme multidimensionnel pour les plus pauvres dans six pays : Banerjee et al. (2015), <i lang="en">Science</i>, <a href="https://doi.org/10.1126/science.1260799">doi.org/10.1126/science.1260799</a>',
+    'Transferts monétaires inconditionnels au Kenya : Haushofer et Shapiro (2016), <i lang="en">Quarterly Journal of Economics</i>, <a href="https://doi.org/10.1093/qje/qjw025">doi.org/10.1093/qje/qjw025</a>',
+    'Transferts monétaires pour la scolarisation au Maroc (programme Tayssir) : Benhassine et al. (2015), <i lang="en">American Economic Journal: Economic Policy</i>, <a href="https://doi.org/10.1257/pol.20130225">doi.org/10.1257/pol.20130225</a>',
+    'Microcrédit en milieu rural au Maroc (Al Amana) : Crépon et al. (2015), <i lang="en">American Economic Journal: Applied Economics</i>, <a href="https://doi.org/10.1257/app.20130535">doi.org/10.1257/app.20130535</a>',
+    'Raccordement des ménages au réseau d’eau à Tanger : Devoto et al. (2012), <i lang="en">American Economic Journal: Economic Policy</i>, <a href="https://doi.org/10.1257/pol.4.4.68">doi.org/10.1257/pol.4.4.68</a>']},
+  {'id': 'notes', 'h2': 'Notes de politique', 'soon': {'kind': 'text', 'lead': 'Les notes de politique de la commission seront publiées sur cette page.',
+                                                       'more': 'Le bureau a invité chaque commission sectorielle à en préparer dans son domaine.'}},
+  {'id': 'rejoindre', 'h2': 'Rejoindre la commission', 'paras': [
+    'La commission est ouverte à tous les membres de l’AMCIPP qui travaillent sur ces questions. Pour la rejoindre, il suffit d’écrire à {email}.'],
+   'more': ('commissions', 'Toutes les commissions')},
+ ]},
+ 'ar': {'label': 'لجنة قطاعية', 'title': 'الفقر والفوارق والإدماج', 'commission': True,
+        'coord': ('Mohamed Laarabi', 'المنسق', _INST['um5-agdal']['ar']),
+        'dek': 'تجمع اللجنة أعضاء الجمعية الذين يقيّمون سياسات محاربة الفقر والحد من الفوارق والإدماج الاجتماعي والمالي.',
+        'sections': [
+  {'id': 'champ', 'h2': 'مجال اللجنة',
+   'img': ('commission-pauvrete-380.jpg', 380, 284, 'ثلاث نساء يلتقطن السنابل المتبقية بعد الحصاد، وفي الخلفية أكوام حصاد الضيعة الكبيرة.', 'commission-pauvrete-760.jpg'),
+   'img_credit': 'جان فرانسوا ميليه، «جامعات السنابل»، 1857. متحف أورسيه، باريس.',
+   'paras': [
+    'تراجع الفقر المدقع في العالم تراجعًا كبيرًا منذ سنة 1990، غير أن هذا التراجع توقف أو كاد في السنوات الأخيرة، وصار الفقر يتركز في البلدان الهشة وضعيفة النمو، وفي الأرياف، ولدى الفئات التي يتركها النمو على الهامش. ولمواجهته ضاعفت الدول سياساتها: التحويلات النقدية، والحماية الاجتماعية، والتمويل الأصغر، وبرامج التنمية المحلية، والولوج إلى الخدمات الأساسية.',
+    'وتعبّئ هذه السياسات موارد عمومية كبيرة، وكثيرًا ما تبقى آثارها غير معروفة بما يكفي. وتسعى اللجنة إلى قياسها بمناهج صارمة لتقييم الأثر، مستندة إلى التجارب الدولية وإلى الحالة المغربية، من المبادرة الوطنية للتنمية البشرية التي أُطلقت سنة 2005 إلى الدعم الاجتماعي المباشر المصروف للأسر منذ دجنبر 2023، وتريد أن تجعل هذه النتائج مفيدة لمن يصممون هذه السياسات ويموّلونها.']},
+  {'id': 'themes', 'h2': 'محاور العمل', 'items': [
+    ('protection-sociale', 'الحماية الاجتماعية والتحويلات النقدية', 'التحويلات المشروطة وغير المشروطة، واستهداف الأسر الفقيرة، والتغطية الصحية؛ وبالمغرب، السجل الاجتماعي الموحد والدعم الاجتماعي المباشر.'),
+    ('sortie-pauvrete', 'برامج الخروج من الفقر', 'البرامج متعددة الأبعاد لفائدة الأشد فقرًا، والتنمية المحلية والمجتمعية؛ وبالمغرب، المبادرة الوطنية للتنمية البشرية.'),
+    ('services-de-base', 'الولوج إلى الخدمات الأساسية', 'الماء الصالح للشرب، والكهرباء، والسكن والتطهير.'),
+    ('inclusion-financiere', 'الإدماج المالي', 'القروض الصغرى، والادخار، والأداء عبر الهاتف المحمول، وولوج الأسر محدودة الدخل إلى الخدمات المالية.'),
+    ('mesure', 'قياس الفقر والفوارق', 'الفقر النقدي والمتعدد الأبعاد، وفوارق الدخل والاستهلاك، والبحوث لدى الأسر.')]},
+  {'id': 'references', 'h2': 'تقييمات مرجعية', 'paras': [
+    'بعض التقييمات بالتوزيع العشوائي، في العالم وبالمغرب، تبيّن ما تعنيه اللجنة بالتقييم الصارم.'], 'list': [
+    'منح التمدرس في برنامج بروغريسا بالمكسيك: <span dir="ltr" lang="en">Schultz (2004), <i>Journal of Development Economics</i>, <a href="https://doi.org/10.1016/j.jdeveco.2003.12.009">doi.org/10.1016/j.jdeveco.2003.12.009</a></span>',
+    'برنامج متعدد الأبعاد لفائدة الأشد فقرًا في ستة بلدان: <span dir="ltr" lang="en">Banerjee et al. (2015), <i>Science</i>, <a href="https://doi.org/10.1126/science.1260799">doi.org/10.1126/science.1260799</a></span>',
+    'التحويلات النقدية غير المشروطة بكينيا: <span dir="ltr" lang="en">Haushofer &amp; Shapiro (2016), <i>Quarterly Journal of Economics</i>, <a href="https://doi.org/10.1093/qje/qjw025">doi.org/10.1093/qje/qjw025</a></span>',
+    'التحويلات النقدية من أجل التمدرس بالمغرب (برنامج تيسير): <span dir="ltr" lang="en">Benhassine et al. (2015), <i>American Economic Journal: Economic Policy</i>, <a href="https://doi.org/10.1257/pol.20130225">doi.org/10.1257/pol.20130225</a></span>',
+    'القروض الصغرى في الوسط القروي بالمغرب (الأمانة): <span dir="ltr" lang="en">Crépon et al. (2015), <i>American Economic Journal: Applied Economics</i>, <a href="https://doi.org/10.1257/app.20130535">doi.org/10.1257/app.20130535</a></span>',
+    'ربط الأسر بشبكة الماء بطنجة: <span dir="ltr" lang="en">Devoto et al. (2012), <i>American Economic Journal: Economic Policy</i>, <a href="https://doi.org/10.1257/pol.4.4.68">doi.org/10.1257/pol.4.4.68</a></span>']},
+  {'id': 'notes', 'h2': 'مذكرات السياسات', 'soon': {'kind': 'text', 'lead': 'ستُنشر مذكرات السياسات الخاصة باللجنة في هذه الصفحة.',
+                                                    'more': 'دعا المكتب كل لجنة قطاعية إلى إعدادها في مجالها.'}},
+  {'id': 'rejoindre', 'h2': 'الانضمام إلى اللجنة', 'paras': [
+    'اللجنة مفتوحة في وجه جميع أعضاء الجمعية الذين يشتغلون على هذه القضايا، ويكفي للانضمام إليها مراسلة {email}.'],
+   'more': ('commissions', 'جميع اللجان')},
+ ]},
+ 'en': {'label': 'Sectoral committee', 'title': 'Poverty, inequality and inclusion', 'commission': True,
+        'coord': ('Mohamed Laarabi', 'Coordinator', _INST['um5-agdal']['en']),
+        'dek': 'The committee brings together AMCIPP members who evaluate policies that fight poverty, reduce inequality and promote social and financial inclusion.',
+        'sections': [
+  {'id': 'champ', 'h2': 'Scope',
+   'img': ('commission-pauvrete-380.jpg', 380, 284, 'Three women gleaning the ears of wheat left after the harvest, with the large farm’s haystacks behind them.', 'commission-pauvrete-760.jpg'),
+   'img_credit': 'Jean-François Millet, <i>The Gleaners</i>, 1857. Musée d’Orsay, Paris.',
+   'paras': [
+    'Extreme poverty has fallen sharply worldwide since 1990, but that decline has almost come to a halt in recent years, and poverty is now concentrated in fragile and slow-growing countries, in rural areas and among those whom growth leaves behind. Governments have answered with a widening range of policies: cash transfers, social protection, microfinance, local development programmes and access to basic services.',
+    'These policies commit large public resources, and their effects are often poorly known. The committee sets out to measure them with rigorous impact evaluation methods, drawing on international experience as well as on the Moroccan case, from the National Initiative for Human Development, launched in 2005, to the direct social assistance paid to households since December 2023. It aims to make those results useful to the people who design and fund these policies.']},
+  {'id': 'themes', 'h2': 'Themes', 'items': [
+    ('protection-sociale', 'Social protection and cash transfers', 'Conditional and unconditional transfers, targeting of poor households and health coverage; in Morocco, the Unified Social Register and direct social assistance.'),
+    ('sortie-pauvrete', 'Graduation programmes', 'Multifaceted programmes for the poorest, local and community development; in Morocco, the National Initiative for Human Development.'),
+    ('services-de-base', 'Access to basic services', 'Drinking water, electricity, housing and sanitation.'),
+    ('inclusion-financiere', 'Financial inclusion', 'Microcredit, savings, mobile payments, access to financial services for low-income households.'),
+    ('mesure', 'Measuring poverty and inequality', 'Monetary and multidimensional poverty, income and consumption inequality, household surveys.')]},
+  {'id': 'references', 'h2': 'Reference evaluations', 'paras': [
+    'A few randomised evaluations, around the world and in Morocco, show what the committee means by rigorous evaluation.'], 'list': [
+    'School subsidies under Mexico’s Progresa programme: Schultz (2004), <i>Journal of Development Economics</i>, <a href="https://doi.org/10.1016/j.jdeveco.2003.12.009">doi.org/10.1016/j.jdeveco.2003.12.009</a>',
+    'A multifaceted programme for the very poor in six countries: Banerjee et al. (2015), <i>Science</i>, <a href="https://doi.org/10.1126/science.1260799">doi.org/10.1126/science.1260799</a>',
+    'Unconditional cash transfers in Kenya: Haushofer and Shapiro (2016), <i>Quarterly Journal of Economics</i>, <a href="https://doi.org/10.1093/qje/qjw025">doi.org/10.1093/qje/qjw025</a>',
+    'Cash transfers for schooling in Morocco (the Tayssir programme): Benhassine et al. (2015), <i>American Economic Journal: Economic Policy</i>, <a href="https://doi.org/10.1257/pol.20130225">doi.org/10.1257/pol.20130225</a>',
+    'Microcredit in rural Morocco (Al Amana): Crépon et al. (2015), <i>American Economic Journal: Applied Economics</i>, <a href="https://doi.org/10.1257/app.20130535">doi.org/10.1257/app.20130535</a>',
+    'Connecting households to piped water in Tangier: Devoto et al. (2012), <i>American Economic Journal: Economic Policy</i>, <a href="https://doi.org/10.1257/pol.4.4.68">doi.org/10.1257/pol.4.4.68</a>']},
+  {'id': 'notes', 'h2': 'Policy notes', 'soon': {'kind': 'text', 'lead': 'The committee’s policy notes will be published on this page.',
+                                                'more': 'The executive board has invited each sectoral committee to prepare them in its field.'}},
+  {'id': 'rejoindre', 'h2': 'Joining the committee', 'paras': [
+    'The committee is open to all AMCIPP members who work on these questions. To join, write to {email}.'],
+   'more': ('commissions', 'All committees')},
+ ]},
+}
+
+_DOMAINS = ['commissions#capital-humain', 'com-pauvrete', 'commissions#climat-territoires',
             'commissions#secteurs-productifs', 'commissions#gouvernance-institutions', 'commissions#digitalisation-ia']
 
 # The journal: its own pages, masthead and sub-navigation (journal.py).
@@ -602,7 +701,7 @@ RUBRICS = [
   'news'),
 ]
 # Which rubric a page belongs to, for the mark under the bar's label.
-PAGE_RUBRIC = {'ressources': 'ressources', 'commissions': 'domaines', 'activites': 'activites', 'commanditaires': 'activites', 'projets': 'activites',
+PAGE_RUBRIC = {'ressources': 'ressources', 'commissions': 'domaines', 'com-pauvrete': 'domaines', 'activites': 'activites', 'commanditaires': 'activites', 'projets': 'activites',
                'revue': 'revue', 'publications': 'publications', 'veille': 'publications',
                'apropos': 'apropos', 'mission': 'apropos', 'actualites': 'actualites'}
 GROUPS = {
@@ -828,6 +927,9 @@ P['medias'] = {
 LOGO_ALT = {'fr': ('Logo de l’AMCIPP en couleurs', 'Logo de l’AMCIPP en blanc'), 'ar': ('شعار الجمعية بالألوان', 'شعار الجمعية بالأبيض'),
             'en': ('AMCIPP logo in colour', 'AMCIPP logo in white')}
 
+DESC['com-pauvrete'] = {'fr': 'La commission Pauvreté, inégalités et inclusion de l’AMCIPP : son champ, ses thèmes de travail, des évaluations de référence au Maroc et comment la rejoindre.',
+                        'ar': 'لجنة الفقر والفوارق والإدماج بالجمعية: مجالها ومحاور عملها وتقييمات مرجعية بالمغرب وكيفية الانضمام إليها.',
+                        'en': 'AMCIPP’s committee on poverty, inequality and inclusion: its scope, its themes, reference evaluations in Morocco and how to join it.'}
 DESC['gouvernance'] = {'fr': 'Comment l’AMCIPP est gouvernée : assemblée générale, bureau exécutif, conseil scientifique et d’éthique, commissions et contrôle financier.',
                        'ar': 'كيف تُدبَّر الجمعية: الجمع العام والمكتب المسير والمجلس العلمي والأخلاقي واللجان والمراقبة المالية.',
                        'en': 'How AMCIPP is governed: general assembly, executive board, scientific and ethics council, committees and financial control.'}
@@ -867,6 +969,10 @@ if _CSHOW:  # the 2027 conference section, its entry on the Activities page and 
 
 # The same row on the other rubrics that have several pages
 SUBNAVS = {'apropos': SUBNAV,
+ 'domaines': {'keys': ['commissions', 'com-pauvrete'],   # a commission joins the row once its page is done
+  'fr': {'aria': 'Pages des commissions', 'commissions': 'Vue d’ensemble', 'com-pauvrete': 'Pauvreté, inégalités et inclusion'},
+  'ar': {'aria': 'صفحات اللجان', 'commissions': 'نظرة عامة', 'com-pauvrete': 'الفقر والفوارق والإدماج'},
+  'en': {'aria': 'Committee pages', 'commissions': 'Overview', 'com-pauvrete': 'Poverty, inequality and inclusion'}},
  'revue': {'keys': JKEYS, **{_l: {'aria': JUI[_l]['aria'], **JUI[_l]['nav']} for _l in ('fr', 'ar', 'en')}},
  'activites': {'keys': ['activites', 'commanditaires', 'projets'],
   'fr': {'aria': 'Pages de la rubrique Activités', 'activites': 'Vue d’ensemble', 'commanditaires': 'Évaluations sur commande', 'projets': 'Projets et partenariats'},

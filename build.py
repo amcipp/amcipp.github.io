@@ -1006,7 +1006,7 @@ def render_sections(lang, frm, key, secs):
         if s.get('values'):
             body += values_grid(s['items'])
         if s.get('items') and not s.get('values'):
-            body += '<dl class="defs">' + ''.join(f'<div id="{i}"><dt>{n}</dt>{"<dd>" + x.replace("{email}", mail).replace("{cmail}", cmail) + "</dd>" if x else ""}</div>' for i, n, x in s['items']) + '</dl>'
+            body += '<dl class="defs">' + ''.join(f'<div id="{i}"><dt>{n}</dt>{"<dd>" + (blog_text(lang, frm, x) if "[[" in x else x).replace("{email}", mail).replace("{cmail}", cmail) + "</dd>" if x else ""}</div>' for i, n, x in s['items']) + '</dl>'
         if s.get('links'):
             body += '<ul class="link-list">' + ''.join(f'<li><a href="{href(lang, frm, x)}">{label_of(lang, x)}</a></li>' for x in s['links']) + '</ul>'
         if s.get('steps'):
@@ -1054,8 +1054,10 @@ def render_sections(lang, frm, key, secs):
             v = lambda f: f'{a}img/{f}?v={hashlib.sha256(open(os.path.join(ROOT, "static", "img", f), "rb").read()).hexdigest()[:10]}'
             srcset = f' srcset="{v(src)} 1x, {v(big[0])} 2x"' if big else ''
             lazy = '' if s is secs[0] else ' loading="lazy"'   # the first section's picture is on screen when the page opens
+            # a work of art carries its credit line: artist, title, date, collection
+            cap = f'<figcaption>{s["img_credit"]}</figcaption>' if s.get('img_credit') else ''
             h2 = (f'<div class="psec-side">{h2}<figure class="side-fig"><img src="{v(src)}"{srcset} alt="{H.escape(alt)}" width="{w}" height="{ht}"'
-                  f'{lazy} decoding="async"></figure></div>')
+                  f'{lazy} decoding="async">{cap}</figure></div>')
         wide = ' psec-wide' if s.get('hub') else ''   # the conference's tiles take the panel's full width
         out.append(f'<section class="psec{wide}" id="{s["id"]}" aria-labelledby="{s["id"]}-h">{h2}<div class="psec-body">{body}</div></section>')
     return ''.join(out)
@@ -1347,7 +1349,12 @@ def page(lang, key):
         seq = COL.GROUPS.get('colloque-appel', []) if d.get('colloque') else []
         if key in seq[:-1] and secs:
             secs = secs[:-1] + [{**secs[-1], 'next': seq[seq.index(key) + 1]}]
-        body, draft = '<div class="prose-page">' + render_sections(lang, frm, key, secs) + '</div>', False
+        com = ''
+        if d.get('commission'):   # a commission's page: its name and coordinator open the white panel
+            n, role, inst = d['coord']
+            com = (f'<header class="com-head"><p class="eyebrow">{label}</p><h1>{title}</h1><p class="dek">{dek}</p>'
+                   f'<p class="com-coord"><span class="name">{n}</span><span class="role">{role}{COMMA[lang]}{inst}</span></p></header>')
+        body, draft = '<div class="prose-page">' + com + render_sections(lang, frm, key, secs) + '</div>', False
     else:
         label, title, dek = t['page'][key]
         body, draft = '', True
@@ -1372,6 +1379,8 @@ def page(lang, key):
         sub = '' if key == 'colloque' else f'<div class="page-head jph"><div class="wrap"><h1>{title}</h1>{"<p class=" + chr(34) + "dek" + chr(34) + ">" + dek + "</p>" if dek else ""}</div></div>'
         head_html = colloque_mast(lang, frm, key) + subnav(lang, frm, key) + sub
         ld = colloque_event(lang, frm) if key == 'colloque' else None
+    if key in P and P[key][lang].get('commission'):
+        head_html = ''   # the title is inside the panel (com-head)
     note = f'<p class="draft-note">{t["draft"]}</p>' if draft else ''
     if key in P and P[key][lang].get('review'):
         note = f'<p class="draft-note">{t["review"]}</p>'
@@ -1384,7 +1393,7 @@ def page(lang, key):
         doc_title = (f'{COL.SHORT[lang]}{COMMA[lang]}{COL.PLACE[lang]}{COMMA[lang]}{fmt_date(lang, COL.DAY)}' if key == 'colloque'
                      else f'{title}{COMMA[lang]}{COL.SHORT[lang]}')
     doc = (head(lang, doc_title, desc or dek or t['home_desc'], frm, og=og, ld_extra=ld) + header(lang, frm, key, cur)
-           + '<main id="main">\n' + (lambda inner: f'<div class="col-page">{inner}</div>' if PAGE_RUBRIC.get(key) == 'colloque' else inner)(
+           + '<main id="main">\n' + (lambda inner: f'<div class="col-page">{inner}</div>' if PAGE_RUBRIC.get(key) == 'colloque' else (f'<div class="com-page">{inner}</div>' if key in P and P[key][lang].get('commission') else inner))(
                f'{head_html}\n{subnav(lang, frm, key) if PAGE_RUBRIC.get(key) in SUBNAVS and not journal else ""}<div class="page-body"><div class="wrap">{body}{note}</div></div>') + '\n</main>\n'
            + footer(lang, frm))
     x = strip(doc)
