@@ -629,11 +629,11 @@ def pages():
     }
     C['colloque-programme'] = {
      'fr': {'label': 'Colloque 2027', 'title': 'Programme', 'colloque': True, 'dek': 'Le déroulement de la journée du 6 mai 2027.', 'sections': [
-      {'id': 'programme', 'h2': 'Programme définitif', 'soon': {'kind': 'list', 'lead': 'Le programme définitif sera publié sur cette page le lundi 26 avril 2027.'}}]},
+      {'id': 'programme', 'h2': 'Programme définitif', 'soon': {'kind': 'milestones', 'lead': 'Le programme définitif sera publié sur cette page le lundi 26 avril 2027.', 'more': 'La journée réunira les conférences plénières et la présentation des travaux retenus, en français ou en anglais.'}}]},
      'ar': {'label': 'ندوة 2027', 'title': 'البرنامج', 'colloque': True, 'dek': 'سير أشغال يوم 6 ماي 2027.', 'sections': [
-      {'id': 'programme', 'h2': 'البرنامج النهائي', 'soon': {'kind': 'list', 'lead': 'سيُنشر البرنامج النهائي في هذه الصفحة يوم الاثنين 26 أبريل 2027.'}}]},
+      {'id': 'programme', 'h2': 'البرنامج النهائي', 'soon': {'kind': 'milestones', 'lead': 'سيُنشر البرنامج النهائي في هذه الصفحة يوم الاثنين 26 أبريل 2027.', 'more': 'وسيجمع اليوم بين المحاضرات العامة وعرض الأعمال المقبولة، بالفرنسية أو الإنجليزية.'}}]},
      'en': {'label': 'Conference 2027', 'title': 'Programme', 'colloque': True, 'dek': 'The order of the day on 6 May 2027.', 'sections': [
-      {'id': 'programme', 'h2': 'Final programme', 'soon': {'kind': 'list', 'lead': 'The final programme will be published on this page on Monday 26 April 2027.'}}]},
+      {'id': 'programme', 'h2': 'Final programme', 'soon': {'kind': 'milestones', 'lead': 'The final programme will be published on this page on Monday 26 April 2027.', 'more': 'The day will bring together the keynote lectures and the presentation of the selected papers, in French or English.'}}]},
     }
     C['colloque-comites'] = {
      'fr': {'label': 'Colloque 2027', 'title': 'Comités', 'colloque': True, 'dek': 'La coordination du colloque, le comité scientifique qui évalue les propositions et le comité d’organisation.', 'sections': [
