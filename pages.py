@@ -7,6 +7,7 @@ P = {}
 # The president's word goes online once he has approved its text: until then it stays out of the page and the menu,
 # instead of standing on the site under his title with a note saying it is a draft.
 PRESIDENT_WORD_VALIDATED = True   # approved by the president (M. Laarabi, 1 Jan 2027)
+COM_DIGITAL_READY = False   # the digitalisation and AI committee's page goes online with its approved picture
 
 P['apropos'] = {
  'fr': {'label': 'À propos', 'title': 'Une association de chercheurs en évaluation d’impact',
@@ -115,7 +116,7 @@ P['commissions'] = {
    'items': [('projets-partenariats', 'Projets et partenariats', 'Veille sur les appels d’offres, montage des réponses, relations avec les commanditaires et les bailleurs. Coordination : Redouan Abdenour.'),
              ('formation', 'Formation et développement des capacités', 'Écoles d’été, ateliers méthodologiques, séminaires de formation, parcours de développement et de certification des compétences. Coordination : Mohammed Bijou.'),
              ('evenements-publications', 'Événements scientifiques, publications et communication', 'Colloques et conférences, cahiers de recherche, notes de politique, site internet, lettres d’information et communication institutionnelle. Coordination : Selma Sidki.'),
-             ('donnees-ouvertes', 'Données et données ouvertes', 'Bases de données, éthique, collecte, traitement, documentation et reproduction, qualité et données ouvertes. Coordination : Rachid Maataoui.')]},
+             ('donnees-ouvertes', 'Données et données ouvertes', 'Bases de données, éthique, collecte, traitement, documentation et reproduction, qualité et données ouvertes. Coordination : Rachid Maataoui. [[com-donnees|Page de la commission]]')]},
   {'id': 'sectorielles', 'h2': 'Commissions sectorielles', 'paras': [
     'Les commissions sectorielles reflètent les compétences et les domaines d’intérêt des membres. Elles développent les activités scientifiques et les travaux de recherche de leur domaine, en complémentarité avec les commissions transversales.'],
    'items': [('capital-humain', 'Capital humain et marché du travail', 'Coordination à désigner. [[com-capital|Page de la commission]]'),
@@ -123,7 +124,7 @@ P['commissions'] = {
              ('climat-territoires', 'Climat, énergie et développement territorial', 'Coordination : Meryem Bouaoud. [[com-climat|Page de la commission]]'),
              ('secteurs-productifs', 'Secteurs productifs, investissements et politiques économiques', 'Coordination : Hicham Baddi. [[com-secteurs|Page de la commission]]'),
              ('gouvernance-institutions', 'Gouvernance et institutions', 'Coordination à désigner. [[com-gouvernance|Page de la commission]]'),
-             ('digitalisation-ia', 'Digitalisation et intelligence artificielle', 'Coordination : Amina Nafid.')]},
+             ('digitalisation-ia', 'Digitalisation et intelligence artificielle', 'Coordination : Amina Nafid.' + (' [[com-digital|Page de la commission]]' if COM_DIGITAL_READY else ''))]},
   {'id': 'fonctionnement', 'h2': 'Fonctionnement', 'paras': [
     'Le coordinateur de chaque commission est un membre actif ou un membre junior désigné par le bureau. Des experts extérieurs peuvent participer aux travaux, sans voix délibérative.',
     'Chaque commission adresse un rapport d’activité au bureau au moins tous les six mois. Lorsqu’une activité mobilise plusieurs commissions, le bureau coordonne leur collaboration.']},
@@ -135,7 +136,7 @@ P['commissions'] = {
    'items': [('projets-partenariats', 'المشاريع والشراكات', 'رصد طلبات العروض، وإعداد الأجوبة عنها، والعلاقات مع الجهات صاحبة الطلب والجهات المانحة. التنسيق: Redouan Abdenour.'),
              ('formation', 'التكوين وتنمية القدرات', 'المدارس الصيفية والورشات المنهجية وحلقات التكوين ومسارات تطوير الكفاءات والإشهاد عليها. التنسيق: Mohammed Bijou.'),
              ('evenements-publications', 'التظاهرات العلمية والنشر والتواصل', 'الندوات والمؤتمرات، ودفاتر البحث، ومذكرات السياسات، والموقع الإلكتروني، والنشرات الإخبارية، والتواصل المؤسساتي. التنسيق: Selma Sidki.'),
-             ('donnees-ouvertes', 'المعطيات والمعطيات المفتوحة', 'قواعد المعطيات، والأخلاقيات، والجمع والمعالجة، والتوثيق وإعادة الإنتاج، والجودة، والمعطيات المفتوحة. التنسيق: Rachid Maataoui.')]},
+             ('donnees-ouvertes', 'المعطيات والمعطيات المفتوحة', 'قواعد المعطيات، والأخلاقيات، والجمع والمعالجة، والتوثيق وإعادة الإنتاج، والجودة، والمعطيات المفتوحة. التنسيق: Rachid Maataoui. [[com-donnees|صفحة اللجنة]]')]},
   {'id': 'sectorielles', 'h2': 'اللجان القطاعية', 'paras': [
     'تعكس اللجان القطاعية كفاءات الأعضاء ومجالات اهتمامهم، وتطوّر الأنشطة العلمية وأعمال البحث في مجالاتها، في تكامل مع اللجان الأفقية.'],
    'items': [('capital-humain', 'الرأسمال البشري وسوق الشغل', 'المنسق في طور التعيين. [[com-capital|صفحة اللجنة]]'),
@@ -143,7 +144,7 @@ P['commissions'] = {
              ('climat-territoires', 'المناخ والطاقة والتنمية الترابية', 'التنسيق: Meryem Bouaoud. [[com-climat|صفحة اللجنة]]'),
              ('secteurs-productifs', 'القطاعات الإنتاجية والاستثمار والسياسات الاقتصادية', 'التنسيق: Hicham Baddi. [[com-secteurs|صفحة اللجنة]]'),
              ('gouvernance-institutions', 'الحكامة والمؤسسات', 'المنسق في طور التعيين. [[com-gouvernance|صفحة اللجنة]]'),
-             ('digitalisation-ia', 'الرقمنة والذكاء الاصطناعي', 'التنسيق: Amina Nafid.')]},
+             ('digitalisation-ia', 'الرقمنة والذكاء الاصطناعي', 'التنسيق: Amina Nafid.' + (' [[com-digital|صفحة اللجنة]]' if COM_DIGITAL_READY else ''))]},
   {'id': 'fonctionnement', 'h2': 'سير عمل اللجان', 'paras': [
     'ينسق كل لجنة عضو عامل أو عضو شاب يعيّنه المكتب، ويمكن لخبراء من خارج الجمعية المشاركة في أشغالها دون صوت تقريري.',
     'ترفع كل لجنة تقرير نشاط إلى المكتب مرة كل ستة أشهر على الأقل، وحين يتطلب نشاط ما تدخّل عدة لجان، يتولى المكتب تنسيق عملها المشترك.']},
@@ -155,7 +156,7 @@ P['commissions'] = {
    'items': [('projets-partenariats', 'Projects and partnerships', 'Monitoring calls for tenders, preparing bids, and relations with commissioning bodies and funders. Coordinator: Redouan Abdenour.'),
              ('formation', 'Training and capacity development', 'Summer schools, methods workshops, training seminars, and skills development and certification tracks. Coordinator: Mohammed Bijou.'),
              ('evenements-publications', 'Scientific events, publications and communication', 'Conferences, research papers, policy briefs, the website, newsletters and institutional communication. Coordinator: Selma Sidki.'),
-             ('donnees-ouvertes', 'Data and open data', 'Databases, ethics, collection, processing, documentation and replication, quality and open data. Coordinator: Rachid Maataoui.')]},
+             ('donnees-ouvertes', 'Data and open data', 'Databases, ethics, collection, processing, documentation and replication, quality and open data. Coordinator: Rachid Maataoui. [[com-donnees|The committee’s page]]')]},
   {'id': 'sectorielles', 'h2': 'Sectoral committees', 'paras': [
     'The sectoral committees reflect the members’ expertise and interests. They develop scientific activities and research in their fields, in step with the cross-cutting committees.'],
    'items': [('capital-humain', 'Human capital and the labour market', 'Coordinator to be appointed. [[com-capital|The committee’s page]]'),
@@ -163,7 +164,7 @@ P['commissions'] = {
              ('climat-territoires', 'Climate, energy and territorial development', 'Coordinator: Meryem Bouaoud. [[com-climat|The committee’s page]]'),
              ('secteurs-productifs', 'Productive sectors, investment and economic policy', 'Coordinator: Hicham Baddi. [[com-secteurs|The committee’s page]]'),
              ('gouvernance-institutions', 'Governance and institutions', 'Coordinator to be appointed. [[com-gouvernance|The committee’s page]]'),
-             ('digitalisation-ia', 'Digitalisation and artificial intelligence', 'Coordinator: Amina Nafid.')]},
+             ('digitalisation-ia', 'Digitalisation and artificial intelligence', 'Coordinator: Amina Nafid.' + (' [[com-digital|The committee’s page]]' if COM_DIGITAL_READY else ''))]},
   {'id': 'fonctionnement', 'h2': 'How committees work', 'paras': [
     'Each committee is coordinated by an active or junior member appointed by the executive board. Outside experts may take part in its work without a vote.',
     'Each committee reports to the executive board at least every six months. When an activity involves several committees, the board coordinates their work together.']},
@@ -840,8 +841,173 @@ P['com-gouvernance'] = {
  ]},
 }
 
+P['com-digital'] = {
+ 'fr': {'label': 'Commission sectorielle', 'title': 'Digitalisation et intelligence artificielle', 'commission': True,
+        'coord': ('Amina Nafid', 'Coordinatrice', ''),
+        'dek': 'La commission réunit les membres de l’AMCIPP qui évaluent les politiques de transformation numérique et les usages de l’intelligence artificielle dans l’action publique et l’économie.',
+        'sections': [
+  {'id': 'champ', 'h2': 'Champ',   # the picture joins this section once the generated image is approved
+   'paras': [
+    'Paiement mobile, services publics en ligne, identité numérique, intelligence artificielle : la transformation numérique change la manière dont les ménages accèdent aux services, dont les entreprises produisent et dont l’État agit. Ces changements vont vite, et leurs effets sur l’emploi, l’inclusion et la qualité des services publics doivent être mesurés avec la même rigueur que ceux de toute autre politique.',
+    'Au Maroc, la stratégie Maroc Digital 2030, lancée en septembre 2024, fait de l’administration numérique et de l’économie numérique ses deux axes. La commission s’attache à mesurer ce que ces politiques changent pour les usagers, les entreprises et les administrations, et à rendre ces résultats utiles à ceux qui les conçoivent.']},
+  {'id': 'themes', 'h2': 'Thèmes de travail', 'items': [
+    ('administration-numerique', 'Administration numérique', 'Dématérialisation des procédures, services publics en ligne, identité numérique ; au Maroc, la stratégie Maroc Digital 2030.'),
+    ('inclusion-numerique', 'Inclusion financière numérique', 'Paiement mobile, monnaie électronique, accès des ménages modestes aux services financiers en ligne.'),
+    ('ia-travail', 'Intelligence artificielle, emploi et productivité', 'Effets de l’automatisation et de l’intelligence artificielle sur les emplois, les compétences et la productivité.'),
+    ('donnees-algorithmes', 'Données et algorithmes dans l’action publique', 'Ciblage, prévision et aide à la décision fondés sur les données ; biais et transparence des algorithmes.'),
+    ('infrastructures', 'Infrastructures et fracture numérique', 'Accès à l’internet à haut débit, couverture du monde rural, usages numériques des ménages.')]},
+  {'id': 'references', 'h2': 'Évaluations de référence', 'paras': [
+    'Quelques évaluations rigoureuses, dans le monde et en Afrique, montrent ce que la commission entend par évaluation d’impact.'], 'list': [
+    'Paiement mobile et sortie de la pauvreté au Kenya : Suri et Jack (2016), <i lang="en">Science</i>, <a href="https://doi.org/10.1126/science.aah5309">doi.org/10.1126/science.aah5309</a>',
+    'Cartes biométriques pour le versement des prestations sociales en Inde : Muralidharan, Niehaus et Sukhtankar (2016), <i lang="en">American Economic Review</i>, <a href="https://doi.org/10.1257/aer.20141346">doi.org/10.1257/aer.20141346</a>',
+    'Arrivée de l’internet à haut débit et emploi en Afrique : Hjort et Poulsen (2019), <i lang="en">American Economic Review</i>, <a href="https://doi.org/10.1257/aer.20161385">doi.org/10.1257/aer.20161385</a>',
+    'Assistant d’intelligence artificielle générative pour des agents de service client : Brynjolfsson, Li et Raymond (2025), <i lang="en">Quarterly Journal of Economics</i>, <a href="https://doi.org/10.1093/qje/qjae044">doi.org/10.1093/qje/qjae044</a>',
+    'Apprentissage automatique et données téléphoniques pour cibler l’aide au Togo : Aiken et al. (2022), <i lang="en">Nature</i>, <a href="https://doi.org/10.1038/s41586-022-04484-9">doi.org/10.1038/s41586-022-04484-9</a>']},
+  {'id': 'notes', 'h2': 'Notes de politique', 'soon': {'kind': 'text', 'lead': 'Les notes de politique de la commission seront publiées sur cette page.',
+                'more': 'Le bureau a invité chaque commission sectorielle à en préparer dans son domaine.'}},
+  {'id': 'rejoindre', 'h2': 'Rejoindre la commission', 'paras': [
+    'La commission est ouverte à tous les membres de l’AMCIPP qui travaillent sur ces questions. Pour la rejoindre, il suffit d’écrire à {email}.'],
+   'more': ('commissions', 'Toutes les commissions')},
+ ]},
+ 'ar': {'label': 'لجنة قطاعية', 'title': 'الرقمنة والذكاء الاصطناعي', 'commission': True,
+        'coord': ('Amina Nafid', 'المنسقة', ''),
+        'dek': 'تجمع اللجنة أعضاء الجمعية الذين يقيّمون سياسات التحول الرقمي واستعمالات الذكاء الاصطناعي في العمل العمومي وفي الاقتصاد.',
+        'sections': [
+  {'id': 'champ', 'h2': 'مجال اللجنة',   # the picture joins this section once the generated image is approved
+   'paras': [
+    'الأداء عبر الهاتف المحمول، والخدمات العمومية عبر الإنترنت، والهوية الرقمية، والذكاء الاصطناعي: يغيّر التحول الرقمي طريقة ولوج الأسر إلى الخدمات، وطريقة إنتاج المقاولات، وطريقة عمل الدولة. وتسير هذه التحولات بسرعة، ويجب قياس آثارها على التشغيل والإدماج وجودة الخدمات العمومية بالصرامة نفسها التي تقاس بها آثار أي سياسة أخرى.',
+    'وفي المغرب، تقوم استراتيجية «المغرب الرقمي 2030»، التي أُطلقت في شتنبر 2024، على محورين هما الإدارة الرقمية والاقتصاد الرقمي. وتسعى اللجنة إلى قياس ما تغيّره هذه السياسات بالنسبة للمرتفقين والمقاولات والإدارات، وإلى جعل هذه النتائج مفيدة لمن يصممونها.']},
+  {'id': 'themes', 'h2': 'محاور العمل', 'items': [
+    ('administration-numerique', 'الإدارة الرقمية', 'رقمنة المساطر، والخدمات العمومية عبر الإنترنت، والهوية الرقمية؛ وبالمغرب، استراتيجية «المغرب الرقمي 2030».'),
+    ('inclusion-numerique', 'الإدماج المالي الرقمي', 'الأداء عبر الهاتف المحمول، والنقود الإلكترونية، وولوج الأسر محدودة الدخل إلى الخدمات المالية الرقمية.'),
+    ('ia-travail', 'الذكاء الاصطناعي والتشغيل والإنتاجية', 'آثار الأتمتة والذكاء الاصطناعي على مناصب الشغل والمهارات والإنتاجية.'),
+    ('donnees-algorithmes', 'المعطيات والخوارزميات في العمل العمومي', 'الاستهداف والتوقع ودعم القرار بالاعتماد على المعطيات؛ وانحيازات الخوارزميات وشفافيتها.'),
+    ('infrastructures', 'البنيات التحتية والفجوة الرقمية', 'الولوج إلى الإنترنت ذي الصبيب العالي، وتغطية العالم القروي، والاستعمالات الرقمية للأسر.')]},
+  {'id': 'references', 'h2': 'تقييمات مرجعية', 'paras': [
+    'بعض التقييمات الصارمة، في العالم وفي إفريقيا، تبيّن ما تعنيه اللجنة بتقييم الأثر.'], 'list': [
+    'الأداء عبر الهاتف المحمول والخروج من الفقر بكينيا: <span dir="ltr" lang="en">Suri &amp; Jack (2016), <i>Science</i>, <a href="https://doi.org/10.1126/science.aah5309">doi.org/10.1126/science.aah5309</a></span>',
+    'البطاقات البيومترية لصرف الإعانات الاجتماعية بالهند: <span dir="ltr" lang="en">Muralidharan, Niehaus &amp; Sukhtankar (2016), <i>American Economic Review</i>, <a href="https://doi.org/10.1257/aer.20141346">doi.org/10.1257/aer.20141346</a></span>',
+    'وصول الإنترنت السريع والتشغيل بإفريقيا: <span dir="ltr" lang="en">Hjort &amp; Poulsen (2019), <i>American Economic Review</i>, <a href="https://doi.org/10.1257/aer.20161385">doi.org/10.1257/aer.20161385</a></span>',
+    'مساعد ذكاء اصطناعي توليدي لوكلاء خدمة الزبناء: <span dir="ltr" lang="en">Brynjolfsson, Li &amp; Raymond (2025), <i>Quarterly Journal of Economics</i>, <a href="https://doi.org/10.1093/qje/qjae044">doi.org/10.1093/qje/qjae044</a></span>',
+    'التعلم الآلي ومعطيات الهاتف لاستهداف المساعدات بالتوغو: <span dir="ltr" lang="en">Aiken et al. (2022), <i>Nature</i>, <a href="https://doi.org/10.1038/s41586-022-04484-9">doi.org/10.1038/s41586-022-04484-9</a></span>']},
+  {'id': 'notes', 'h2': 'مذكرات السياسات', 'soon': {'kind': 'text', 'lead': 'ستُنشر مذكرات السياسات الخاصة باللجنة في هذه الصفحة.',
+                'more': 'دعا المكتب كل لجنة قطاعية إلى إعدادها في مجالها.'}},
+  {'id': 'rejoindre', 'h2': 'الانضمام إلى اللجنة', 'paras': [
+    'اللجنة مفتوحة في وجه جميع أعضاء الجمعية الذين يشتغلون على هذه القضايا، ويكفي للانضمام إليها مراسلة {email}.'],
+   'more': ('commissions', 'جميع اللجان')},
+ ]},
+ 'en': {'label': 'Sectoral committee', 'title': 'Digitalisation and artificial intelligence', 'commission': True,
+        'coord': ('Amina Nafid', 'Coordinator', ''),
+        'dek': 'The committee brings together AMCIPP members who evaluate digital transformation policies and the uses of artificial intelligence in government and the economy.',
+        'sections': [
+  {'id': 'champ', 'h2': 'Scope',   # the picture joins this section once the generated image is approved
+   'paras': [
+    'Mobile payments, online public services, digital identity, artificial intelligence: digital transformation is changing how households reach services, how firms produce and how the state acts. These changes move fast, and their effects on jobs, inclusion and the quality of public services need to be measured with the same rigour as those of any other policy.',
+    'In Morocco, the Digital Morocco 2030 strategy, launched in September 2024, is built on two axes, digital government and the digital economy. The committee sets out to measure what these policies change for users, firms and administrations, and to make those results useful to the people who design them.']},
+  {'id': 'themes', 'h2': 'Themes', 'items': [
+    ('administration-numerique', 'Digital government', 'Paperless procedures, online public services, digital identity; in Morocco, the Digital Morocco 2030 strategy.'),
+    ('inclusion-numerique', 'Digital financial inclusion', 'Mobile payments, e-money, access to online financial services for low-income households.'),
+    ('ia-travail', 'Artificial intelligence, jobs and productivity', 'Effects of automation and artificial intelligence on jobs, skills and productivity.'),
+    ('donnees-algorithmes', 'Data and algorithms in public action', 'Targeting, forecasting and decision support based on data; bias and the transparency of algorithms.'),
+    ('infrastructures', 'Infrastructure and the digital divide', 'Access to broadband, rural coverage, households’ digital uses.')]},
+  {'id': 'references', 'h2': 'Reference evaluations', 'paras': [
+    'A few rigorous evaluations, around the world and in Africa, show what the committee means by impact evaluation.'], 'list': [
+    'Mobile money and moving out of poverty in Kenya: Suri and Jack (2016), <i>Science</i>, <a href="https://doi.org/10.1126/science.aah5309">doi.org/10.1126/science.aah5309</a>',
+    'Biometric smartcards for paying social benefits in India: Muralidharan, Niehaus and Sukhtankar (2016), <i>American Economic Review</i>, <a href="https://doi.org/10.1257/aer.20141346">doi.org/10.1257/aer.20141346</a>',
+    'The arrival of fast internet and employment in Africa: Hjort and Poulsen (2019), <i>American Economic Review</i>, <a href="https://doi.org/10.1257/aer.20161385">doi.org/10.1257/aer.20161385</a>',
+    'A generative AI assistant for customer support agents: Brynjolfsson, Li and Raymond (2025), <i>Quarterly Journal of Economics</i>, <a href="https://doi.org/10.1093/qje/qjae044">doi.org/10.1093/qje/qjae044</a>',
+    'Machine learning and phone data to target aid in Togo: Aiken et al. (2022), <i>Nature</i>, <a href="https://doi.org/10.1038/s41586-022-04484-9">doi.org/10.1038/s41586-022-04484-9</a>']},
+  {'id': 'notes', 'h2': 'Policy notes', 'soon': {'kind': 'text', 'lead': 'The committee’s policy notes will be published on this page.',
+                'more': 'The executive board has invited each sectoral committee to prepare them in its field.'}},
+  {'id': 'rejoindre', 'h2': 'Joining the committee', 'paras': [
+    'The committee is open to all AMCIPP members who work on these questions. To join, write to {email}.'],
+   'more': ('commissions', 'All committees')},
+ ]},
+}
+
+P['com-donnees'] = {
+ 'fr': {'label': 'Commission transversale', 'title': 'Données et données ouvertes', 'commission': True,
+        'coord': ('Rachid Maataoui', 'Coordinateur', _INST['um5-agdal']['fr']),
+        'dek': 'La commission réunit les membres de l’AMCIPP qui travaillent sur les données de l’évaluation : leur collecte, leur qualité, leur documentation, leur partage et leur usage éthique.',
+        'sections': [
+  {'id': 'champ', 'h2': 'Champ',
+   'img': ('commission-donnees-380.jpg', 380, 208, 'Deux diagrammes circulaires en pétales colorés montrant, mois par mois, les causes de décès des soldats britanniques pendant la guerre de Crimée.', 'commission-donnees-760.jpg'),
+   'img_credit': 'Florence Nightingale, <i lang="en">Diagram of the causes of mortality in the army in the East</i>, 1858.',
+   'paras': [
+    'Les évaluations d’impact reposent sur des données dont les sources sont de plus en plus variées, des enquêtes auprès des ménages et des registres administratifs jusqu’aux images satellitaires et aux données de téléphonie mobile, et chacune de ces sources pose des exigences de qualité, de confidentialité et de transparence. En économie, les revues exigent de plus en plus que les auteurs publient les données et les programmes qui permettent de reproduire leurs résultats.',
+    'Au Maroc, la loi n° 31-13 relative au droit d’accès à l’information, entrée en vigueur en 2019, ouvre l’accès aux informations détenues par les administrations, et la loi n° 09-08 encadre depuis 2009 la protection des données personnelles. La commission appuie les travaux de l’association sur la collecte, le traitement, la documentation et le partage des données, et veille au respect des règles d’éthique.']},
+  {'id': 'missions', 'h2': 'Missions', 'items': [
+    ('collecte', 'Collecte des données', 'Conception des questionnaires et des protocoles d’enquête, échantillonnage, travail de terrain.'),
+    ('qualite', 'Traitement et qualité', 'Nettoyage des bases, contrôles de qualité, construction des indicateurs.'),
+    ('reproduction', 'Documentation et reproduction', 'Dictionnaires des variables, programmes commentés, dossiers de réplication des études de l’association.'),
+    ('ethique', 'Éthique et protection des données', 'Consentement éclairé, anonymisation, respect de la loi n° 09-08 sur la protection des données personnelles.'),
+    ('ouverture', 'Données ouvertes', 'Recensement des bases de données utiles à l’évaluation, partage des données produites par les membres.')]},
+  {'id': 'references', 'h2': 'Textes de référence', 'paras': [
+    'Quelques textes de référence sur la qualité, la transparence et le partage des données de recherche.'], 'list': [
+    'Principes FAIR pour la gestion des données scientifiques : Wilkinson et al. (2016), <i lang="en">Scientific Data</i>, <a href="https://doi.org/10.1038/sdata.2016.18">doi.org/10.1038/sdata.2016.18</a>',
+    'Transparence de la recherche en sciences sociales : Miguel et al. (2014), <i lang="en">Science</i>, <a href="https://doi.org/10.1126/science.1245317">doi.org/10.1126/science.1245317</a>',
+    'Transparence, reproductibilité et crédibilité de la recherche en économie : Christensen et Miguel (2018), <i lang="en">Journal of Economic Literature</i>, <a href="https://doi.org/10.1257/jel.20171350">doi.org/10.1257/jel.20171350</a>',
+    'Reproductibilité et réplicabilité en économie : Vilhuber (2020), <i lang="en">Harvard Data Science Review</i>, <a href="https://doi.org/10.1162/99608f92.4f6b9e67">doi.org/10.1162/99608f92.4f6b9e67</a>']},
+  {'id': 'rejoindre', 'h2': 'Rejoindre la commission', 'paras': [
+    'La commission est ouverte à tous les membres de l’AMCIPP qui travaillent sur ces questions. Pour la rejoindre, il suffit d’écrire à {email}.'],
+   'more': ('commissions', 'Toutes les commissions')},
+ ]},
+ 'ar': {'label': 'لجنة أفقية', 'title': 'المعطيات والمعطيات المفتوحة', 'commission': True,
+        'coord': ('Rachid Maataoui', 'المنسق', _INST['um5-agdal']['ar']),
+        'dek': 'تجمع اللجنة أعضاء الجمعية الذين يشتغلون على معطيات التقييم: جمعها وجودتها وتوثيقها وتقاسمها واستعمالها الأخلاقي.',
+        'sections': [
+  {'id': 'champ', 'h2': 'مجال اللجنة',
+   'img': ('commission-donnees-380.jpg', 380, 208, 'مخططان دائريان بقطاعات ملونة يبيّنان، شهرًا بشهر، أسباب وفيات الجنود البريطانيين خلال حرب القرم.', 'commission-donnees-760.jpg'),
+   'img_credit': 'فلورنس نايتنغيل، «مخطط أسباب الوفيات في الجيش بالشرق»، 1858.',
+   'paras': [
+    'تعتمد تقييمات الأثر على معطيات تتنوع مصادرها أكثر فأكثر، من البحوث لدى الأسر والسجلات الإدارية إلى صور الأقمار الاصطناعية ومعطيات الهاتف المحمول، ويطرح كل مصدر منها متطلبات في الجودة والسرية والشفافية. وفي علم الاقتصاد، صارت المجلات تشترط أكثر فأكثر أن ينشر الباحثون المعطيات والبرامج التي تسمح بإعادة إنتاج نتائجهم.',
+    'وفي المغرب، يفتح القانون رقم 31.13 المتعلق بالحق في الحصول على المعلومات، الذي دخل حيز التنفيذ سنة 2019، الولوج إلى المعلومات التي تحوزها الإدارات، ويؤطر القانون رقم 09.08 منذ سنة 2009 حماية المعطيات الشخصية. وتدعم اللجنة أعمال الجمعية في جمع المعطيات ومعالجتها وتوثيقها وتقاسمها، وتسهر على احترام قواعد الأخلاقيات.']},
+  {'id': 'missions', 'h2': 'المهام', 'items': [
+    ('collecte', 'جمع المعطيات', 'إعداد الاستمارات وبروتوكولات البحث، والمعاينة، والعمل الميداني.'),
+    ('qualite', 'المعالجة والجودة', 'تنقية القواعد، ومراقبة الجودة، وبناء المؤشرات.'),
+    ('reproduction', 'التوثيق وإعادة الإنتاج', 'قواميس المتغيرات، والبرامج المشروحة، وملفات إعادة إنتاج دراسات الجمعية.'),
+    ('ethique', 'الأخلاقيات وحماية المعطيات', 'الموافقة المستنيرة، وإخفاء الهوية، واحترام القانون رقم 09.08 المتعلق بحماية المعطيات الشخصية.'),
+    ('ouverture', 'المعطيات المفتوحة', 'جرد قواعد المعطيات المفيدة للتقييم، وتقاسم المعطيات التي ينتجها الأعضاء.')]},
+  {'id': 'references', 'h2': 'نصوص مرجعية', 'paras': [
+    'بعض النصوص المرجعية حول جودة معطيات البحث وشفافيتها وتقاسمها.'], 'list': [
+    'مبادئ FAIR لتدبير المعطيات العلمية: <span dir="ltr" lang="en">Wilkinson et al. (2016), <i>Scientific Data</i>, <a href="https://doi.org/10.1038/sdata.2016.18">doi.org/10.1038/sdata.2016.18</a></span>',
+    'شفافية البحث في العلوم الاجتماعية: <span dir="ltr" lang="en">Miguel et al. (2014), <i>Science</i>, <a href="https://doi.org/10.1126/science.1245317">doi.org/10.1126/science.1245317</a></span>',
+    'الشفافية وقابلية إعادة الإنتاج ومصداقية البحث الاقتصادي: <span dir="ltr" lang="en">Christensen &amp; Miguel (2018), <i>Journal of Economic Literature</i>, <a href="https://doi.org/10.1257/jel.20171350">doi.org/10.1257/jel.20171350</a></span>',
+    'قابلية إعادة الإنتاج والتكرار في علم الاقتصاد: <span dir="ltr" lang="en">Vilhuber (2020), <i>Harvard Data Science Review</i>, <a href="https://doi.org/10.1162/99608f92.4f6b9e67">doi.org/10.1162/99608f92.4f6b9e67</a></span>']},
+  {'id': 'rejoindre', 'h2': 'الانضمام إلى اللجنة', 'paras': [
+    'اللجنة مفتوحة في وجه جميع أعضاء الجمعية الذين يشتغلون على هذه القضايا، ويكفي للانضمام إليها مراسلة {email}.'],
+   'more': ('commissions', 'جميع اللجان')},
+ ]},
+ 'en': {'label': 'Cross-cutting committee', 'title': 'Data and open data', 'commission': True,
+        'coord': ('Rachid Maataoui', 'Coordinator', _INST['um5-agdal']['en']),
+        'dek': 'The committee brings together AMCIPP members who work on evaluation data: how it is collected, checked, documented, shared and used ethically.',
+        'sections': [
+  {'id': 'champ', 'h2': 'Scope',
+   'img': ('commission-donnees-380.jpg', 380, 208, 'Two polar area diagrams in coloured wedges showing, month by month, the causes of death of British soldiers in the Crimean War.', 'commission-donnees-760.jpg'),
+   'img_credit': 'Florence Nightingale, <i>Diagram of the causes of mortality in the army in the East</i>, 1858.',
+   'paras': [
+    'Impact evaluations rely on data from increasingly varied sources, from household surveys and administrative registers to satellite images and mobile phone records, and each of these sources raises its own demands of quality, confidentiality and transparency. In economics, journals increasingly require authors to publish the data and code that reproduce their results.',
+    'In Morocco, law 31-13 on the right of access to information, in force since 2019, opens access to information held by public bodies, and law 09-08 has governed the protection of personal data since 2009. The committee supports the association’s work on collecting, processing, documenting and sharing data, and sees that ethical rules are respected.']},
+  {'id': 'missions', 'h2': 'Tasks', 'items': [
+    ('collecte', 'Data collection', 'Questionnaire and survey protocol design, sampling, fieldwork.'),
+    ('qualite', 'Processing and quality', 'Data cleaning, quality checks, construction of indicators.'),
+    ('reproduction', 'Documentation and replication', 'Codebooks, commented code, replication packages for the association’s studies.'),
+    ('ethique', 'Ethics and data protection', 'Informed consent, anonymisation, compliance with law 09-08 on personal data protection.'),
+    ('ouverture', 'Open data', 'Inventory of datasets useful for evaluation, sharing of data produced by members.')]},
+  {'id': 'references', 'h2': 'Reference texts', 'paras': [
+    'A few reference texts on the quality, transparency and sharing of research data.'], 'list': [
+    'The FAIR principles for scientific data management: Wilkinson et al. (2016), <i>Scientific Data</i>, <a href="https://doi.org/10.1038/sdata.2016.18">doi.org/10.1038/sdata.2016.18</a>',
+    'Transparency in social science research: Miguel et al. (2014), <i>Science</i>, <a href="https://doi.org/10.1126/science.1245317">doi.org/10.1126/science.1245317</a>',
+    'Transparency, reproducibility and the credibility of economics research: Christensen and Miguel (2018), <i>Journal of Economic Literature</i>, <a href="https://doi.org/10.1257/jel.20171350">doi.org/10.1257/jel.20171350</a>',
+    'Reproducibility and replicability in economics: Vilhuber (2020), <i>Harvard Data Science Review</i>, <a href="https://doi.org/10.1162/99608f92.4f6b9e67">doi.org/10.1162/99608f92.4f6b9e67</a>']},
+  {'id': 'rejoindre', 'h2': 'Joining the committee', 'paras': [
+    'The committee is open to all AMCIPP members who work on these questions. To join, write to {email}.'],
+   'more': ('commissions', 'All committees')},
+ ]},
+}
+
 _DOMAINS = ['com-capital', 'com-pauvrete', 'com-climat',
-            'com-secteurs', 'com-gouvernance', 'commissions#digitalisation-ia']
+            'com-secteurs', 'com-gouvernance', 'com-digital' if COM_DIGITAL_READY else 'commissions#digitalisation-ia']
 
 # The journal: its own pages, masthead and sub-navigation (journal.py).
 from journal import pages as _journal_pages, UI as JUI, KEYS as JKEYS, BLURB as JBLURB
@@ -1061,7 +1227,7 @@ RUBRICS = [
   'news'),
 ]
 # Which rubric a page belongs to, for the mark under the bar's label.
-PAGE_RUBRIC = {'ressources': 'ressources', 'commissions': 'domaines', 'com-pauvrete': 'domaines', 'com-secteurs': 'domaines', 'com-climat': 'domaines', 'com-capital': 'domaines', 'com-gouvernance': 'domaines', 'activites': 'activites', 'commanditaires': 'activites', 'projets': 'activites',
+PAGE_RUBRIC = {'ressources': 'ressources', 'commissions': 'domaines', 'com-pauvrete': 'domaines', 'com-secteurs': 'domaines', 'com-climat': 'domaines', 'com-capital': 'domaines', 'com-gouvernance': 'domaines', 'com-digital': 'domaines', 'com-donnees': 'domaines', 'activites': 'activites', 'commanditaires': 'activites', 'projets': 'activites',
                'revue': 'revue', 'publications': 'publications', 'veille': 'publications',
                'apropos': 'apropos', 'mission': 'apropos', 'actualites': 'actualites'}
 GROUPS = {
@@ -1290,6 +1456,16 @@ LOGO_ALT = {'fr': ('Logo de l’AMCIPP en couleurs', 'Logo de l’AMCIPP en blan
 DESC['com-pauvrete'] = {'fr': 'La commission Pauvreté, inégalités et inclusion de l’AMCIPP : son champ, ses thèmes de travail, des évaluations de référence dans le monde et au Maroc, et comment la rejoindre.',
                         'ar': 'لجنة الفقر والفوارق والإدماج بالجمعية: مجالها ومحاور عملها وتقييمات مرجعية في العالم وبالمغرب، وكيفية الانضمام إليها.',
                         'en': 'AMCIPP’s committee on poverty, inequality and inclusion: its scope, its themes, reference evaluations around the world and in Morocco, and how to join it.'}
+if not COM_DIGITAL_READY:   # held back from the build until its picture is approved
+    from content import SLUG as _SLUG
+    for _l in _SLUG:
+        _SLUG[_l].pop('com-digital', None)
+DESC['com-donnees'] = {'fr': 'La commission Données et données ouvertes de l’AMCIPP : son champ, ses missions, des textes de référence et comment la rejoindre.',
+                       'ar': 'لجنة المعطيات والمعطيات المفتوحة بالجمعية: مجالها ومهامها ونصوص مرجعية وكيفية الانضمام إليها.',
+                       'en': 'AMCIPP’s committee on data and open data: its scope, its tasks, reference texts and how to join it.'}
+DESC['com-digital'] = {'fr': 'La commission Digitalisation et intelligence artificielle de l’AMCIPP : son champ, ses thèmes de travail, des évaluations de référence et comment la rejoindre.',
+                       'ar': 'لجنة الرقمنة والذكاء الاصطناعي بالجمعية: مجالها ومحاور عملها وتقييمات مرجعية وكيفية الانضمام إليها.',
+                       'en': 'AMCIPP’s committee on digitalisation and artificial intelligence: its scope, its themes, reference evaluations and how to join it.'}
 DESC['com-gouvernance'] = {'fr': 'La commission Gouvernance et institutions de l’AMCIPP : son champ, ses thèmes de travail, des évaluations de référence et comment la rejoindre.',
                           'ar': 'لجنة الحكامة والمؤسسات بالجمعية: مجالها ومحاور عملها وتقييمات مرجعية وكيفية الانضمام إليها.',
                           'en': 'AMCIPP’s committee on governance and institutions: its scope, its themes, reference evaluations and how to join it.'}
@@ -1341,10 +1517,18 @@ if _CSHOW:  # the 2027 conference section, its entry on the Activities page and 
 
 # The same row on the other rubrics that have several pages
 SUBNAVS = {'apropos': SUBNAV,
- 'domaines': {'keys': ['commissions', 'com-capital', 'com-pauvrete', 'com-climat', 'com-secteurs', 'com-gouvernance'],   # a commission joins the row once its page is done
-  'fr': {'aria': 'Pages des commissions', 'commissions': 'Vue d’ensemble', 'com-pauvrete': 'Pauvreté, inégalités et inclusion', 'com-secteurs': 'Secteurs productifs', 'com-climat': 'Climat et territoires', 'com-capital': 'Capital humain', 'com-gouvernance': 'Gouvernance'},
-  'ar': {'aria': 'صفحات اللجان', 'commissions': 'نظرة عامة', 'com-pauvrete': 'الفقر والفوارق والإدماج', 'com-secteurs': 'القطاعات الإنتاجية', 'com-climat': 'المناخ والتنمية الترابية', 'com-capital': 'الرأسمال البشري', 'com-gouvernance': 'الحكامة'},
-  'en': {'aria': 'Committee pages', 'commissions': 'Overview', 'com-pauvrete': 'Poverty, inequality and inclusion', 'com-secteurs': 'Productive sectors', 'com-climat': 'Climate and territories', 'com-capital': 'Human capital', 'com-gouvernance': 'Governance'}},
+ 'domaines': {'keys': ['commissions', 'com-capital', 'com-donnees'],   # two groups, each opening a second row of its committees
+  'groups': {'com-capital': ['com-capital', 'com-pauvrete', 'com-climat', 'com-secteurs', 'com-gouvernance'] + (['com-digital'] if COM_DIGITAL_READY else []),
+             'com-donnees': ['com-donnees']},
+  'fr': {'aria': 'Pages des commissions', 'aria2': 'Commissions de ce groupe', 'commissions': 'Vue d’ensemble', 'com-capital': 'Commissions sectorielles', 'com-donnees': 'Commissions transversales',
+         'sub': {'com-capital': 'Capital humain', 'com-pauvrete': 'Pauvreté, inégalités et inclusion', 'com-climat': 'Climat et territoires', 'com-secteurs': 'Secteurs productifs',
+                 'com-gouvernance': 'Gouvernance', 'com-digital': 'Digitalisation et IA', 'com-donnees': 'Données et données ouvertes'}},
+  'ar': {'aria': 'صفحات اللجان', 'aria2': 'لجان هذه المجموعة', 'commissions': 'نظرة عامة', 'com-capital': 'اللجان القطاعية', 'com-donnees': 'اللجان الأفقية',
+         'sub': {'com-capital': 'الرأسمال البشري', 'com-pauvrete': 'الفقر والفوارق والإدماج', 'com-climat': 'المناخ والتنمية الترابية', 'com-secteurs': 'القطاعات الإنتاجية',
+                 'com-gouvernance': 'الحكامة', 'com-digital': 'الرقمنة والذكاء الاصطناعي', 'com-donnees': 'المعطيات والمعطيات المفتوحة'}},
+  'en': {'aria': 'Committee pages', 'aria2': 'Committees in this group', 'commissions': 'Overview', 'com-capital': 'Sectoral committees', 'com-donnees': 'Cross-cutting committees',
+         'sub': {'com-capital': 'Human capital', 'com-pauvrete': 'Poverty, inequality and inclusion', 'com-climat': 'Climate and territories', 'com-secteurs': 'Productive sectors',
+                 'com-gouvernance': 'Governance', 'com-digital': 'Digitalisation and AI', 'com-donnees': 'Data and open data'}}},
  'revue': {'keys': JKEYS, **{_l: {'aria': JUI[_l]['aria'], **JUI[_l]['nav']} for _l in ('fr', 'ar', 'en')}},
  'activites': {'keys': ['activites', 'commanditaires', 'projets'],
   'fr': {'aria': 'Pages de la rubrique Activités', 'activites': 'Vue d’ensemble', 'commanditaires': 'Évaluations sur commande', 'projets': 'Projets et partenariats'},
