@@ -901,6 +901,7 @@ html:has(dialog.bio[open]){overflow:hidden}
 .cm-sub .cm-when,.cm-sub .cm-status{margin:0;padding:0;border:0;font:400 15px/22px var(--sans);color:var(--muted)}
 @media (max-width:720px){.cm-home .wrap{padding-top:36px;padding-bottom:32px}.cm-title{font-size:30px;line-height:38px}[dir=rtl] .cm-title{font-size:28px;line-height:42px}.cm-when{font-size:18px}}
 .cal,.axes,.rl,.ppl{list-style:none;margin:8px 0 0;padding:0}
+.cal+p,.axes+p,.rl+p,.ppl+p{margin-top:28px}  /* a link under a ruled list no longer touches its last rule */
 .cal li{display:grid;grid-template-columns:minmax(200px,250px) 1fr;gap:2px 28px;padding:15px 0;border-top:1px solid var(--rule)}
 .cal li:last-child,.axes li:last-child,.rl li:last-child{border-bottom:1px solid var(--rule)}
 .cal-d{font:500 18px/28px var(--display);color:var(--head)}
