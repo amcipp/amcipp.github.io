@@ -1553,10 +1553,6 @@ GROUPS = {
  'reunir': {'fr': 'Rencontres scientifiques', 'ar': 'اللقاءات العلمية', 'en': 'Scientific meetings'},
  'la-revue': {'fr': 'Présentation', 'ar': 'تقديم', 'en': 'Overview'},
  'travaux': {'fr': 'Travaux de l’association', 'ar': 'أعمال الجمعية', 'en': 'The association’s work'},
- 'qui': {'fr': 'Qui sommes-nous', 'ar': 'من نحن', 'en': 'The association'},
- 'mission-engagements': {'fr': 'Mission et engagements', 'ar': 'الرسالة والالتزامات', 'en': 'Mission and commitments'},
- 'organisation': {'fr': 'Notre organisation', 'ar': 'تنظيم الجمعية', 'en': 'How we are organised'},
- 'explorer': {'fr': 'Pour aller plus loin', 'ar': 'للمزيد', 'en': 'Keep exploring'},
 }
 DRAWER_UI = {
  'fr': {'featured': 'À la une', 'back': 'Toutes les rubriques', 'results': 'Résultats de la recherche'},
