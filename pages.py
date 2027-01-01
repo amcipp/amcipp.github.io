@@ -199,19 +199,19 @@ P['publications'] = {
  'fr': {'label': 'Publications', 'title': 'Publications de l’AMCIPP', 'dek': '', 'sections': [
   {'id': 'cahiers', 'h2': 'Cahiers de recherche et notes de politique', 'paras': [
     'Les cahiers de recherche, les notes de politique et les rapports publiés au nom de l’association sont validés par le conseil scientifique et d’éthique ou, à défaut, par un comité désigné par le président.',
-    'L’association encourage la publication de tous les résultats, y compris non concluants, afin de limiter les biais de publication.'],
+    'L’association encourage la publication des résultats, y compris non concluants, afin de limiter les biais de publication.'],
    'soon': {'kind': 'text', 'lead': 'Les premiers cahiers de recherche et notes de politique de l’AMCIPP paraîtront sur cette page.'}},
  ]},
  'ar': {'label': 'المنشورات', 'title': 'منشورات الجمعية', 'dek': '', 'sections': [
   {'id': 'cahiers', 'h2': 'دفاتر البحث ومذكرات السياسات', 'paras': [
     'تُعرض دفاتر البحث ومذكرات السياسات والتقارير التي تصدر باسم الجمعية على المجلس العلمي والأخلاقي للمصادقة، أو على لجنة يعيّنها الرئيس عند الاقتضاء.',
-    'وتشجع الجمعية على نشر جميع النتائج، بما فيها غير الحاسمة، للحد من تحيز النشر.'],
+    'وتشجع الجمعية على نشر النتائج، بما فيها غير الحاسمة، للحد من تحيز النشر.'],
    'soon': {'kind': 'text', 'lead': 'ستصدر في هذه الصفحة أولى دفاتر البحث ومذكرات السياسات التي تنشرها الجمعية.'}},
  ]},
  'en': {'label': 'Publications', 'title': 'AMCIPP publications', 'dek': '', 'sections': [
   {'id': 'cahiers', 'h2': 'Research papers and policy briefs', 'paras': [
     'Research papers, policy briefs and reports published in the association’s name are approved by the scientific and ethics council or, failing that, by a committee appointed by the president.',
-    'The association encourages the publication of all results, including inconclusive ones, to limit publication bias.'],
+    'The association encourages the publication of results, including inconclusive ones, to limit publication bias.'],
    'soon': {'kind': 'text', 'lead': 'AMCIPP’s first research papers and policy briefs will appear on this page.'}},
  ]},
 }
@@ -1193,7 +1193,7 @@ P['com-evenements'] = {
    'img_credit': 'Le quartet d’Anscombe, quatre séries de données aux moyennes, variances et droites de régression identiques, d’après Francis J.&nbsp;Anscombe, 1973.',
    'paras': [
     'Les résultats d’une évaluation ne changent les politiques que s’ils parviennent, sous une forme utilisable, à ceux qui les conçoivent et les financent. Leur diffusion pose aussi une question d’exactitude, car les résultats significatifs sont plus souvent publiés que les autres, et la littérature publiée peut alors surestimer les effets des programmes. Les chercheurs y répondent par l’enregistrement préalable des études, la publication des résultats non concluants et des formats écrits pour les décideurs, comme les notes de politique.',
-    'L’AMCIPP encourage la publication de tous les résultats, y compris non concluants, et prépare son colloque du 6 mai 2027 à Rabat. La commission organise les manifestations scientifiques de l’association, diffuse les travaux de ses membres et fait connaître ses activités aux décideurs, aux chercheurs et au public.']},
+    'L’AMCIPP encourage la publication des résultats, y compris non concluants, et prépare son colloque du 6 mai 2027 à Rabat. La commission organise les manifestations scientifiques de l’association, diffuse les travaux de ses membres et fait connaître ses activités aux décideurs, aux chercheurs et au public.']},
   {'id': 'missions', 'h2': 'Missions', 'items': [
     ('colloques', 'Colloques et conférences', 'Organisation des manifestations scientifiques de l’association, dont le [[colloque|colloque du 6 mai 2027 à Rabat]], et des conférences et séminaires ouverts aux chercheurs et aux praticiens.'),
     ('cahiers', 'Cahiers de recherche', 'Diffusion des travaux des membres sous forme de cahiers de recherche, avant leur publication dans des revues, sur la [[publications|page des publications]].'),
@@ -1220,7 +1220,7 @@ P['com-evenements'] = {
    'img_credit': 'رباعية أنسكومب، أربع مجموعات معطيات لها المتوسطات والتباينات وخطوط الانحدار نفسها، حسب فرانسيس أنسكومب، 1973.',
    'paras': [
     'لا تغيّر نتائج التقييم السياسات إلا إذا بلغت، في صيغة قابلة للاستعمال، من يصممون هذه السياسات ويموّلونها. ويطرح نشرها أيضًا مسألة الدقة، لأن النتائج الدالة إحصائيًا تُنشر أكثر من غيرها، فيمكن أن تبالغ الأدبيات المنشورة في تقدير آثار البرامج. ويواجه الباحثون ذلك بالتسجيل المسبق للدراسات، ونشر النتائج غير الحاسمة، واعتماد صيغ مكتوبة لأصحاب القرار، مثل مذكرات السياسات.',
-    'وتشجع الجمعية نشر جميع النتائج، بما فيها النتائج غير الحاسمة، وتحضّر لندوتها المنعقدة يوم 6 ماي 2027 بالرباط. وتنظم اللجنة التظاهرات العلمية للجمعية، وتنشر أعمال أعضائها، وتعرّف بأنشطتها لدى أصحاب القرار والباحثين والجمهور.']},
+    'وتشجع الجمعية نشر النتائج، بما فيها النتائج غير الحاسمة، وتحضّر لندوتها المنعقدة يوم 6 ماي 2027 بالرباط. وتنظم اللجنة التظاهرات العلمية للجمعية، وتنشر أعمال أعضائها، وتعرّف بأنشطتها لدى أصحاب القرار والباحثين والجمهور.']},
   {'id': 'missions', 'h2': 'المهام', 'items': [
     ('colloques', 'الندوات والمؤتمرات', 'تنظيم التظاهرات العلمية للجمعية، ومنها [[colloque|ندوة 6 ماي 2027 بالرباط]]، والمؤتمرات والحلقات الدراسية المفتوحة للباحثين والممارسين.'),
     ('cahiers', 'دفاتر البحث', 'نشر أعمال الأعضاء في شكل دفاتر بحث قبل نشرها في المجلات، على [[publications|صفحة المنشورات]].'),
@@ -1247,7 +1247,7 @@ P['com-evenements'] = {
    'img_credit': 'Anscombe’s quartet, four datasets with identical means, variances and regression lines, after Francis J.&nbsp;Anscombe, 1973.',
    'paras': [
     'Evaluation results change policy only if they reach the people who design and fund it, in a form they can use. Disseminating them also raises a question of accuracy, because significant results are published more often than others, so the published literature can overstate the effects of programmes. Researchers respond with study pre-registration, the publication of inconclusive results and formats written for decision-makers, such as policy briefs.',
-    'AMCIPP encourages the publication of all results, including inconclusive ones, and is preparing its conference of 6 May 2027 in Rabat. The committee organises the association’s scientific events, disseminates its members’ work and makes its activities known to decision-makers, researchers and the public.']},
+    'AMCIPP encourages the publication of results, including inconclusive ones, and is preparing its conference of 6 May 2027 in Rabat. The committee organises the association’s scientific events, disseminates its members’ work and makes its activities known to decision-makers, researchers and the public.']},
   {'id': 'missions', 'h2': 'Tasks', 'items': [
     ('colloques', 'Conferences', 'Organising the association’s scientific events, including the [[colloque|conference of 6 May 2027 in Rabat]], and lectures and seminars open to researchers and practitioners.'),
     ('cahiers', 'Working papers', 'Circulating members’ work as working papers before journal publication, on the [[publications|publications page]].'),
@@ -1644,7 +1644,7 @@ P['engagements'] = {
     'Aucun livrable n’est transmis avant sa validation par le relecteur désigné, et le conseil scientifique et d’éthique organise la relecture des livrables par les pairs (articles 24 et 32).']},
   {'id': 'donnees', 'h2': 'Données ouvertes et réplication', 'paras': [
     'Les données anonymisées et le code de chaque projet sont archivés pendant au moins cinq ans après sa clôture, et peuvent être partagés à des fins de réplication lorsque le contrat le permet (article 51). Une commission transversale est consacrée aux données et aux données ouvertes (article 21).',
-    'L’association encourage la publication de tous les résultats, y compris non concluants, afin de limiter les biais de publication (article 52).']},
+    'L’association encourage la publication des résultats, y compris non concluants, afin de limiter les biais de publication (article 52).']},
   {'id': 'integrite', 'h2': 'Intégrité scientifique', 'paras': [
     'La fabrication ou la falsification de données, le plagiat et la manipulation de résultats constituent des fautes graves, tout comme l’omission volontaire d’un conflit d’intérêts. Ils exposent leur auteur à une procédure disciplinaire, dont la sanction la plus lourde est la révocation (articles 12, 47 et 49).']},
   {'id': 'neutralite', 'h2': 'Neutralité', 'paras': [
@@ -1659,7 +1659,7 @@ P['engagements'] = {
     'ولا يُسلَّم أي مُخرَج قبل مصادقة المراجع المعيَّن عليه، وينظم المجلس العلمي والأخلاقي مراجعة المخرجات من طرف الأقران (المادتان 24 و32).']},
   {'id': 'donnees', 'h2': 'المعطيات المفتوحة وإعادة الإنتاج', 'paras': [
     'تُحفظ المعطيات المجهولة الهوية والشفرة البرمجية لكل مشروع مدة خمس سنوات على الأقل بعد اختتامه، ويمكن تقاسمها لأغراض إعادة الإنتاج إذا سمح العقد بذلك (المادة 51). وتختص لجنة أفقية بالمعطيات والمعطيات المفتوحة (المادة 21).',
-    'وتشجع الجمعية على نشر جميع النتائج، بما فيها غير الحاسمة، للحد من تحيز النشر (المادة 52).']},
+    'وتشجع الجمعية على نشر النتائج، بما فيها غير الحاسمة، للحد من تحيز النشر (المادة 52).']},
   {'id': 'integrite', 'h2': 'النزاهة العلمية', 'paras': [
     'يُعد اختلاق المعطيات أو تزويرها والانتحال والتلاعب بالنتائج أخطاء جسيمة، شأنها شأن الإغفال المتعمد لتضارب المصالح، وتعرّض مرتكبها لمسطرة تأديبية أشد عقوباتها الإقالة (المواد 12 و47 و49).']},
   {'id': 'neutralite', 'h2': 'الحياد', 'paras': [
@@ -1674,7 +1674,7 @@ P['engagements'] = {
     'No deliverable is released until the designated reviewer has approved it, and the scientific and ethics council organises peer review of deliverables (articles 24 and 32).']},
   {'id': 'donnees', 'h2': 'Open data and replication', 'paras': [
     'The anonymised data and code of each project are archived for at least five years after it closes, and may be shared for replication where the contract allows (article 51). One cross-cutting committee is devoted to data and open data (article 21).',
-    'The association encourages the publication of all results, including inconclusive ones, to limit publication bias (article 52).']},
+    'The association encourages the publication of results, including inconclusive ones, to limit publication bias (article 52).']},
   {'id': 'integrite', 'h2': 'Scientific integrity', 'paras': [
     'Fabricating or falsifying data, plagiarism and the manipulation of results are serious misconduct, as is the deliberate failure to declare a conflict of interest. They expose those responsible to disciplinary proceedings, the heaviest sanction being expulsion (articles 12, 47 and 49).']},
   {'id': 'neutralite', 'h2': 'Neutrality', 'paras': [
