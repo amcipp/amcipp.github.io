@@ -2,7 +2,7 @@
 import base64, datetime, glob, hashlib, html as H, json, os, re, shutil, urllib.parse
 from PIL import Image
 from content import (INDEXNOW_KEY, LANGS, DIR, CONTACT, SLUG, MONTHS, T, EXTRA_LABEL, NEWS, UNE, EVENTS, NEWSLETTER, SITE_URL, OG_LOCALE, SHARE_ALT, GOATCOUNTER, SOCIAL, FOLLOW)
-from pages import DESC, P, RUBRICS, PAGE_RUBRIC, GROUPS, DRAWER_UI, SUBNAVS, LOGO_ALT
+from pages import DESC, P, RUBRICS, PAGE_RUBRIC, GROUPS, DRAWER_UI, SUBNAVS, LOGO_ALT, ORG, ORG_REFS
 from veille import NOBEL, FOUNDERS, REFORMS, SEED_NEWS
 from blog import TOPICS, UI as BLOG_UI, IMAGES as BLOG_IMAGES, POSTS, NETWORKS, commons_page
 import colloque as COL
@@ -944,6 +944,24 @@ def soon(lang, d):
     more = f'<p class="soon-more">{d["more"]}</p>' if d.get('more') else ''
     return f'<div class="soon">{art}<div class="soon-tx"><p class="soon-lead">{d["lead"]}</p>{more}</div></div>'
 
+def org_chart(lang, frm):
+    """Gouvernance's chart of bodies: members make up the assembly, which elects the board; the board appoints the
+    council, which advises it, and sets up the committees, which report to it. Each box leads to its part of the page."""
+    o = ORG[lang]
+    dn = '<svg class="oa" width="12" height="44" viewBox="0 0 12 44" aria-hidden="true" focusable="false"><path d="M6 1v41M1.5 36.5 6 42l4.5-5.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'
+    up = '<svg class="oa" width="12" height="44" viewBox="0 0 12 44" aria-hidden="true" focusable="false"><path d="M6 43V2M1.5 7.5 6 2l4.5 5.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'
+    rt = '<svg class="oh" width="72" height="12" viewBox="0 0 72 12" aria-hidden="true" focusable="false"><path d="M1 6h69M64.5 1.5 70 6l-5.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'
+    lf = '<svg class="oh" width="72" height="12" viewBox="0 0 72 12" aria-hidden="true" focusable="false"><path d="M71 6H2M7.5 1.5 2 6l5.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'
+    node = lambda k, to, cls='': (f'<a class="org-n org-{k}{cls}" href="{to}"><span class="org-t">{o[k][0]}</span><span class="org-d">{o[k][1]}</span></a>')
+    one = lambda r, w: f'<div class="org-v" style="grid-row:{r}"><span></span>{dn}<span class="org-l">{w}</span></div>'
+    two = lambda r, w1, w2: f'<div class="org-v org-v2" style="grid-row:{r}"><span class="org-l org-l1">{w1}</span>{dn}{up}<span class="org-l">{w2}</span></div>'
+    return (f'<figure class="org" aria-label="{o["caption"]}"><div class="org-g">'
+            + node('members', href(lang, frm, 'adhesion')) + one(2, o['make']) + node('ag', '#assemblee', ' org-top')
+            + two(4, o['elects'], o['reports']) + node('bureau', '#bureau') + two(6, o['creates'], o['semester']) + node('com', href(lang, frm, 'commissions'))
+            + f'<div class="org-x"><span class="org-l">{o["appoints"]}</span>{rt}{lf}<span class="org-l">{o["advises"]}</span></div>'
+            + f'<p class="org-xm">{o["side"]}</p>'   # on a phone the council stacks under the chain, with this line in place of the arrows
+            + node('conseil', '#conseil', ' org-aux') + '</div></figure>')
+
 def values_grid(items):
     """The four values as a two-by-two grid. On page load a rule draws itself over each value in turn, a pen point
     leading it, then the title and the sentence come in (CSS only, under three seconds, nothing at all with reduced
@@ -1025,6 +1043,10 @@ def render_sections(lang, frm, key, secs):
             nav = JUI[lang]['nav']
             body += ('<ul class="jx">' + ''.join(f'<li><a href="{href(lang, frm, x)}"><span class="jx-t">{nav[x]}</span>'
                      f'<span class="jx-d">{JBLURB[x][lang]}</span>{CHEV_R}</a></li>' for x in s['index']) + '</ul>')
+        if s.get('orgchart'):
+            body += org_chart(lang, frm)
+        if s.get('articles'):   # the articles a section rests on, in one line under its text
+            body += f'<p class="arts">{ORG_REFS[lang]}{s["articles"]}</p>'
         if s.get('pindex'):   # the section's other pages, in the journal's ruled list: the page's name, its summary line
             sn = SUBNAVS['apropos'][lang]
             body += ('<ul class="jx">' + ''.join(f'<li><a href="{href(lang, frm, x)}"><span class="jx-t">{sn[x]}</span>'
