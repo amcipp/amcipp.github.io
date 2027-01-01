@@ -510,8 +510,10 @@ html.intro .intro-layer:not(.on){animation:intro-off .45s 7s forwards}
 .psec-body h3.sub{margin:28px 0 0;padding-bottom:10px;border-bottom:1px solid var(--head);font:600 15px/22px var(--sans);color:var(--head)}
 @media (max-width:700px){.years>li{grid-template-columns:1fr;gap:4px}}
 @media (max-width:900px){.psec{grid-template-columns:1fr;gap:16px;padding:32px 0}}
-.side-fig{margin:28px 0 0}
-.side-fig img{display:block;width:100%;max-width:400px;height:auto}
+/* a picture under a section's heading, in the column the heading leaves empty: black and white, no caption */
+.side-fig{margin:32px 0 0}
+.side-fig img{display:block;width:100%;max-width:300px;height:auto;background:var(--mist)}
+@media (max-width:900px){.side-fig{margin:20px 0 8px}.side-fig img{max-width:240px}}
 .word p{margin:0 0 20px;font-size:19px;line-height:32px;color:var(--text)}
 [dir=rtl] .word p{font-size:20px;line-height:36px}
 .word p.sign{margin:32px 0 0;padding-top:20px;border-top:1px solid var(--rule)}

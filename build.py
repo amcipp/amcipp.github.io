@@ -1047,8 +1047,10 @@ def render_sections(lang, frm, key, secs):
                     f'width="{COVER[1]}" height="{COVER[2]}" loading="lazy" decoding="async"></a><div class="pubc-tx">{body}</div></div>')
         h2 = f'<h2 id="{s["id"]}-h">{s["h2"]}</h2>'
         if s.get('img'):
-            src, w, ht, alt = s['img']
-            h2 = (f'<div class="psec-side">{h2}<figure class="side-fig"><img src="{assets(frm)}img/{src}" alt="{alt}" width="{w}" height="{ht}"'
+            src, w, ht, alt, *big = s['img']   # a fifth item: the same picture at twice the size, for sharp screens
+            a = assets(frm)
+            srcset = f' srcset="{a}img/{src} 1x, {a}img/{big[0]} 2x"' if big else ''
+            h2 = (f'<div class="psec-side">{h2}<figure class="side-fig"><img src="{a}img/{src}"{srcset} alt="{H.escape(alt)}" width="{w}" height="{ht}"'
                   f' loading="lazy" decoding="async"></figure></div>')
         wide = ' psec-wide' if s.get('hub') else ''   # the conference's tiles take the panel's full width
         out.append(f'<section class="psec{wide}" id="{s["id"]}" aria-labelledby="{s["id"]}-h">{h2}<div class="psec-body">{body}</div></section>')
