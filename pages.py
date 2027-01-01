@@ -494,7 +494,7 @@ P['com-secteurs'] = {
    'img_credit': 'Planche « Épinglier » (II), gravée par Defehrt d’après Goussier. <i>Encyclopédie</i> de Diderot et d’Alembert.',
    'paras': [
     'Subventions à l’investissement, zones économiques spéciales, promotion des exportations, appui aux petites et moyennes entreprises : les politiques industrielles reviennent au premier plan dans de nombreux pays. Longtemps jugées à partir de corrélations difficiles à interpréter, elles font désormais l’objet d’évaluations rigoureuses, qui en donnent une image plus nuancée que les débats d’autrefois.',
-    'Au Maroc, ces politiques occupent une place centrale, du Plan d’accélération industrielle lancé en 2014 à la charte de l’investissement adoptée en 2022 (loi-cadre n° 03-22), qui a remplacé celle de 1995. La commission s’attache à mesurer ce que ces instruments produisent en investissement, en emplois, en productivité et en exportations, et à rendre ces résultats utiles à ceux qui les conçoivent.']},
+    'Au Maroc, ces politiques occupent une place centrale, du Plan d’accélération industrielle lancé en 2014 à la charte de l’investissement adoptée en 2022 (loi-cadre n° 03-22), qui a remplacé celle de 1995. La commission veut savoir ce que ces instruments ont réellement apporté en investissements, en emplois, en productivité et en exportations, et le dire clairement à ceux qui les conçoivent.']},
   {'id': 'themes', 'h2': 'Thèmes de travail', 'items': [
     ('politique-industrielle', 'Politique industrielle et investissement', 'Primes à l’investissement, zones économiques spéciales, stratégies sectorielles ; au Maroc, la charte de l’investissement et les zones d’accélération industrielle.'),
     ('entreprises', 'Entreprises et productivité', 'Pratiques de gestion, formation des entrepreneurs, accès des petites et moyennes entreprises au financement.'),
@@ -523,7 +523,7 @@ P['com-secteurs'] = {
    'img_credit': 'لوحة «صانع الدبابيس» (II)، نقشها دوفير عن رسم غوسييه. موسوعة ديدرو ودالمبير.',
    'paras': [
     'منح الاستثمار، والمناطق الاقتصادية الخاصة، وإنعاش الصادرات، ودعم المقاولات الصغرى والمتوسطة: عادت السياسات الصناعية إلى الواجهة في بلدان كثيرة. وبعدما ظل الحكم عليها طويلًا قائمًا على ارتباطات يصعب تأويلها، أصبحت اليوم موضوع تقييمات صارمة ترسم لها صورة أدق من نقاشات الماضي.',
-    'وتحتل هذه السياسات مكانة مركزية في المغرب، من مخطط التسريع الصناعي الذي أُطلق سنة 2014 إلى ميثاق الاستثمار الذي اعتُمد سنة 2022 (القانون الإطار رقم 03.22) وحلّ محل ميثاق 1995. وتسعى اللجنة إلى قياس ما تحققه هذه الأدوات من استثمار وتشغيل وإنتاجية وصادرات، وإلى جعل هذه النتائج مفيدة لمن يصممونها.']},
+    'وتحتل هذه السياسات مكانة مركزية في المغرب، من مخطط التسريع الصناعي الذي أُطلق سنة 2014 إلى ميثاق الاستثمار الذي اعتُمد سنة 2022 (القانون الإطار رقم 03.22) وحلّ محل ميثاق 1995. وتريد اللجنة أن تعرف ما حققته هذه الأدوات فعلًا من استثمار وتشغيل وإنتاجية وصادرات، وأن تُطلع من يصممونها على ذلك بوضوح.']},
   {'id': 'themes', 'h2': 'محاور العمل', 'items': [
     ('politique-industrielle', 'السياسة الصناعية والاستثمار', 'منح الاستثمار، والمناطق الاقتصادية الخاصة، والاستراتيجيات القطاعية؛ وبالمغرب، ميثاق الاستثمار ومناطق التسريع الصناعي.'),
     ('entreprises', 'المقاولات والإنتاجية', 'ممارسات التدبير، وتكوين المقاولين، وولوج المقاولات الصغرى والمتوسطة إلى التمويل.'),
@@ -552,7 +552,7 @@ P['com-secteurs'] = {
    'img_credit': 'Plate “Épinglier” (pin-maker), II, engraved by Defehrt after Goussier. Diderot and d’Alembert’s <i>Encyclopédie</i>.',
    'paras': [
     'Investment subsidies, special economic zones, export promotion and support for small and medium-sized firms: industrial policy is back on the agenda in many countries. Long judged on correlations that were hard to interpret, these policies are now the subject of rigorous evaluations, which give a more nuanced picture than the old debates.',
-    'In Morocco these policies hold a central place, from the Industrial Acceleration Plan launched in 2014 to the investment charter adopted in 2022 (framework law 03-22), which replaced the 1995 charter. The committee sets out to measure what these instruments deliver in investment, jobs, productivity and exports, and to make those results useful to the people who design them.']},
+    'In Morocco these policies hold a central place, from the Industrial Acceleration Plan launched in 2014 to the investment charter adopted in 2022 (framework law 03-22), which replaced the 1995 charter. The committee wants to know what these instruments have actually delivered in investment, jobs, productivity and exports, and to tell the people who design them plainly.']},
   {'id': 'themes', 'h2': 'Themes', 'items': [
     ('politique-industrielle', 'Industrial policy and investment', 'Investment grants, special economic zones, sectoral strategies; in Morocco, the investment charter and the industrial acceleration zones.'),
     ('entreprises', 'Firms and productivity', 'Management practices, training for entrepreneurs, access to finance for small and medium-sized firms.'),
@@ -584,7 +584,7 @@ P['com-climat'] = {
    'img_credit': 'Carte du monde d’al-Idrîsî, <i>Nuzhat al-mushtâq</i>, copie de 1553. Bodleian Libraries, University of Oxford, MS. Pococke 375, CC BY‑NC 4.0.',
    'paras': [
     'Le changement climatique pèse déjà sur les économies : sécheresses répétées, pression sur les ressources en eau, chocs sur les récoltes et sur les prix de l’énergie. Les États y répondent par des programmes d’énergies renouvelables, d’efficacité énergétique, de gestion de l’eau et d’adaptation, souvent conduits à l’échelle des territoires, et dont les effets sur les ménages, les entreprises et les régions restent encore peu évalués.',
-    'Le Maroc en offre un terrain d’étude de premier plan, du complexe solaire Noor Ouarzazate, dont la première centrale a été mise en service en 2016, au Programme national pour l’approvisionnement en eau potable et l’irrigation 2020-2027. La commission s’attache à mesurer ce que ces politiques produisent pour les ménages, les entreprises et les territoires, et à rendre ces résultats utiles à ceux qui les conçoivent.']},
+    'Le Maroc offre à ces questions un terrain d’étude de premier plan, du complexe solaire Noor Ouarzazate, dont la première centrale a été mise en service en 2016, au Programme national pour l’approvisionnement en eau potable et l’irrigation 2020-2027. La commission mesure ce que ces programmes ont changé sur le terrain, pour que les suivants s’appuient sur des résultats établis.']},
   {'id': 'themes', 'h2': 'Thèmes de travail', 'items': [
     ('transition-energetique', 'Transition énergétique', 'Énergies renouvelables, efficacité énergétique, prix de l’énergie ; au Maroc, le complexe solaire Noor Ouarzazate.'),
     ('eau', 'Eau et sécheresse', 'Barrages, dessalement, irrigation économe en eau, tarification de l’eau ; au Maroc, le programme 2020-2027.'),
@@ -613,7 +613,7 @@ P['com-climat'] = {
    'img_credit': 'خريطة العالم للإدريسي، «نزهة المشتاق في اختراق الآفاق»، نسخة 1553. مكتبات بودليان، جامعة أكسفورد، <span dir="ltr">MS. Pococke 375, CC BY‑NC 4.0</span>.',
    'paras': [
     'يثقل تغيّر المناخ اليوم على الاقتصادات: جفاف متكرر، وضغط على الموارد المائية، وصدمات تصيب المحاصيل وأسعار الطاقة. وتواجه الدول ذلك ببرامج للطاقات المتجددة والنجاعة الطاقية وتدبير الماء والتكيف، تُنفَّذ في الغالب على مستوى المجالات الترابية، ولا تزال آثارها على الأسر والمقاولات والجهات قليلة التقييم.',
-    'ويقدّم المغرب في ذلك مجالًا للدراسة من الطراز الأول، من مركّب نور ورزازات للطاقة الشمسية الذي دخلت محطته الأولى حيز الخدمة سنة 2016، إلى البرنامج الوطني للتزويد بالماء الشروب ومياه السقي 2020-2027. وتسعى اللجنة إلى قياس ما تحققه هذه السياسات للأسر والمقاولات والمجالات الترابية، وإلى جعل هذه النتائج مفيدة لمن يصممونها.']},
+    'ويقدّم المغرب في ذلك مجالًا للدراسة من الطراز الأول، من مركّب نور ورزازات للطاقة الشمسية الذي دخلت محطته الأولى حيز الخدمة سنة 2016، إلى البرنامج الوطني للتزويد بالماء الشروب ومياه السقي 2020-2027. وتقيس اللجنة ما غيّرته هذه البرامج على أرض الواقع، حتى تستند البرامج المقبلة إلى نتائج ثابتة.']},
   {'id': 'themes', 'h2': 'محاور العمل', 'items': [
     ('transition-energetique', 'الانتقال الطاقي', 'الطاقات المتجددة، والنجاعة الطاقية، وأسعار الطاقة؛ وبالمغرب، مركّب نور ورزازات للطاقة الشمسية.'),
     ('eau', 'الماء والجفاف', 'السدود، وتحلية مياه البحر، والسقي المقتصد للماء، وتسعيرة الماء؛ وبالمغرب، برنامج 2020-2027.'),
@@ -642,7 +642,7 @@ P['com-climat'] = {
    'img_credit': 'Al-Idrisi’s world map, <i>Nuzhat al-mushtaq</i>, copy of 1553. Bodleian Libraries, University of Oxford, MS. Pococke 375, CC BY‑NC 4.0.',
    'paras': [
     'Climate change already weighs on economies: repeated droughts, pressure on water resources, shocks to harvests and to energy prices. Governments respond with programmes for renewable energy, energy efficiency, water management and adaptation, often run at the level of regions and localities, and their effects on households, firms and places are still rarely evaluated.',
-    'Morocco offers a leading case, from the Noor Ouarzazate solar complex, whose first plant came into service in 2016, to the National Programme for Drinking Water Supply and Irrigation 2020-2027. The committee sets out to measure what these policies deliver for households, firms and places, and to make those results useful to the people who design them.']},
+    'Morocco offers a leading case, from the Noor Ouarzazate solar complex, whose first plant came into service in 2016, to the National Programme for Drinking Water Supply and Irrigation 2020-2027. The committee measures what these programmes have changed on the ground, so that the next ones can build on established results.']},
   {'id': 'themes', 'h2': 'Themes', 'items': [
     ('transition-energetique', 'Energy transition', 'Renewable energy, energy efficiency, energy prices; in Morocco, the Noor Ouarzazate solar complex.'),
     ('eau', 'Water and drought', 'Dams, desalination, water-saving irrigation, water pricing; in Morocco, the 2020-2027 programme.'),
@@ -674,7 +674,7 @@ P['com-capital'] = {
    'img_credit': 'Gustave Caillebotte, <i>Raboteurs de parquet</i>, 1875. Musée d’Orsay, Paris.',
    'paras': [
     'L’éducation, la santé et les compétences déterminent ce que chacun peut produire et gagner tout au long de sa vie. Partout, les États investissent dans l’école, la formation professionnelle, l’accompagnement des demandeurs d’emploi et la santé, et c’est dans ces domaines que l’évaluation d’impact a produit certains de ses résultats les plus solides, de la scolarisation des enfants à l’insertion des jeunes.',
-    'Au Maroc, le chômage des jeunes et la faible participation des femmes au marché du travail placent ces politiques au premier rang, de la loi-cadre de 2019 sur le système d’éducation, de formation et de recherche scientifique aux programmes d’emploi Awrach et Forsa lancés en 2022. La commission s’attache à mesurer ce que ces politiques produisent sur les apprentissages, les compétences, la santé et l’emploi, et à rendre ces résultats utiles à ceux qui les conçoivent.']},
+    'Au Maroc, le chômage des jeunes et la faible participation des femmes au marché du travail placent ces politiques au premier rang, de la loi-cadre de 2019 sur le système d’éducation, de formation et de recherche scientifique aux programmes d’emploi Awrach et Forsa lancés en 2022. La commission en mesure les effets sur les apprentissages, les compétences, la santé et l’emploi, et met ces résultats au service de ceux qui conçoivent ces politiques.']},
   {'id': 'themes', 'h2': 'Thèmes de travail', 'items': [
     ('education', 'Éducation', 'Accès à l’école, qualité des apprentissages, décrochage scolaire ; au Maroc, la loi-cadre n° 51-17 de 2019.'),
     ('formation', 'Formation professionnelle et compétences', 'Formation initiale et continue, apprentissage, adéquation des compétences aux besoins des entreprises.'),
@@ -703,7 +703,7 @@ P['com-capital'] = {
    'img_credit': 'غوستاف كايبوت، «كاشطو الأرضية الخشبية»، 1875. متحف أورسيه، باريس.',
    'paras': [
     'يحدد التعليم والصحة والمهارات ما يستطيع كل فرد أن ينتجه ويكسبه طوال حياته. وتستثمر الدول في كل مكان في المدرسة والتكوين المهني ومواكبة الباحثين عن الشغل وفي الصحة، وفي هذه المجالات بالذات حقق تقييم الأثر بعضًا من أمتن نتائجه، من تمدرس الأطفال إلى إدماج الشباب في سوق الشغل.',
-    'وفي المغرب، تضع بطالة الشباب وضعف مشاركة النساء في سوق الشغل هذه السياسات في الصدارة، من القانون الإطار لسنة 2019 المتعلق بمنظومة التربية والتكوين والبحث العلمي إلى برنامجي «أوراش» و«فرصة» للتشغيل اللذين أُطلقا سنة 2022. وتسعى اللجنة إلى قياس ما تحققه هذه السياسات في التعلمات والمهارات والصحة والتشغيل، وإلى جعل هذه النتائج مفيدة لمن يصممونها.']},
+    'وفي المغرب، تضع بطالة الشباب وضعف مشاركة النساء في سوق الشغل هذه السياسات في الصدارة، من القانون الإطار لسنة 2019 المتعلق بمنظومة التربية والتكوين والبحث العلمي إلى برنامجي «أوراش» و«فرصة» للتشغيل اللذين أُطلقا سنة 2022. وتقيس اللجنة آثار هذه السياسات على التعلمات والمهارات والصحة والتشغيل، وتضع هذه النتائج رهن إشارة من يصممونها.']},
   {'id': 'themes', 'h2': 'محاور العمل', 'items': [
     ('education', 'التعليم', 'الولوج إلى المدرسة، وجودة التعلمات، والهدر المدرسي؛ وبالمغرب، القانون الإطار رقم 51.17 لسنة 2019.'),
     ('formation', 'التكوين المهني والمهارات', 'التكوين الأساسي والمستمر، والتدرج المهني، وملاءمة المهارات مع حاجات المقاولات.'),
@@ -732,7 +732,7 @@ P['com-capital'] = {
    'img_credit': 'Gustave Caillebotte, <i>The Floor Scrapers</i>, 1875. Musée d’Orsay, Paris.',
    'paras': [
     'Education, health and skills shape what people can produce and earn over their lives. Governments everywhere invest in schools, vocational training, support for jobseekers and health, and these are the fields where impact evaluation has produced some of its most solid results, from children’s schooling to young people’s entry into work.',
-    'In Morocco, youth unemployment and the low participation of women in the labour market put these policies at the top of the agenda, from the 2019 framework law on the education, training and scientific research system to the Awrach and Forsa employment programmes launched in 2022. The committee sets out to measure what these policies deliver for learning, skills, health and jobs, and to make those results useful to the people who design them.']},
+    'In Morocco, youth unemployment and the low participation of women in the labour market put these policies at the top of the agenda, from the 2019 framework law on the education, training and scientific research system to the Awrach and Forsa employment programmes launched in 2022. The committee measures their effects on learning, skills, health and jobs, and puts those results at the service of the people who design these policies.']},
   {'id': 'themes', 'h2': 'Themes', 'items': [
     ('education', 'Education', 'Access to school, quality of learning, dropout; in Morocco, framework law 51-17 of 2019.'),
     ('formation', 'Vocational training and skills', 'Initial and continuing training, apprenticeships, matching skills to firms’ needs.'),
@@ -764,7 +764,7 @@ P['com-gouvernance'] = {
    'img_credit': 'Page de la main d’Ibn Khaldûn, <i>al-Muqaddima</i>, manuscrit Atıf Efendi 1936, f.\xa07a. Bibliothèque Atıf Efendi, Istanbul.',
    'paras': [
     'La qualité des institutions pèse sur tout le reste : la façon dont l’État lève l’impôt, achète, contrôle ses agents et rend des comptes détermine ce que les politiques publiques produisent réellement. Audits, transparence budgétaire, marchés publics électroniques, décentralisation : ces réformes se sont multipliées, et l’évaluation d’impact permet désormais d’en mesurer les effets au lieu de les supposer.',
-    'Au Maroc, la Constitution de 2011 consacre tout un titre à la bonne gouvernance et lie la responsabilité à la reddition des comptes, et la loi organique relative à la loi de finances de 2015 a engagé une budgétisation axée sur la performance. La commission s’attache à mesurer ce que ces réformes changent dans la dépense publique, la qualité des services et la confiance des citoyens, et à rendre ces résultats utiles à ceux qui les conduisent.']},
+    'Au Maroc, la Constitution de 2011 consacre tout un titre à la bonne gouvernance et lie la responsabilité à la reddition des comptes, et la loi organique relative à la loi de finances de 2015 a engagé une budgétisation axée sur la performance. La commission examine ce que ces réformes ont changé dans la dépense publique, la qualité des services et la confiance des citoyens, et en rend compte à ceux qui les conduisent.']},
   {'id': 'themes', 'h2': 'Thèmes de travail', 'items': [
     ('finances-publiques', 'Finances publiques et fiscalité', 'Collecte de l’impôt, maîtrise de la dépense, budgétisation axée sur la performance ; au Maroc, la loi organique relative à la loi de finances.'),
     ('marches-publics', 'Marchés publics et lutte contre la corruption', 'Transparence des achats publics, audits et contrôles, détection des irrégularités.'),
@@ -793,7 +793,7 @@ P['com-gouvernance'] = {
    'img_credit': 'صفحة بخط ابن خلدون، «المقدمة»، مخطوط عاطف أفندي 1936، الورقة 7أ. مكتبة عاطف أفندي، إسطنبول.',
    'paras': [
     'تؤثر جودة المؤسسات في كل ما عداها: فطريقة الدولة في تحصيل الضريبة والشراء ومراقبة موظفيها وتقديم الحساب هي التي تحدد ما تحققه السياسات العمومية فعلًا. وقد تكاثرت الإصلاحات، من الافتحاص والشفافية الميزانياتية إلى الصفقات العمومية الإلكترونية واللامركزية، وصار تقييم الأثر يتيح اليوم قياس آثارها بدل افتراضها.',
-    'وفي المغرب، خصص دستور 2011 بابًا كاملًا للحكامة الجيدة وربط المسؤولية بالمحاسبة، واعتمد القانون التنظيمي لقانون المالية لسنة 2015 برمجة ميزانياتية قائمة على نجاعة الأداء. وتسعى اللجنة إلى قياس ما تغيّره هذه الإصلاحات في الإنفاق العمومي وجودة الخدمات وثقة المواطنين، وإلى جعل هذه النتائج مفيدة لمن يقودونها.']},
+    'وفي المغرب، خصص دستور 2011 بابًا كاملًا للحكامة الجيدة وربط المسؤولية بالمحاسبة، واعتمد القانون التنظيمي لقانون المالية لسنة 2015 برمجة ميزانياتية قائمة على نجاعة الأداء. وتدرس اللجنة ما غيّرته هذه الإصلاحات في الإنفاق العمومي وجودة الخدمات وثقة المواطنين، وتعرض خلاصاتها على من يقودونها.']},
   {'id': 'themes', 'h2': 'محاور العمل', 'items': [
     ('finances-publiques', 'المالية العمومية والجبايات', 'تحصيل الضريبة، وضبط النفقات، والبرمجة الميزانياتية القائمة على نجاعة الأداء؛ وبالمغرب، القانون التنظيمي لقانون المالية.'),
     ('marches-publics', 'الصفقات العمومية ومحاربة الفساد', 'شفافية المشتريات العمومية، والافتحاص والمراقبة، ورصد المخالفات.'),
@@ -822,7 +822,7 @@ P['com-gouvernance'] = {
    'img_credit': 'A page in Ibn Khaldun’s own hand, <i>al-Muqaddima</i>, MS Atıf Efendi 1936, f.\xa07a. Atıf Efendi Library, Istanbul.',
    'paras': [
     'The quality of institutions weighs on everything else: how the state raises taxes, buys, oversees its staff and accounts for its actions determines what public policies actually deliver. Audits, budget transparency, electronic procurement, decentralisation: these reforms have multiplied, and impact evaluation now makes it possible to measure their effects instead of assuming them.',
-    'In Morocco, the 2011 Constitution devotes a whole title to good governance and ties responsibility to accountability, and the 2015 organic budget law introduced performance-based budgeting. The committee sets out to measure what these reforms change in public spending, the quality of services and citizens’ trust, and to make those results useful to the people who carry them out.']},
+    'In Morocco, the 2011 Constitution devotes a whole title to good governance and ties responsibility to accountability, and the 2015 organic budget law introduced performance-based budgeting. The committee examines what these reforms have changed in public spending, the quality of services and citizens’ trust, and reports its findings to those who lead them.']},
   {'id': 'themes', 'h2': 'Themes', 'items': [
     ('finances-publiques', 'Public finance and taxation', 'Tax collection, control of spending, performance-based budgeting; in Morocco, the organic budget law.'),
     ('marches-publics', 'Public procurement and anti-corruption', 'Transparency in public purchasing, audits and controls, detection of irregularities.'),
@@ -854,7 +854,7 @@ P['com-digital'] = {
    'img_credit': 'Chiffres manuscrits de la base MNIST, Yann LeCun, Corinna Cortes et Christopher J.&nbsp;C. Burges, CC&nbsp;BY-SA&nbsp;3.0.',
    'paras': [
     'Paiement mobile, services publics en ligne, identité numérique, intelligence artificielle : la transformation numérique change la manière dont les ménages accèdent aux services, dont les entreprises produisent et dont l’État agit. Ces changements vont vite, et leurs effets sur l’emploi, l’inclusion et la qualité des services publics doivent être mesurés avec la même rigueur que ceux de toute autre politique.',
-    'Au Maroc, la stratégie Maroc Digital 2030, lancée en septembre 2024, fait de l’administration numérique et de l’économie numérique ses deux axes. La commission s’attache à mesurer ce que ces politiques changent pour les usagers, les entreprises et les administrations, et à rendre ces résultats utiles à ceux qui les conçoivent.']},
+    'Au Maroc, la stratégie Maroc Digital 2030, lancée en septembre 2024, fait de l’administration numérique et de l’économie numérique ses deux axes. La commission mesure ce que ces politiques changent pour les usagers, les entreprises et les administrations, et en tire des enseignements pour leur conception.']},
   {'id': 'themes', 'h2': 'Thèmes de travail', 'items': [
     ('administration-numerique', 'Administration numérique', 'Dématérialisation des procédures, services publics en ligne, identité numérique ; au Maroc, la stratégie Maroc Digital 2030.'),
     ('inclusion-numerique', 'Inclusion financière numérique', 'Paiement mobile, monnaie électronique, accès des ménages modestes aux services financiers en ligne.'),
@@ -883,7 +883,7 @@ P['com-digital'] = {
    'img_credit': 'أرقام مكتوبة باليد من قاعدة MNIST، يان لوكان وكورينا كورتيس وكريستوفر بيرجس، <span dir="ltr">CC&nbsp;BY-SA&nbsp;3.0</span>.',
    'paras': [
     'الأداء عبر الهاتف المحمول، والخدمات العمومية عبر الإنترنت، والهوية الرقمية، والذكاء الاصطناعي: يغيّر التحول الرقمي طريقة ولوج الأسر إلى الخدمات، وطريقة إنتاج المقاولات، وطريقة عمل الدولة. وتسير هذه التحولات بسرعة، ويجب قياس آثارها على التشغيل والإدماج وجودة الخدمات العمومية بالصرامة نفسها التي تقاس بها آثار أي سياسة أخرى.',
-    'وفي المغرب، تقوم استراتيجية «المغرب الرقمي 2030»، التي أُطلقت في شتنبر 2024، على محورين هما الإدارة الرقمية والاقتصاد الرقمي. وتسعى اللجنة إلى قياس ما تغيّره هذه السياسات بالنسبة للمرتفقين والمقاولات والإدارات، وإلى جعل هذه النتائج مفيدة لمن يصممونها.']},
+    'وفي المغرب، تقوم استراتيجية «المغرب الرقمي 2030»، التي أُطلقت في شتنبر 2024، على محورين هما الإدارة الرقمية والاقتصاد الرقمي. وتقيس اللجنة ما تغيّره هذه السياسات بالنسبة للمرتفقين والمقاولات والإدارات، وتستخلص من ذلك دروسًا لتصميمها.']},
   {'id': 'themes', 'h2': 'محاور العمل', 'items': [
     ('administration-numerique', 'الإدارة الرقمية', 'رقمنة المساطر، والخدمات العمومية عبر الإنترنت، والهوية الرقمية؛ وبالمغرب، استراتيجية «المغرب الرقمي 2030».'),
     ('inclusion-numerique', 'الإدماج المالي الرقمي', 'الأداء عبر الهاتف المحمول، والنقود الإلكترونية، وولوج الأسر محدودة الدخل إلى الخدمات المالية الرقمية.'),
@@ -912,7 +912,7 @@ P['com-digital'] = {
    'img_credit': 'Handwritten digits from the MNIST database, Yann LeCun, Corinna Cortes and Christopher J.&nbsp;C. Burges, CC&nbsp;BY-SA&nbsp;3.0.',
    'paras': [
     'Mobile payments, online public services, digital identity, artificial intelligence: digital transformation is changing how households reach services, how firms produce and how the state acts. These changes move fast, and their effects on jobs, inclusion and the quality of public services need to be measured with the same rigour as those of any other policy.',
-    'In Morocco, the Digital Morocco 2030 strategy, launched in September 2024, is built on two axes, digital government and the digital economy. The committee sets out to measure what these policies change for users, firms and administrations, and to make those results useful to the people who design them.']},
+    'In Morocco, the Digital Morocco 2030 strategy, launched in September 2024, is built on two axes, digital government and the digital economy. The committee measures what these policies change for users, firms and administrations, and draws lessons for how they are designed.']},
   {'id': 'themes', 'h2': 'Themes', 'items': [
     ('administration-numerique', 'Digital government', 'Paperless procedures, online public services, digital identity; in Morocco, the Digital Morocco 2030 strategy.'),
     ('inclusion-numerique', 'Digital financial inclusion', 'Mobile payments, e-money, access to online financial services for low-income households.'),
@@ -1024,8 +1024,8 @@ P['com-formation'] = {
    'img': ('commission-formation-380.jpg', 380, 384, 'Miniature du XIIIe siècle montrant des lettrés en turban assis devant les rayonnages d’une bibliothèque.', 'commission-formation-760.jpg'),
    'img_credit': 'Yahya ibn Mahmud al-Wasiti, <i>Une bibliothèque à Bassora</i>, <i>Maqamat</i> d’al-Hariri, 1237. Bibliothèque nationale de France, Arabe 5847.',
    'paras': [
-    'L’évaluation d’impact demande des compétences précises, qui vont de la construction d’un contrefactuel crédible et de la conception d’une enquête ou d’une expérimentation au choix de la méthode économétrique, puis à la lecture et à la présentation des résultats. Ces compétences s’acquièrent rarement dans un seul cursus, et les universités, les centres de recherche et les organisations internationales les transmettent aujourd’hui par des écoles d’été, des ateliers et des formations courtes, destinés aux chercheurs comme aux cadres qui commandent ou conduisent des évaluations.',
-    'Au Maroc, la Constitution de 2011 confie au Parlement l’évaluation des politiques publiques, et le Nouveau modèle de développement, publié en 2021, a demandé que cette évaluation devienne systématique. Cette exigence suppose des évaluateurs formés, dans les universités comme dans les administrations. La commission organise l’offre de formation de l’association et veille à ce qu’elle réponde aux besoins des doctorants, des enseignants-chercheurs et des praticiens de l’évaluation.']},
+    'L’évaluation d’impact demande des compétences précises, qui vont de la construction d’un contrefactuel crédible et de la conception d’une enquête ou d’une expérimentation au choix de la méthode économétrique, puis à la lecture et à la présentation des résultats. Ces compétences s’acquièrent rarement au cours d’un seul cursus ; c’est pourquoi les universités, les centres de recherche et les organisations internationales les enseignent aussi dans des écoles d’été, des ateliers et des formations courtes, destinés aux chercheurs comme aux cadres qui commandent ou conduisent des évaluations.',
+    'Au Maroc, la Constitution de 2011 confie au Parlement l’évaluation des politiques publiques, et le Nouveau Modèle de Développement, publié en 2021, a demandé que cette évaluation devienne systématique. Cette exigence suppose des évaluateurs formés, dans les universités comme dans les administrations. La commission organise l’offre de formation de l’association et veille à ce qu’elle réponde aux besoins des doctorants, des enseignants-chercheurs et des praticiens de l’évaluation.']},
   {'id': 'missions', 'h2': 'Missions', 'items': [
     ('ecoles', 'Écoles d’été', 'Sessions intensives sur les méthodes de l’évaluation d’impact, ouvertes aux doctorants et aux jeunes chercheurs.'),
     ('ateliers', 'Ateliers méthodologiques', 'Séances pratiques consacrées à une méthode ou à un logiciel, conduites sur des données réelles.'),
@@ -1078,7 +1078,7 @@ P['com-formation'] = {
    'img': ('commission-formation-380.jpg', 380, 384, 'Thirteenth-century miniature showing turbaned scholars seated before the shelves of a library.', 'commission-formation-760.jpg'),
    'img_credit': 'Yahya ibn Mahmud al-Wasiti, <i>A library in Basra</i>, from al-Hariri’s <i>Maqamat</i>, 1237. Bibliothèque nationale de France, Arabe 5847.',
    'paras': [
-    'Impact evaluation calls for specific skills, from building a credible counterfactual and designing a survey or an experiment to choosing the econometric method, then reading and presenting the results. These skills are rarely acquired within a single degree, and universities, research centres and international organisations now pass them on through summer schools, workshops and short courses, aimed at researchers as well as at the officials who commission or carry out evaluations.',
+    'Impact evaluation calls for specific skills, from building a credible counterfactual and designing a survey or an experiment to choosing the econometric method, then reading and presenting the results. These skills are rarely acquired within a single degree, which is why universities, research centres and international organisations also teach them in summer schools, workshops and short courses, aimed at researchers as well as at the officials who commission or carry out evaluations.',
     'In Morocco, the 2011 Constitution entrusts Parliament with evaluating public policies, and the New Development Model, published in 2021, called for such evaluation to become systematic. This requires trained evaluators, in universities as well as in public administrations. The committee organises the association’s training and sees that it meets the needs of doctoral students, faculty and evaluation practitioners.']},
   {'id': 'missions', 'h2': 'Tasks', 'items': [
     ('ecoles', 'Summer schools', 'Intensive sessions on impact evaluation methods, open to doctoral students and early-career researchers.'),
