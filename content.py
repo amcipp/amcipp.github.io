@@ -26,7 +26,7 @@ OG_LOCALE = {'fr': 'fr_FR', 'ar': 'ar_AR', 'en': 'en_GB'}
 SHARE_ALT = {'fr': 'Logo de l’AMCIPP', 'ar': 'شعار الجمعية', 'en': 'AMCIPP logo'}
 
 SLUG = {
-    'fr': {'home': '', 'apropos': 'a-propos', 'veille': 'veille', 'mission': 'mission', 'gouvernance': 'gouvernance', 'engagements': 'nos-engagements', 'medias': 'medias', 'commissions': 'commissions', 'activites': 'activites',
+    'fr': {'home': '', 'apropos': 'a-propos', 'veille': 'veille', 'mission': 'mission', 'histoire': 'histoire', 'contact': 'contact', 'gouvernance': 'gouvernance', 'engagements': 'nos-engagements', 'medias': 'medias', 'commissions': 'commissions', 'activites': 'activites',
            'publications': 'publications', 'ressources': 'ressources-pedagogiques', 'revue': 'revue', 'projets': 'projets',
            'revue-apropos': 'revue/a-propos', 'revue-numeros': 'revue/numeros', 'revue-comite': 'revue/comite-de-redaction', 'revue-auteurs': 'revue/auteurs', 'revue-politiques': 'revue/politiques',
            'commanditaires': 'commanditaires', 'actualites': 'actualites', 'adhesion': 'adhesion',
@@ -41,7 +41,7 @@ SLUG = {
            'com-projets': 'commissions/projets-partenariats',
            'com-evenements': 'commissions/evenements-publications-communication',
            'mentions': 'mentions-legales', 'confidentialite': 'confidentialite', 'accessibilite': 'accessibilite'},
-    'en': {'home': '', 'apropos': 'about', 'veille': 'evaluation-watch', 'mission': 'mission', 'gouvernance': 'governance', 'engagements': 'our-commitments', 'medias': 'media', 'commissions': 'committees', 'activites': 'events',
+    'en': {'home': '', 'apropos': 'about', 'veille': 'evaluation-watch', 'mission': 'mission', 'histoire': 'history', 'contact': 'contact', 'gouvernance': 'governance', 'engagements': 'our-commitments', 'medias': 'media', 'commissions': 'committees', 'activites': 'events',
            'publications': 'publications', 'ressources': 'teaching-resources', 'revue': 'journal', 'projets': 'projects',
            'revue-apropos': 'journal/about', 'revue-numeros': 'journal/issues', 'revue-comite': 'journal/editorial-board', 'revue-auteurs': 'journal/authors', 'revue-politiques': 'journal/policies',
            'commanditaires': 'commissioning', 'actualites': 'news', 'adhesion': 'membership',
@@ -137,7 +137,7 @@ T['fr'] = {
                'cols': [('L’association', ['apropos', 'mission', 'gouvernance', 'commissions', 'adhesion', 'medias']),
                         ('Travaux', ['publications', 'ressources', 'revue', 'projets']),
                         ('Rendez-vous', ['activites', 'actualites', 'veille']),
-                        ('Confier une évaluation', ['commanditaires', 'apropos#contact'])],
+                        ('Confier une évaluation', ['commanditaires', 'contact'])],
                'legal': ['mentions', 'confidentialite', 'accessibilite']},
     'page': {
         'mission': ('Mission et valeurs', 'Mission et valeurs', ''),
@@ -226,7 +226,7 @@ T['ar'] = {
                'cols': [('الجمعية', ['apropos', 'mission', 'gouvernance', 'commissions', 'adhesion', 'medias']),
                         ('الأعمال', ['publications', 'ressources', 'revue', 'projets']),
                         ('المواعيد', ['activites', 'actualites', 'veille']),
-                        ('طلب تقييم', ['commanditaires', 'apropos#contact'])],
+                        ('طلب تقييم', ['commanditaires', 'contact'])],
                'legal': ['mentions', 'confidentialite', 'accessibilite']},
     'page': {
         'mission': ('الرسالة والقيم', 'الرسالة والقيم', ''),
@@ -316,7 +316,7 @@ T['en'] = {
                'cols': [('The association', ['apropos', 'mission', 'gouvernance', 'commissions', 'adhesion', 'medias']),
                         ('Work', ['publications', 'ressources', 'revue', 'projets']),
                         ('Events', ['activites', 'actualites', 'veille']),
-                        ('Commissioning', ['commanditaires', 'apropos#contact'])],
+                        ('Commissioning', ['commanditaires', 'contact'])],
                'legal': ['mentions', 'confidentialite', 'accessibilite']},
     'page': {
         'mission': ('Mission and values', 'Mission and values', ''),

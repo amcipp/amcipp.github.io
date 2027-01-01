@@ -982,7 +982,8 @@ def render_sections(lang, frm, key, secs):
         if s.get('cal'):
             body += colloque_calendar(lang)
         if s.get('timeline'):   # dated entries, as a ruled list: the date, then what happened
-            body += '<ol class="cal tl">' + ''.join(f'<li><time class="cal-d" datetime="{d}">{fmt_date(lang, d)}</time><span class="cal-t">{x}</span></li>' for d, x in s['timeline']) + '</ol>'
+            cap = lambda t: t[:1].upper() + t[1:]   # a month standing alone opens its cell: Décembre 2026
+            body += '<ol class="cal tl">' + ''.join(f'<li><time class="cal-d" datetime="{d}">{cap(fmt_date(lang, d))}</time><span class="cal-t">{x}</span></li>' for d, x in s['timeline']) + '</ol>'
         if s.get('axecards'):
             body += '<ul class="axc">' + ''.join(f'<li><a href="{href(lang, frm, "colloque-axes")}"><span class="axc-k">{COL.AXE[lang].format(n=n)}</span>'
                                                  f'<span class="axc-t">{x}</span></a></li>' for n, x in enumerate(COL.AXES[lang], 1)) + '</ul>'
@@ -1024,6 +1025,10 @@ def render_sections(lang, frm, key, secs):
             nav = JUI[lang]['nav']
             body += ('<ul class="jx">' + ''.join(f'<li><a href="{href(lang, frm, x)}"><span class="jx-t">{nav[x]}</span>'
                      f'<span class="jx-d">{JBLURB[x][lang]}</span>{CHEV_R}</a></li>' for x in s['index']) + '</ul>')
+        if s.get('pindex'):   # the section's other pages, in the journal's ruled list: the page's name, its summary line
+            sn = SUBNAVS['apropos'][lang]
+            body += ('<ul class="jx">' + ''.join(f'<li><a href="{href(lang, frm, x)}"><span class="jx-t">{sn[x]}</span>'
+                     f'<span class="jx-d">{P[x][lang]["dek"]}</span>{CHEV_R}</a></li>' for x in s['pindex']) + '</ul>')
         if s.get('word'):
             name, role = s['sign']
             body += ('<div class="word">' + ''.join(f'<p>{x}</p>' for x in s['word'])
@@ -1466,7 +1471,7 @@ def root_index():
 COMMA = {'fr': ', ', 'ar': '، ', 'en': ', '}  # before the association's name in page titles
 
 # Removed pages: old address -> (page, section) that now holds the content. The old address keeps working.
-MOVED = {'contact': ('apropos', 'contact')}
+MOVED = {}   # contact left the overview for a page of its own again, at its old address (1 Jan 2027)
 
 def moved(lang, key, anchor, frm):
     up = '../' * frm.count('/')  # relative links, like every page but 404.html, so the site works in any folder

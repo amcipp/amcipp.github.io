@@ -20,16 +20,7 @@ P['apropos'] = {
    'sign': ('Abdellatif Chatri', 'Président de l’AMCIPP'),
    'img': ('apropos-president-300.jpg', 380, 310, 'Abdellatif Chatri, président de l’AMCIPP', 'apropos-president-600.jpg'),
    'hold': not PRESIDENT_WORD_VALIDATED},
-  {'id': 'presentation', 'h2': 'Membres', 'paras': [
-    'Ouverte au-delà du monde académique, l’AMCIPP accueille les chercheurs comme les praticiens de l’évaluation, ainsi que des membres institutionnels liés par convention.',
-    'Pour former la relève, elle a institué une catégorie de membres juniors, ouverte aux doctorants et aux titulaires de master dans ses domaines, qu’elle associe à ses projets.'], 'more': ('adhesion', 'Adhérer à l’AMCIPP')},
-  {'id': 'objet', 'h2': 'Objet', 'paras': [
-    'Selon l’article 3 de ses statuts, l’association promeut la recherche en économie du développement et en évaluation des impacts des politiques, programmes et projets de développement. Elle contribue à diffuser la culture des politiques fondées sur des preuves.',
-    'Elle assure des formations, apporte son expertise et réalise des études sur le suivi et l’évaluation des politiques publiques, sectorielles et territoriales. Elle organise des manifestations scientifiques et entretient le dialogue entre chercheurs, décideurs et praticiens.']},
-  {'id': 'histoire', 'h2': 'Histoire', 'img': ('apropos-assemblee-350.jpg', 380, 285, 'Les membres fondateurs de l’AMCIPP le jour de l’assemblée générale constitutive, à Rabat, le 3 septembre 2025', 'apropos-assemblee-700.jpg'), 'timeline': [
-    ('2025-09-03', 'L’assemblée générale constitutive, réunie à Rabat, adopte les statuts de l’association.'),
-    ('2026-05-14', 'Les statuts de l’association sont modifiés.'),
-    ('2026-11-28', 'Le bureau adopte le règlement intérieur, qui organise l’adhésion, la gouvernance, la conduite des projets d’évaluation et la déontologie.')]},
+  {'id': 'rubrique', 'h2': 'L’AMCIPP en détail', 'pindex': ['mission', 'histoire', 'gouvernance', 'engagements', 'medias', 'contact']},
  ]},
  'ar': {'label': 'عن الجمعية', 'title': 'جمعية باحثين في تقييم الأثر',
         'dek': 'الجمعية المغربية للباحثين في تقييم آثار السياسات وبرامج التنمية جمعية علمية لا تسعى إلى الربح، أسّسها سنة 2025 نحو أربعين باحثًا من عدة جامعات مغربية.',
@@ -42,16 +33,7 @@ P['apropos'] = {
    'sign': ('عبد اللطيف الشطري', 'رئيس الجمعية'),
    'img': ('apropos-president-300.jpg', 380, 310, 'عبد اللطيف الشطري، رئيس الجمعية', 'apropos-president-600.jpg'),
    'hold': not PRESIDENT_WORD_VALIDATED},
-  {'id': 'presentation', 'h2': 'الأعضاء', 'paras': [
-    'تنفتح الجمعية على ما هو أبعد من الوسط الأكاديمي، فهي تستقبل الباحثين وممارسي التقييم، وكذلك أعضاء مؤسساتيين تربطهم بها اتفاقيات.',
-    'ومن أجل تكوين الخلف، أحدثت الجمعية فئة الأعضاء الشباب المفتوحة لطلبة الدكتوراه وحاملي الماستر في مجالات اشتغالها، وتشركهم في مشاريعها.'], 'more': ('adhesion', 'الانخراط في الجمعية')},
-  {'id': 'objet', 'h2': 'أهداف الجمعية', 'paras': [
-    'تنص المادة الثالثة من القانون الأساسي على أن الجمعية تنهض بالبحث في اقتصاد التنمية وفي تقييم آثار السياسات والبرامج والمشاريع التنموية، وتساهم في نشر ثقافة السياسات المبنية على الأدلة.',
-    'وتقوم الجمعية بالتكوين وتقديم الخبرة وإنجاز الدراسات حول تتبع وتقييم السياسات العمومية والقطاعية والترابية، كما تنظم التظاهرات العلمية وتفتح باب الحوار بين الباحثين وصناع القرار والممارسين.']},
-  {'id': 'histoire', 'h2': 'تاريخ الجمعية', 'img': ('apropos-assemblee-350.jpg', 380, 285, 'الأعضاء المؤسسون للجمعية يوم الجمع العام التأسيسي بالرباط، 3 شتنبر 2025', 'apropos-assemblee-700.jpg'), 'timeline': [
-    ('2025-09-03', 'صادق الجمع العام التأسيسي المنعقد بالرباط على القانون الأساسي للجمعية.'),
-    ('2026-05-14', 'عُدِّل القانون الأساسي للجمعية.'),
-    ('2026-11-28', 'صادق المكتب على النظام الداخلي الذي ينظم الانخراط والحكامة وتدبير مشاريع التقييم وأخلاقيات العمل.')]},
+  {'id': 'rubrique', 'h2': 'الجمعية بالتفصيل', 'pindex': ['mission', 'histoire', 'gouvernance', 'engagements', 'medias', 'contact']},
  ]},
  'en': {'label': 'About us', 'title': 'An association of impact evaluation researchers',
         'dek': 'AMCIPP is a non-profit scientific association, founded in 2025 by some forty researchers from several Moroccan universities.',
@@ -64,21 +46,12 @@ P['apropos'] = {
    'sign': ('Abdellatif Chatri', 'President of AMCIPP'),
    'img': ('apropos-president-300.jpg', 380, 310, 'Abdellatif Chatri, President of AMCIPP', 'apropos-president-600.jpg'),
    'hold': not PRESIDENT_WORD_VALIDATED},
-  {'id': 'presentation', 'h2': 'Members', 'paras': [
-    'AMCIPP reaches beyond academia. It welcomes researchers and evaluation practitioners alike, as well as institutional members bound to it by agreement.',
-    'To train the next generation, it has created a category of junior members, open to doctoral students and master’s graduates in its fields, whom it involves in its projects.'], 'more': ('adhesion', 'Joining AMCIPP')},
-  {'id': 'objet', 'h2': 'Purpose', 'paras': [
-    'Under article 3 of its statutes, the association promotes research in development economics and in the evaluation of the impacts of development policies, programmes and projects. It helps to spread a culture of evidence-based policy.',
-    'It provides training and expert advice and carries out studies on the monitoring and evaluation of public, sectoral and territorial policies. It organises scientific events and brings researchers, decision-makers and practitioners together.']},
-  {'id': 'histoire', 'h2': 'History', 'img': ('apropos-assemblee-350.jpg', 380, 285, 'AMCIPP’s founding members on the day of the constituent general assembly, Rabat, 3 September 2025', 'apropos-assemblee-700.jpg'), 'timeline': [
-    ('2025-09-03', 'The constituent general assembly, held in Rabat, adopted the association’s statutes.'),
-    ('2026-05-14', 'The association’s statutes were amended.'),
-    ('2026-11-28', 'The executive board adopted the internal rules, which govern membership, governance, the conduct of evaluation projects and professional ethics.')]},
+  {'id': 'rubrique', 'h2': 'AMCIPP in detail', 'pindex': ['mission', 'histoire', 'gouvernance', 'engagements', 'medias', 'contact']},
  ]},
 }
 
 P['mission'] = {
- 'fr': {'label': 'À propos', 'title': 'Mission et valeurs', 'dek': '', 'sections': [
+ 'fr': {'label': 'À propos', 'title': 'Mission et valeurs', 'dek': 'La mission de l’AMCIPP et les quatre valeurs sur lesquelles elle fonde son action.', 'sections': [
   {'id': 'valeurs', 'values': True, 'h2': 'Valeurs', 'paras': [
     'Inscrite dans les standards internationaux de l’évaluation, qu’elle adapte au contexte marocain, l’association fonde son action sur quatre valeurs.'],
    'items': [('rigueur', 'Rigueur et intégrité scientifique', 'Des démarches documentées et reproductibles, et le refus de toute manipulation des résultats.'),
@@ -87,7 +60,7 @@ P['mission'] = {
              ('equite', 'Utilité publique et équité', 'Des évaluations au service du bien commun, attentives aux effets distributifs et à la réduction des inégalités.')]},
   {'id': 'mission', 'h2': 'Mission', 'paras': 'MISSION_TEXT'},
  ]},
- 'ar': {'label': 'عن الجمعية', 'title': 'الرسالة والقيم', 'dek': '', 'sections': [
+ 'ar': {'label': 'عن الجمعية', 'title': 'الرسالة والقيم', 'dek': 'رسالة الجمعية والقيم الأربع التي تقوم عليها.', 'sections': [
   {'id': 'valeurs', 'values': True, 'h2': 'القيم', 'paras': [
     'تستند الجمعية في عملها إلى المعايير الدولية للتقييم، وتكيّفها مع السياق المغربي، وتقوم على أربع قيم.'],
    'items': [('rigueur', 'الصرامة والنزاهة العلمية', 'مقاربات موثقة وقابلة للإعادة، ورفض أي تلاعب بالنتائج.'),
@@ -96,7 +69,7 @@ P['mission'] = {
              ('equite', 'المنفعة العامة والإنصاف', 'تقييمات في خدمة الصالح العام، تولي عناية للآثار التوزيعية وللحد من الفوارق.')]},
   {'id': 'mission', 'h2': 'الرسالة', 'paras': 'MISSION_TEXT'},
  ]},
- 'en': {'label': 'About us', 'title': 'Mission and values', 'dek': '', 'sections': [
+ 'en': {'label': 'About us', 'title': 'Mission and values', 'dek': 'AMCIPP’s mission and the four values on which it bases its work.', 'sections': [
   {'id': 'valeurs', 'values': True, 'h2': 'Values', 'paras': [
     'Rooted in international evaluation standards, which it adapts to the Moroccan context, the association bases its work on four values.'],
    'items': [('rigueur', 'Rigour and scientific integrity', 'Documented, reproducible methods and the refusal of any manipulation of results.'),
@@ -104,6 +77,64 @@ P['mission'] = {
              ('respect', 'Respect for people', 'Informed consent, confidentiality and data protection.'),
              ('equite', 'Public benefit and equity', 'Evaluations that serve the common good, with attention to distributional effects and to reducing inequality.')]},
   {'id': 'mission', 'h2': 'Mission', 'paras': 'MISSION_TEXT'},
+ ]},
+}
+
+# The association's history, a page of its own since 1 Jan 2027 (it was a block of the overview): its milestones, each
+# one already stated elsewhere on the site, with the photo of the founding members on the day of the constituent assembly
+_JN, _JNA = '<i lang="en">Applied Economics and Policy Evaluation Review</i>', '<i lang="en" dir="ltr">Applied Economics and Policy Evaluation Review</i>'
+P['histoire'] = {
+ 'fr': {'label': 'À propos', 'title': 'Histoire', 'dek': 'Les étapes de l’association depuis son assemblée générale constitutive, réunie à Rabat le 3 septembre 2025.', 'sections': [
+  {'id': 'reperes', 'h2': 'Repères', 'img': ('apropos-assemblee-350.jpg', 380, 285, 'Les membres fondateurs de l’AMCIPP le jour de l’assemblée générale constitutive, à Rabat, le 3 septembre 2025', 'apropos-assemblee-700.jpg'), 'timeline': [
+    ('2025-09-03', 'L’assemblée générale constitutive, réunie à Rabat, adopte les statuts de l’association.'),
+    ('2026-05-14', 'Les statuts de l’association sont modifiés.'),
+    ('2026-11-28', 'Le bureau adopte le règlement intérieur, qui organise l’adhésion, la gouvernance, la conduite des projets d’évaluation et la déontologie.'),
+    ('2026-12', f'La revue scientifique de l’association reçoit son nom : {_JN}.'),
+    ('2026-12-30', 'L’association annonce son colloque, qui se tiendra à Rabat le jeudi 6 mai 2027.')]},
+ ]},
+ 'ar': {'label': 'عن الجمعية', 'title': 'تاريخ الجمعية', 'dek': 'محطات الجمعية منذ جمعها العام التأسيسي المنعقد بالرباط يوم 3 شتنبر 2025.', 'sections': [
+  {'id': 'reperes', 'h2': 'محطات', 'img': ('apropos-assemblee-350.jpg', 380, 285, 'الأعضاء المؤسسون للجمعية يوم الجمع العام التأسيسي بالرباط، 3 شتنبر 2025', 'apropos-assemblee-700.jpg'), 'timeline': [
+    ('2025-09-03', 'صادق الجمع العام التأسيسي المنعقد بالرباط على القانون الأساسي للجمعية.'),
+    ('2026-05-14', 'عُدِّل القانون الأساسي للجمعية.'),
+    ('2026-11-28', 'صادق المكتب على النظام الداخلي الذي ينظم الانخراط والحكامة وتدبير مشاريع التقييم وأخلاقيات العمل.'),
+    ('2026-12', f'استقر اسم المجلة العلمية للجمعية على {_JNA}.'),
+    ('2026-12-30', 'أعلنت الجمعية عن ندوتها التي تنعقد بالرباط يوم الخميس 6 ماي 2027.')]},
+ ]},
+ 'en': {'label': 'About us', 'title': 'History', 'dek': 'The association’s milestones since its constituent general assembly, held in Rabat on 3 September 2025.', 'sections': [
+  {'id': 'reperes', 'h2': 'Milestones', 'img': ('apropos-assemblee-350.jpg', 380, 285, 'AMCIPP’s founding members on the day of the constituent general assembly, Rabat, 3 September 2025', 'apropos-assemblee-700.jpg'), 'timeline': [
+    ('2025-09-03', 'The constituent general assembly, held in Rabat, adopted the association’s statutes.'),
+    ('2026-05-14', 'The association’s statutes were amended.'),
+    ('2026-11-28', 'The executive board adopted the internal rules, which govern membership, governance, the conduct of evaluation projects and professional ethics.'),
+    ('2026-12', f'The association’s scientific journal was named {_JN}.'),
+    ('2026-12-30', 'The association announced its conference, to be held in Rabat on Thursday 6 May 2027.')]},
+ ]},
+}
+
+# Contact, a page of its own again (1 Jan 2027): the one address, and where each kind of request is answered
+P['contact'] = {
+ 'fr': {'label': 'À propos', 'title': 'Contact', 'dek': 'L’adresse à laquelle écrire à l’AMCIPP, et la page à consulter selon l’objet de la demande.', 'sections': [
+  {'id': 'ecrire', 'h2': 'Écrire à l’AMCIPP', 'paras': ['L’association reçoit toutes les demandes à une seule adresse.'], 'email': True},
+  {'id': 'demandes', 'h2': 'Selon la demande', 'items': [
+    ('evaluation', 'Confier une évaluation', 'La démarche proposée aux institutions qui souhaitent faire évaluer une politique ou un programme est décrite sur la page [[commanditaires|Commanditaires]].'),
+    ('presse', 'Presse', 'La page [[medias|Médias]] réunit le contact presse, une présentation de l’association et les règles d’usage de son nom et de son logo.'),
+    ('adhesion', 'Adhésion', 'Les catégories de membres et la procédure d’adhésion figurent sur la page [[adhesion|Adhésion]].'),
+    ('colloque', 'Colloque 2027', 'L’appel à contributions, les dates et les informations pratiques du colloque du 6 mai 2027 sont réunis sur [[colloque|la page du colloque]].')]},
+ ]},
+ 'ar': {'label': 'عن الجمعية', 'title': 'اتصل بنا', 'dek': 'العنوان الذي تُراسَل عليه الجمعية، والصفحة التي يُرجع إليها حسب موضوع الطلب.', 'sections': [
+  {'id': 'ecrire', 'h2': 'مراسلة الجمعية', 'paras': ['تتلقى الجمعية جميع الطلبات على عنوان واحد.'], 'email': True},
+  {'id': 'demandes', 'h2': 'حسب الطلب', 'items': [
+    ('evaluation', 'طلب تقييم', 'تُعرض المقاربة المقترحة على المؤسسات الراغبة في تقييم سياسة أو برنامج في صفحة [[commanditaires|الجهات صاحبة الطلب]].'),
+    ('presse', 'الصحافة', 'تجمع صفحة [[medias|الإعلام]] التواصل الصحفي وتقديمًا للجمعية وقواعد استعمال اسمها وشعارها.'),
+    ('adhesion', 'الانخراط', 'ترد فئات الأعضاء ومسطرة الانخراط في صفحة [[adhesion|الانخراط]].'),
+    ('colloque', 'ندوة 2027', 'تجمع [[colloque|صفحة الندوة]] الدعوة إلى المساهمة والتواريخ والمعلومات العملية الخاصة بندوة 6 ماي 2027.')]},
+ ]},
+ 'en': {'label': 'About us', 'title': 'Contact', 'dek': 'The address to write to AMCIPP, and the page to consult for each kind of request.', 'sections': [
+  {'id': 'ecrire', 'h2': 'Writing to AMCIPP', 'paras': ['The association receives all requests at a single address.'], 'email': True},
+  {'id': 'demandes', 'h2': 'By request', 'items': [
+    ('evaluation', 'Commissioning an evaluation', 'The approach offered to institutions that wish to have a policy or programme evaluated is set out on the [[commanditaires|Commissioning]] page.'),
+    ('presse', 'Press', 'The [[medias|Media]] page brings together the press contact, a presentation of the association and the rules for using its name and logo.'),
+    ('adhesion', 'Membership', 'The membership categories and the application procedure are on the [[adhesion|Membership]] page.'),
+    ('colloque', 'Conference 2027', 'The call for papers, the dates and the practical information for the conference of 6 May 2027 are on [[colloque|the conference page]].')]},
  ]},
 }
 
@@ -1416,9 +1447,6 @@ P['accessibilite'] = {
  ]},
 }
 
-# Contact is the last section of À propos until the association has an official address; it then becomes a page of its own again.
-for _lang, _h2 in (('fr', 'Contact'), ('ar', 'اتصل بنا'), ('en', 'Contact')):
-    P['apropos'][_lang]['sections'].append({'id': 'contact', 'h2': _h2, 'paras': [], 'email': True})
 
 # Descriptions for link previews and search results, for pages that show no lead text of their own.
 DESC = {
@@ -1460,11 +1488,11 @@ if _GC:
 RUBRICS = [
  ('apropos', {'fr': 'À propos', 'ar': 'عن الجمعية', 'en': 'About'},
   {'fr': 'À propos de l’AMCIPP', 'ar': 'عن الجمعية', 'en': 'About AMCIPP'}, 'apropos',
-  [('qui', (['apropos#mot-du-president'] if PRESIDENT_WORD_VALIDATED else []) + ['apropos#presentation', 'apropos#objet', 'apropos#histoire', 'gouvernance']),
+  [('qui', (['apropos#mot-du-president'] if PRESIDENT_WORD_VALIDATED else []) + ['histoire', 'gouvernance']),
    ('mission-engagements', ['mission#mission', 'mission#valeurs', 'engagements']),
    ('organisation', ['commissions#transversales', 'commissions#sectorielles', 'commissions#fonctionnement']),
-   ('explorer', ['actualites', 'adhesion', 'medias', 'apropos#contact'])],
-  ['mission', 'apropos#histoire']),
+   ('explorer', ['actualites', 'adhesion', 'medias', 'contact'])],
+  ['mission', 'histoire']),
  ('domaines', {'fr': 'Domaines', 'ar': 'المجالات', 'en': 'Fields'},
   {'fr': 'Domaines d’évaluation', 'ar': 'مجالات التقييم', 'en': 'Fields of evaluation'}, 'commissions',
   [('commissions#transversales', _TRANSV), ('commissions#sectorielles', _SECT)],   # the bar shows only the two groups, each opening its committees to the side
@@ -1758,12 +1786,18 @@ DESC['medias'] = {'fr': 'Contact presse de l’AMCIPP, présentation courte de l
                   'ar': 'التواصل الصحفي مع الجمعية، وتقديم موجز لها، وقواعد استعمال اسمها وشعارها.',
                   'en': 'AMCIPP press contact, a short presentation of the association and the rules for using its name and logo.'}
 
+DESC['histoire'] = {'fr': 'Les étapes de l’AMCIPP depuis son assemblée générale constitutive à Rabat, le 3 septembre 2025 : statuts, règlement intérieur, revue et colloque.',
+                    'ar': 'محطات الجمعية منذ جمعها العام التأسيسي بالرباط يوم 3 شتنبر 2025: القانون الأساسي والنظام الداخلي والمجلة والندوة.',
+                    'en': 'AMCIPP’s milestones since its constituent general assembly in Rabat on 3 September 2025: statutes, internal rules, journal and conference.'}
+DESC['contact'] = {'fr': 'Écrire à l’AMCIPP, et la page à consulter pour confier une évaluation, pour la presse, l’adhésion ou le colloque 2027.',
+                   'ar': 'مراسلة الجمعية، والصفحة التي يُرجع إليها لطلب تقييم أو للصحافة أو للانخراط أو لندوة 2027.',
+                   'en': 'How to write to AMCIPP, and the page to consult to commission an evaluation, for the press, membership or the 2027 conference.'}
 # Sub-navigation shown under the page title on every page of the À propos rubric, like McKinsey's About Us
-SUBNAV = {'keys': ['apropos', 'mission', 'gouvernance', 'engagements', 'medias'],
- 'fr': {'aria': 'Pages de la rubrique À propos', 'apropos': 'Vue d’ensemble', 'mission': 'Mission et valeurs', 'gouvernance': 'Gouvernance', 'engagements': 'Nos engagements', 'medias': 'Médias'},
- 'ar': {'aria': 'صفحات ركن عن الجمعية', 'apropos': 'نظرة عامة', 'mission': 'الرسالة والقيم', 'gouvernance': 'الحكامة', 'engagements': 'التزاماتنا', 'medias': 'الإعلام'},
- 'en': {'aria': 'Pages in About us', 'apropos': 'Overview', 'mission': 'Mission and values', 'gouvernance': 'Governance', 'engagements': 'Our commitments', 'medias': 'Media'}}
-for _k in ('gouvernance', 'engagements', 'medias'):
+SUBNAV = {'keys': ['apropos', 'mission', 'histoire', 'gouvernance', 'engagements', 'medias', 'contact'],
+ 'fr': {'aria': 'Pages de la rubrique À propos', 'apropos': 'Vue d’ensemble', 'mission': 'Mission et valeurs', 'histoire': 'Histoire', 'gouvernance': 'Gouvernance', 'engagements': 'Nos engagements', 'medias': 'Médias', 'contact': 'Contact'},
+ 'ar': {'aria': 'صفحات ركن عن الجمعية', 'apropos': 'نظرة عامة', 'mission': 'الرسالة والقيم', 'histoire': 'التاريخ', 'gouvernance': 'الحكامة', 'engagements': 'التزاماتنا', 'medias': 'الإعلام', 'contact': 'اتصل بنا'},
+ 'en': {'aria': 'Pages in About us', 'apropos': 'Overview', 'mission': 'Mission and values', 'histoire': 'History', 'gouvernance': 'Governance', 'engagements': 'Our commitments', 'medias': 'Media', 'contact': 'Contact'}}
+for _k in ('gouvernance', 'engagements', 'medias', 'histoire', 'contact'):
     PAGE_RUBRIC[_k] = 'apropos'
 for _k in JKEYS:
     PAGE_RUBRIC[_k] = 'revue'
