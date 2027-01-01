@@ -34,6 +34,7 @@ SLUG = {
            'com-secteurs': 'commissions/secteurs-productifs-investissements',
            'com-climat': 'commissions/climat-energie-territoires',
            'com-capital': 'commissions/capital-humain-marche-travail',
+           'com-gouvernance': 'commissions/gouvernance-institutions',
            'mentions': 'mentions-legales', 'confidentialite': 'confidentialite', 'accessibilite': 'accessibilite'},
     'en': {'home': '', 'apropos': 'about', 'veille': 'evaluation-watch', 'mission': 'mission', 'gouvernance': 'governance', 'engagements': 'our-commitments', 'medias': 'media', 'commissions': 'committees', 'activites': 'events',
            'publications': 'publications', 'ressources': 'teaching-resources', 'revue': 'journal', 'projets': 'projects',
@@ -43,6 +44,7 @@ SLUG = {
            'com-secteurs': 'committees/productive-sectors-investment',
            'com-climat': 'committees/climate-energy-territories',
            'com-capital': 'committees/human-capital-labour',
+           'com-gouvernance': 'committees/governance-institutions',
            'mentions': 'legal-notice', 'confidentialite': 'privacy', 'accessibilite': 'accessibility'},
 }
 import colloque as _COL

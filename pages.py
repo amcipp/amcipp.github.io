@@ -122,7 +122,7 @@ P['commissions'] = {
              ('pauvrete-inegalites', 'Pauvreté, inégalités et inclusion', 'Coordination : Mohamed Laarabi. [[com-pauvrete|Page de la commission]]'),
              ('climat-territoires', 'Climat, énergie et développement territorial', 'Coordination : Meryem Bouaoud. [[com-climat|Page de la commission]]'),
              ('secteurs-productifs', 'Secteurs productifs, investissements et politiques économiques', 'Coordination : Hicham Baddi. [[com-secteurs|Page de la commission]]'),
-             ('gouvernance-institutions', 'Gouvernance et institutions', 'Coordination à désigner.'),
+             ('gouvernance-institutions', 'Gouvernance et institutions', 'Coordination à désigner. [[com-gouvernance|Page de la commission]]'),
              ('digitalisation-ia', 'Digitalisation et intelligence artificielle', 'Coordination : Amina Nafid.')]},
   {'id': 'fonctionnement', 'h2': 'Fonctionnement', 'paras': [
     'Le coordinateur de chaque commission est un membre actif ou un membre junior désigné par le bureau. Des experts extérieurs peuvent participer aux travaux, sans voix délibérative.',
@@ -142,7 +142,7 @@ P['commissions'] = {
              ('pauvrete-inegalites', 'الفقر والفوارق والإدماج', 'التنسيق: Mohamed Laarabi. [[com-pauvrete|صفحة اللجنة]]'),
              ('climat-territoires', 'المناخ والطاقة والتنمية الترابية', 'التنسيق: Meryem Bouaoud. [[com-climat|صفحة اللجنة]]'),
              ('secteurs-productifs', 'القطاعات الإنتاجية والاستثمار والسياسات الاقتصادية', 'التنسيق: Hicham Baddi. [[com-secteurs|صفحة اللجنة]]'),
-             ('gouvernance-institutions', 'الحكامة والمؤسسات', 'المنسق في طور التعيين.'),
+             ('gouvernance-institutions', 'الحكامة والمؤسسات', 'المنسق في طور التعيين. [[com-gouvernance|صفحة اللجنة]]'),
              ('digitalisation-ia', 'الرقمنة والذكاء الاصطناعي', 'التنسيق: Amina Nafid.')]},
   {'id': 'fonctionnement', 'h2': 'سير عمل اللجان', 'paras': [
     'ينسق كل لجنة عضو عامل أو عضو شاب يعيّنه المكتب، ويمكن لخبراء من خارج الجمعية المشاركة في أشغالها دون صوت تقريري.',
@@ -162,7 +162,7 @@ P['commissions'] = {
              ('pauvrete-inegalites', 'Poverty, inequality and inclusion', 'Coordinator: Mohamed Laarabi. [[com-pauvrete|The committee’s page]]'),
              ('climat-territoires', 'Climate, energy and territorial development', 'Coordinator: Meryem Bouaoud. [[com-climat|The committee’s page]]'),
              ('secteurs-productifs', 'Productive sectors, investment and economic policy', 'Coordinator: Hicham Baddi. [[com-secteurs|The committee’s page]]'),
-             ('gouvernance-institutions', 'Governance and institutions', 'Coordinator to be appointed.'),
+             ('gouvernance-institutions', 'Governance and institutions', 'Coordinator to be appointed. [[com-gouvernance|The committee’s page]]'),
              ('digitalisation-ia', 'Digitalisation and artificial intelligence', 'Coordinator: Amina Nafid.')]},
   {'id': 'fonctionnement', 'h2': 'How committees work', 'paras': [
     'Each committee is coordinated by an active or junior member appointed by the executive board. Outside experts may take part in its work without a vote.',
@@ -750,8 +750,98 @@ P['com-capital'] = {
  ]},
 }
 
+P['com-gouvernance'] = {
+ 'fr': {'label': 'Commission sectorielle', 'title': 'Gouvernance et institutions', 'commission': True,
+        'coord': ('', 'Coordination à désigner', ''),
+        'dek': 'La commission réunit les membres de l’AMCIPP qui évaluent les politiques de gouvernance publique, de lutte contre la corruption et de réforme des institutions.',
+        'sections': [
+  {'id': 'champ', 'h2': 'Champ',
+   'img': ('commission-gouvernance-380.jpg', 380, 267, 'Une page manuscrite en arabe, dans un cadre, de la main d’Ibn Khaldûn.', 'commission-gouvernance-760.jpg'),
+   'img_credit': 'Page de la main d’Ibn Khaldûn, <i>al-Muqaddima</i>, manuscrit Atıf Efendi 1936, f.\xa07a. Bibliothèque Atıf Efendi, Istanbul.',
+   'paras': [
+    'La qualité des institutions pèse sur tout le reste : la façon dont l’État lève l’impôt, achète, contrôle ses agents et rend des comptes détermine ce que les politiques publiques produisent réellement. Audits, transparence budgétaire, marchés publics électroniques, décentralisation : ces réformes se sont multipliées, et l’évaluation d’impact permet désormais d’en mesurer les effets au lieu de les supposer.',
+    'Au Maroc, la Constitution de 2011 consacre tout un titre à la bonne gouvernance et lie la responsabilité à la reddition des comptes, et la loi organique relative à la loi de finances de 2015 a engagé une budgétisation axée sur la performance. La commission s’attache à mesurer ce que ces réformes changent dans la dépense publique, la qualité des services et la confiance des citoyens, et à rendre ces résultats utiles à ceux qui les conduisent.']},
+  {'id': 'themes', 'h2': 'Thèmes de travail', 'items': [
+    ('finances-publiques', 'Finances publiques et fiscalité', 'Collecte de l’impôt, maîtrise de la dépense, budgétisation axée sur la performance ; au Maroc, la loi organique relative à la loi de finances.'),
+    ('marches-publics', 'Marchés publics et lutte contre la corruption', 'Transparence des achats publics, audits et contrôles, détection des irrégularités.'),
+    ('decentralisation', 'Décentralisation et collectivités territoriales', 'Transferts aux collectivités, capacités des administrations locales, participation citoyenne.'),
+    ('justice', 'Justice et État de droit', 'Accès à la justice, délais de jugement, numérisation des tribunaux.'),
+    ('administration', 'Administration et services publics', 'Motivation et performance des agents publics, dématérialisation des procédures, qualité des services.')]},
+  {'id': 'references', 'h2': 'Évaluations de référence', 'paras': [
+    'Quelques évaluations rigoureuses menées à travers le monde montrent ce que la commission entend par évaluation d’impact.'], 'list': [
+    'Audits des chantiers routiers villageois en Indonésie : Olken (2007), <i lang="en">Journal of Political Economy</i>, <a href="https://doi.org/10.1086/517935">doi.org/10.1086/517935</a>',
+    'Publication des audits municipaux et réélection des maires au Brésil : Ferraz et Finan (2008), <i lang="en">Quarterly Journal of Economics</i>, <a href="https://doi.org/10.1162/qjec.2008.123.2.703">doi.org/10.1162/qjec.2008.123.2.703</a>',
+    'Rémunération à la performance des collecteurs d’impôt au Pakistan : Khan, Khwaja et Olken (2016), <i lang="en">Quarterly Journal of Economics</i>, <a href="https://doi.org/10.1093/qje/qjv042">doi.org/10.1093/qje/qjv042</a>',
+    'Marchés publics électroniques pour les travaux d’infrastructure en Inde et en Indonésie : Lewis-Faupel et al. (2016), <i lang="en">American Economic Journal: Economic Policy</i>, <a href="https://doi.org/10.1257/pol.20140258">doi.org/10.1257/pol.20140258</a>',
+    'Réforme de la gestion financière d’un programme public d’emploi en Inde : Banerjee et al. (2020), <i lang="en">American Economic Journal: Applied Economics</i>, <a href="https://doi.org/10.1257/app.20180302">doi.org/10.1257/app.20180302</a>']},
+  {'id': 'notes', 'h2': 'Notes de politique', 'soon': {'kind': 'text', 'lead': 'Les notes de politique de la commission seront publiées sur cette page.',
+                'more': 'Le bureau a invité chaque commission sectorielle à en préparer dans son domaine.'}},
+  {'id': 'rejoindre', 'h2': 'Rejoindre la commission', 'paras': [
+    'La commission est ouverte à tous les membres de l’AMCIPP qui travaillent sur ces questions. Pour la rejoindre, il suffit d’écrire à {email}.'],
+   'more': ('commissions', 'Toutes les commissions')},
+ ]},
+ 'ar': {'label': 'لجنة قطاعية', 'title': 'الحكامة والمؤسسات', 'commission': True,
+        'coord': ('', 'المنسق في طور التعيين', ''),
+        'dek': 'تجمع اللجنة أعضاء الجمعية الذين يقيّمون سياسات الحكامة العمومية ومحاربة الفساد وإصلاح المؤسسات.',
+        'sections': [
+  {'id': 'champ', 'h2': 'مجال اللجنة',
+   'img': ('commission-gouvernance-380.jpg', 380, 267, 'صفحة مخطوطة بالعربية داخل إطار، بخط ابن خلدون.', 'commission-gouvernance-760.jpg'),
+   'img_credit': 'صفحة بخط ابن خلدون، «المقدمة»، مخطوط عاطف أفندي 1936، الورقة 7أ. مكتبة عاطف أفندي، إسطنبول.',
+   'paras': [
+    'تؤثر جودة المؤسسات في كل ما عداها: فطريقة الدولة في تحصيل الضريبة والشراء ومراقبة موظفيها وتقديم الحساب هي التي تحدد ما تحققه السياسات العمومية فعلًا. وقد تكاثرت الإصلاحات، من الافتحاص والشفافية الميزانياتية إلى الصفقات العمومية الإلكترونية واللامركزية، وصار تقييم الأثر يتيح اليوم قياس آثارها بدل افتراضها.',
+    'وفي المغرب، خصص دستور 2011 بابًا كاملًا للحكامة الجيدة وربط المسؤولية بالمحاسبة، واعتمد القانون التنظيمي لقانون المالية لسنة 2015 برمجة ميزانياتية قائمة على نجاعة الأداء. وتسعى اللجنة إلى قياس ما تغيّره هذه الإصلاحات في الإنفاق العمومي وجودة الخدمات وثقة المواطنين، وإلى جعل هذه النتائج مفيدة لمن يقودونها.']},
+  {'id': 'themes', 'h2': 'محاور العمل', 'items': [
+    ('finances-publiques', 'المالية العمومية والجبايات', 'تحصيل الضريبة، وضبط النفقات، والبرمجة الميزانياتية القائمة على نجاعة الأداء؛ وبالمغرب، القانون التنظيمي لقانون المالية.'),
+    ('marches-publics', 'الصفقات العمومية ومحاربة الفساد', 'شفافية المشتريات العمومية، والافتحاص والمراقبة، ورصد المخالفات.'),
+    ('decentralisation', 'اللامركزية والجماعات الترابية', 'التحويلات لفائدة الجماعات، وقدرات الإدارات المحلية، والمشاركة المواطنة.'),
+    ('justice', 'العدالة ودولة القانون', 'الولوج إلى العدالة، وآجال البت، ورقمنة المحاكم.'),
+    ('administration', 'الإدارة والخدمات العمومية', 'تحفيز الموظفين العموميين وأداؤهم، ورقمنة المساطر، وجودة الخدمات.')]},
+  {'id': 'references', 'h2': 'تقييمات مرجعية', 'paras': [
+    'بعض التقييمات الصارمة من مختلف أنحاء العالم تبيّن ما تعنيه اللجنة بتقييم الأثر.'], 'list': [
+    'افتحاص مشاريع الطرق القروية بإندونيسيا: <span dir="ltr" lang="en">Olken (2007), <i>Journal of Political Economy</i>, <a href="https://doi.org/10.1086/517935">doi.org/10.1086/517935</a></span>',
+    'نشر تقارير افتحاص البلديات وإعادة انتخاب العمداء بالبرازيل: <span dir="ltr" lang="en">Ferraz &amp; Finan (2008), <i>Quarterly Journal of Economics</i>, <a href="https://doi.org/10.1162/qjec.2008.123.2.703">doi.org/10.1162/qjec.2008.123.2.703</a></span>',
+    'الأجر المرتبط بالأداء لمحصلي الضرائب بباكستان: <span dir="ltr" lang="en">Khan, Khwaja &amp; Olken (2016), <i>Quarterly Journal of Economics</i>, <a href="https://doi.org/10.1093/qje/qjv042">doi.org/10.1093/qje/qjv042</a></span>',
+    'الصفقات العمومية الإلكترونية لأشغال البنية التحتية بالهند وإندونيسيا: <span dir="ltr" lang="en">Lewis-Faupel et al. (2016), <i>American Economic Journal: Economic Policy</i>, <a href="https://doi.org/10.1257/pol.20140258">doi.org/10.1257/pol.20140258</a></span>',
+    'إصلاح التدبير المالي لبرنامج عمومي للتشغيل بالهند: <span dir="ltr" lang="en">Banerjee et al. (2020), <i>American Economic Journal: Applied Economics</i>, <a href="https://doi.org/10.1257/app.20180302">doi.org/10.1257/app.20180302</a></span>']},
+  {'id': 'notes', 'h2': 'مذكرات السياسات', 'soon': {'kind': 'text', 'lead': 'ستُنشر مذكرات السياسات الخاصة باللجنة في هذه الصفحة.',
+                'more': 'دعا المكتب كل لجنة قطاعية إلى إعدادها في مجالها.'}},
+  {'id': 'rejoindre', 'h2': 'الانضمام إلى اللجنة', 'paras': [
+    'اللجنة مفتوحة في وجه جميع أعضاء الجمعية الذين يشتغلون على هذه القضايا، ويكفي للانضمام إليها مراسلة {email}.'],
+   'more': ('commissions', 'جميع اللجان')},
+ ]},
+ 'en': {'label': 'Sectoral committee', 'title': 'Governance and institutions', 'commission': True,
+        'coord': ('', 'Coordinator to be appointed', ''),
+        'dek': 'The committee brings together AMCIPP members who evaluate policies on public governance, the fight against corruption and institutional reform.',
+        'sections': [
+  {'id': 'champ', 'h2': 'Scope',
+   'img': ('commission-gouvernance-380.jpg', 380, 267, 'A framed page of Arabic handwriting by Ibn Khaldun.', 'commission-gouvernance-760.jpg'),
+   'img_credit': 'A page in Ibn Khaldun’s own hand, <i>al-Muqaddima</i>, MS Atıf Efendi 1936, f.\xa07a. Atıf Efendi Library, Istanbul.',
+   'paras': [
+    'The quality of institutions weighs on everything else: how the state raises taxes, buys, oversees its staff and accounts for its actions determines what public policies actually deliver. Audits, budget transparency, electronic procurement, decentralisation: these reforms have multiplied, and impact evaluation now makes it possible to measure their effects instead of assuming them.',
+    'In Morocco, the 2011 Constitution devotes a whole title to good governance and ties responsibility to accountability, and the 2015 organic budget law introduced performance-based budgeting. The committee sets out to measure what these reforms change in public spending, the quality of services and citizens’ trust, and to make those results useful to the people who carry them out.']},
+  {'id': 'themes', 'h2': 'Themes', 'items': [
+    ('finances-publiques', 'Public finance and taxation', 'Tax collection, control of spending, performance-based budgeting; in Morocco, the organic budget law.'),
+    ('marches-publics', 'Public procurement and anti-corruption', 'Transparency in public purchasing, audits and controls, detection of irregularities.'),
+    ('decentralisation', 'Decentralisation and local government', 'Transfers to local governments, capacity of local administrations, citizen participation.'),
+    ('justice', 'Justice and the rule of law', 'Access to justice, time to judgment, digitisation of the courts.'),
+    ('administration', 'Public administration and services', 'Motivation and performance of civil servants, digital procedures, quality of services.')]},
+  {'id': 'references', 'h2': 'Reference evaluations', 'paras': [
+    'A few rigorous evaluations from around the world show what the committee means by impact evaluation.'], 'list': [
+    'Audits of village road projects in Indonesia: Olken (2007), <i>Journal of Political Economy</i>, <a href="https://doi.org/10.1086/517935">doi.org/10.1086/517935</a>',
+    'Publicly released municipal audits and mayors’ re-election in Brazil: Ferraz and Finan (2008), <i>Quarterly Journal of Economics</i>, <a href="https://doi.org/10.1162/qjec.2008.123.2.703">doi.org/10.1162/qjec.2008.123.2.703</a>',
+    'Performance pay for tax collectors in Pakistan: Khan, Khwaja and Olken (2016), <i>Quarterly Journal of Economics</i>, <a href="https://doi.org/10.1093/qje/qjv042">doi.org/10.1093/qje/qjv042</a>',
+    'Electronic procurement for infrastructure works in India and Indonesia: Lewis-Faupel et al. (2016), <i>American Economic Journal: Economic Policy</i>, <a href="https://doi.org/10.1257/pol.20140258">doi.org/10.1257/pol.20140258</a>',
+    'A financial management reform of a public works programme in India: Banerjee et al. (2020), <i>American Economic Journal: Applied Economics</i>, <a href="https://doi.org/10.1257/app.20180302">doi.org/10.1257/app.20180302</a>']},
+  {'id': 'notes', 'h2': 'Policy notes', 'soon': {'kind': 'text', 'lead': 'The committee’s policy notes will be published on this page.',
+                'more': 'The executive board has invited each sectoral committee to prepare them in its field.'}},
+  {'id': 'rejoindre', 'h2': 'Joining the committee', 'paras': [
+    'The committee is open to all AMCIPP members who work on these questions. To join, write to {email}.'],
+   'more': ('commissions', 'All committees')},
+ ]},
+}
+
 _DOMAINS = ['com-capital', 'com-pauvrete', 'com-climat',
-            'com-secteurs', 'commissions#gouvernance-institutions', 'commissions#digitalisation-ia']
+            'com-secteurs', 'com-gouvernance', 'commissions#digitalisation-ia']
 
 # The journal: its own pages, masthead and sub-navigation (journal.py).
 from journal import pages as _journal_pages, UI as JUI, KEYS as JKEYS, BLURB as JBLURB
@@ -971,7 +1061,7 @@ RUBRICS = [
   'news'),
 ]
 # Which rubric a page belongs to, for the mark under the bar's label.
-PAGE_RUBRIC = {'ressources': 'ressources', 'commissions': 'domaines', 'com-pauvrete': 'domaines', 'com-secteurs': 'domaines', 'com-climat': 'domaines', 'com-capital': 'domaines', 'activites': 'activites', 'commanditaires': 'activites', 'projets': 'activites',
+PAGE_RUBRIC = {'ressources': 'ressources', 'commissions': 'domaines', 'com-pauvrete': 'domaines', 'com-secteurs': 'domaines', 'com-climat': 'domaines', 'com-capital': 'domaines', 'com-gouvernance': 'domaines', 'activites': 'activites', 'commanditaires': 'activites', 'projets': 'activites',
                'revue': 'revue', 'publications': 'publications', 'veille': 'publications',
                'apropos': 'apropos', 'mission': 'apropos', 'actualites': 'actualites'}
 GROUPS = {
@@ -1200,6 +1290,9 @@ LOGO_ALT = {'fr': ('Logo de l’AMCIPP en couleurs', 'Logo de l’AMCIPP en blan
 DESC['com-pauvrete'] = {'fr': 'La commission Pauvreté, inégalités et inclusion de l’AMCIPP : son champ, ses thèmes de travail, des évaluations de référence dans le monde et au Maroc, et comment la rejoindre.',
                         'ar': 'لجنة الفقر والفوارق والإدماج بالجمعية: مجالها ومحاور عملها وتقييمات مرجعية في العالم وبالمغرب، وكيفية الانضمام إليها.',
                         'en': 'AMCIPP’s committee on poverty, inequality and inclusion: its scope, its themes, reference evaluations around the world and in Morocco, and how to join it.'}
+DESC['com-gouvernance'] = {'fr': 'La commission Gouvernance et institutions de l’AMCIPP : son champ, ses thèmes de travail, des évaluations de référence et comment la rejoindre.',
+                          'ar': 'لجنة الحكامة والمؤسسات بالجمعية: مجالها ومحاور عملها وتقييمات مرجعية وكيفية الانضمام إليها.',
+                          'en': 'AMCIPP’s committee on governance and institutions: its scope, its themes, reference evaluations and how to join it.'}
 DESC['com-capital'] = {'fr': 'La commission Capital humain et marché du travail de l’AMCIPP : son champ, ses thèmes de travail, des évaluations de référence et comment la rejoindre.',
                        'ar': 'لجنة الرأسمال البشري وسوق الشغل بالجمعية: مجالها ومحاور عملها وتقييمات مرجعية وكيفية الانضمام إليها.',
                        'en': 'AMCIPP’s committee on human capital and the labour market: its scope, its themes, reference evaluations and how to join it.'}
@@ -1248,10 +1341,10 @@ if _CSHOW:  # the 2027 conference section, its entry on the Activities page and 
 
 # The same row on the other rubrics that have several pages
 SUBNAVS = {'apropos': SUBNAV,
- 'domaines': {'keys': ['commissions', 'com-capital', 'com-pauvrete', 'com-climat', 'com-secteurs'],   # a commission joins the row once its page is done
-  'fr': {'aria': 'Pages des commissions', 'commissions': 'Vue d’ensemble', 'com-pauvrete': 'Pauvreté, inégalités et inclusion', 'com-secteurs': 'Secteurs productifs', 'com-climat': 'Climat et territoires', 'com-capital': 'Capital humain'},
-  'ar': {'aria': 'صفحات اللجان', 'commissions': 'نظرة عامة', 'com-pauvrete': 'الفقر والفوارق والإدماج', 'com-secteurs': 'القطاعات الإنتاجية', 'com-climat': 'المناخ والتنمية الترابية', 'com-capital': 'الرأسمال البشري'},
-  'en': {'aria': 'Committee pages', 'commissions': 'Overview', 'com-pauvrete': 'Poverty, inequality and inclusion', 'com-secteurs': 'Productive sectors', 'com-climat': 'Climate and territories', 'com-capital': 'Human capital'}},
+ 'domaines': {'keys': ['commissions', 'com-capital', 'com-pauvrete', 'com-climat', 'com-secteurs', 'com-gouvernance'],   # a commission joins the row once its page is done
+  'fr': {'aria': 'Pages des commissions', 'commissions': 'Vue d’ensemble', 'com-pauvrete': 'Pauvreté, inégalités et inclusion', 'com-secteurs': 'Secteurs productifs', 'com-climat': 'Climat et territoires', 'com-capital': 'Capital humain', 'com-gouvernance': 'Gouvernance'},
+  'ar': {'aria': 'صفحات اللجان', 'commissions': 'نظرة عامة', 'com-pauvrete': 'الفقر والفوارق والإدماج', 'com-secteurs': 'القطاعات الإنتاجية', 'com-climat': 'المناخ والتنمية الترابية', 'com-capital': 'الرأسمال البشري', 'com-gouvernance': 'الحكامة'},
+  'en': {'aria': 'Committee pages', 'commissions': 'Overview', 'com-pauvrete': 'Poverty, inequality and inclusion', 'com-secteurs': 'Productive sectors', 'com-climat': 'Climate and territories', 'com-capital': 'Human capital', 'com-gouvernance': 'Governance'}},
  'revue': {'keys': JKEYS, **{_l: {'aria': JUI[_l]['aria'], **JUI[_l]['nav']} for _l in ('fr', 'ar', 'en')}},
  'activites': {'keys': ['activites', 'commanditaires', 'projets'],
   'fr': {'aria': 'Pages de la rubrique Activités', 'activites': 'Vue d’ensemble', 'commanditaires': 'Évaluations sur commande', 'projets': 'Projets et partenariats'},
