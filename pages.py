@@ -122,11 +122,11 @@ P['commissions'] = {
              ('donnees-ouvertes', 'Données et données ouvertes', 'Bases de données, éthique, collecte, traitement, documentation et reproduction, qualité et données ouvertes. Coordination : Rachid Maataoui. [[com-donnees|Page de la commission]]')]},
   {'id': 'sectorielles', 'h2': 'Commissions sectorielles', 'paras': [
     'Les commissions sectorielles reflètent les compétences et les domaines d’intérêt des membres. Elles développent les activités scientifiques et les travaux de recherche de leur domaine, en complémentarité avec les commissions transversales.'],
-   'items': [('capital-humain', 'Capital humain et marché du travail', 'Coordination à désigner. [[com-capital|Page de la commission]]'),
+   'items': [('capital-humain', 'Capital humain et marché du travail', 'Coordination : Anass Zidane. [[com-capital|Page de la commission]]'),
              ('pauvrete-inegalites', 'Pauvreté, inégalités et inclusion', 'Coordination : Mohamed Laarabi. [[com-pauvrete|Page de la commission]]'),
              ('climat-territoires', 'Climat, énergie et développement territorial', 'Coordination : Meryem Bouaoud. [[com-climat|Page de la commission]]'),
              ('secteurs-productifs', 'Secteurs productifs, investissements et politiques économiques', 'Coordination : Hicham Baddi. [[com-secteurs|Page de la commission]]'),
-             ('gouvernance-institutions', 'Gouvernance et institutions', 'Coordination à désigner. [[com-gouvernance|Page de la commission]]'),
+             ('gouvernance-institutions', 'Gouvernance et institutions', 'Coordination : Jalal Ktit. [[com-gouvernance|Page de la commission]]'),
              ('digitalisation-ia', 'Digitalisation et intelligence artificielle', 'Coordination : Amina Nafid.' + (' [[com-digital|Page de la commission]]' if COM_DIGITAL_READY else ''))]},
   {'id': 'fonctionnement', 'h2': 'Fonctionnement', 'paras': [
     'Le coordinateur de chaque commission est un membre actif ou un membre junior désigné par le bureau. Des experts extérieurs peuvent participer aux travaux, sans voix délibérative.',
@@ -142,11 +142,11 @@ P['commissions'] = {
              ('donnees-ouvertes', 'المعطيات والمعطيات المفتوحة', 'قواعد المعطيات، والأخلاقيات، والجمع والمعالجة، والتوثيق وإعادة الإنتاج، والجودة، والمعطيات المفتوحة. التنسيق: Rachid Maataoui. [[com-donnees|صفحة اللجنة]]')]},
   {'id': 'sectorielles', 'h2': 'اللجان القطاعية', 'paras': [
     'تعكس اللجان القطاعية كفاءات الأعضاء ومجالات اهتمامهم، وتطوّر الأنشطة العلمية وأعمال البحث في مجالاتها، في تكامل مع اللجان الأفقية.'],
-   'items': [('capital-humain', 'الرأسمال البشري وسوق الشغل', 'المنسق في طور التعيين. [[com-capital|صفحة اللجنة]]'),
+   'items': [('capital-humain', 'الرأسمال البشري وسوق الشغل', 'التنسيق: Anass Zidane. [[com-capital|صفحة اللجنة]]'),
              ('pauvrete-inegalites', 'الفقر والفوارق والإدماج', 'التنسيق: Mohamed Laarabi. [[com-pauvrete|صفحة اللجنة]]'),
              ('climat-territoires', 'المناخ والطاقة والتنمية الترابية', 'التنسيق: Meryem Bouaoud. [[com-climat|صفحة اللجنة]]'),
              ('secteurs-productifs', 'القطاعات الإنتاجية والاستثمار والسياسات الاقتصادية', 'التنسيق: Hicham Baddi. [[com-secteurs|صفحة اللجنة]]'),
-             ('gouvernance-institutions', 'الحكامة والمؤسسات', 'المنسق في طور التعيين. [[com-gouvernance|صفحة اللجنة]]'),
+             ('gouvernance-institutions', 'الحكامة والمؤسسات', 'التنسيق: Jalal Ktit. [[com-gouvernance|صفحة اللجنة]]'),
              ('digitalisation-ia', 'الرقمنة والذكاء الاصطناعي', 'التنسيق: Amina Nafid.' + (' [[com-digital|صفحة اللجنة]]' if COM_DIGITAL_READY else ''))]},
   {'id': 'fonctionnement', 'h2': 'سير عمل اللجان', 'paras': [
     'ينسق كل لجنة عضو عامل أو عضو شاب يعيّنه المكتب، ويمكن لخبراء من خارج الجمعية المشاركة في أشغالها دون صوت تقريري.',
@@ -162,11 +162,11 @@ P['commissions'] = {
              ('donnees-ouvertes', 'Data and open data', 'Databases, ethics, collection, processing, documentation and replication, quality and open data. Coordinator: Rachid Maataoui. [[com-donnees|The committee’s page]]')]},
   {'id': 'sectorielles', 'h2': 'Sectoral committees', 'paras': [
     'The sectoral committees reflect the members’ expertise and interests. They develop scientific activities and research in their fields, in step with the cross-cutting committees.'],
-   'items': [('capital-humain', 'Human capital and the labour market', 'Coordinator to be appointed. [[com-capital|The committee’s page]]'),
+   'items': [('capital-humain', 'Human capital and the labour market', 'Coordinator: Anass Zidane. [[com-capital|The committee’s page]]'),
              ('pauvrete-inegalites', 'Poverty, inequality and inclusion', 'Coordinator: Mohamed Laarabi. [[com-pauvrete|The committee’s page]]'),
              ('climat-territoires', 'Climate, energy and territorial development', 'Coordinator: Meryem Bouaoud. [[com-climat|The committee’s page]]'),
              ('secteurs-productifs', 'Productive sectors, investment and economic policy', 'Coordinator: Hicham Baddi. [[com-secteurs|The committee’s page]]'),
-             ('gouvernance-institutions', 'Governance and institutions', 'Coordinator to be appointed. [[com-gouvernance|The committee’s page]]'),
+             ('gouvernance-institutions', 'Governance and institutions', 'Coordinator: Jalal Ktit. [[com-gouvernance|The committee’s page]]'),
              ('digitalisation-ia', 'Digitalisation and artificial intelligence', 'Coordinator: Amina Nafid.' + (' [[com-digital|The committee’s page]]' if COM_DIGITAL_READY else ''))]},
   {'id': 'fonctionnement', 'h2': 'How committees work', 'paras': [
     'Each committee is coordinated by an active or junior member appointed by the executive board. Outside experts may take part in its work without a vote.',
@@ -666,7 +666,7 @@ P['com-climat'] = {
 
 P['com-capital'] = {
  'fr': {'label': 'Commission sectorielle', 'title': 'Capital humain et marché du travail', 'commission': True,
-        'coord': ('', 'Coordination à désigner', ''),
+        'coord': ('Anass Zidane', 'Coordinateur', ''),
         'dek': 'La commission réunit les membres de l’AMCIPP qui évaluent les politiques d’éducation, de formation, de santé et d’emploi.',
         'sections': [
   {'id': 'champ', 'h2': 'Champ',
@@ -695,7 +695,7 @@ P['com-capital'] = {
    'more': ('commissions', 'Toutes les commissions')},
  ]},
  'ar': {'label': 'لجنة قطاعية', 'title': 'الرأسمال البشري وسوق الشغل', 'commission': True,
-        'coord': ('', 'المنسق في طور التعيين', ''),
+        'coord': ('Anass Zidane', 'المنسق', ''),
         'dek': 'تجمع اللجنة أعضاء الجمعية الذين يقيّمون سياسات التعليم والتكوين والصحة والتشغيل.',
         'sections': [
   {'id': 'champ', 'h2': 'مجال اللجنة',
@@ -724,7 +724,7 @@ P['com-capital'] = {
    'more': ('commissions', 'جميع اللجان')},
  ]},
  'en': {'label': 'Sectoral committee', 'title': 'Human capital and the labour market', 'commission': True,
-        'coord': ('', 'Coordinator to be appointed', ''),
+        'coord': ('Anass Zidane', 'Coordinator', ''),
         'dek': 'The committee brings together AMCIPP members who evaluate policies for education, training, health and employment.',
         'sections': [
   {'id': 'champ', 'h2': 'Scope',
@@ -756,7 +756,7 @@ P['com-capital'] = {
 
 P['com-gouvernance'] = {
  'fr': {'label': 'Commission sectorielle', 'title': 'Gouvernance et institutions', 'commission': True,
-        'coord': ('', 'Coordination à désigner', ''),
+        'coord': ('Jalal Ktit', 'Coordinateur', ''),
         'dek': 'La commission réunit les membres de l’AMCIPP qui évaluent les politiques de gouvernance publique, de lutte contre la corruption et de réforme des institutions.',
         'sections': [
   {'id': 'champ', 'h2': 'Champ',
@@ -785,7 +785,7 @@ P['com-gouvernance'] = {
    'more': ('commissions', 'Toutes les commissions')},
  ]},
  'ar': {'label': 'لجنة قطاعية', 'title': 'الحكامة والمؤسسات', 'commission': True,
-        'coord': ('', 'المنسق في طور التعيين', ''),
+        'coord': ('Jalal Ktit', 'المنسق', ''),
         'dek': 'تجمع اللجنة أعضاء الجمعية الذين يقيّمون سياسات الحكامة العمومية ومحاربة الفساد وإصلاح المؤسسات.',
         'sections': [
   {'id': 'champ', 'h2': 'مجال اللجنة',
@@ -814,7 +814,7 @@ P['com-gouvernance'] = {
    'more': ('commissions', 'جميع اللجان')},
  ]},
  'en': {'label': 'Sectoral committee', 'title': 'Governance and institutions', 'commission': True,
-        'coord': ('', 'Coordinator to be appointed', ''),
+        'coord': ('Jalal Ktit', 'Coordinator', ''),
         'dek': 'The committee brings together AMCIPP members who evaluate policies on public governance, the fight against corruption and institutional reform.',
         'sections': [
   {'id': 'champ', 'h2': 'Scope',
@@ -1799,16 +1799,16 @@ if _CSHOW:  # the 2027 conference section, its entry on the Activities page and 
 
 # The same row on the other rubrics that have several pages
 SUBNAVS = {'apropos': SUBNAV,
- 'domaines': {'keys': ['commissions', 'com-capital', 'com-donnees'],   # two groups, each opening a second row of its committees
+ 'domaines': {'keys': ['commissions', 'com-projets', 'com-capital'],   # two groups, cross-cutting first, each opening a second row of its committees
   'groups': {'com-capital': ['com-capital', 'com-pauvrete', 'com-climat', 'com-secteurs', 'com-gouvernance'] + (['com-digital'] if COM_DIGITAL_READY else []),
-             'com-donnees': (['com-projets'] if COM_PROJETS_READY else []) + (['com-formation'] if COM_FORMATION_READY else []) + (['com-evenements'] if COM_EVENEMENTS_READY else []) + ['com-donnees']},
-  'fr': {'aria': 'Pages des commissions', 'aria2': 'Commissions de ce groupe', 'commissions': 'Vue d’ensemble', 'com-capital': 'Commissions sectorielles', 'com-donnees': 'Commissions transversales',
+             'com-projets': ['com-projets', 'com-formation', 'com-evenements', 'com-donnees']},
+  'fr': {'aria': 'Pages des commissions', 'aria2': 'Commissions de ce groupe', 'commissions': 'Vue d’ensemble', 'com-capital': 'Commissions sectorielles', 'com-projets': 'Commissions transversales',
          'sub': {'com-capital': 'Capital humain', 'com-pauvrete': 'Pauvreté, inégalités et inclusion', 'com-climat': 'Climat et territoires', 'com-secteurs': 'Secteurs productifs',
                  'com-gouvernance': 'Gouvernance', 'com-digital': 'Digitalisation et IA', 'com-donnees': 'Données et données ouvertes', 'com-formation': 'Formation', 'com-projets': 'Projets et partenariats', 'com-evenements': 'Événements et publications'}},
-  'ar': {'aria': 'صفحات اللجان', 'aria2': 'لجان هذه المجموعة', 'commissions': 'نظرة عامة', 'com-capital': 'اللجان القطاعية', 'com-donnees': 'اللجان الأفقية',
+  'ar': {'aria': 'صفحات اللجان', 'aria2': 'لجان هذه المجموعة', 'commissions': 'نظرة عامة', 'com-capital': 'اللجان القطاعية', 'com-projets': 'اللجان الأفقية',
          'sub': {'com-capital': 'الرأسمال البشري', 'com-pauvrete': 'الفقر والفوارق والإدماج', 'com-climat': 'المناخ والتنمية الترابية', 'com-secteurs': 'القطاعات الإنتاجية',
                  'com-gouvernance': 'الحكامة', 'com-digital': 'الرقمنة والذكاء الاصطناعي', 'com-donnees': 'المعطيات والمعطيات المفتوحة', 'com-formation': 'التكوين', 'com-projets': 'المشاريع والشراكات', 'com-evenements': 'التظاهرات والنشر'}},
-  'en': {'aria': 'Committee pages', 'aria2': 'Committees in this group', 'commissions': 'Overview', 'com-capital': 'Sectoral committees', 'com-donnees': 'Cross-cutting committees',
+  'en': {'aria': 'Committee pages', 'aria2': 'Committees in this group', 'commissions': 'Overview', 'com-capital': 'Sectoral committees', 'com-projets': 'Cross-cutting committees',
          'sub': {'com-capital': 'Human capital', 'com-pauvrete': 'Poverty, inequality and inclusion', 'com-climat': 'Climate and territories', 'com-secteurs': 'Productive sectors',
                  'com-gouvernance': 'Governance', 'com-digital': 'Digitalisation and AI', 'com-donnees': 'Data and open data', 'com-formation': 'Training', 'com-projets': 'Projects and partnerships', 'com-evenements': 'Events and publications'}}},
  'revue': {'keys': JKEYS, **{_l: {'aria': JUI[_l]['aria'], **JUI[_l]['nav']} for _l in ('fr', 'ar', 'en')}},
