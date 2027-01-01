@@ -4,6 +4,10 @@
 
 P = {}
 
+# The president's word goes online once he has approved its text: until then it stays out of the page and the menu,
+# instead of standing on the site under his title with a note saying it is a draft.
+PRESIDENT_WORD_VALIDATED = False
+
 P['apropos'] = {
  'fr': {'label': 'À propos', 'title': 'Une association de chercheurs en évaluation d’impact',
         'dek': 'L’AMCIPP est une association scientifique à but non lucratif, créée en 2025 par une quarantaine de chercheurs issus de plusieurs universités marocaines.',
@@ -14,16 +18,17 @@ P['apropos'] = {
     'L’association ne défend aucune politique et n’appartient à aucun parti. Elle répond aux institutions qui veulent savoir ce que leurs programmes changent, et elle défend la publication de ses résultats, même quand ils déçoivent.',
     'L’AMCIPP est ouverte aux chercheurs comme aux praticiens de l’évaluation, et elle réserve une place à celles et ceux qui préparent une thèse ou un master dans ce domaine.'],
    'sign': (None, 'Le président de l’AMCIPP'),
-   'review': 'Projet de texte soumis au président, à valider avant la mise en ligne.'},
-  {'id': 'presentation', 'h2': 'Présentation', 'paras': [
+   'review': 'Projet de texte soumis au président, à valider avant la mise en ligne.', 'hold': not PRESIDENT_WORD_VALIDATED},
+  {'id': 'presentation', 'h2': 'Membres', 'paras': [
     'Ouverte au-delà du monde académique, l’AMCIPP accueille les chercheurs comme les praticiens de l’évaluation, ainsi que des membres institutionnels liés par convention.',
-    'Pour former la relève, elle a institué une catégorie de membres juniors, ouverte aux doctorants et aux titulaires de master dans ses domaines, qu’elle associe à ses projets.']},
+    'Pour former la relève, elle a institué une catégorie de membres juniors, ouverte aux doctorants et aux titulaires de master dans ses domaines, qu’elle associe à ses projets.'], 'more': ('adhesion', 'Adhérer à l’AMCIPP')},
   {'id': 'objet', 'h2': 'Objet', 'paras': [
     'Selon l’article 3 de ses statuts, l’association promeut la recherche en économie du développement et en évaluation des impacts des politiques, programmes et projets de développement. Elle contribue à diffuser la culture des politiques fondées sur des preuves.',
     'Elle assure des formations, apporte son expertise et réalise des études sur le suivi et l’évaluation des politiques publiques, sectorielles et territoriales. Elle organise des manifestations scientifiques et entretient le dialogue entre chercheurs, décideurs et praticiens.']},
-  {'id': 'histoire', 'h2': 'Histoire', 'paras': [
-    'L’assemblée générale constitutive, réunie à Rabat le 3 septembre 2025, adopte les statuts de l’association, qui seront modifiés le 14 mai 2026.',
-    'Le 28 novembre 2026, le bureau adopte le règlement intérieur, qui organise l’adhésion, la gouvernance, la conduite des projets d’évaluation et la déontologie.']},
+  {'id': 'histoire', 'h2': 'Histoire', 'timeline': [
+    ('2025-09-03', 'L’assemblée générale constitutive, réunie à Rabat, adopte les statuts de l’association.'),
+    ('2026-05-14', 'Les statuts de l’association sont modifiés.'),
+    ('2026-11-28', 'Le bureau adopte le règlement intérieur, qui organise l’adhésion, la gouvernance, la conduite des projets d’évaluation et la déontologie.')]},
  ]},
  'ar': {'label': 'عن الجمعية', 'title': 'جمعية باحثين في تقييم الأثر',
         'dek': 'الجمعية المغربية للباحثين في تقييم آثار السياسات وبرامج التنمية جمعية علمية لا تسعى إلى الربح، أسّسها سنة 2025 نحو أربعين باحثًا من عدة جامعات مغربية.',
@@ -34,16 +39,17 @@ P['apropos'] = {
     'لا تدافع الجمعية عن أي سياسة ولا تنتمي إلى أي حزب. وهي تستجيب للمؤسسات التي تريد أن تعرف ما تغيّره برامجها، وتدافع عن نشر نتائجها حتى حين تأتي مخيِّبة.',
     'والجمعية مفتوحة للباحثين ولممارسي التقييم، وتخصص مكانًا لمن يُعدّون أطروحة أو ماستر في هذا المجال.'],
    'sign': (None, 'رئيس الجمعية'),
-   'review': 'مشروع نص معروض على الرئيس للمصادقة قبل النشر.'},
-  {'id': 'presentation', 'h2': 'تقديم', 'paras': [
+   'review': 'مشروع نص معروض على الرئيس للمصادقة قبل النشر.', 'hold': not PRESIDENT_WORD_VALIDATED},
+  {'id': 'presentation', 'h2': 'الأعضاء', 'paras': [
     'تنفتح الجمعية على ما هو أبعد من الوسط الأكاديمي، فهي تستقبل الباحثين وممارسي التقييم، وكذلك أعضاء مؤسساتيين تربطهم بها اتفاقيات.',
-    'ومن أجل تكوين الخلف، أحدثت الجمعية فئة الأعضاء الشباب المفتوحة لطلبة الدكتوراه وحاملي الماستر في مجالات اشتغالها، وتشركهم في مشاريعها.']},
+    'ومن أجل تكوين الخلف، أحدثت الجمعية فئة الأعضاء الشباب المفتوحة لطلبة الدكتوراه وحاملي الماستر في مجالات اشتغالها، وتشركهم في مشاريعها.'], 'more': ('adhesion', 'الانخراط في الجمعية')},
   {'id': 'objet', 'h2': 'أهداف الجمعية', 'paras': [
     'تنص المادة الثالثة من القانون الأساسي على أن الجمعية تنهض بالبحث في اقتصاد التنمية وفي تقييم آثار السياسات والبرامج والمشاريع التنموية، وتساهم في نشر ثقافة السياسات المبنية على الأدلة.',
     'وتقوم الجمعية بالتكوين وتقديم الخبرة وإنجاز الدراسات حول تتبع وتقييم السياسات العمومية والقطاعية والترابية، كما تنظم التظاهرات العلمية وتفتح باب الحوار بين الباحثين وصناع القرار والممارسين.']},
-  {'id': 'histoire', 'h2': 'تاريخ الجمعية', 'paras': [
-    'صادق الجمع العام التأسيسي المنعقد بالرباط يوم 3 شتنبر 2025 على القانون الأساسي للجمعية، وقد عُدِّل هذا القانون يوم 14 ماي 2026.',
-    'وفي 28 نونبر 2026 صادق المكتب على النظام الداخلي الذي ينظم الانخراط والحكامة وتدبير مشاريع التقييم وأخلاقيات العمل.']},
+  {'id': 'histoire', 'h2': 'تاريخ الجمعية', 'timeline': [
+    ('2025-09-03', 'صادق الجمع العام التأسيسي المنعقد بالرباط على القانون الأساسي للجمعية.'),
+    ('2026-05-14', 'عُدِّل القانون الأساسي للجمعية.'),
+    ('2026-11-28', 'صادق المكتب على النظام الداخلي الذي ينظم الانخراط والحكامة وتدبير مشاريع التقييم وأخلاقيات العمل.')]},
  ]},
  'en': {'label': 'About us', 'title': 'An association of impact evaluation researchers',
         'dek': 'AMCIPP is a non-profit scientific association, founded in 2025 by some forty researchers from several Moroccan universities.',
@@ -54,16 +60,17 @@ P['apropos'] = {
     'The association defends no policy and belongs to no party. It answers institutions that want to know what their programmes change, and it argues for publishing its results, even when they disappoint.',
     'AMCIPP is open to researchers and evaluation practitioners alike, and it keeps a place for those preparing a doctorate or a master’s degree in the field.'],
    'sign': (None, 'The President of AMCIPP'),
-   'review': 'Draft submitted to the president for approval before going live.'},
-  {'id': 'presentation', 'h2': 'Who we are', 'paras': [
+   'review': 'Draft submitted to the president for approval before going live.', 'hold': not PRESIDENT_WORD_VALIDATED},
+  {'id': 'presentation', 'h2': 'Members', 'paras': [
     'AMCIPP reaches beyond academia. It welcomes researchers and evaluation practitioners alike, as well as institutional members bound to it by agreement.',
-    'To train the next generation, it has created a category of junior members, open to doctoral students and master’s graduates in its fields, whom it involves in its projects.']},
+    'To train the next generation, it has created a category of junior members, open to doctoral students and master’s graduates in its fields, whom it involves in its projects.'], 'more': ('adhesion', 'Joining AMCIPP')},
   {'id': 'objet', 'h2': 'Purpose', 'paras': [
     'Under article 3 of its statutes, the association promotes research in development economics and in the evaluation of the impacts of development policies, programmes and projects. It helps to spread a culture of evidence-based policy.',
     'It provides training and expert advice and carries out studies on the monitoring and evaluation of public, sectoral and territorial policies. It organises scientific events and brings researchers, decision-makers and practitioners together.']},
-  {'id': 'histoire', 'h2': 'History', 'paras': [
-    'The constituent general assembly, held in Rabat on 3 September 2025, adopted the association’s statutes, which were amended on 14 May 2026.',
-    'On 28 November 2026, the executive board adopted the internal rules, which govern membership, governance, the conduct of evaluation projects and professional ethics.']},
+  {'id': 'histoire', 'h2': 'History', 'timeline': [
+    ('2025-09-03', 'The constituent general assembly, held in Rabat, adopted the association’s statutes.'),
+    ('2026-05-14', 'The association’s statutes were amended.'),
+    ('2026-11-28', 'The executive board adopted the internal rules, which govern membership, governance, the conduct of evaluation projects and professional ethics.')]},
  ]},
 }
 
@@ -560,7 +567,7 @@ if _GC:
 RUBRICS = [
  ('apropos', {'fr': 'À propos', 'ar': 'عن الجمعية', 'en': 'About'},
   {'fr': 'À propos de l’AMCIPP', 'ar': 'عن الجمعية', 'en': 'About AMCIPP'}, 'apropos',
-  [('qui', ['apropos#mot-du-president', 'apropos#presentation', 'apropos#objet', 'apropos#histoire', 'gouvernance']),
+  [('qui', (['apropos#mot-du-president'] if PRESIDENT_WORD_VALIDATED else []) + ['apropos#presentation', 'apropos#objet', 'apropos#histoire', 'gouvernance']),
    ('mission-engagements', ['mission#mission', 'mission#valeurs', 'engagements']),
    ('organisation', ['commissions#transversales', 'commissions#sectorielles', 'commissions#fonctionnement']),
    ('explorer', ['actualites', 'adhesion', 'medias', 'apropos#contact'])],

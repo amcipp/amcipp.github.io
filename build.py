@@ -245,7 +245,7 @@ def blurb(lang, target):
         s = next((x for x in d['sections'] if x['id'] == anchor), None)
         if s:
             # a section whose text now lives in its coming-up block still gives the menu its first sentence
-            text = (s.get('word') or s.get('paras') or ([s['soon']['lead']] if s.get('soon') else None) or [s.get('note', '')])[0]
+            text = (s.get('word') or s.get('paras') or ([s['timeline'][0][1]] if s.get('timeline') else None) or ([s['soon']['lead']] if s.get('soon') else None) or [s.get('note', '')])[0]
     return label_of(lang, target), first_sentence(text or DESC.get(key, {}).get(lang) or d.get('dek', ''))
 
 def group_heading(lang, h):
@@ -933,6 +933,8 @@ def render_sections(lang, frm, key, secs):
     mail = f'<a href="mailto:{CONTACT}">{CONTACT}</a>'
     cmail = f'<a href="mailto:{COL.MAIL or CONTACT}">{COL.MAIL or CONTACT}</a>'
     for s in secs:
+        if s.get('hold'):   # text written but not yet approved by the person it speaks for
+            continue
         if s.get('events') and not EVENTS:
             continue
         if s.get('countdown') and BUILD_DAY.isoformat() > COL.DAY:   # the clock leaves the page once the conference is over
@@ -954,6 +956,8 @@ def render_sections(lang, frm, key, secs):
             body += soon(lang, s['soon'])
         if s.get('cal'):
             body += colloque_calendar(lang)
+        if s.get('timeline'):   # dated entries, as a ruled list: the date, then what happened
+            body += '<ol class="cal tl">' + ''.join(f'<li><time class="cal-d" datetime="{d}">{fmt_date(lang, d)}</time><span class="cal-t">{x}</span></li>' for d, x in s['timeline']) + '</ol>'
         if s.get('axecards'):
             body += '<ul class="axc">' + ''.join(f'<li><a href="{href(lang, frm, "colloque-axes")}"><span class="axc-k">{COL.AXE[lang].format(n=n)}</span>'
                                                  f'<span class="axc-t">{x}</span></a></li>' for n, x in enumerate(COL.AXES[lang], 1)) + '</ul>'

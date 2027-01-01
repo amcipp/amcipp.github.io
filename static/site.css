@@ -904,6 +904,8 @@ html:has(dialog.bio[open]){overflow:hidden}
 .cal+p,.axes+p,.rl+p,.ppl+p,.soon+p{margin-top:28px}  /* a link under a ruled list no longer touches its last rule */
 .cal li{display:grid;grid-template-columns:minmax(200px,250px) 1fr;gap:2px 28px;padding:15px 0;border-top:1px solid var(--rule)}
 .cal li:last-child,.axes li:last-child,.rl li:last-child{border-bottom:1px solid var(--rule)}
+/* a ruled list that ends its section: the rule between sections closes it, not a second rule just above */
+.psec:not(:last-child) .psec-body>:is(.cal,.axes,.rl):last-child li:last-child{border-bottom:0}
 .cal-d{font:500 18px/28px var(--display);color:var(--head)}
 .cal-t{font-size:17px;line-height:28px}
 .cal .done .cal-d,.cal .done .cal-t{color:var(--muted)}
@@ -1185,10 +1187,10 @@ html:has(dialog.bio[open]){overflow:hidden}
  [dir=rtl] .cd-card{clip-path:polygon(10px 0,100% 0,100% 100%,0 100%,0 10px)}}
 
 /* Running text is justified across the site, hyphenated in French and English, with the words of headlines, tiles' names
-   the lines laid over photographs and the one- or two-line notes of the coming-soon boxes left as they are */
+   the lines laid over photographs, the pages' summaries under their titles (balanced, not stretched) and the one- or two-line notes of the coming-soon boxes left as they are */
 main p,main dd,main .hub-d,.post-text p{text-align:justify;-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:7 4 4}
 main p.une-t,main .une-meta,main .meta,main .eyebrow,main .cm-when,main .cm-status,main .cm-kick,main .cm-name,main .cd-note,
-main .iq-l,main p.cta,main .soon-lead,main .soon-more,main .ics,main .mail,main .hub-d,main .ch-facts dd,main p.cnext{text-align:start;-webkit-hyphens:manual;hyphens:manual}
+main .iq-l,main p.cta,main p.dek,main .soon-lead,main .soon-more,main .ics,main .mail,main .hub-d,main .ch-facts dd,main p.cnext{text-align:start;-webkit-hyphens:manual;hyphens:manual}
 /* the signpost that ends each page of the call, toward the next one: a rule, a small label, the page's name and the arrow */
 main p.cnext{margin:48px 0 0;padding-top:20px;border-top:1px solid var(--rule)}
 /* right under a ruled list, the list's last rule already separates them: no second rule */
