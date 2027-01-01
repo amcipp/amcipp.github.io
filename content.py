@@ -37,6 +37,7 @@ SLUG = {
            'com-gouvernance': 'commissions/gouvernance-institutions',
            'com-digital': 'commissions/digitalisation-intelligence-artificielle',
            'com-donnees': 'commissions/donnees-donnees-ouvertes',
+           'com-formation': 'commissions/formation-developpement-capacites',
            'mentions': 'mentions-legales', 'confidentialite': 'confidentialite', 'accessibilite': 'accessibilite'},
     'en': {'home': '', 'apropos': 'about', 'veille': 'evaluation-watch', 'mission': 'mission', 'gouvernance': 'governance', 'engagements': 'our-commitments', 'medias': 'media', 'commissions': 'committees', 'activites': 'events',
            'publications': 'publications', 'ressources': 'teaching-resources', 'revue': 'journal', 'projets': 'projects',
@@ -49,6 +50,7 @@ SLUG = {
            'com-gouvernance': 'committees/governance-institutions',
            'com-digital': 'committees/digitalisation-artificial-intelligence',
            'com-donnees': 'committees/data-open-data',
+           'com-formation': 'committees/training-capacity-development',
            'mentions': 'legal-notice', 'confidentialite': 'privacy', 'accessibilite': 'accessibility'},
 }
 import colloque as _COL

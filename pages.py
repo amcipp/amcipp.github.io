@@ -8,6 +8,7 @@ P = {}
 # instead of standing on the site under his title with a note saying it is a draft.
 PRESIDENT_WORD_VALIDATED = True   # approved by the president (M. Laarabi, 1 Jan 2027)
 COM_DIGITAL_READY = False   # the digitalisation and AI committee's page goes online with its approved picture
+COM_FORMATION_READY = True   # picture enlarged from the 288-px copy; swap in the full-size Commons file if one is found
 
 P['apropos'] = {
  'fr': {'label': 'À propos', 'title': 'Une association de chercheurs en évaluation d’impact',
@@ -114,7 +115,7 @@ P['commissions'] = {
   {'id': 'transversales', 'h2': 'Commissions transversales', 'paras': [
     'Les commissions transversales sont permanentes. Elles sont créées dès l’adoption du règlement intérieur, dont l’article 21 fixe leurs attributions.'],
    'items': [('projets-partenariats', 'Projets et partenariats', 'Veille sur les appels d’offres, montage des réponses, relations avec les commanditaires et les bailleurs. Coordination : Redouan Abdenour.'),
-             ('formation', 'Formation et développement des capacités', 'Écoles d’été, ateliers méthodologiques, séminaires de formation, parcours de développement et de certification des compétences. Coordination : Mohammed Bijou.'),
+             ('formation', 'Formation et développement des capacités', 'Écoles d’été, ateliers méthodologiques, séminaires de formation, parcours de développement et de certification des compétences. Coordination : Mohammed Bijou.' + (' [[com-formation|Page de la commission]]' if COM_FORMATION_READY else '')),
              ('evenements-publications', 'Événements scientifiques, publications et communication', 'Colloques et conférences, cahiers de recherche, notes de politique, site internet, lettres d’information et communication institutionnelle. Coordination : Selma Sidki.'),
              ('donnees-ouvertes', 'Données et données ouvertes', 'Bases de données, éthique, collecte, traitement, documentation et reproduction, qualité et données ouvertes. Coordination : Rachid Maataoui. [[com-donnees|Page de la commission]]')]},
   {'id': 'sectorielles', 'h2': 'Commissions sectorielles', 'paras': [
@@ -134,7 +135,7 @@ P['commissions'] = {
   {'id': 'transversales', 'h2': 'اللجان الأفقية', 'paras': [
     'اللجان الأفقية لجان دائمة، أُحدثت بمجرد المصادقة على النظام الداخلي الذي تحدد مادته الحادية والعشرون اختصاصاتها.'],
    'items': [('projets-partenariats', 'المشاريع والشراكات', 'رصد طلبات العروض، وإعداد الأجوبة عنها، والعلاقات مع الجهات صاحبة الطلب والجهات المانحة. التنسيق: Redouan Abdenour.'),
-             ('formation', 'التكوين وتنمية القدرات', 'المدارس الصيفية والورشات المنهجية وحلقات التكوين ومسارات تطوير الكفاءات والإشهاد عليها. التنسيق: Mohammed Bijou.'),
+             ('formation', 'التكوين وتنمية القدرات', 'المدارس الصيفية والورشات المنهجية وحلقات التكوين ومسارات تطوير الكفاءات والإشهاد عليها. التنسيق: Mohammed Bijou.' + (' [[com-formation|صفحة اللجنة]]' if COM_FORMATION_READY else '')),
              ('evenements-publications', 'التظاهرات العلمية والنشر والتواصل', 'الندوات والمؤتمرات، ودفاتر البحث، ومذكرات السياسات، والموقع الإلكتروني، والنشرات الإخبارية، والتواصل المؤسساتي. التنسيق: Selma Sidki.'),
              ('donnees-ouvertes', 'المعطيات والمعطيات المفتوحة', 'قواعد المعطيات، والأخلاقيات، والجمع والمعالجة، والتوثيق وإعادة الإنتاج، والجودة، والمعطيات المفتوحة. التنسيق: Rachid Maataoui. [[com-donnees|صفحة اللجنة]]')]},
   {'id': 'sectorielles', 'h2': 'اللجان القطاعية', 'paras': [
@@ -154,7 +155,7 @@ P['commissions'] = {
   {'id': 'transversales', 'h2': 'Cross-cutting committees', 'paras': [
     'The cross-cutting committees are permanent. They were created on the adoption of the internal rules, whose article 21 sets out their remit.'],
    'items': [('projets-partenariats', 'Projects and partnerships', 'Monitoring calls for tenders, preparing bids, and relations with commissioning bodies and funders. Coordinator: Redouan Abdenour.'),
-             ('formation', 'Training and capacity development', 'Summer schools, methods workshops, training seminars, and skills development and certification tracks. Coordinator: Mohammed Bijou.'),
+             ('formation', 'Training and capacity development', 'Summer schools, methods workshops, training seminars, and skills development and certification tracks. Coordinator: Mohammed Bijou.' + (' [[com-formation|The committee’s page]]' if COM_FORMATION_READY else '')),
              ('evenements-publications', 'Scientific events, publications and communication', 'Conferences, research papers, policy briefs, the website, newsletters and institutional communication. Coordinator: Selma Sidki.'),
              ('donnees-ouvertes', 'Data and open data', 'Databases, ethics, collection, processing, documentation and replication, quality and open data. Coordinator: Rachid Maataoui. [[com-donnees|The committee’s page]]')]},
   {'id': 'sectorielles', 'h2': 'Sectoral committees', 'paras': [
@@ -1006,6 +1007,90 @@ P['com-donnees'] = {
  ]},
 }
 
+P['com-formation'] = {
+ 'fr': {'label': 'Commission transversale', 'title': 'Formation et développement des capacités', 'commission': True,
+        'coord': ('Mohammed Bijou', 'Coordinateur', _INST['um5-agdal']['fr']),
+        'dek': 'La commission réunit les membres de l’AMCIPP qui conçoivent et animent les formations de l’association, des écoles d’été aux séminaires destinés aux cadres des administrations.',
+        'sections': [
+  {'id': 'champ', 'h2': 'Champ',
+   'img': ('commission-formation-380.jpg', 380, 384, 'Miniature du XIIIe siècle montrant des lettrés en turban assis devant les rayonnages d’une bibliothèque.', 'commission-formation-760.jpg'),
+   'img_credit': 'Yahya ibn Mahmud al-Wasiti, <i>Une bibliothèque à Bassora</i>, <i>Maqamat</i> d’al-Hariri, 1237. Bibliothèque nationale de France, Arabe 5847.',
+   'paras': [
+    'L’évaluation d’impact demande des compétences précises, qui vont de la construction d’un contrefactuel crédible et de la conception d’une enquête ou d’une expérimentation au choix de la méthode économétrique, puis à la lecture et à la présentation des résultats. Ces compétences s’acquièrent rarement dans un seul cursus, et les universités, les centres de recherche et les organisations internationales les transmettent aujourd’hui par des écoles d’été, des ateliers et des formations courtes, destinés aux chercheurs comme aux cadres qui commandent ou conduisent des évaluations.',
+    'Au Maroc, la Constitution de 2011 confie au Parlement l’évaluation des politiques publiques, et le Nouveau modèle de développement, publié en 2021, a demandé que cette évaluation devienne systématique. Cette exigence suppose des évaluateurs formés, dans les universités comme dans les administrations. La commission organise l’offre de formation de l’association et veille à ce qu’elle réponde aux besoins des doctorants, des enseignants-chercheurs et des praticiens de l’évaluation.']},
+  {'id': 'missions', 'h2': 'Missions', 'items': [
+    ('ecoles', 'Écoles d’été', 'Sessions intensives sur les méthodes de l’évaluation d’impact, ouvertes aux doctorants et aux jeunes chercheurs.'),
+    ('ateliers', 'Ateliers méthodologiques', 'Séances pratiques consacrées à une méthode ou à un logiciel, conduites sur des données réelles.'),
+    ('seminaires', 'Séminaires de formation', 'Formations courtes pour les cadres des administrations, des collectivités territoriales et des organisations qui commandent ou conduisent des évaluations.'),
+    ('competences', 'Développement et certification des compétences', 'Parcours de formation progressifs et reconnaissance des compétences acquises.'),
+    ('ressources', 'Ressources pédagogiques', 'Supports de cours, études de cas et jeux de données pour l’enseignement, réunis sur la [[ressources|page des ressources pédagogiques]].')]},
+  {'id': 'references', 'h2': 'Textes de référence', 'paras': [
+    'Quelques textes de référence pour l’enseignement des principales méthodes de l’évaluation d’impact.'], 'list': [
+    'Les méthodes de l’évaluation des programmes : Imbens et Wooldridge (2009), <i lang="en">Journal of Economic Literature</i>, <a href="https://doi.org/10.1257/jel.47.1.5">doi.org/10.1257/jel.47.1.5</a>',
+    'L’expérimentation aléatoire en économie du développement : Duflo, Glennerster et Kremer (2007), <i lang="en">Handbook of Development Economics</i>, <a href="https://doi.org/10.1016/S1573-4471(07)04061-2">doi.org/10.1016/S1573-4471(07)04061-2</a>',
+    'La régression sur discontinuité : Lee et Lemieux (2010), <i lang="en">Journal of Economic Literature</i>, <a href="https://doi.org/10.1257/jel.48.2.281">doi.org/10.1257/jel.48.2.281</a>',
+    'Les doubles différences : Roth et al. (2023), <i lang="en">Journal of Econometrics</i>, <a href="https://doi.org/10.1016/j.jeconom.2023.03.008">doi.org/10.1016/j.jeconom.2023.03.008</a>',
+    'La méthode du contrôle synthétique : Abadie (2021), <i lang="en">Journal of Economic Literature</i>, <a href="https://doi.org/10.1257/jel.20191450">doi.org/10.1257/jel.20191450</a>']},
+  {'id': 'rejoindre', 'h2': 'Rejoindre la commission', 'paras': [
+    'La commission est ouverte à tous les membres de l’AMCIPP qui travaillent sur ces questions. Pour la rejoindre, il suffit d’écrire à {email}.'],
+   'more': ('commissions', 'Toutes les commissions')},
+ ]},
+ 'ar': {'label': 'لجنة أفقية', 'title': 'التكوين وتنمية القدرات', 'commission': True,
+        'coord': ('Mohammed Bijou', 'المنسق', _INST['um5-agdal']['ar']),
+        'dek': 'تجمع اللجنة أعضاء الجمعية الذين يصممون تكوينات الجمعية ويؤطرونها، من المدارس الصيفية إلى الحلقات التكوينية الموجهة لأطر الإدارات.',
+        'sections': [
+  {'id': 'champ', 'h2': 'مجال اللجنة',
+   'img': ('commission-formation-380.jpg', 380, 384, 'منمنمة من القرن الثالث عشر تُظهر علماء بعمائم جالسين أمام رفوف مكتبة.', 'commission-formation-760.jpg'),
+   'img_credit': 'يحيى بن محمود الواسطي، «مكتبة في البصرة»، من مقامات الحريري، 1237. المكتبة الوطنية الفرنسية، المخطوط العربي 5847.',
+   'paras': [
+    'يتطلب تقييم الأثر كفاءات دقيقة، تمتد من بناء وضع مضاد موثوق وتصميم بحث ميداني أو تجربة إلى اختيار المنهج القياسي، ثم قراءة النتائج وعرضها. ونادرًا ما تُكتسب هذه الكفاءات في مسار دراسي واحد، ولذلك تنقلها الجامعات ومراكز البحث والمنظمات الدولية اليوم عبر المدارس الصيفية والورشات والتكوينات القصيرة، الموجهة إلى الباحثين وإلى الأطر الذين يطلبون التقييمات أو ينجزونها.',
+    'وفي المغرب، يسند دستور 2011 إلى البرلمان تقييم السياسات العمومية، وقد دعا النموذج التنموي الجديد، الصادر سنة 2021، إلى جعل هذا التقييم منهجيًا. ويقتضي ذلك مقيّمين مكوَّنين في الجامعات كما في الإدارات. وتنظم اللجنة العرض التكويني للجمعية، وتسهر على أن يستجيب لحاجات طلبة الدكتوراه والأساتذة الباحثين وممارسي التقييم.']},
+  {'id': 'missions', 'h2': 'المهام', 'items': [
+    ('ecoles', 'المدارس الصيفية', 'دورات مكثفة في مناهج تقييم الأثر، مفتوحة لطلبة الدكتوراه والباحثين الشباب.'),
+    ('ateliers', 'الورشات المنهجية', 'حصص تطبيقية مخصصة لمنهج أو لبرنامج معلوماتي، تُنجز على معطيات حقيقية.'),
+    ('seminaires', 'الحلقات التكوينية', 'تكوينات قصيرة لأطر الإدارات والجماعات الترابية والهيئات التي تطلب التقييمات أو تنجزها.'),
+    ('competences', 'تطوير الكفاءات والإشهاد عليها', 'مسارات تكوينية متدرجة، والاعتراف بالكفاءات المكتسبة.'),
+    ('ressources', 'الموارد البيداغوجية', 'دعامات الدروس ودراسات الحالة وقواعد المعطيات الموجهة للتدريس، مجمّعة في [[ressources|صفحة الموارد البيداغوجية]].')]},
+  {'id': 'references', 'h2': 'نصوص مرجعية', 'paras': [
+    'بعض النصوص المرجعية لتدريس المناهج الرئيسية لتقييم الأثر.'], 'list': [
+    'مناهج تقييم البرامج: <span dir="ltr" lang="en">Imbens &amp; Wooldridge (2009), <i>Journal of Economic Literature</i>, <a href="https://doi.org/10.1257/jel.47.1.5">doi.org/10.1257/jel.47.1.5</a></span>',
+    'التجارب العشوائية في اقتصاد التنمية: <span dir="ltr" lang="en">Duflo, Glennerster &amp; Kremer (2007), <i>Handbook of Development Economics</i>, <a href="https://doi.org/10.1016/S1573-4471(07)04061-2">doi.org/10.1016/S1573-4471(07)04061-2</a></span>',
+    'تصميم انقطاع الانحدار: <span dir="ltr" lang="en">Lee &amp; Lemieux (2010), <i>Journal of Economic Literature</i>, <a href="https://doi.org/10.1257/jel.48.2.281">doi.org/10.1257/jel.48.2.281</a></span>',
+    'طريقة الفروق المزدوجة: <span dir="ltr" lang="en">Roth et al. (2023), <i>Journal of Econometrics</i>, <a href="https://doi.org/10.1016/j.jeconom.2023.03.008">doi.org/10.1016/j.jeconom.2023.03.008</a></span>',
+    'طريقة المراقبة التركيبية: <span dir="ltr" lang="en">Abadie (2021), <i>Journal of Economic Literature</i>, <a href="https://doi.org/10.1257/jel.20191450">doi.org/10.1257/jel.20191450</a></span>']},
+  {'id': 'rejoindre', 'h2': 'الانضمام إلى اللجنة', 'paras': [
+    'اللجنة مفتوحة في وجه جميع أعضاء الجمعية الذين يشتغلون على هذه القضايا، ويكفي للانضمام إليها مراسلة {email}.'],
+   'more': ('commissions', 'جميع اللجان')},
+ ]},
+ 'en': {'label': 'Cross-cutting committee', 'title': 'Training and capacity development', 'commission': True,
+        'coord': ('Mohammed Bijou', 'Coordinator', _INST['um5-agdal']['en']),
+        'dek': 'The committee brings together AMCIPP members who design and run the association’s training, from summer schools to seminars for public officials.',
+        'sections': [
+  {'id': 'champ', 'h2': 'Scope',
+   'img': ('commission-formation-380.jpg', 380, 384, 'Thirteenth-century miniature showing turbaned scholars seated before the shelves of a library.', 'commission-formation-760.jpg'),
+   'img_credit': 'Yahya ibn Mahmud al-Wasiti, <i>A library in Basra</i>, from al-Hariri’s <i>Maqamat</i>, 1237. Bibliothèque nationale de France, Arabe 5847.',
+   'paras': [
+    'Impact evaluation calls for specific skills, from building a credible counterfactual and designing a survey or an experiment to choosing the econometric method, then reading and presenting the results. These skills are rarely acquired within a single degree, and universities, research centres and international organisations now pass them on through summer schools, workshops and short courses, aimed at researchers as well as at the officials who commission or carry out evaluations.',
+    'In Morocco, the 2011 Constitution entrusts Parliament with evaluating public policies, and the New Development Model, published in 2021, called for such evaluation to become systematic. This requires trained evaluators, in universities as well as in public administrations. The committee organises the association’s training and sees that it meets the needs of doctoral students, faculty and evaluation practitioners.']},
+  {'id': 'missions', 'h2': 'Tasks', 'items': [
+    ('ecoles', 'Summer schools', 'Intensive sessions on impact evaluation methods, open to doctoral students and early-career researchers.'),
+    ('ateliers', 'Methods workshops', 'Hands-on sessions on one method or one software package, run on real data.'),
+    ('seminaires', 'Training seminars', 'Short courses for officials of public administrations, local authorities and organisations that commission or carry out evaluations.'),
+    ('competences', 'Skills development and certification', 'Progressive training tracks and recognition of the skills acquired.'),
+    ('ressources', 'Teaching resources', 'Course materials, case studies and datasets for teaching, gathered on the [[ressources|teaching resources page]].')]},
+  {'id': 'references', 'h2': 'Reference texts', 'paras': [
+    'A few reference texts for teaching the main methods of impact evaluation.'], 'list': [
+    'Methods of programme evaluation: Imbens and Wooldridge (2009), <i>Journal of Economic Literature</i>, <a href="https://doi.org/10.1257/jel.47.1.5">doi.org/10.1257/jel.47.1.5</a>',
+    'Randomised experiments in development economics: Duflo, Glennerster and Kremer (2007), <i>Handbook of Development Economics</i>, <a href="https://doi.org/10.1016/S1573-4471(07)04061-2">doi.org/10.1016/S1573-4471(07)04061-2</a>',
+    'Regression discontinuity designs: Lee and Lemieux (2010), <i>Journal of Economic Literature</i>, <a href="https://doi.org/10.1257/jel.48.2.281">doi.org/10.1257/jel.48.2.281</a>',
+    'Difference-in-differences: Roth et al. (2023), <i>Journal of Econometrics</i>, <a href="https://doi.org/10.1016/j.jeconom.2023.03.008">doi.org/10.1016/j.jeconom.2023.03.008</a>',
+    'The synthetic control method: Abadie (2021), <i>Journal of Economic Literature</i>, <a href="https://doi.org/10.1257/jel.20191450">doi.org/10.1257/jel.20191450</a>']},
+  {'id': 'rejoindre', 'h2': 'Joining the committee', 'paras': [
+    'The committee is open to all AMCIPP members who work on these questions. To join, write to {email}.'],
+   'more': ('commissions', 'All committees')},
+ ]},
+}
+
 _DOMAINS = ['com-capital', 'com-pauvrete', 'com-climat',
             'com-secteurs', 'com-gouvernance', 'com-digital' if COM_DIGITAL_READY else 'commissions#digitalisation-ia']
 
@@ -1207,7 +1292,7 @@ RUBRICS = [
  ('activites', {'fr': 'Activités', 'ar': 'الأنشطة', 'en': 'Activities'},
   {'fr': 'Activités', 'ar': 'الأنشطة', 'en': 'Activities'}, 'activites',
   [('evaluer', ['commanditaires', 'commanditaires#deroulement']),
-   ('cooperer', ['projets#projets', 'projets#partenariats', 'commissions#formation']),
+   ('cooperer', ['projets#projets', 'projets#partenariats', 'com-formation' if COM_FORMATION_READY else 'commissions#formation']),
    ('reunir', ['activites#colloque', 'activites#agenda', 'commissions#evenements-publications'])],
   ['activites#colloque', 'commanditaires']),
  ('revue', {'fr': 'Revue', 'ar': 'المجلة', 'en': 'Journal'}, None, 'revue',
@@ -1227,7 +1312,7 @@ RUBRICS = [
   'news'),
 ]
 # Which rubric a page belongs to, for the mark under the bar's label.
-PAGE_RUBRIC = {'ressources': 'ressources', 'commissions': 'domaines', 'com-pauvrete': 'domaines', 'com-secteurs': 'domaines', 'com-climat': 'domaines', 'com-capital': 'domaines', 'com-gouvernance': 'domaines', 'com-digital': 'domaines', 'com-donnees': 'domaines', 'activites': 'activites', 'commanditaires': 'activites', 'projets': 'activites',
+PAGE_RUBRIC = {'ressources': 'ressources', 'commissions': 'domaines', 'com-pauvrete': 'domaines', 'com-secteurs': 'domaines', 'com-climat': 'domaines', 'com-capital': 'domaines', 'com-gouvernance': 'domaines', 'com-digital': 'domaines', 'com-donnees': 'domaines', 'com-formation': 'domaines', 'activites': 'activites', 'commanditaires': 'activites', 'projets': 'activites',
                'revue': 'revue', 'publications': 'publications', 'veille': 'publications',
                'apropos': 'apropos', 'mission': 'apropos', 'actualites': 'actualites'}
 GROUPS = {
@@ -1460,6 +1545,13 @@ if not COM_DIGITAL_READY:   # held back from the build until its picture is appr
     from content import SLUG as _SLUG
     for _l in _SLUG:
         _SLUG[_l].pop('com-digital', None)
+if not COM_FORMATION_READY:   # held back from the build until its picture is approved
+    from content import SLUG as _SLUG
+    for _l in _SLUG:
+        _SLUG[_l].pop('com-formation', None)
+DESC['com-formation'] = {'fr': 'La commission Formation et développement des capacités de l’AMCIPP : son champ, ses missions, des textes de référence et comment la rejoindre.',
+                         'ar': 'لجنة التكوين وتنمية القدرات بالجمعية: مجالها ومهامها ونصوص مرجعية وكيفية الانضمام إليها.',
+                         'en': 'AMCIPP’s committee on training and capacity development: its scope, its tasks, reference texts and how to join it.'}
 DESC['com-donnees'] = {'fr': 'La commission Données et données ouvertes de l’AMCIPP : son champ, ses missions, des textes de référence et comment la rejoindre.',
                        'ar': 'لجنة المعطيات والمعطيات المفتوحة بالجمعية: مجالها ومهامها ونصوص مرجعية وكيفية الانضمام إليها.',
                        'en': 'AMCIPP’s committee on data and open data: its scope, its tasks, reference texts and how to join it.'}
@@ -1519,16 +1611,16 @@ if _CSHOW:  # the 2027 conference section, its entry on the Activities page and 
 SUBNAVS = {'apropos': SUBNAV,
  'domaines': {'keys': ['commissions', 'com-capital', 'com-donnees'],   # two groups, each opening a second row of its committees
   'groups': {'com-capital': ['com-capital', 'com-pauvrete', 'com-climat', 'com-secteurs', 'com-gouvernance'] + (['com-digital'] if COM_DIGITAL_READY else []),
-             'com-donnees': ['com-donnees']},
+             'com-donnees': ['com-donnees'] + (['com-formation'] if COM_FORMATION_READY else [])},
   'fr': {'aria': 'Pages des commissions', 'aria2': 'Commissions de ce groupe', 'commissions': 'Vue d’ensemble', 'com-capital': 'Commissions sectorielles', 'com-donnees': 'Commissions transversales',
          'sub': {'com-capital': 'Capital humain', 'com-pauvrete': 'Pauvreté, inégalités et inclusion', 'com-climat': 'Climat et territoires', 'com-secteurs': 'Secteurs productifs',
-                 'com-gouvernance': 'Gouvernance', 'com-digital': 'Digitalisation et IA', 'com-donnees': 'Données et données ouvertes'}},
+                 'com-gouvernance': 'Gouvernance', 'com-digital': 'Digitalisation et IA', 'com-donnees': 'Données et données ouvertes', 'com-formation': 'Formation'}},
   'ar': {'aria': 'صفحات اللجان', 'aria2': 'لجان هذه المجموعة', 'commissions': 'نظرة عامة', 'com-capital': 'اللجان القطاعية', 'com-donnees': 'اللجان الأفقية',
          'sub': {'com-capital': 'الرأسمال البشري', 'com-pauvrete': 'الفقر والفوارق والإدماج', 'com-climat': 'المناخ والتنمية الترابية', 'com-secteurs': 'القطاعات الإنتاجية',
-                 'com-gouvernance': 'الحكامة', 'com-digital': 'الرقمنة والذكاء الاصطناعي', 'com-donnees': 'المعطيات والمعطيات المفتوحة'}},
+                 'com-gouvernance': 'الحكامة', 'com-digital': 'الرقمنة والذكاء الاصطناعي', 'com-donnees': 'المعطيات والمعطيات المفتوحة', 'com-formation': 'التكوين'}},
   'en': {'aria': 'Committee pages', 'aria2': 'Committees in this group', 'commissions': 'Overview', 'com-capital': 'Sectoral committees', 'com-donnees': 'Cross-cutting committees',
          'sub': {'com-capital': 'Human capital', 'com-pauvrete': 'Poverty, inequality and inclusion', 'com-climat': 'Climate and territories', 'com-secteurs': 'Productive sectors',
-                 'com-gouvernance': 'Governance', 'com-digital': 'Digitalisation and AI', 'com-donnees': 'Data and open data'}}},
+                 'com-gouvernance': 'Governance', 'com-digital': 'Digitalisation and AI', 'com-donnees': 'Data and open data', 'com-formation': 'Training'}}},
  'revue': {'keys': JKEYS, **{_l: {'aria': JUI[_l]['aria'], **JUI[_l]['nav']} for _l in ('fr', 'ar', 'en')}},
  'activites': {'keys': ['activites', 'commanditaires', 'projets'],
   'fr': {'aria': 'Pages de la rubrique Activités', 'activites': 'Vue d’ensemble', 'commanditaires': 'Évaluations sur commande', 'projets': 'Projets et partenariats'},
