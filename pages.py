@@ -118,7 +118,7 @@ P['commissions'] = {
              ('donnees-ouvertes', 'Données et données ouvertes', 'Bases de données, éthique, collecte, traitement, documentation et reproduction, qualité et données ouvertes. Coordination : Rachid Maataoui.')]},
   {'id': 'sectorielles', 'h2': 'Commissions sectorielles', 'paras': [
     'Les commissions sectorielles reflètent les compétences et les domaines d’intérêt des membres. Elles développent les activités scientifiques et les travaux de recherche de leur domaine, en complémentarité avec les commissions transversales.'],
-   'items': [('capital-humain', 'Capital humain et marché du travail', 'Coordination à désigner.'),
+   'items': [('capital-humain', 'Capital humain et marché du travail', 'Coordination à désigner. [[com-capital|Page de la commission]]'),
              ('pauvrete-inegalites', 'Pauvreté, inégalités et inclusion', 'Coordination : Mohamed Laarabi. [[com-pauvrete|Page de la commission]]'),
              ('climat-territoires', 'Climat, énergie et développement territorial', 'Coordination : Meryem Bouaoud. [[com-climat|Page de la commission]]'),
              ('secteurs-productifs', 'Secteurs productifs, investissements et politiques économiques', 'Coordination : Hicham Baddi. [[com-secteurs|Page de la commission]]'),
@@ -138,7 +138,7 @@ P['commissions'] = {
              ('donnees-ouvertes', 'المعطيات والمعطيات المفتوحة', 'قواعد المعطيات، والأخلاقيات، والجمع والمعالجة، والتوثيق وإعادة الإنتاج، والجودة، والمعطيات المفتوحة. التنسيق: Rachid Maataoui.')]},
   {'id': 'sectorielles', 'h2': 'اللجان القطاعية', 'paras': [
     'تعكس اللجان القطاعية كفاءات الأعضاء ومجالات اهتمامهم، وتطوّر الأنشطة العلمية وأعمال البحث في مجالاتها، في تكامل مع اللجان الأفقية.'],
-   'items': [('capital-humain', 'الرأسمال البشري وسوق الشغل', 'المنسق في طور التعيين.'),
+   'items': [('capital-humain', 'الرأسمال البشري وسوق الشغل', 'المنسق في طور التعيين. [[com-capital|صفحة اللجنة]]'),
              ('pauvrete-inegalites', 'الفقر والفوارق والإدماج', 'التنسيق: Mohamed Laarabi. [[com-pauvrete|صفحة اللجنة]]'),
              ('climat-territoires', 'المناخ والطاقة والتنمية الترابية', 'التنسيق: Meryem Bouaoud. [[com-climat|صفحة اللجنة]]'),
              ('secteurs-productifs', 'القطاعات الإنتاجية والاستثمار والسياسات الاقتصادية', 'التنسيق: Hicham Baddi. [[com-secteurs|صفحة اللجنة]]'),
@@ -158,7 +158,7 @@ P['commissions'] = {
              ('donnees-ouvertes', 'Data and open data', 'Databases, ethics, collection, processing, documentation and replication, quality and open data. Coordinator: Rachid Maataoui.')]},
   {'id': 'sectorielles', 'h2': 'Sectoral committees', 'paras': [
     'The sectoral committees reflect the members’ expertise and interests. They develop scientific activities and research in their fields, in step with the cross-cutting committees.'],
-   'items': [('capital-humain', 'Human capital and the labour market', 'Coordinator to be appointed.'),
+   'items': [('capital-humain', 'Human capital and the labour market', 'Coordinator to be appointed. [[com-capital|The committee’s page]]'),
              ('pauvrete-inegalites', 'Poverty, inequality and inclusion', 'Coordinator: Mohamed Laarabi. [[com-pauvrete|The committee’s page]]'),
              ('climat-territoires', 'Climate, energy and territorial development', 'Coordinator: Meryem Bouaoud. [[com-climat|The committee’s page]]'),
              ('secteurs-productifs', 'Productive sectors, investment and economic policy', 'Coordinator: Hicham Baddi. [[com-secteurs|The committee’s page]]'),
@@ -660,7 +660,97 @@ P['com-climat'] = {
  ]},
 }
 
-_DOMAINS = ['commissions#capital-humain', 'com-pauvrete', 'com-climat',
+P['com-capital'] = {
+ 'fr': {'label': 'Commission sectorielle', 'title': 'Capital humain et marché du travail', 'commission': True,
+        'coord': ('', 'Coordination à désigner', ''),
+        'dek': 'La commission réunit les membres de l’AMCIPP qui évaluent les politiques d’éducation, de formation, de santé et d’emploi.',
+        'sections': [
+  {'id': 'champ', 'h2': 'Champ',
+   'img': ('commission-capital-380.jpg', 380, 267, 'Trois ouvriers, torse nu, raclent le parquet d’un appartement parisien.', 'commission-capital-760.jpg'),
+   'img_credit': 'Gustave Caillebotte, <i>Raboteurs de parquet</i>, 1875. Musée d’Orsay, Paris.',
+   'paras': [
+    'L’éducation, la santé et les compétences déterminent ce que chacun peut produire et gagner tout au long de sa vie. Partout, les États investissent dans l’école, la formation professionnelle, l’accompagnement des demandeurs d’emploi et la santé, et c’est dans ces domaines que l’évaluation d’impact a produit certains de ses résultats les plus solides, de la scolarisation des enfants à l’insertion des jeunes.',
+    'Au Maroc, le chômage des jeunes et la faible participation des femmes au marché du travail placent ces politiques au premier rang, de la loi-cadre de 2019 sur le système d’éducation, de formation et de recherche scientifique aux programmes d’emploi Awrach et Forsa lancés en 2022. La commission s’attache à mesurer ce que ces politiques produisent sur les apprentissages, les compétences, la santé et l’emploi, et à rendre ces résultats utiles à ceux qui les conçoivent.']},
+  {'id': 'themes', 'h2': 'Thèmes de travail', 'items': [
+    ('education', 'Éducation', 'Accès à l’école, qualité des apprentissages, décrochage scolaire ; au Maroc, la loi-cadre n° 51-17 de 2019.'),
+    ('formation', 'Formation professionnelle et compétences', 'Formation initiale et continue, apprentissage, adéquation des compétences aux besoins des entreprises.'),
+    ('emploi', 'Emploi et insertion des jeunes', 'Accompagnement des demandeurs d’emploi, subventions à l’embauche, emplois temporaires et appui à la création d’entreprise ; au Maroc, les programmes Awrach et Forsa.'),
+    ('sante', 'Santé', 'Accès aux soins, couverture maladie, santé des enfants et productivité.'),
+    ('femmes', 'Travail des femmes', 'Participation des femmes au marché du travail, garde des enfants, normes sociales.')]},
+  {'id': 'references', 'h2': 'Évaluations de référence', 'paras': [
+    'Quelques évaluations rigoureuses, dans le monde et au Moyen-Orient, montrent ce que la commission entend par évaluation d’impact.'], 'list': [
+    'Construction d’écoles et salaires en Indonésie : Duflo (2001), <i lang="en">American Economic Review</i>, <a href="https://doi.org/10.1257/aer.91.4.795">doi.org/10.1257/aer.91.4.795</a>',
+    'Déparasitage des élèves et scolarisation au Kenya : Miguel et Kremer (2004), <i lang="en">Econometrica</i>, <a href="https://doi.org/10.1111/j.1468-0262.2004.00481.x">doi.org/10.1111/j.1468-0262.2004.00481.x</a>',
+    'Formation professionnelle des jeunes défavorisés en Colombie : Attanasio, Kugler et Meghir (2011), <i lang="en">American Economic Journal: Applied Economics</i>, <a href="https://doi.org/10.1257/app.3.3.188">doi.org/10.1257/app.3.3.188</a>',
+    'Accompagnement renforcé des jeunes demandeurs d’emploi en France : Crépon et al. (2013), <i lang="en">Quarterly Journal of Economics</i>, <a href="https://doi.org/10.1093/qje/qjt001">doi.org/10.1093/qje/qjt001</a>',
+    'Subventions salariales pour les jeunes diplômées en Jordanie : Groh et al. (2016), <i lang="en">Review of Economics and Statistics</i>, <a href="https://doi.org/10.1162/REST_a_00584">doi.org/10.1162/REST_a_00584</a>']},
+  {'id': 'notes', 'h2': 'Notes de politique', 'soon': {'kind': 'text', 'lead': 'Les notes de politique de la commission seront publiées sur cette page.',
+                                                       'more': 'Le bureau a invité chaque commission sectorielle à en préparer dans son domaine.'}},
+  {'id': 'rejoindre', 'h2': 'Rejoindre la commission', 'paras': [
+    'La commission est ouverte à tous les membres de l’AMCIPP qui travaillent sur ces questions. Pour la rejoindre, il suffit d’écrire à {email}.'],
+   'more': ('commissions', 'Toutes les commissions')},
+ ]},
+ 'ar': {'label': 'لجنة قطاعية', 'title': 'الرأسمال البشري وسوق الشغل', 'commission': True,
+        'coord': ('', 'المنسق في طور التعيين', ''),
+        'dek': 'تجمع اللجنة أعضاء الجمعية الذين يقيّمون سياسات التعليم والتكوين والصحة والتشغيل.',
+        'sections': [
+  {'id': 'champ', 'h2': 'مجال اللجنة',
+   'img': ('commission-capital-380.jpg', 380, 267, 'ثلاثة عمال عراة الصدور يكشطون الأرضية الخشبية لشقة باريسية.', 'commission-capital-760.jpg'),
+   'img_credit': 'غوستاف كايبوت، «كاشطو الأرضية الخشبية»، 1875. متحف أورسيه، باريس.',
+   'paras': [
+    'يحدد التعليم والصحة والمهارات ما يستطيع كل فرد أن ينتجه ويكسبه طوال حياته. وتستثمر الدول في كل مكان في المدرسة والتكوين المهني ومواكبة الباحثين عن الشغل وفي الصحة، وفي هذه المجالات بالذات حقق تقييم الأثر بعضًا من أمتن نتائجه، من تمدرس الأطفال إلى إدماج الشباب في سوق الشغل.',
+    'وفي المغرب، تضع بطالة الشباب وضعف مشاركة النساء في سوق الشغل هذه السياسات في الصدارة، من القانون الإطار لسنة 2019 المتعلق بمنظومة التربية والتكوين والبحث العلمي إلى برنامجي «أوراش» و«فرصة» للتشغيل اللذين أُطلقا سنة 2022. وتسعى اللجنة إلى قياس ما تحققه هذه السياسات في التعلمات والمهارات والصحة والتشغيل، وإلى جعل هذه النتائج مفيدة لمن يصممونها.']},
+  {'id': 'themes', 'h2': 'محاور العمل', 'items': [
+    ('education', 'التعليم', 'الولوج إلى المدرسة، وجودة التعلمات، والهدر المدرسي؛ وبالمغرب، القانون الإطار رقم 51.17 لسنة 2019.'),
+    ('formation', 'التكوين المهني والمهارات', 'التكوين الأساسي والمستمر، والتدرج المهني، وملاءمة المهارات مع حاجات المقاولات.'),
+    ('emploi', 'التشغيل وإدماج الشباب', 'مواكبة الباحثين عن الشغل، ودعم التشغيل، والأوراش المؤقتة ودعم إنشاء المقاولات؛ وبالمغرب، برنامجا «أوراش» و«فرصة».'),
+    ('sante', 'الصحة', 'الولوج إلى العلاج، والتغطية الصحية، وصحة الأطفال والإنتاجية.'),
+    ('femmes', 'عمل النساء', 'مشاركة النساء في سوق الشغل، ورعاية الأطفال، والأعراف الاجتماعية.')]},
+  {'id': 'references', 'h2': 'تقييمات مرجعية', 'paras': [
+    'بعض التقييمات الصارمة، في العالم وفي الشرق الأوسط، تبيّن ما تعنيه اللجنة بتقييم الأثر.'], 'list': [
+    'بناء المدارس والأجور بإندونيسيا: <span dir="ltr" lang="en">Duflo (2001), <i>American Economic Review</i>, <a href="https://doi.org/10.1257/aer.91.4.795">doi.org/10.1257/aer.91.4.795</a></span>',
+    'تخليص التلاميذ من الديدان والتمدرس بكينيا: <span dir="ltr" lang="en">Miguel &amp; Kremer (2004), <i>Econometrica</i>, <a href="https://doi.org/10.1111/j.1468-0262.2004.00481.x">doi.org/10.1111/j.1468-0262.2004.00481.x</a></span>',
+    'التكوين المهني للشباب المحرومين بكولومبيا: <span dir="ltr" lang="en">Attanasio, Kugler &amp; Meghir (2011), <i>American Economic Journal: Applied Economics</i>, <a href="https://doi.org/10.1257/app.3.3.188">doi.org/10.1257/app.3.3.188</a></span>',
+    'المواكبة المعززة للشباب الباحثين عن الشغل بفرنسا: <span dir="ltr" lang="en">Crépon et al. (2013), <i>Quarterly Journal of Economics</i>, <a href="https://doi.org/10.1093/qje/qjt001">doi.org/10.1093/qje/qjt001</a></span>',
+    'دعم أجور الخريجات الشابات بالأردن: <span dir="ltr" lang="en">Groh et al. (2016), <i>Review of Economics and Statistics</i>, <a href="https://doi.org/10.1162/REST_a_00584">doi.org/10.1162/REST_a_00584</a></span>']},
+  {'id': 'notes', 'h2': 'مذكرات السياسات', 'soon': {'kind': 'text', 'lead': 'ستُنشر مذكرات السياسات الخاصة باللجنة في هذه الصفحة.',
+                                                    'more': 'دعا المكتب كل لجنة قطاعية إلى إعدادها في مجالها.'}},
+  {'id': 'rejoindre', 'h2': 'الانضمام إلى اللجنة', 'paras': [
+    'اللجنة مفتوحة في وجه جميع أعضاء الجمعية الذين يشتغلون على هذه القضايا، ويكفي للانضمام إليها مراسلة {email}.'],
+   'more': ('commissions', 'جميع اللجان')},
+ ]},
+ 'en': {'label': 'Sectoral committee', 'title': 'Human capital and the labour market', 'commission': True,
+        'coord': ('', 'Coordinator to be appointed', ''),
+        'dek': 'The committee brings together AMCIPP members who evaluate policies for education, training, health and employment.',
+        'sections': [
+  {'id': 'champ', 'h2': 'Scope',
+   'img': ('commission-capital-380.jpg', 380, 267, 'Three shirtless workers scraping the wooden floor of a Paris apartment.', 'commission-capital-760.jpg'),
+   'img_credit': 'Gustave Caillebotte, <i>The Floor Scrapers</i>, 1875. Musée d’Orsay, Paris.',
+   'paras': [
+    'Education, health and skills shape what people can produce and earn over their lives. Governments everywhere invest in schools, vocational training, support for jobseekers and health, and these are the fields where impact evaluation has produced some of its most solid results, from children’s schooling to young people’s entry into work.',
+    'In Morocco, youth unemployment and the low participation of women in the labour market put these policies at the top of the agenda, from the 2019 framework law on the education, training and scientific research system to the Awrach and Forsa employment programmes launched in 2022. The committee sets out to measure what these policies deliver for learning, skills, health and jobs, and to make those results useful to the people who design them.']},
+  {'id': 'themes', 'h2': 'Themes', 'items': [
+    ('education', 'Education', 'Access to school, quality of learning, dropout; in Morocco, framework law 51-17 of 2019.'),
+    ('formation', 'Vocational training and skills', 'Initial and continuing training, apprenticeships, matching skills to firms’ needs.'),
+    ('emploi', 'Jobs and youth employment', 'Support for jobseekers, hiring subsidies, temporary jobs and help with starting a business; in Morocco, the Awrach and Forsa programmes.'),
+    ('sante', 'Health', 'Access to care, health insurance, child health and productivity.'),
+    ('femmes', 'Women’s work', 'Women’s labour force participation, childcare, social norms.')]},
+  {'id': 'references', 'h2': 'Reference evaluations', 'paras': [
+    'A few rigorous evaluations, around the world and in the Middle East, show what the committee means by impact evaluation.'], 'list': [
+    'School construction and wages in Indonesia: Duflo (2001), <i>American Economic Review</i>, <a href="https://doi.org/10.1257/aer.91.4.795">doi.org/10.1257/aer.91.4.795</a>',
+    'Deworming pupils and school attendance in Kenya: Miguel and Kremer (2004), <i>Econometrica</i>, <a href="https://doi.org/10.1111/j.1468-0262.2004.00481.x">doi.org/10.1111/j.1468-0262.2004.00481.x</a>',
+    'Vocational training for disadvantaged youth in Colombia: Attanasio, Kugler and Meghir (2011), <i>American Economic Journal: Applied Economics</i>, <a href="https://doi.org/10.1257/app.3.3.188">doi.org/10.1257/app.3.3.188</a>',
+    'Intensive counselling for young jobseekers in France: Crépon et al. (2013), <i>Quarterly Journal of Economics</i>, <a href="https://doi.org/10.1093/qje/qjt001">doi.org/10.1093/qje/qjt001</a>',
+    'Wage subsidies for young women graduates in Jordan: Groh et al. (2016), <i>Review of Economics and Statistics</i>, <a href="https://doi.org/10.1162/REST_a_00584">doi.org/10.1162/REST_a_00584</a>']},
+  {'id': 'notes', 'h2': 'Policy notes', 'soon': {'kind': 'text', 'lead': 'The committee’s policy notes will be published on this page.',
+                                                'more': 'The executive board has invited each sectoral committee to prepare them in its field.'}},
+  {'id': 'rejoindre', 'h2': 'Joining the committee', 'paras': [
+    'The committee is open to all AMCIPP members who work on these questions. To join, write to {email}.'],
+   'more': ('commissions', 'All committees')},
+ ]},
+}
+
+_DOMAINS = ['com-capital', 'com-pauvrete', 'com-climat',
             'com-secteurs', 'commissions#gouvernance-institutions', 'commissions#digitalisation-ia']
 
 # The journal: its own pages, masthead and sub-navigation (journal.py).
@@ -881,7 +971,7 @@ RUBRICS = [
   'news'),
 ]
 # Which rubric a page belongs to, for the mark under the bar's label.
-PAGE_RUBRIC = {'ressources': 'ressources', 'commissions': 'domaines', 'com-pauvrete': 'domaines', 'com-secteurs': 'domaines', 'com-climat': 'domaines', 'activites': 'activites', 'commanditaires': 'activites', 'projets': 'activites',
+PAGE_RUBRIC = {'ressources': 'ressources', 'commissions': 'domaines', 'com-pauvrete': 'domaines', 'com-secteurs': 'domaines', 'com-climat': 'domaines', 'com-capital': 'domaines', 'activites': 'activites', 'commanditaires': 'activites', 'projets': 'activites',
                'revue': 'revue', 'publications': 'publications', 'veille': 'publications',
                'apropos': 'apropos', 'mission': 'apropos', 'actualites': 'actualites'}
 GROUPS = {
@@ -1110,6 +1200,9 @@ LOGO_ALT = {'fr': ('Logo de l’AMCIPP en couleurs', 'Logo de l’AMCIPP en blan
 DESC['com-pauvrete'] = {'fr': 'La commission Pauvreté, inégalités et inclusion de l’AMCIPP : son champ, ses thèmes de travail, des évaluations de référence dans le monde et au Maroc, et comment la rejoindre.',
                         'ar': 'لجنة الفقر والفوارق والإدماج بالجمعية: مجالها ومحاور عملها وتقييمات مرجعية في العالم وبالمغرب، وكيفية الانضمام إليها.',
                         'en': 'AMCIPP’s committee on poverty, inequality and inclusion: its scope, its themes, reference evaluations around the world and in Morocco, and how to join it.'}
+DESC['com-capital'] = {'fr': 'La commission Capital humain et marché du travail de l’AMCIPP : son champ, ses thèmes de travail, des évaluations de référence et comment la rejoindre.',
+                       'ar': 'لجنة الرأسمال البشري وسوق الشغل بالجمعية: مجالها ومحاور عملها وتقييمات مرجعية وكيفية الانضمام إليها.',
+                       'en': 'AMCIPP’s committee on human capital and the labour market: its scope, its themes, reference evaluations and how to join it.'}
 DESC['com-climat'] = {'fr': 'La commission Climat, énergie et développement territorial de l’AMCIPP : son champ, ses thèmes de travail, des évaluations de référence et comment la rejoindre.',
                       'ar': 'لجنة المناخ والطاقة والتنمية الترابية بالجمعية: مجالها ومحاور عملها وتقييمات مرجعية وكيفية الانضمام إليها.',
                       'en': 'AMCIPP’s committee on climate, energy and territorial development: its scope, its themes, reference evaluations and how to join it.'}
@@ -1155,10 +1248,10 @@ if _CSHOW:  # the 2027 conference section, its entry on the Activities page and 
 
 # The same row on the other rubrics that have several pages
 SUBNAVS = {'apropos': SUBNAV,
- 'domaines': {'keys': ['commissions', 'com-pauvrete', 'com-climat', 'com-secteurs'],   # a commission joins the row once its page is done
-  'fr': {'aria': 'Pages des commissions', 'commissions': 'Vue d’ensemble', 'com-pauvrete': 'Pauvreté, inégalités et inclusion', 'com-secteurs': 'Secteurs productifs', 'com-climat': 'Climat et territoires'},
-  'ar': {'aria': 'صفحات اللجان', 'commissions': 'نظرة عامة', 'com-pauvrete': 'الفقر والفوارق والإدماج', 'com-secteurs': 'القطاعات الإنتاجية', 'com-climat': 'المناخ والتنمية الترابية'},
-  'en': {'aria': 'Committee pages', 'commissions': 'Overview', 'com-pauvrete': 'Poverty, inequality and inclusion', 'com-secteurs': 'Productive sectors', 'com-climat': 'Climate and territories'}},
+ 'domaines': {'keys': ['commissions', 'com-capital', 'com-pauvrete', 'com-climat', 'com-secteurs'],   # a commission joins the row once its page is done
+  'fr': {'aria': 'Pages des commissions', 'commissions': 'Vue d’ensemble', 'com-pauvrete': 'Pauvreté, inégalités et inclusion', 'com-secteurs': 'Secteurs productifs', 'com-climat': 'Climat et territoires', 'com-capital': 'Capital humain'},
+  'ar': {'aria': 'صفحات اللجان', 'commissions': 'نظرة عامة', 'com-pauvrete': 'الفقر والفوارق والإدماج', 'com-secteurs': 'القطاعات الإنتاجية', 'com-climat': 'المناخ والتنمية الترابية', 'com-capital': 'الرأسمال البشري'},
+  'en': {'aria': 'Committee pages', 'commissions': 'Overview', 'com-pauvrete': 'Poverty, inequality and inclusion', 'com-secteurs': 'Productive sectors', 'com-climat': 'Climate and territories', 'com-capital': 'Human capital'}},
  'revue': {'keys': JKEYS, **{_l: {'aria': JUI[_l]['aria'], **JUI[_l]['nav']} for _l in ('fr', 'ar', 'en')}},
  'activites': {'keys': ['activites', 'commanditaires', 'projets'],
   'fr': {'aria': 'Pages de la rubrique Activités', 'activites': 'Vue d’ensemble', 'commanditaires': 'Évaluations sur commande', 'projets': 'Projets et partenariats'},
