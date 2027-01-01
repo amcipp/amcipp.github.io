@@ -7,8 +7,10 @@ P = {}
 # The president's word goes online once he has approved its text: until then it stays out of the page and the menu,
 # instead of standing on the site under his title with a note saying it is a draft.
 PRESIDENT_WORD_VALIDATED = True   # approved by the president (M. Laarabi, 1 Jan 2027)
-COM_DIGITAL_READY = False   # the digitalisation and AI committee's page goes online with its approved picture
+COM_DIGITAL_READY = True
 COM_FORMATION_READY = True   # picture enlarged from the 288-px copy; swap in the full-size Commons file if one is found
+COM_PROJETS_READY = True
+COM_EVENEMENTS_READY = True
 
 P['apropos'] = {
  'fr': {'label': 'À propos', 'title': 'Une association de chercheurs en évaluation d’impact',
@@ -114,9 +116,9 @@ P['commissions'] = {
         'dek': 'Les activités de l’AMCIPP sont portées par quatre commissions transversales et six commissions sectorielles.', 'sections': [
   {'id': 'transversales', 'h2': 'Commissions transversales', 'paras': [
     'Les commissions transversales sont permanentes. Elles sont créées dès l’adoption du règlement intérieur, dont l’article 21 fixe leurs attributions.'],
-   'items': [('projets-partenariats', 'Projets et partenariats', 'Veille sur les appels d’offres, montage des réponses, relations avec les commanditaires et les bailleurs. Coordination : Redouan Abdenour.'),
+   'items': [('projets-partenariats', 'Projets et partenariats', 'Veille sur les appels d’offres, montage des réponses, relations avec les commanditaires et les bailleurs. Coordination : Redouan Abdenour.' + (' [[com-projets|Page de la commission]]' if COM_PROJETS_READY else '')),
              ('formation', 'Formation et développement des capacités', 'Écoles d’été, ateliers méthodologiques, séminaires de formation, parcours de développement et de certification des compétences. Coordination : Mohammed Bijou.' + (' [[com-formation|Page de la commission]]' if COM_FORMATION_READY else '')),
-             ('evenements-publications', 'Événements scientifiques, publications et communication', 'Colloques et conférences, cahiers de recherche, notes de politique, site internet, lettres d’information et communication institutionnelle. Coordination : Selma Sidki.'),
+             ('evenements-publications', 'Événements scientifiques, publications et communication', 'Colloques et conférences, cahiers de recherche, notes de politique, site internet, lettres d’information et communication institutionnelle. Coordination : Selma Sidki.' + (' [[com-evenements|Page de la commission]]' if COM_EVENEMENTS_READY else '')),
              ('donnees-ouvertes', 'Données et données ouvertes', 'Bases de données, éthique, collecte, traitement, documentation et reproduction, qualité et données ouvertes. Coordination : Rachid Maataoui. [[com-donnees|Page de la commission]]')]},
   {'id': 'sectorielles', 'h2': 'Commissions sectorielles', 'paras': [
     'Les commissions sectorielles reflètent les compétences et les domaines d’intérêt des membres. Elles développent les activités scientifiques et les travaux de recherche de leur domaine, en complémentarité avec les commissions transversales.'],
@@ -134,9 +136,9 @@ P['commissions'] = {
         'dek': 'تتولى أربع لجان أفقية وست لجان قطاعية أنشطة الجمعية.', 'sections': [
   {'id': 'transversales', 'h2': 'اللجان الأفقية', 'paras': [
     'اللجان الأفقية لجان دائمة، أُحدثت بمجرد المصادقة على النظام الداخلي الذي تحدد مادته الحادية والعشرون اختصاصاتها.'],
-   'items': [('projets-partenariats', 'المشاريع والشراكات', 'رصد طلبات العروض، وإعداد الأجوبة عنها، والعلاقات مع الجهات صاحبة الطلب والجهات المانحة. التنسيق: Redouan Abdenour.'),
+   'items': [('projets-partenariats', 'المشاريع والشراكات', 'رصد طلبات العروض، وإعداد الأجوبة عنها، والعلاقات مع الجهات صاحبة الطلب والجهات المانحة. التنسيق: Redouan Abdenour.' + (' [[com-projets|صفحة اللجنة]]' if COM_PROJETS_READY else '')),
              ('formation', 'التكوين وتنمية القدرات', 'المدارس الصيفية والورشات المنهجية وحلقات التكوين ومسارات تطوير الكفاءات والإشهاد عليها. التنسيق: Mohammed Bijou.' + (' [[com-formation|صفحة اللجنة]]' if COM_FORMATION_READY else '')),
-             ('evenements-publications', 'التظاهرات العلمية والنشر والتواصل', 'الندوات والمؤتمرات، ودفاتر البحث، ومذكرات السياسات، والموقع الإلكتروني، والنشرات الإخبارية، والتواصل المؤسساتي. التنسيق: Selma Sidki.'),
+             ('evenements-publications', 'التظاهرات العلمية والنشر والتواصل', 'الندوات والمؤتمرات، ودفاتر البحث، ومذكرات السياسات، والموقع الإلكتروني، والنشرات الإخبارية، والتواصل المؤسساتي. التنسيق: Selma Sidki.' + (' [[com-evenements|صفحة اللجنة]]' if COM_EVENEMENTS_READY else '')),
              ('donnees-ouvertes', 'المعطيات والمعطيات المفتوحة', 'قواعد المعطيات، والأخلاقيات، والجمع والمعالجة، والتوثيق وإعادة الإنتاج، والجودة، والمعطيات المفتوحة. التنسيق: Rachid Maataoui. [[com-donnees|صفحة اللجنة]]')]},
   {'id': 'sectorielles', 'h2': 'اللجان القطاعية', 'paras': [
     'تعكس اللجان القطاعية كفاءات الأعضاء ومجالات اهتمامهم، وتطوّر الأنشطة العلمية وأعمال البحث في مجالاتها، في تكامل مع اللجان الأفقية.'],
@@ -154,9 +156,9 @@ P['commissions'] = {
         'dek': 'AMCIPP’s work is carried by four cross-cutting committees and six sectoral committees.', 'sections': [
   {'id': 'transversales', 'h2': 'Cross-cutting committees', 'paras': [
     'The cross-cutting committees are permanent. They were created on the adoption of the internal rules, whose article 21 sets out their remit.'],
-   'items': [('projets-partenariats', 'Projects and partnerships', 'Monitoring calls for tenders, preparing bids, and relations with commissioning bodies and funders. Coordinator: Redouan Abdenour.'),
+   'items': [('projets-partenariats', 'Projects and partnerships', 'Monitoring calls for tenders, preparing bids, and relations with commissioning bodies and funders. Coordinator: Redouan Abdenour.' + (' [[com-projets|The committee’s page]]' if COM_PROJETS_READY else '')),
              ('formation', 'Training and capacity development', 'Summer schools, methods workshops, training seminars, and skills development and certification tracks. Coordinator: Mohammed Bijou.' + (' [[com-formation|The committee’s page]]' if COM_FORMATION_READY else '')),
-             ('evenements-publications', 'Scientific events, publications and communication', 'Conferences, research papers, policy briefs, the website, newsletters and institutional communication. Coordinator: Selma Sidki.'),
+             ('evenements-publications', 'Scientific events, publications and communication', 'Conferences, research papers, policy briefs, the website, newsletters and institutional communication. Coordinator: Selma Sidki.' + (' [[com-evenements|The committee’s page]]' if COM_EVENEMENTS_READY else '')),
              ('donnees-ouvertes', 'Data and open data', 'Databases, ethics, collection, processing, documentation and replication, quality and open data. Coordinator: Rachid Maataoui. [[com-donnees|The committee’s page]]')]},
   {'id': 'sectorielles', 'h2': 'Sectoral committees', 'paras': [
     'The sectoral committees reflect the members’ expertise and interests. They develop scientific activities and research in their fields, in step with the cross-cutting committees.'],
@@ -847,7 +849,9 @@ P['com-digital'] = {
         'coord': ('Amina Nafid', 'Coordinatrice', ''),
         'dek': 'La commission réunit les membres de l’AMCIPP qui évaluent les politiques de transformation numérique et les usages de l’intelligence artificielle dans l’action publique et l’économie.',
         'sections': [
-  {'id': 'champ', 'h2': 'Champ',   # the picture joins this section once the generated image is approved
+  {'id': 'champ', 'h2': 'Champ',
+   'img': ('commission-digital-380.png', 380, 304, 'Quatre-vingts chiffres de 0 à 9 écrits à la main, rangés en colonnes.', 'commission-digital-760.png'),
+   'img_credit': 'Chiffres manuscrits de la base MNIST, Yann LeCun, Corinna Cortes et Christopher J.&nbsp;C. Burges, CC&nbsp;BY-SA&nbsp;3.0.',
    'paras': [
     'Paiement mobile, services publics en ligne, identité numérique, intelligence artificielle : la transformation numérique change la manière dont les ménages accèdent aux services, dont les entreprises produisent et dont l’État agit. Ces changements vont vite, et leurs effets sur l’emploi, l’inclusion et la qualité des services publics doivent être mesurés avec la même rigueur que ceux de toute autre politique.',
     'Au Maroc, la stratégie Maroc Digital 2030, lancée en septembre 2024, fait de l’administration numérique et de l’économie numérique ses deux axes. La commission s’attache à mesurer ce que ces politiques changent pour les usagers, les entreprises et les administrations, et à rendre ces résultats utiles à ceux qui les conçoivent.']},
@@ -874,7 +878,9 @@ P['com-digital'] = {
         'coord': ('Amina Nafid', 'المنسقة', ''),
         'dek': 'تجمع اللجنة أعضاء الجمعية الذين يقيّمون سياسات التحول الرقمي واستعمالات الذكاء الاصطناعي في العمل العمومي وفي الاقتصاد.',
         'sections': [
-  {'id': 'champ', 'h2': 'مجال اللجنة',   # the picture joins this section once the generated image is approved
+  {'id': 'champ', 'h2': 'مجال اللجنة',
+   'img': ('commission-digital-380.png', 380, 304, 'ثمانون رقمًا من 0 إلى 9 مكتوبة باليد، مرتبة في أعمدة.', 'commission-digital-760.png'),
+   'img_credit': 'أرقام مكتوبة باليد من قاعدة MNIST، يان لوكان وكورينا كورتيس وكريستوفر بيرجس، <span dir="ltr">CC&nbsp;BY-SA&nbsp;3.0</span>.',
    'paras': [
     'الأداء عبر الهاتف المحمول، والخدمات العمومية عبر الإنترنت، والهوية الرقمية، والذكاء الاصطناعي: يغيّر التحول الرقمي طريقة ولوج الأسر إلى الخدمات، وطريقة إنتاج المقاولات، وطريقة عمل الدولة. وتسير هذه التحولات بسرعة، ويجب قياس آثارها على التشغيل والإدماج وجودة الخدمات العمومية بالصرامة نفسها التي تقاس بها آثار أي سياسة أخرى.',
     'وفي المغرب، تقوم استراتيجية «المغرب الرقمي 2030»، التي أُطلقت في شتنبر 2024، على محورين هما الإدارة الرقمية والاقتصاد الرقمي. وتسعى اللجنة إلى قياس ما تغيّره هذه السياسات بالنسبة للمرتفقين والمقاولات والإدارات، وإلى جعل هذه النتائج مفيدة لمن يصممونها.']},
@@ -901,7 +907,9 @@ P['com-digital'] = {
         'coord': ('Amina Nafid', 'Coordinator', ''),
         'dek': 'The committee brings together AMCIPP members who evaluate digital transformation policies and the uses of artificial intelligence in government and the economy.',
         'sections': [
-  {'id': 'champ', 'h2': 'Scope',   # the picture joins this section once the generated image is approved
+  {'id': 'champ', 'h2': 'Scope',
+   'img': ('commission-digital-380.png', 380, 304, 'Eighty handwritten digits from 0 to 9, arranged in columns.', 'commission-digital-760.png'),
+   'img_credit': 'Handwritten digits from the MNIST database, Yann LeCun, Corinna Cortes and Christopher J.&nbsp;C. Burges, CC&nbsp;BY-SA&nbsp;3.0.',
    'paras': [
     'Mobile payments, online public services, digital identity, artificial intelligence: digital transformation is changing how households reach services, how firms produce and how the state acts. These changes move fast, and their effects on jobs, inclusion and the quality of public services need to be measured with the same rigour as those of any other policy.',
     'In Morocco, the Digital Morocco 2030 strategy, launched in September 2024, is built on two axes, digital government and the digital economy. The committee sets out to measure what these policies change for users, firms and administrations, and to make those results useful to the people who design them.']},
@@ -1085,6 +1093,174 @@ P['com-formation'] = {
     'Regression discontinuity designs: Lee and Lemieux (2010), <i>Journal of Economic Literature</i>, <a href="https://doi.org/10.1257/jel.48.2.281">doi.org/10.1257/jel.48.2.281</a>',
     'Difference-in-differences: Roth et al. (2023), <i>Journal of Econometrics</i>, <a href="https://doi.org/10.1016/j.jeconom.2023.03.008">doi.org/10.1016/j.jeconom.2023.03.008</a>',
     'The synthetic control method: Abadie (2021), <i>Journal of Economic Literature</i>, <a href="https://doi.org/10.1257/jel.20191450">doi.org/10.1257/jel.20191450</a>']},
+  {'id': 'rejoindre', 'h2': 'Joining the committee', 'paras': [
+    'The committee is open to all AMCIPP members who work on these questions. To join, write to {email}.'],
+   'more': ('commissions', 'All committees')},
+ ]},
+}
+
+P['com-projets'] = {
+ 'fr': {'label': 'Commission transversale', 'title': 'Projets et partenariats', 'commission': True,
+        'coord': ('Redouan Abdenour', 'Coordinateur', _INST['um5-agdal']['fr']),
+        'dek': 'La commission réunit les membres de l’AMCIPP qui préparent les réponses de l’association aux demandes d’évaluation et entretiennent ses relations avec les commanditaires et les partenaires.',
+        'sections': [
+  {'id': 'champ', 'h2': 'Champ',
+   'img': ('commission-projets-380.png', 380, 285, 'Réseau de quinze familles florentines reliées par des mariages, au centre duquel se trouvent les Médicis.', 'commission-projets-760.png'),
+   'img_credit': 'Alliances matrimoniales entre familles de Florence au début du XV<sup>e</sup>&nbsp;siècle, d’après les données de John Padgett (Breiger et Pattison, 1986).',
+   'paras': [
+    'Une grande partie des évaluations d’impact est commandée par des administrations, des collectivités territoriales, des agences de coopération ou des bailleurs de fonds, qui les confient à des équipes retenues sur appel d’offres ou par convention. Répondre à ces demandes suppose de suivre les appels, de réunir une équipe compétente et de proposer une méthode adaptée à la question posée, puis de s’entendre avec le commanditaire sur l’accès aux données, le calendrier et la publication des résultats.',
+    'Au sein de l’AMCIPP, tout membre peut proposer un projet, de sa propre initiative ou à la suite d’un appel d’offres, et le président décide de l’engagement de l’association dans un délai de quinze jours. La commission assure la veille sur les appels, aide les membres à monter leurs réponses et entretient les relations de l’association avec les commanditaires, les bailleurs et les institutions partenaires.']},
+  {'id': 'missions', 'h2': 'Missions', 'items': [
+    ('veille', 'Veille sur les appels d’offres', 'Suivi des appels d’offres et des appels à propositions des administrations, des organisations internationales et des bailleurs de fonds, et diffusion aux membres concernés.'),
+    ('montage', 'Montage des réponses', 'Constitution des équipes, rédaction des notes méthodologiques et des offres, respect des procédures propres à chaque commanditaire.'),
+    ('commanditaires', 'Relations avec les commanditaires', 'Accueil des demandes d’évaluation et cadrage des questions, des méthodes et des calendriers. La [[commanditaires|page des commanditaires]] décrit le déroulement d’une évaluation.'),
+    ('partenariats', 'Partenariats et conventions', 'Préparation des conventions avec les universités, les laboratoires, les organismes publics et les organisations nationales et internationales, et suivi des membres institutionnels.'),
+    ('qualite', 'Qualité des projets', 'Application à chaque projet des [[engagements|engagements de l’association]], du plan d’analyse rédigé à l’avance à la relecture des livrables, avec au moins un membre junior dans l’équipe lorsque le projet le permet.')]},
+  {'id': 'references', 'h2': 'Textes de référence', 'paras': [
+    'Quelques textes de référence sur la commande et la conduite des évaluations, et sur l’usage de leurs résultats par les décideurs.'], 'list': [
+    'Les normes de qualité de l’évaluation du développement : OCDE (2010), <i lang="en">DAC Quality Standards for Development Evaluation</i>, <a href="https://doi.org/10.1787/9789264083905-en">doi.org/10.1787/9789264083905-en</a>',
+    'Les critères d’évaluation du Comité d’aide au développement de l’OCDE : OCDE (2021), <i lang="en">Applying Evaluation Criteria Thoughtfully</i>, <a href="https://doi.org/10.1787/543e84ed-en">doi.org/10.1787/543e84ed-en</a>',
+    'Conduire une évaluation aléatoire sur le terrain : Glennerster et Takavarasha (2013), <i lang="en">Running Randomized Evaluations</i>, <a href="https://doi.org/10.1515/9781400848447">doi.org/10.1515/9781400848447</a>',
+    'L’effet de la recherche sur les politiques des communes brésiliennes : Hjort et al. (2021), <i lang="en">American Economic Review</i>, <a href="https://doi.org/10.1257/aer.20190830">doi.org/10.1257/aer.20190830</a>',
+    'Les obstacles à l’adoption des résultats de la recherche par les administrations : DellaVigna, Kim et Linos (2024), <i lang="en">Journal of Political Economy</i>, <a href="https://doi.org/10.1086/729447">doi.org/10.1086/729447</a>']},
+  {'id': 'rejoindre', 'h2': 'Rejoindre la commission', 'paras': [
+    'La commission est ouverte à tous les membres de l’AMCIPP qui travaillent sur ces questions. Pour la rejoindre, il suffit d’écrire à {email}.'],
+   'more': ('commissions', 'Toutes les commissions')},
+ ]},
+ 'ar': {'label': 'لجنة أفقية', 'title': 'المشاريع والشراكات', 'commission': True,
+        'coord': ('Redouan Abdenour', 'المنسق', _INST['um5-agdal']['ar']),
+        'dek': 'تجمع اللجنة أعضاء الجمعية الذين يعدّون أجوبة الجمعية عن طلبات التقييم، ويرعون علاقاتها مع الجهات صاحبة الطلب ومع الشركاء.',
+        'sections': [
+  {'id': 'champ', 'h2': 'مجال اللجنة',
+   'img': ('commission-projets-380.png', 380, 285, 'شبكة من خمس عشرة عائلة فلورنسية تربط بينها المصاهرات، تتوسطها عائلة ميديشي.', 'commission-projets-760.png'),
+   'img_credit': 'التحالفات الزوجية بين عائلات فلورنسا في مطلع القرن الخامس عشر، حسب معطيات جون باجيت <span dir="ltr">(Breiger &amp; Pattison, 1986)</span>.',
+   'paras': [
+    'تطلب الإدارات والجماعات الترابية ووكالات التعاون والجهات المانحة جزءًا كبيرًا من تقييمات الأثر، وتسندها إلى فرق تختارها عبر طلبات العروض أو بموجب اتفاقيات. ويقتضي الجواب عن هذه الطلبات تتبع الإعلانات، وتكوين فريق كفء، واقتراح منهج يلائم السؤال المطروح، ثم الاتفاق مع الجهة صاحبة الطلب على الولوج إلى المعطيات والجدول الزمني ونشر النتائج.',
+    'وداخل الجمعية، يمكن لكل عضو أن يقترح مشروعًا بمبادرة منه أو بناءً على طلب عروض، ويقرر الرئيس التزام الجمعية بالمشروع داخل أجل خمسة عشر يومًا. وتتولى اللجنة رصد طلبات العروض، وتساعد الأعضاء على إعداد أجوبتهم، وترعى علاقات الجمعية مع الجهات صاحبة الطلب والجهات المانحة والمؤسسات الشريكة.']},
+  {'id': 'missions', 'h2': 'المهام', 'items': [
+    ('veille', 'رصد طلبات العروض', 'تتبع طلبات العروض وطلبات المقترحات التي تعلنها الإدارات والمنظمات الدولية والجهات المانحة، وإبلاغها إلى الأعضاء المعنيين.'),
+    ('montage', 'إعداد الأجوبة', 'تكوين الفرق، وتحرير المذكرات المنهجية والعروض، واحترام المساطر الخاصة بكل جهة صاحبة طلب.'),
+    ('commanditaires', 'العلاقات مع الجهات صاحبة الطلب', 'استقبال طلبات التقييم وتأطير الأسئلة والمناهج والآجال. وتصف [[commanditaires|صفحة الجهات صاحبة الطلب]] مراحل إنجاز التقييم.'),
+    ('partenariats', 'الشراكات والاتفاقيات', 'إعداد الاتفاقيات مع الجامعات والمختبرات والهيئات العمومية والمنظمات الوطنية والدولية، وتتبع الأعضاء المؤسساتيين.'),
+    ('qualite', 'جودة المشاريع', 'تطبيق [[engagements|التزامات الجمعية]] على كل مشروع، من خطة التحليل المحررة مسبقًا إلى مراجعة المخرجات، مع إشراك عضو شاب على الأقل في الفريق حين يسمح المشروع بذلك.')]},
+  {'id': 'references', 'h2': 'نصوص مرجعية', 'paras': [
+    'بعض النصوص المرجعية حول طلب التقييمات وإنجازها، واستعمال نتائجها من طرف أصحاب القرار.'], 'list': [
+    'معايير جودة تقييم التنمية: <span dir="ltr" lang="en">OECD (2010), <i>DAC Quality Standards for Development Evaluation</i>, <a href="https://doi.org/10.1787/9789264083905-en">doi.org/10.1787/9789264083905-en</a></span>',
+    'معايير التقييم لدى لجنة المساعدة الإنمائية التابعة لمنظمة التعاون الاقتصادي والتنمية: <span dir="ltr" lang="en">OECD (2021), <i>Applying Evaluation Criteria Thoughtfully</i>, <a href="https://doi.org/10.1787/543e84ed-en">doi.org/10.1787/543e84ed-en</a></span>',
+    'إنجاز تقييم عشوائي في الميدان: <span dir="ltr" lang="en">Glennerster &amp; Takavarasha (2013), <i>Running Randomized Evaluations</i>, <a href="https://doi.org/10.1515/9781400848447">doi.org/10.1515/9781400848447</a></span>',
+    'أثر البحث في سياسات البلديات البرازيلية: <span dir="ltr" lang="en">Hjort et al. (2021), <i>American Economic Review</i>, <a href="https://doi.org/10.1257/aer.20190830">doi.org/10.1257/aer.20190830</a></span>',
+    'عوائق تبني نتائج البحث من طرف الإدارات: <span dir="ltr" lang="en">DellaVigna, Kim &amp; Linos (2024), <i>Journal of Political Economy</i>, <a href="https://doi.org/10.1086/729447">doi.org/10.1086/729447</a></span>']},
+  {'id': 'rejoindre', 'h2': 'الانضمام إلى اللجنة', 'paras': [
+    'اللجنة مفتوحة في وجه جميع أعضاء الجمعية الذين يشتغلون على هذه القضايا، ويكفي للانضمام إليها مراسلة {email}.'],
+   'more': ('commissions', 'جميع اللجان')},
+ ]},
+ 'en': {'label': 'Cross-cutting committee', 'title': 'Projects and partnerships', 'commission': True,
+        'coord': ('Redouan Abdenour', 'Coordinator', _INST['um5-agdal']['en']),
+        'dek': 'The committee brings together AMCIPP members who prepare the association’s responses to evaluation requests and look after its relations with commissioning bodies and partners.',
+        'sections': [
+  {'id': 'champ', 'h2': 'Scope',
+   'img': ('commission-projets-380.png', 380, 285, 'Network of fifteen Florentine families linked by marriages, with the Medici at its centre.', 'commission-projets-760.png'),
+   'img_credit': 'Marriage alliances between Florentine families in the early fifteenth century, from John Padgett’s data (Breiger and Pattison, 1986).',
+   'paras': [
+    'Much impact evaluation is commissioned by public administrations, local authorities, cooperation agencies or funders, who entrust it to teams selected through calls for tenders or by agreement. Responding to these requests means following the calls, bringing together a competent team and proposing a method suited to the question asked, then agreeing with the commissioning body on data access, the timetable and the publication of results.',
+    'Within AMCIPP, any member may propose a project, on their own initiative or in response to a call for tenders, and the president decides within fifteen days whether the association takes it on. The committee monitors calls, helps members prepare their bids and looks after the association’s relations with commissioning bodies, funders and partner institutions.']},
+  {'id': 'missions', 'h2': 'Tasks', 'items': [
+    ('veille', 'Monitoring calls for tenders', 'Following the calls for tenders and calls for proposals of public administrations, international organisations and funders, and passing them on to the members concerned.'),
+    ('montage', 'Preparing bids', 'Putting teams together, writing methodological notes and proposals, following each commissioning body’s procedures.'),
+    ('commanditaires', 'Relations with commissioning bodies', 'Receiving evaluation requests and framing the questions, methods and timetables. The [[commanditaires|page for commissioning bodies]] describes how an evaluation proceeds.'),
+    ('partenariats', 'Partnerships and agreements', 'Preparing agreements with universities, laboratories, public bodies and national and international organisations, and following up institutional members.'),
+    ('qualite', 'Project quality', 'Applying the [[engagements|association’s commitments]] to every project, from the analysis plan written in advance to the review of deliverables, with at least one junior member on the team where the project allows.')]},
+  {'id': 'references', 'h2': 'Reference texts', 'paras': [
+    'A few reference texts on commissioning and conducting evaluations, and on how decision-makers use their results.'], 'list': [
+    'Quality standards for development evaluation: OECD (2010), <i>DAC Quality Standards for Development Evaluation</i>, <a href="https://doi.org/10.1787/9789264083905-en">doi.org/10.1787/9789264083905-en</a>',
+    'The evaluation criteria of the OECD Development Assistance Committee: OECD (2021), <i>Applying Evaluation Criteria Thoughtfully</i>, <a href="https://doi.org/10.1787/543e84ed-en">doi.org/10.1787/543e84ed-en</a>',
+    'Running a randomised evaluation in the field: Glennerster and Takavarasha (2013), <i>Running Randomized Evaluations</i>, <a href="https://doi.org/10.1515/9781400848447">doi.org/10.1515/9781400848447</a>',
+    'How research affects policy in Brazilian municipalities: Hjort et al. (2021), <i>American Economic Review</i>, <a href="https://doi.org/10.1257/aer.20190830">doi.org/10.1257/aer.20190830</a>',
+    'Bottlenecks to the adoption of research evidence by public agencies: DellaVigna, Kim and Linos (2024), <i>Journal of Political Economy</i>, <a href="https://doi.org/10.1086/729447">doi.org/10.1086/729447</a>']},
+  {'id': 'rejoindre', 'h2': 'Joining the committee', 'paras': [
+    'The committee is open to all AMCIPP members who work on these questions. To join, write to {email}.'],
+   'more': ('commissions', 'All committees')},
+ ]},
+}
+
+P['com-evenements'] = {
+ 'fr': {'label': 'Commission transversale', 'title': 'Événements scientifiques, publications et communication', 'commission': True,
+        'coord': ('Selma Sidki', 'Coordinatrice', _INST['um5-souissi']['fr']),
+        'dek': 'La commission réunit les membres de l’AMCIPP qui organisent les manifestations scientifiques de l’association, publient ses travaux et font connaître ses activités.',
+        'sections': [
+  {'id': 'champ', 'h2': 'Champ',
+   'img': ('commission-evenements-380.png', 380, 285, 'Quatre nuages de points très différents, traversés par la même droite de régression.', 'commission-evenements-760.png'),
+   'img_credit': 'Le quartet d’Anscombe, quatre séries de données aux moyennes, variances et droites de régression identiques, d’après Francis J.&nbsp;Anscombe, 1973.',
+   'paras': [
+    'Les résultats d’une évaluation ne changent les politiques que s’ils parviennent, sous une forme utilisable, à ceux qui les conçoivent et les financent. Leur diffusion pose aussi une question d’exactitude, car les résultats significatifs sont plus souvent publiés que les autres, et la littérature publiée peut alors surestimer les effets des programmes. Les chercheurs y répondent par l’enregistrement préalable des études, la publication des résultats non concluants et des formats écrits pour les décideurs, comme les notes de politique.',
+    'L’AMCIPP encourage la publication de tous les résultats, y compris non concluants, et prépare son colloque du 6 mai 2027 à Rabat. La commission organise les manifestations scientifiques de l’association, diffuse les travaux de ses membres et fait connaître ses activités aux décideurs, aux chercheurs et au public.']},
+  {'id': 'missions', 'h2': 'Missions', 'items': [
+    ('colloques', 'Colloques et conférences', 'Organisation des manifestations scientifiques de l’association, dont le [[colloque|colloque du 6 mai 2027 à Rabat]], et des conférences et séminaires ouverts aux chercheurs et aux praticiens.'),
+    ('cahiers', 'Cahiers de recherche', 'Diffusion des travaux des membres sous forme de cahiers de recherche, avant leur publication dans des revues, sur la [[publications|page des publications]].'),
+    ('notes', 'Notes de politique', 'Synthèses courtes des résultats d’évaluation, rédigées pour les décideurs avec les commissions sectorielles.'),
+    ('site', 'Site internet et lettres d’information', 'Mise à jour du site de l’association et information régulière des membres et des partenaires sur ses activités.'),
+    ('communication', 'Communication institutionnelle', 'Relations avec la presse et présence de l’association sur les réseaux sociaux, avec les supports réunis sur la [[medias|page Médias]].')]},
+  {'id': 'references', 'h2': 'Textes de référence', 'paras': [
+    'Quelques textes de référence sur la publication des résultats d’évaluation et sur leur usage par les décideurs.'], 'list': [
+    'L’identification et la correction du biais de publication : Andrews et Kasy (2019), <i lang="en">American Economic Review</i>, <a href="https://doi.org/10.1257/aer.20180310">doi.org/10.1257/aer.20180310</a>',
+    'Les résultats qui se concentrent juste au-dessus des seuils de significativité : Brodeur et al. (2016), <i lang="en">American Economic Journal: Applied Economics</i>, <a href="https://doi.org/10.1257/app.20150044">doi.org/10.1257/app.20150044</a>',
+    'Les plans d’analyse préenregistrés : Olken (2015), <i lang="en">Journal of Economic Perspectives</i>, <a href="https://doi.org/10.1257/jep.29.3.61">doi.org/10.1257/jep.29.3.61</a>',
+    'Les essais publiés et l’ensemble des essais de deux unités de sciences comportementales : DellaVigna et Linos (2022), <i lang="en">Econometrica</i>, <a href="https://doi.org/10.3982/ECTA18709">doi.org/10.3982/ECTA18709</a>',
+    'Comment les décideurs révisent leurs croyances : Vivalt et Coville (2023), <i lang="en">Journal of Development Economics</i>, <a href="https://doi.org/10.1016/j.jdeveco.2023.103121">doi.org/10.1016/j.jdeveco.2023.103121</a>']},
+  {'id': 'rejoindre', 'h2': 'Rejoindre la commission', 'paras': [
+    'La commission est ouverte à tous les membres de l’AMCIPP qui travaillent sur ces questions. Pour la rejoindre, il suffit d’écrire à {email}.'],
+   'more': ('commissions', 'Toutes les commissions')},
+ ]},
+ 'ar': {'label': 'لجنة أفقية', 'title': 'التظاهرات العلمية والنشر والتواصل', 'commission': True,
+        'coord': ('Selma Sidki', 'المنسقة', _INST['um5-souissi']['ar']),
+        'dek': 'تجمع اللجنة أعضاء الجمعية الذين ينظمون تظاهراتها العلمية، وينشرون أعمالها، ويعرّفون بأنشطتها.',
+        'sections': [
+  {'id': 'champ', 'h2': 'مجال اللجنة',
+   'img': ('commission-evenements-380.png', 380, 285, 'أربع سحب نقط مختلفة جدًا، يعبرها خط الانحدار نفسه.', 'commission-evenements-760.png'),
+   'img_credit': 'رباعية أنسكومب، أربع مجموعات معطيات لها المتوسطات والتباينات وخطوط الانحدار نفسها، حسب فرانسيس أنسكومب، 1973.',
+   'paras': [
+    'لا تغيّر نتائج التقييم السياسات إلا إذا بلغت، في صيغة قابلة للاستعمال، من يصممون هذه السياسات ويموّلونها. ويطرح نشرها أيضًا مسألة الدقة، لأن النتائج الدالة إحصائيًا تُنشر أكثر من غيرها، فيمكن أن تبالغ الأدبيات المنشورة في تقدير آثار البرامج. ويواجه الباحثون ذلك بالتسجيل المسبق للدراسات، ونشر النتائج غير الحاسمة، واعتماد صيغ مكتوبة لأصحاب القرار، مثل مذكرات السياسات.',
+    'وتشجع الجمعية نشر جميع النتائج، بما فيها النتائج غير الحاسمة، وتحضّر لندوتها المنعقدة يوم 6 ماي 2027 بالرباط. وتنظم اللجنة التظاهرات العلمية للجمعية، وتنشر أعمال أعضائها، وتعرّف بأنشطتها لدى أصحاب القرار والباحثين والجمهور.']},
+  {'id': 'missions', 'h2': 'المهام', 'items': [
+    ('colloques', 'الندوات والمؤتمرات', 'تنظيم التظاهرات العلمية للجمعية، ومنها [[colloque|ندوة 6 ماي 2027 بالرباط]]، والمؤتمرات والحلقات الدراسية المفتوحة للباحثين والممارسين.'),
+    ('cahiers', 'دفاتر البحث', 'نشر أعمال الأعضاء في شكل دفاتر بحث قبل نشرها في المجلات، على [[publications|صفحة المنشورات]].'),
+    ('notes', 'مذكرات السياسات', 'خلاصات قصيرة لنتائج التقييم، تُحرَّر لأصحاب القرار بتعاون مع اللجان القطاعية.'),
+    ('site', 'الموقع الإلكتروني والنشرات الإخبارية', 'تحيين موقع الجمعية، وإخبار الأعضاء والشركاء بانتظام بأنشطتها.'),
+    ('communication', 'التواصل المؤسساتي', 'العلاقات مع الصحافة وحضور الجمعية على شبكات التواصل الاجتماعي، مع الدعامات المجمّعة في [[medias|صفحة الإعلام]].')]},
+  {'id': 'references', 'h2': 'نصوص مرجعية', 'paras': [
+    'بعض النصوص المرجعية حول نشر نتائج التقييم واستعمالها من طرف أصحاب القرار.'], 'list': [
+    'تحديد انحياز النشر وتصحيحه: <span dir="ltr" lang="en">Andrews &amp; Kasy (2019), <i>American Economic Review</i>, <a href="https://doi.org/10.1257/aer.20180310">doi.org/10.1257/aer.20180310</a></span>',
+    'تمركز النتائج فوق عتبات الدلالة الإحصائية مباشرة: <span dir="ltr" lang="en">Brodeur et al. (2016), <i>American Economic Journal: Applied Economics</i>, <a href="https://doi.org/10.1257/app.20150044">doi.org/10.1257/app.20150044</a></span>',
+    'خطط التحليل المسجلة مسبقًا: <span dir="ltr" lang="en">Olken (2015), <i>Journal of Economic Perspectives</i>, <a href="https://doi.org/10.1257/jep.29.3.61">doi.org/10.1257/jep.29.3.61</a></span>',
+    'التجارب المنشورة ومجموع تجارب وحدتين للعلوم السلوكية: <span dir="ltr" lang="en">DellaVigna &amp; Linos (2022), <i>Econometrica</i>, <a href="https://doi.org/10.3982/ECTA18709">doi.org/10.3982/ECTA18709</a></span>',
+    'كيف يراجع أصحاب القرار معتقداتهم: <span dir="ltr" lang="en">Vivalt &amp; Coville (2023), <i>Journal of Development Economics</i>, <a href="https://doi.org/10.1016/j.jdeveco.2023.103121">doi.org/10.1016/j.jdeveco.2023.103121</a></span>']},
+  {'id': 'rejoindre', 'h2': 'الانضمام إلى اللجنة', 'paras': [
+    'اللجنة مفتوحة في وجه جميع أعضاء الجمعية الذين يشتغلون على هذه القضايا، ويكفي للانضمام إليها مراسلة {email}.'],
+   'more': ('commissions', 'جميع اللجان')},
+ ]},
+ 'en': {'label': 'Cross-cutting committee', 'title': 'Scientific events, publications and communication', 'commission': True,
+        'coord': ('Selma Sidki', 'Coordinator', _INST['um5-souissi']['en']),
+        'dek': 'The committee brings together AMCIPP members who organise the association’s scientific events, publish its work and make its activities known.',
+        'sections': [
+  {'id': 'champ', 'h2': 'Scope',
+   'img': ('commission-evenements-380.png', 380, 285, 'Four very different scatter plots crossed by the same regression line.', 'commission-evenements-760.png'),
+   'img_credit': 'Anscombe’s quartet, four datasets with identical means, variances and regression lines, after Francis J.&nbsp;Anscombe, 1973.',
+   'paras': [
+    'Evaluation results change policy only if they reach the people who design and fund it, in a form they can use. Disseminating them also raises a question of accuracy, because significant results are published more often than others, so the published literature can overstate the effects of programmes. Researchers respond with study pre-registration, the publication of inconclusive results and formats written for decision-makers, such as policy briefs.',
+    'AMCIPP encourages the publication of all results, including inconclusive ones, and is preparing its conference of 6 May 2027 in Rabat. The committee organises the association’s scientific events, disseminates its members’ work and makes its activities known to decision-makers, researchers and the public.']},
+  {'id': 'missions', 'h2': 'Tasks', 'items': [
+    ('colloques', 'Conferences', 'Organising the association’s scientific events, including the [[colloque|conference of 6 May 2027 in Rabat]], and lectures and seminars open to researchers and practitioners.'),
+    ('cahiers', 'Working papers', 'Circulating members’ work as working papers before journal publication, on the [[publications|publications page]].'),
+    ('notes', 'Policy briefs', 'Short summaries of evaluation results, written for decision-makers with the sectoral committees.'),
+    ('site', 'Website and newsletters', 'Keeping the association’s website up to date and informing members and partners of its activities.'),
+    ('communication', 'Institutional communication', 'Press relations and the association’s presence on social media, with materials gathered on the [[medias|Media page]].')]},
+  {'id': 'references', 'h2': 'Reference texts', 'paras': [
+    'A few reference texts on publishing evaluation results and on how decision-makers use them.'], 'list': [
+    'Identifying and correcting publication bias: Andrews and Kasy (2019), <i>American Economic Review</i>, <a href="https://doi.org/10.1257/aer.20180310">doi.org/10.1257/aer.20180310</a>',
+    'Results bunched just above significance thresholds: Brodeur et al. (2016), <i>American Economic Journal: Applied Economics</i>, <a href="https://doi.org/10.1257/app.20150044">doi.org/10.1257/app.20150044</a>',
+    'Pre-analysis plans: Olken (2015), <i>Journal of Economic Perspectives</i>, <a href="https://doi.org/10.1257/jep.29.3.61">doi.org/10.1257/jep.29.3.61</a>',
+    'Published trials and all the trials of two nudge units: DellaVigna and Linos (2022), <i>Econometrica</i>, <a href="https://doi.org/10.3982/ECTA18709">doi.org/10.3982/ECTA18709</a>',
+    'How policymakers update their beliefs: Vivalt and Coville (2023), <i>Journal of Development Economics</i>, <a href="https://doi.org/10.1016/j.jdeveco.2023.103121">doi.org/10.1016/j.jdeveco.2023.103121</a>']},
   {'id': 'rejoindre', 'h2': 'Joining the committee', 'paras': [
     'The committee is open to all AMCIPP members who work on these questions. To join, write to {email}.'],
    'more': ('commissions', 'All committees')},
@@ -1293,7 +1469,7 @@ RUBRICS = [
   {'fr': 'Activités', 'ar': 'الأنشطة', 'en': 'Activities'}, 'activites',
   [('evaluer', ['commanditaires', 'commanditaires#deroulement']),
    ('cooperer', ['projets#projets', 'projets#partenariats', 'com-formation' if COM_FORMATION_READY else 'commissions#formation']),
-   ('reunir', ['activites#colloque', 'activites#agenda', 'commissions#evenements-publications'])],
+   ('reunir', ['activites#colloque', 'activites#agenda', 'com-evenements' if COM_EVENEMENTS_READY else 'commissions#evenements-publications'])],
   ['activites#colloque', 'commanditaires']),
  ('revue', {'fr': 'Revue', 'ar': 'المجلة', 'en': 'Journal'}, None, 'revue',
   [(None, JKEYS[1:])],
@@ -1312,7 +1488,7 @@ RUBRICS = [
   'news'),
 ]
 # Which rubric a page belongs to, for the mark under the bar's label.
-PAGE_RUBRIC = {'ressources': 'ressources', 'commissions': 'domaines', 'com-pauvrete': 'domaines', 'com-secteurs': 'domaines', 'com-climat': 'domaines', 'com-capital': 'domaines', 'com-gouvernance': 'domaines', 'com-digital': 'domaines', 'com-donnees': 'domaines', 'com-formation': 'domaines', 'activites': 'activites', 'commanditaires': 'activites', 'projets': 'activites',
+PAGE_RUBRIC = {'ressources': 'ressources', 'commissions': 'domaines', 'com-pauvrete': 'domaines', 'com-secteurs': 'domaines', 'com-climat': 'domaines', 'com-capital': 'domaines', 'com-gouvernance': 'domaines', 'com-digital': 'domaines', 'com-donnees': 'domaines', 'com-formation': 'domaines', 'com-projets': 'domaines', 'com-evenements': 'domaines', 'activites': 'activites', 'commanditaires': 'activites', 'projets': 'activites',
                'revue': 'revue', 'publications': 'publications', 'veille': 'publications',
                'apropos': 'apropos', 'mission': 'apropos', 'actualites': 'actualites'}
 GROUPS = {
@@ -1549,6 +1725,20 @@ if not COM_FORMATION_READY:   # held back from the build until its picture is ap
     from content import SLUG as _SLUG
     for _l in _SLUG:
         _SLUG[_l].pop('com-formation', None)
+if not COM_PROJETS_READY:   # held back from the build until its picture is approved
+    from content import SLUG as _SLUG
+    for _l in _SLUG:
+        _SLUG[_l].pop('com-projets', None)
+if not COM_EVENEMENTS_READY:   # held back from the build until its picture is approved
+    from content import SLUG as _SLUG
+    for _l in _SLUG:
+        _SLUG[_l].pop('com-evenements', None)
+DESC['com-evenements'] = {'fr': 'La commission Événements scientifiques, publications et communication de l’AMCIPP : son champ, ses missions, des textes de référence et comment la rejoindre.',
+                          'ar': 'لجنة التظاهرات العلمية والنشر والتواصل بالجمعية: مجالها ومهامها ونصوص مرجعية وكيفية الانضمام إليها.',
+                          'en': 'AMCIPP’s committee on scientific events, publications and communication: its scope, its tasks, reference texts and how to join it.'}
+DESC['com-projets'] = {'fr': 'La commission Projets et partenariats de l’AMCIPP : son champ, ses missions, des textes de référence et comment la rejoindre.',
+                       'ar': 'لجنة المشاريع والشراكات بالجمعية: مجالها ومهامها ونصوص مرجعية وكيفية الانضمام إليها.',
+                       'en': 'AMCIPP’s committee on projects and partnerships: its scope, its tasks, reference texts and how to join it.'}
 DESC['com-formation'] = {'fr': 'La commission Formation et développement des capacités de l’AMCIPP : son champ, ses missions, des textes de référence et comment la rejoindre.',
                          'ar': 'لجنة التكوين وتنمية القدرات بالجمعية: مجالها ومهامها ونصوص مرجعية وكيفية الانضمام إليها.',
                          'en': 'AMCIPP’s committee on training and capacity development: its scope, its tasks, reference texts and how to join it.'}
@@ -1611,16 +1801,16 @@ if _CSHOW:  # the 2027 conference section, its entry on the Activities page and 
 SUBNAVS = {'apropos': SUBNAV,
  'domaines': {'keys': ['commissions', 'com-capital', 'com-donnees'],   # two groups, each opening a second row of its committees
   'groups': {'com-capital': ['com-capital', 'com-pauvrete', 'com-climat', 'com-secteurs', 'com-gouvernance'] + (['com-digital'] if COM_DIGITAL_READY else []),
-             'com-donnees': ['com-donnees'] + (['com-formation'] if COM_FORMATION_READY else [])},
+             'com-donnees': (['com-projets'] if COM_PROJETS_READY else []) + (['com-formation'] if COM_FORMATION_READY else []) + (['com-evenements'] if COM_EVENEMENTS_READY else []) + ['com-donnees']},
   'fr': {'aria': 'Pages des commissions', 'aria2': 'Commissions de ce groupe', 'commissions': 'Vue d’ensemble', 'com-capital': 'Commissions sectorielles', 'com-donnees': 'Commissions transversales',
          'sub': {'com-capital': 'Capital humain', 'com-pauvrete': 'Pauvreté, inégalités et inclusion', 'com-climat': 'Climat et territoires', 'com-secteurs': 'Secteurs productifs',
-                 'com-gouvernance': 'Gouvernance', 'com-digital': 'Digitalisation et IA', 'com-donnees': 'Données et données ouvertes', 'com-formation': 'Formation'}},
+                 'com-gouvernance': 'Gouvernance', 'com-digital': 'Digitalisation et IA', 'com-donnees': 'Données et données ouvertes', 'com-formation': 'Formation', 'com-projets': 'Projets et partenariats', 'com-evenements': 'Événements et publications'}},
   'ar': {'aria': 'صفحات اللجان', 'aria2': 'لجان هذه المجموعة', 'commissions': 'نظرة عامة', 'com-capital': 'اللجان القطاعية', 'com-donnees': 'اللجان الأفقية',
          'sub': {'com-capital': 'الرأسمال البشري', 'com-pauvrete': 'الفقر والفوارق والإدماج', 'com-climat': 'المناخ والتنمية الترابية', 'com-secteurs': 'القطاعات الإنتاجية',
-                 'com-gouvernance': 'الحكامة', 'com-digital': 'الرقمنة والذكاء الاصطناعي', 'com-donnees': 'المعطيات والمعطيات المفتوحة', 'com-formation': 'التكوين'}},
+                 'com-gouvernance': 'الحكامة', 'com-digital': 'الرقمنة والذكاء الاصطناعي', 'com-donnees': 'المعطيات والمعطيات المفتوحة', 'com-formation': 'التكوين', 'com-projets': 'المشاريع والشراكات', 'com-evenements': 'التظاهرات والنشر'}},
   'en': {'aria': 'Committee pages', 'aria2': 'Committees in this group', 'commissions': 'Overview', 'com-capital': 'Sectoral committees', 'com-donnees': 'Cross-cutting committees',
          'sub': {'com-capital': 'Human capital', 'com-pauvrete': 'Poverty, inequality and inclusion', 'com-climat': 'Climate and territories', 'com-secteurs': 'Productive sectors',
-                 'com-gouvernance': 'Governance', 'com-digital': 'Digitalisation and AI', 'com-donnees': 'Data and open data', 'com-formation': 'Training'}}},
+                 'com-gouvernance': 'Governance', 'com-digital': 'Digitalisation and AI', 'com-donnees': 'Data and open data', 'com-formation': 'Training', 'com-projets': 'Projects and partnerships', 'com-evenements': 'Events and publications'}}},
  'revue': {'keys': JKEYS, **{_l: {'aria': JUI[_l]['aria'], **JUI[_l]['nav']} for _l in ('fr', 'ar', 'en')}},
  'activites': {'keys': ['activites', 'commanditaires', 'projets'],
   'fr': {'aria': 'Pages de la rubrique Activités', 'activites': 'Vue d’ensemble', 'commanditaires': 'Évaluations sur commande', 'projets': 'Projets et partenariats'},
