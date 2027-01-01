@@ -468,7 +468,7 @@ html.intro .intro-layer:not(.on){animation:intro-off .45s 7s forwards}
 .h2.sub{margin:0 0 24px;font-size:32px;line-height:40px}
 .psec{display:grid;grid-template-columns:4fr 8fr;gap:40px;padding:40px 0;border-top:1px solid var(--rule);scroll-margin-top:24px}
 .psec:first-child{border-top:0;padding-top:8px}
-.psec h2{margin:0;font:500 30px/38px var(--display)}
+.psec h2{margin:0;font:500 30px/38px var(--display);text-wrap:balance}
 [dir=rtl] .psec h2{font-size:28px;line-height:46px}
 .psec-body{max-width:760px}
 .psec-body>p{margin:0 0 18px;font-size:18px;line-height:30px}
