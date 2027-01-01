@@ -1353,7 +1353,7 @@ def page(lang, key):
         if d.get('commission'):   # a commission's page: its name and coordinator open the white panel
             n, role, inst = d['coord']
             com = (f'<header class="com-head"><p class="eyebrow">{label}</p><h1>{title}</h1><p class="dek">{dek}</p>'
-                   f'<p class="com-coord"><span class="name">{n}</span><span class="role">{role}{COMMA[lang]}{inst}</span></p></header>')
+                   f'<p class="com-coord"><span class="name">{n}</span><span class="role">{role}{(COMMA[lang] + inst) if inst else ''}</span></p></header>')
         body, draft = '<div class="prose-page">' + com + render_sections(lang, frm, key, secs) + '</div>', False
     else:
         label, title, dek = t['page'][key]

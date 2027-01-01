@@ -32,6 +32,7 @@ SLUG = {
            'commanditaires': 'commanditaires', 'actualites': 'actualites', 'adhesion': 'adhesion',
            'com-pauvrete': 'commissions/pauvrete-inegalites-inclusion',
            'com-secteurs': 'commissions/secteurs-productifs-investissements',
+           'com-climat': 'commissions/climat-energie-territoires',
            'mentions': 'mentions-legales', 'confidentialite': 'confidentialite', 'accessibilite': 'accessibilite'},
     'en': {'home': '', 'apropos': 'about', 'veille': 'evaluation-watch', 'mission': 'mission', 'gouvernance': 'governance', 'engagements': 'our-commitments', 'medias': 'media', 'commissions': 'committees', 'activites': 'events',
            'publications': 'publications', 'ressources': 'teaching-resources', 'revue': 'journal', 'projets': 'projects',
@@ -39,6 +40,7 @@ SLUG = {
            'commanditaires': 'commissioning', 'actualites': 'news', 'adhesion': 'membership',
            'com-pauvrete': 'committees/poverty-inequality-inclusion',
            'com-secteurs': 'committees/productive-sectors-investment',
+           'com-climat': 'committees/climate-energy-territories',
            'mentions': 'legal-notice', 'confidentialite': 'privacy', 'accessibilite': 'accessibility'},
 }
 import colloque as _COL

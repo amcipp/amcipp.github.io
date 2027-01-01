@@ -120,7 +120,7 @@ P['commissions'] = {
     'Les commissions sectorielles reflètent les compétences et les domaines d’intérêt des membres. Elles développent les activités scientifiques et les travaux de recherche de leur domaine, en complémentarité avec les commissions transversales.'],
    'items': [('capital-humain', 'Capital humain et marché du travail', 'Coordination à désigner.'),
              ('pauvrete-inegalites', 'Pauvreté, inégalités et inclusion', 'Coordination : Mohamed Laarabi. [[com-pauvrete|Page de la commission]]'),
-             ('climat-territoires', 'Climat, énergie et développement territorial', 'Coordination : Meryem Bouaoud.'),
+             ('climat-territoires', 'Climat, énergie et développement territorial', 'Coordination : Meryem Bouaoud. [[com-climat|Page de la commission]]'),
              ('secteurs-productifs', 'Secteurs productifs, investissements et politiques économiques', 'Coordination : Hicham Baddi. [[com-secteurs|Page de la commission]]'),
              ('gouvernance-institutions', 'Gouvernance et institutions', 'Coordination à désigner.'),
              ('digitalisation-ia', 'Digitalisation et intelligence artificielle', 'Coordination : Amina Nafid.')]},
@@ -140,7 +140,7 @@ P['commissions'] = {
     'تعكس اللجان القطاعية كفاءات الأعضاء ومجالات اهتمامهم، وتطوّر الأنشطة العلمية وأعمال البحث في مجالاتها، في تكامل مع اللجان الأفقية.'],
    'items': [('capital-humain', 'الرأسمال البشري وسوق الشغل', 'المنسق في طور التعيين.'),
              ('pauvrete-inegalites', 'الفقر والفوارق والإدماج', 'التنسيق: Mohamed Laarabi. [[com-pauvrete|صفحة اللجنة]]'),
-             ('climat-territoires', 'المناخ والطاقة والتنمية الترابية', 'التنسيق: Meryem Bouaoud.'),
+             ('climat-territoires', 'المناخ والطاقة والتنمية الترابية', 'التنسيق: Meryem Bouaoud. [[com-climat|صفحة اللجنة]]'),
              ('secteurs-productifs', 'القطاعات الإنتاجية والاستثمار والسياسات الاقتصادية', 'التنسيق: Hicham Baddi. [[com-secteurs|صفحة اللجنة]]'),
              ('gouvernance-institutions', 'الحكامة والمؤسسات', 'المنسق في طور التعيين.'),
              ('digitalisation-ia', 'الرقمنة والذكاء الاصطناعي', 'التنسيق: Amina Nafid.')]},
@@ -160,7 +160,7 @@ P['commissions'] = {
     'The sectoral committees reflect the members’ expertise and interests. They develop scientific activities and research in their fields, in step with the cross-cutting committees.'],
    'items': [('capital-humain', 'Human capital and the labour market', 'Coordinator to be appointed.'),
              ('pauvrete-inegalites', 'Poverty, inequality and inclusion', 'Coordinator: Mohamed Laarabi. [[com-pauvrete|The committee’s page]]'),
-             ('climat-territoires', 'Climate, energy and territorial development', 'Coordinator: Meryem Bouaoud.'),
+             ('climat-territoires', 'Climate, energy and territorial development', 'Coordinator: Meryem Bouaoud. [[com-climat|The committee’s page]]'),
              ('secteurs-productifs', 'Productive sectors, investment and economic policy', 'Coordinator: Hicham Baddi. [[com-secteurs|The committee’s page]]'),
              ('gouvernance-institutions', 'Governance and institutions', 'Coordinator to be appointed.'),
              ('digitalisation-ia', 'Digitalisation and artificial intelligence', 'Coordinator: Amina Nafid.')]},
@@ -570,7 +570,97 @@ P['com-secteurs'] = {
  ]},
 }
 
-_DOMAINS = ['commissions#capital-humain', 'com-pauvrete', 'commissions#climat-territoires',
+P['com-climat'] = {
+ 'fr': {'label': 'Commission sectorielle', 'title': 'Climat, énergie et développement territorial', 'commission': True,
+        'coord': ('Meryem Bouaoud', 'Coordinatrice', ''),
+        'dek': 'La commission réunit les membres de l’AMCIPP qui évaluent les politiques du climat, de l’énergie, de l’eau et du développement des territoires.',
+        'sections': [
+  {'id': 'champ', 'h2': 'Champ',
+   'img': ('commission-climat-380.jpg', 380, 380, 'Carte du monde circulaire d’al-Idrîsî, le sud en haut, entourée par l’océan.', 'commission-climat-760.jpg'),
+   'img_credit': 'Carte du monde d’al-Idrîsî, <i>Nuzhat al-mushtâq</i>, copie de 1553. Bodleian Libraries, University of Oxford, MS. Pococke 375, CC BY‑NC 4.0.',
+   'paras': [
+    'Le changement climatique pèse déjà sur les économies : sécheresses répétées, pression sur les ressources en eau, chocs sur les récoltes et sur les prix de l’énergie. Les États y répondent par des programmes d’énergies renouvelables, d’efficacité énergétique, de gestion de l’eau et d’adaptation, souvent conduits à l’échelle des territoires, et dont les effets sur les ménages, les entreprises et les régions restent encore peu évalués.',
+    'Le Maroc en offre un terrain d’étude de premier plan, du complexe solaire Noor Ouarzazate, dont la première centrale a été mise en service en 2016, au Programme national pour l’approvisionnement en eau potable et l’irrigation 2020-2027. La commission s’attache à mesurer ce que ces politiques produisent pour les ménages, les entreprises et les territoires, et à rendre ces résultats utiles à ceux qui les conçoivent.']},
+  {'id': 'themes', 'h2': 'Thèmes de travail', 'items': [
+    ('transition-energetique', 'Transition énergétique', 'Énergies renouvelables, efficacité énergétique, prix de l’énergie ; au Maroc, le complexe solaire Noor Ouarzazate.'),
+    ('eau', 'Eau et sécheresse', 'Barrages, dessalement, irrigation économe en eau, tarification de l’eau ; au Maroc, le programme 2020-2027.'),
+    ('adaptation', 'Adaptation et risques climatiques', 'Chocs climatiques sur les revenus, assurance agricole, protection des ménages vulnérables.'),
+    ('territoires', 'Développement territorial', 'Politiques régionales, infrastructures, attractivité des territoires ; au Maroc, la régionalisation avancée.'),
+    ('environnement-sante', 'Environnement et santé', 'Pollution de l’air et de l’eau, gestion des déchets, effets sur la santé.')]},
+  {'id': 'references', 'h2': 'Évaluations de référence', 'paras': [
+    'Quelques évaluations rigoureuses, dans le monde et en Afrique, montrent ce que la commission entend par évaluation d’impact.'], 'list': [
+    'Programme de développement régional de la vallée du Tennessee aux États-Unis : Kline et Moretti (2014), <i lang="en">Quarterly Journal of Economics</i>, <a href="https://doi.org/10.1093/qje/qjt034">doi.org/10.1093/qje/qjt034</a>',
+    'Électrification rurale et emploi en Afrique du Sud : Dinkelman (2011), <i lang="en">American Economic Review</i>, <a href="https://doi.org/10.1257/aer.101.7.3078">doi.org/10.1257/aer.101.7.3078</a>',
+    'Raccordement des ménages ruraux au réseau électrique au Kenya : Lee, Miguel et Wolfram (2020), <i lang="en">Journal of Political Economy</i>, <a href="https://doi.org/10.1086/705417">doi.org/10.1086/705417</a>',
+    'Travaux d’efficacité énergétique dans des logements aux États-Unis : Fowlie, Greenstone et Wolfram (2018), <i lang="en">Quarterly Journal of Economics</i>, <a href="https://doi.org/10.1093/qje/qjy005">doi.org/10.1093/qje/qjy005</a>',
+    'Paiements aux propriétaires pour réduire la déforestation en Ouganda : Jayachandran et al. (2017), <i lang="en">Science</i>, <a href="https://doi.org/10.1126/science.aan0568">doi.org/10.1126/science.aan0568</a>']},
+  {'id': 'notes', 'h2': 'Notes de politique', 'soon': {'kind': 'text', 'lead': 'Les notes de politique de la commission seront publiées sur cette page.',
+                                                       'more': 'Le bureau a invité chaque commission sectorielle à en préparer dans son domaine.'}},
+  {'id': 'rejoindre', 'h2': 'Rejoindre la commission', 'paras': [
+    'La commission est ouverte à tous les membres de l’AMCIPP qui travaillent sur ces questions. Pour la rejoindre, il suffit d’écrire à {email}.'],
+   'more': ('commissions', 'Toutes les commissions')},
+ ]},
+ 'ar': {'label': 'لجنة قطاعية', 'title': 'المناخ والطاقة والتنمية الترابية', 'commission': True,
+        'coord': ('Meryem Bouaoud', 'المنسقة', ''),
+        'dek': 'تجمع اللجنة أعضاء الجمعية الذين يقيّمون سياسات المناخ والطاقة والماء وتنمية المجالات الترابية.',
+        'sections': [
+  {'id': 'champ', 'h2': 'مجال اللجنة',
+   'img': ('commission-climat-380.jpg', 380, 380, 'خريطة الإدريسي الدائرية للعالم، الجنوب في أعلاها، ويحيط بها المحيط.', 'commission-climat-760.jpg'),
+   'img_credit': 'خريطة العالم للإدريسي، «نزهة المشتاق في اختراق الآفاق»، نسخة 1553. مكتبات بودليان، جامعة أكسفورد، <span dir="ltr">MS. Pococke 375, CC BY‑NC 4.0</span>.',
+   'paras': [
+    'يثقل تغيّر المناخ اليوم على الاقتصادات: جفاف متكرر، وضغط على الموارد المائية، وصدمات تصيب المحاصيل وأسعار الطاقة. وتواجه الدول ذلك ببرامج للطاقات المتجددة والنجاعة الطاقية وتدبير الماء والتكيف، تُنفَّذ في الغالب على مستوى المجالات الترابية، ولا تزال آثارها على الأسر والمقاولات والجهات قليلة التقييم.',
+    'ويقدّم المغرب في ذلك مجالًا للدراسة من الطراز الأول، من مركّب نور ورزازات للطاقة الشمسية الذي دخلت محطته الأولى حيز الخدمة سنة 2016، إلى البرنامج الوطني للتزويد بالماء الشروب ومياه السقي 2020-2027. وتسعى اللجنة إلى قياس ما تحققه هذه السياسات للأسر والمقاولات والمجالات الترابية، وإلى جعل هذه النتائج مفيدة لمن يصممونها.']},
+  {'id': 'themes', 'h2': 'محاور العمل', 'items': [
+    ('transition-energetique', 'الانتقال الطاقي', 'الطاقات المتجددة، والنجاعة الطاقية، وأسعار الطاقة؛ وبالمغرب، مركّب نور ورزازات للطاقة الشمسية.'),
+    ('eau', 'الماء والجفاف', 'السدود، وتحلية مياه البحر، والسقي المقتصد للماء، وتسعيرة الماء؛ وبالمغرب، برنامج 2020-2027.'),
+    ('adaptation', 'التكيف والمخاطر المناخية', 'الصدمات المناخية على المداخيل، والتأمين الفلاحي، وحماية الأسر الهشة.'),
+    ('territoires', 'التنمية الترابية', 'السياسات الجهوية، والبنيات التحتية، وجاذبية المجالات الترابية؛ وبالمغرب، الجهوية المتقدمة.'),
+    ('environnement-sante', 'البيئة والصحة', 'تلوث الهواء والماء، وتدبير النفايات، والآثار على الصحة.')]},
+  {'id': 'references', 'h2': 'تقييمات مرجعية', 'paras': [
+    'بعض التقييمات الصارمة، في العالم وفي إفريقيا، تبيّن ما تعنيه اللجنة بتقييم الأثر.'], 'list': [
+    'برنامج التنمية الجهوية لوادي تينيسي بالولايات المتحدة: <span dir="ltr" lang="en">Kline &amp; Moretti (2014), <i>Quarterly Journal of Economics</i>, <a href="https://doi.org/10.1093/qje/qjt034">doi.org/10.1093/qje/qjt034</a></span>',
+    'الكهربة القروية والتشغيل بجنوب إفريقيا: <span dir="ltr" lang="en">Dinkelman (2011), <i>American Economic Review</i>, <a href="https://doi.org/10.1257/aer.101.7.3078">doi.org/10.1257/aer.101.7.3078</a></span>',
+    'ربط الأسر القروية بشبكة الكهرباء بكينيا: <span dir="ltr" lang="en">Lee, Miguel &amp; Wolfram (2020), <i>Journal of Political Economy</i>, <a href="https://doi.org/10.1086/705417">doi.org/10.1086/705417</a></span>',
+    'أشغال النجاعة الطاقية في المساكن بالولايات المتحدة: <span dir="ltr" lang="en">Fowlie, Greenstone &amp; Wolfram (2018), <i>Quarterly Journal of Economics</i>, <a href="https://doi.org/10.1093/qje/qjy005">doi.org/10.1093/qje/qjy005</a></span>',
+    'أداءات لمالكي الأراضي للحد من إزالة الغابات بأوغندا: <span dir="ltr" lang="en">Jayachandran et al. (2017), <i>Science</i>, <a href="https://doi.org/10.1126/science.aan0568">doi.org/10.1126/science.aan0568</a></span>']},
+  {'id': 'notes', 'h2': 'مذكرات السياسات', 'soon': {'kind': 'text', 'lead': 'ستُنشر مذكرات السياسات الخاصة باللجنة في هذه الصفحة.',
+                                                    'more': 'دعا المكتب كل لجنة قطاعية إلى إعدادها في مجالها.'}},
+  {'id': 'rejoindre', 'h2': 'الانضمام إلى اللجنة', 'paras': [
+    'اللجنة مفتوحة في وجه جميع أعضاء الجمعية الذين يشتغلون على هذه القضايا، ويكفي للانضمام إليها مراسلة {email}.'],
+   'more': ('commissions', 'جميع اللجان')},
+ ]},
+ 'en': {'label': 'Sectoral committee', 'title': 'Climate, energy and territorial development', 'commission': True,
+        'coord': ('Meryem Bouaoud', 'Coordinator', ''),
+        'dek': 'The committee brings together AMCIPP members who evaluate climate, energy and water policies and policies for the development of regions and localities.',
+        'sections': [
+  {'id': 'champ', 'h2': 'Scope',
+   'img': ('commission-climat-380.jpg', 380, 380, 'Al-Idrisi’s circular world map, with south at the top, ringed by the ocean.', 'commission-climat-760.jpg'),
+   'img_credit': 'Al-Idrisi’s world map, <i>Nuzhat al-mushtaq</i>, copy of 1553. Bodleian Libraries, University of Oxford, MS. Pococke 375, CC BY‑NC 4.0.',
+   'paras': [
+    'Climate change already weighs on economies: repeated droughts, pressure on water resources, shocks to harvests and to energy prices. Governments respond with programmes for renewable energy, energy efficiency, water management and adaptation, often run at the level of regions and localities, and their effects on households, firms and places are still rarely evaluated.',
+    'Morocco offers a leading case, from the Noor Ouarzazate solar complex, whose first plant came into service in 2016, to the National Programme for Drinking Water Supply and Irrigation 2020-2027. The committee sets out to measure what these policies deliver for households, firms and places, and to make those results useful to the people who design them.']},
+  {'id': 'themes', 'h2': 'Themes', 'items': [
+    ('transition-energetique', 'Energy transition', 'Renewable energy, energy efficiency, energy prices; in Morocco, the Noor Ouarzazate solar complex.'),
+    ('eau', 'Water and drought', 'Dams, desalination, water-saving irrigation, water pricing; in Morocco, the 2020-2027 programme.'),
+    ('adaptation', 'Adaptation and climate risk', 'Climate shocks to incomes, crop insurance, protection of vulnerable households.'),
+    ('territoires', 'Territorial development', 'Regional policy, infrastructure, the attractiveness of places; in Morocco, advanced regionalisation.'),
+    ('environnement-sante', 'Environment and health', 'Air and water pollution, waste management, effects on health.')]},
+  {'id': 'references', 'h2': 'Reference evaluations', 'paras': [
+    'A few rigorous evaluations, around the world and in Africa, show what the committee means by impact evaluation.'], 'list': [
+    'The Tennessee Valley Authority’s regional development programme in the United States: Kline and Moretti (2014), <i>Quarterly Journal of Economics</i>, <a href="https://doi.org/10.1093/qje/qjt034">doi.org/10.1093/qje/qjt034</a>',
+    'Rural electrification and employment in South Africa: Dinkelman (2011), <i>American Economic Review</i>, <a href="https://doi.org/10.1257/aer.101.7.3078">doi.org/10.1257/aer.101.7.3078</a>',
+    'Connecting rural households to the electricity grid in Kenya: Lee, Miguel and Wolfram (2020), <i>Journal of Political Economy</i>, <a href="https://doi.org/10.1086/705417">doi.org/10.1086/705417</a>',
+    'Energy efficiency retrofits of homes in the United States: Fowlie, Greenstone and Wolfram (2018), <i>Quarterly Journal of Economics</i>, <a href="https://doi.org/10.1093/qje/qjy005">doi.org/10.1093/qje/qjy005</a>',
+    'Payments to landowners to reduce deforestation in Uganda: Jayachandran et al. (2017), <i>Science</i>, <a href="https://doi.org/10.1126/science.aan0568">doi.org/10.1126/science.aan0568</a>']},
+  {'id': 'notes', 'h2': 'Policy notes', 'soon': {'kind': 'text', 'lead': 'The committee’s policy notes will be published on this page.',
+                                                'more': 'The executive board has invited each sectoral committee to prepare them in its field.'}},
+  {'id': 'rejoindre', 'h2': 'Joining the committee', 'paras': [
+    'The committee is open to all AMCIPP members who work on these questions. To join, write to {email}.'],
+   'more': ('commissions', 'All committees')},
+ ]},
+}
+
+_DOMAINS = ['commissions#capital-humain', 'com-pauvrete', 'com-climat',
             'com-secteurs', 'commissions#gouvernance-institutions', 'commissions#digitalisation-ia']
 
 # The journal: its own pages, masthead and sub-navigation (journal.py).
@@ -791,7 +881,7 @@ RUBRICS = [
   'news'),
 ]
 # Which rubric a page belongs to, for the mark under the bar's label.
-PAGE_RUBRIC = {'ressources': 'ressources', 'commissions': 'domaines', 'com-pauvrete': 'domaines', 'com-secteurs': 'domaines', 'activites': 'activites', 'commanditaires': 'activites', 'projets': 'activites',
+PAGE_RUBRIC = {'ressources': 'ressources', 'commissions': 'domaines', 'com-pauvrete': 'domaines', 'com-secteurs': 'domaines', 'com-climat': 'domaines', 'activites': 'activites', 'commanditaires': 'activites', 'projets': 'activites',
                'revue': 'revue', 'publications': 'publications', 'veille': 'publications',
                'apropos': 'apropos', 'mission': 'apropos', 'actualites': 'actualites'}
 GROUPS = {
@@ -1020,6 +1110,9 @@ LOGO_ALT = {'fr': ('Logo de l’AMCIPP en couleurs', 'Logo de l’AMCIPP en blan
 DESC['com-pauvrete'] = {'fr': 'La commission Pauvreté, inégalités et inclusion de l’AMCIPP : son champ, ses thèmes de travail, des évaluations de référence dans le monde et au Maroc, et comment la rejoindre.',
                         'ar': 'لجنة الفقر والفوارق والإدماج بالجمعية: مجالها ومحاور عملها وتقييمات مرجعية في العالم وبالمغرب، وكيفية الانضمام إليها.',
                         'en': 'AMCIPP’s committee on poverty, inequality and inclusion: its scope, its themes, reference evaluations around the world and in Morocco, and how to join it.'}
+DESC['com-climat'] = {'fr': 'La commission Climat, énergie et développement territorial de l’AMCIPP : son champ, ses thèmes de travail, des évaluations de référence et comment la rejoindre.',
+                      'ar': 'لجنة المناخ والطاقة والتنمية الترابية بالجمعية: مجالها ومحاور عملها وتقييمات مرجعية وكيفية الانضمام إليها.',
+                      'en': 'AMCIPP’s committee on climate, energy and territorial development: its scope, its themes, reference evaluations and how to join it.'}
 DESC['com-secteurs'] = {'fr': 'La commission Secteurs productifs, investissements et politiques économiques de l’AMCIPP : son champ, ses thèmes de travail, des évaluations de référence et comment la rejoindre.',
                         'ar': 'لجنة القطاعات الإنتاجية والاستثمار والسياسات الاقتصادية بالجمعية: مجالها ومحاور عملها وتقييمات مرجعية وكيفية الانضمام إليها.',
                         'en': 'AMCIPP’s committee on productive sectors, investment and economic policy: its scope, its themes, reference evaluations and how to join it.'}
@@ -1062,10 +1155,10 @@ if _CSHOW:  # the 2027 conference section, its entry on the Activities page and 
 
 # The same row on the other rubrics that have several pages
 SUBNAVS = {'apropos': SUBNAV,
- 'domaines': {'keys': ['commissions', 'com-pauvrete', 'com-secteurs'],   # a commission joins the row once its page is done
-  'fr': {'aria': 'Pages des commissions', 'commissions': 'Vue d’ensemble', 'com-pauvrete': 'Pauvreté, inégalités et inclusion', 'com-secteurs': 'Secteurs productifs'},
-  'ar': {'aria': 'صفحات اللجان', 'commissions': 'نظرة عامة', 'com-pauvrete': 'الفقر والفوارق والإدماج', 'com-secteurs': 'القطاعات الإنتاجية'},
-  'en': {'aria': 'Committee pages', 'commissions': 'Overview', 'com-pauvrete': 'Poverty, inequality and inclusion', 'com-secteurs': 'Productive sectors'}},
+ 'domaines': {'keys': ['commissions', 'com-pauvrete', 'com-climat', 'com-secteurs'],   # a commission joins the row once its page is done
+  'fr': {'aria': 'Pages des commissions', 'commissions': 'Vue d’ensemble', 'com-pauvrete': 'Pauvreté, inégalités et inclusion', 'com-secteurs': 'Secteurs productifs', 'com-climat': 'Climat et territoires'},
+  'ar': {'aria': 'صفحات اللجان', 'commissions': 'نظرة عامة', 'com-pauvrete': 'الفقر والفوارق والإدماج', 'com-secteurs': 'القطاعات الإنتاجية', 'com-climat': 'المناخ والتنمية الترابية'},
+  'en': {'aria': 'Committee pages', 'commissions': 'Overview', 'com-pauvrete': 'Poverty, inequality and inclusion', 'com-secteurs': 'Productive sectors', 'com-climat': 'Climate and territories'}},
  'revue': {'keys': JKEYS, **{_l: {'aria': JUI[_l]['aria'], **JUI[_l]['nav']} for _l in ('fr', 'ar', 'en')}},
  'activites': {'keys': ['activites', 'commanditaires', 'projets'],
   'fr': {'aria': 'Pages de la rubrique Activités', 'activites': 'Vue d’ensemble', 'commanditaires': 'Évaluations sur commande', 'projets': 'Projets et partenariats'},
