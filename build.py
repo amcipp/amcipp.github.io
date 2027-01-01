@@ -1030,6 +1030,8 @@ def render_sections(lang, frm, key, secs):
             body += f'<p class="mail"><a class="link" href="mailto:{CONTACT}">{CONTACT}</a></p>' + social(lang, 'named')
         if s.get('more'):
             body += f'<p><a class="link" href="{href(lang, frm, s["more"][0])}">{s["more"][1]}</a></p>'
+        if s.get('next') and s.get('more', ('',))[0] != s['next']:   # the call's pages read in order, as in the PDF: each ends on the next one, unless its own last link already leads there
+            body += f'<p class="cnext"><a class="link" href="{href(lang, frm, s["next"])}">{COL.NEXT_CALL[lang].format(t=COL.UI[lang]["sub"][s["next"]])}</a></p>'
         if s.get('review'):
             body += f'<p class="draft-note">{s["review"]}</p>'
         if s.get('pubcover'):  # the journal's cover beside the text and its link
@@ -1327,7 +1329,11 @@ def page(lang, key):
     if key in P:
         d = P[key][lang]
         label, title, dek = d['label'], d['title'], d['dek']
-        body, draft = '<div class="prose-page">' + render_sections(lang, frm, key, journal_sections(lang, key, d['sections'])) + '</div>', False
+        secs = journal_sections(lang, key, d['sections'])
+        seq = COL.GROUPS.get('colloque-appel', []) if d.get('colloque') else []
+        if key in seq[:-1] and secs:
+            secs = secs[:-1] + [{**secs[-1], 'next': seq[seq.index(key) + 1]}]
+        body, draft = '<div class="prose-page">' + render_sections(lang, frm, key, secs) + '</div>', False
     else:
         label, title, dek = t['page'][key]
         body, draft = '', True

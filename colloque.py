@@ -219,6 +219,7 @@ SLUGS = {'fr': {'colloque': 'colloque-2027', 'colloque-appel': 'colloque-2027/ap
                 'colloque-programme': 'conference-2027/programme', 'colloque-inscription': 'conference-2027/registration',
                 'colloque-pratique': 'conference-2027/practical-information', 'colloque-faq': 'conference-2027/faq',
                 'colloque-comites': 'conference-2027/committees', 'colloque-partenaires': 'conference-2027/partners'}}
+NEXT_CALL = {'fr': 'Suite de l’appel : {t}', 'ar': 'التالي في الدعوة: {t}', 'en': 'Next in the call: {t}'}  # ends each page of the call but the last
 UI = {
  'fr': {'tba': 'À annoncer', 'aria': 'Pages du colloque', 'aria2': 'Pages de cette partie', 'open': 'Ouvrir la plateforme du colloque', 'past': 'passé',
         'ics': 'Ajouter ces dates à mon agenda', 'ics_s': 'fichier .ics',
@@ -407,7 +408,7 @@ def pages():
       {'id': 'pages', 'h2': 'Conference pages', 'hub': True}]},
     }
     C['colloque-appel'] = {
-     'fr': pg('fr', 'Appel à contributions', 'L’argumentaire du colloque, et l’appel complet à télécharger en français et en anglais.', [
+     'fr': pg('fr', 'Appel à contributions', 'L’argumentaire du colloque et l’appel complet, à télécharger en français et en anglais.', [
       {'id': 'documents', 'h2': 'Documents', 'docs': True},
       {'id': 'argumentaire', 'h2': 'Argumentaire', 'paras': CALL['fr']['argument']},
       {'id': 'references', 'h2': 'Références', 'refs': True}]),
@@ -415,7 +416,7 @@ def pages():
       {'id': 'documents', 'h2': 'الوثائق', 'docs': True},
       {'id': 'argumentaire', 'h2': 'الورقة التأطيرية', 'paras': CALL['ar']['argument']},
       {'id': 'references', 'h2': 'المراجع', 'refs': True}]),
-     'en': pg('en', 'Call for papers', 'The conference’s rationale, and the full call to download in French and English.', [
+     'en': pg('en', 'Call for papers', 'The conference’s rationale and the full call, to download in French and English.', [
       {'id': 'documents', 'h2': 'Documents', 'docs': True},
       {'id': 'argumentaire', 'h2': 'Rationale', 'paras': CALL['en']['argument']},
       {'id': 'references', 'h2': 'References', 'refs': True}]),
