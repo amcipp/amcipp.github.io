@@ -171,7 +171,20 @@ h1,h2,h3{color:var(--head)}
  .nav-join-item+.nav-join-item{margin-inline-start:-6px}
  .site-header .logo img{height:40px}
 }
-@media (max-width:1239px){
+/* From 1060 to 1239 px (a laptop with its screen scaled up, where Chrome and Edge also give up the width of their
+   scrollbar) the bar keeps its rubrics, set a little tighter; below 1060 px the menu button alone opens them */
+@media (min-width:1060px) and (max-width:1239px){
+ .site-header .wrap.bar{padding:0 20px;column-gap:10px}
+ .site-header .logo img{height:36px}
+ .site-nav{margin-inline-start:0}
+ .site-nav>ul{gap:11px}
+ .nav-rub{font-size:14px;gap:3px}
+ [dir=rtl] .nav-rub{font-size:15px}
+ .nav-join,.nav-col{padding:7px 10px;font-size:14px}
+ [dir=rtl] .nav-join,[dir=rtl] .nav-col{font-size:15px}
+ .nav-join-item+.nav-join-item{margin-inline-start:-5px}
+}
+@media (max-width:1059px){
  .site-nav{display:none}
  .site-header .bar{grid-template-rows:88px;grid-template-areas:"burger logo util search"}
  .util{align-self:center;margin-inline-end:8px}
