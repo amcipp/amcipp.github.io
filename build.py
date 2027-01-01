@@ -2,7 +2,7 @@
 import base64, datetime, glob, hashlib, html as H, json, os, re, shutil, urllib.parse
 from PIL import Image
 from content import (INDEXNOW_KEY, LANGS, DIR, CONTACT, SLUG, MONTHS, T, EXTRA_LABEL, NEWS, UNE, EVENTS, NEWSLETTER, SITE_URL, OG_LOCALE, SHARE_ALT, GOATCOUNTER, SOCIAL, FOLLOW)
-from pages import DESC, P, RUBRICS, PAGE_RUBRIC, GROUPS, DRAWER_UI, SUBNAVS, LOGO_ALT, ORG, ORG_REFS
+from pages import DESC, P, RUBRICS, PAGE_RUBRIC, GROUPS, DRAWER_UI, SUBNAVS, LOGO_ALT, ORG, ORG_REFS, AP_MENU, AP_UI, AP_WORD, AP_READ
 from veille import NOBEL, FOUNDERS, REFORMS, SEED_NEWS
 from blog import TOPICS, UI as BLOG_UI, IMAGES as BLOG_IMAGES, POSTS, NETWORKS, commons_page
 import colloque as COL
@@ -264,7 +264,8 @@ def rub_groups(lang, frm, groups, head_tag):
     """A rubric's groups of links. The drawer heads them with h3 under its h2; the bar's panels, inside the header, with p."""
     gs = []
     for h, targets in groups:
-        links = ''.join(f'<li><a href="{href(lang, frm, x)}">{label_of(lang, x)}</a></li>' for x in targets if live(x))
+        name = lambda x: SUBNAVS['apropos'][lang][x] if x in SUBNAVS['apropos']['keys'] else label_of(lang, x)   # the About pages by their names in the section's row
+        links = ''.join(f'<li><a href="{href(lang, frm, x)}">{name(x)}</a></li>' for x in targets if live(x))
         hh = group_heading(lang, h)
         head = (f'<h3>{hh}</h3>' if head_tag == 'h3' else f'<p class="dr-gh">{hh}</p>') if hh else ''
         gs.append(f'<div class="dr-group">{head}<ul>{links}</ul></div>')
@@ -298,7 +299,7 @@ def drawer(lang, frm, key, cur, alt=None):
         layers.append(f'<section class="dr-layer" id="dl-{rid}" aria-labelledby="dl-{rid}-h"{hid}>'
                       f'<button class="dr-back" type="button">{CHEV_R}{ui["back"]}</button>'
                       f'<h2 class="dr-title" id="dl-{rid}-h"><a href="{href(lang, frm, over)}"><span>{rub_title(lang, title, over)}</span>{ARROW}</a></h2>'
-                      f'{rub_groups(lang, frm, groups, "h3")}</section>')
+                      f'{ap_list(lang, frm, key) if rid == "apropos" else rub_groups(lang, frm, groups, "h3")}</section>')
         feats.append(f'<div class="dr-feat" data-for="{rid}"{hid}><p class="dr-feat-h">{ui["featured"]}</p>{rub_featured(lang, frm, featured)}</div>')
     return f'''<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="{t["menu"]}" data-cur="{sel}" hidden>
  <div class="dr-side">
@@ -332,6 +333,41 @@ def dd_panel(lang, frm, rid, groups):
     return f'<div class="mega dd" id="mm-{rid}" hidden><ul class="dd-list">{"".join(rows)}</ul></div>'
 
 
+def ap_word(lang):
+    """The president's word, as the À propos menus show it first and alone: its heading and its opening two sentences,
+    or nothing while the word waits for his approval."""
+    s = next(x for x in P['apropos'][lang]['sections'] if x['id'] == AP_WORD.split('#')[1])
+    if s.get('hold'):
+        return None
+    sents = re.findall(r'.+?[.!?؟](?:\s|$)', s['word'][0])
+    return s['h2'], ''.join(sents[:2]).strip()
+
+def ap_panel(lang, frm, rid, key):
+    """À propos: the section's pages in a short list; each opens to the side its one-line summary and its parts. The
+    page being read is marked, and its row is the one open when the list drops down."""
+    sn, rows = SUBNAVS['apropos'][lang], []
+    for k, parts in AP_MENU:
+        links = ''.join(f'<li><a href="{href(lang, frm, x)}">{label_of(lang, x)}</a></li>' for x in parts if live(x))
+        here, cur = (' here', ' aria-current="page"') if k == key else ('', '')
+        rows.append(f'<li class="dd-item{here}"><a class="dd-link" href="{href(lang, frm, k)}"{cur}><span>{sn[k]}</span>{CHEV_R}</a>'
+                    f'<div class="dd-fly ap-fly"><p class="ap-d">{P[k][lang]["dek"]}</p><p class="ap-h">{AP_UI[lang]}</p>'
+                    f'<ul aria-label="{sn[k]}">{links}</ul></div></li>')
+    w = ap_word(lang)
+    if w:   # first, alone above the pages: the president's word, its opening sentences to the side
+        rows.insert(0, f'<li class="dd-item ap-word"><a class="dd-link" href="{href(lang, frm, AP_WORD)}"><span>{w[0]}</span>{CHEV_R}</a>'
+                       f'<div class="dd-fly ap-fly"><p class="ap-q">{w[1]}</p><p class="ap-more"><a href="{href(lang, frm, AP_WORD)}">{AP_READ[lang]}</a></p></div></li>')
+    return f'<div class="mega dd ap" id="mm-{rid}" hidden><ul class="dd-list">{"".join(rows)}</ul></div>'
+
+
+def ap_list(lang, frm, key):
+    """À propos in the side menu: the section's pages in one column, each with its one-line summary, the page being read marked."""
+    sn, w = SUBNAVS['apropos'][lang], ap_word(lang)
+    first = (f'<li class="dr-ap-word"><a href="{href(lang, frm, AP_WORD)}"><span class="dr-ap-t">{w[0]}</span><span class="dr-ap-d">{w[1]}</span></a></li>' if w else '')
+    return '<ul class="dr-ap">' + first + ''.join(
+        f'<li><a href="{href(lang, frm, k)}"{" aria-current=" + chr(34) + "page" + chr(34) if k == key else ""}><span class="dr-ap-t">{sn[k]}</span>'
+        f'<span class="dr-ap-d">{P[k][lang]["dek"]}</span></a></li>' for k, _ in AP_MENU) + '</ul>'
+
+
 def cards_block(lang, frm, cards):
     """The overview of the committees: each one's picture in a circle, its name and coordinator beneath, the whole a link to its page."""
     a = assets(frm)
@@ -358,8 +394,9 @@ def header(lang, frm, key, cur=None, alt=None):
     items = []
     for rid, short, title, over, groups, featured in RUBRICS:
         here = ' aria-current="true"' if rid == cur else ''
-        panel = dd_panel(lang, frm, rid, groups) if rid == 'domaines' else mega(lang, frm, rid, title, over, groups, featured)
-        items.append(f'<li class="nav-item{" nav-dd" if rid == "domaines" else ""}"><button class="nav-rub" type="button" data-rubric="{rid}" aria-expanded="false" aria-controls="mm-{rid}"{here}>{short[lang]}{CHEV_D}</button>'
+        panel = (dd_panel(lang, frm, rid, groups) if rid == 'domaines' else ap_panel(lang, frm, rid, key) if rid == 'apropos'
+                 else mega(lang, frm, rid, title, over, groups, featured))
+        items.append(f'<li class="nav-item{" nav-dd" if rid in ("domaines", "apropos") else ""}"><button class="nav-rub" type="button" data-rubric="{rid}" aria-expanded="false" aria-controls="mm-{rid}"{here}>{short[lang]}{CHEV_D}</button>'
                      f'{panel}</li>')
     if COL.SHOW:
         items.append(f'<li class="nav-join-item nav-col-item">{colloque_button(lang, frm, key, "nav-col")}</li>')

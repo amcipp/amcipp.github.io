@@ -1515,11 +1515,8 @@ if _GC:
 RUBRICS = [
  ('apropos', {'fr': 'À propos', 'ar': 'عن الجمعية', 'en': 'About'},
   {'fr': 'À propos de l’AMCIPP', 'ar': 'عن الجمعية', 'en': 'About AMCIPP'}, 'apropos',
-  [('qui', (['apropos#mot-du-president'] if PRESIDENT_WORD_VALIDATED else []) + ['histoire', 'gouvernance']),
-   ('mission-engagements', ['mission#mission', 'mission#valeurs', 'engagements']),
-   ('organisation', ['commissions#transversales', 'commissions#sectorielles', 'commissions#fonctionnement']),
-   ('explorer', ['actualites', 'adhesion', 'medias', 'contact'])],
-  ['mission', 'histoire']),
+  [(None, ['apropos', 'mission', 'histoire', 'gouvernance', 'engagements', 'medias', 'contact'])],   # the section's seven pages, as in its row of pages
+  ['gouvernance#organes', 'mission#valeurs']),   # featured in the side menu: two parts the list of pages does not name
  ('domaines', {'fr': 'Domaines', 'ar': 'المجالات', 'en': 'Fields'},
   {'fr': 'Domaines d’évaluation', 'ar': 'مجالات التقييم', 'en': 'Fields of evaluation'}, 'commissions',
   [('commissions#transversales', _TRANSV), ('commissions#sectorielles', _SECT)],   # the bar shows only the two groups, each opening its committees to the side
@@ -1822,6 +1819,19 @@ DESC['histoire'] = {'fr': 'Les étapes de l’AMCIPP depuis son assemblée gén�
 DESC['contact'] = {'fr': 'Écrire à l’AMCIPP, et la page à consulter pour confier une évaluation, pour la presse, l’adhésion ou le colloque 2027.',
                    'ar': 'مراسلة الجمعية، والصفحة التي يُرجع إليها لطلب تقييم أو للصحافة أو للانخراط أو لندوة 2027.',
                    'en': 'How to write to AMCIPP, and the page to consult to commission an evaluation, for the press, membership or the 2027 conference.'}
+# À propos in the bar (1 Jan 2027): like Domaines, a short list of the section's pages; each one, on hover, shows to the
+# side what it is about and the parts it holds, each a link. One way in for every page of the section, and nothing else.
+AP_MENU = [('apropos', ['apropos#rubrique']),
+           ('mission', ['mission#valeurs', 'mission#mission']),
+           ('histoire', ['histoire#reperes']),
+           ('gouvernance', ['gouvernance#organes', 'gouvernance#assemblee', 'gouvernance#bureau', 'gouvernance#conseil', 'gouvernance#commissions', 'gouvernance#finances', 'gouvernance#textes']),
+           ('engagements', ['engagements#qualite', 'engagements#donnees', 'engagements#integrite', 'engagements#neutralite', 'engagements#releve']),
+           ('medias', ['medias#presse', 'medias#en-bref', 'medias#nom-logo']),
+           ('contact', ['contact#ecrire', 'contact#demandes'])]
+AP_UI = {'fr': 'Sur cette page', 'ar': 'في هذه الصفحة', 'en': 'On this page'}
+# The president's word comes first, alone, above the section's pages (the president's wish, 1 Jan 2027)
+AP_WORD = 'apropos#mot-du-president'
+AP_READ = {'fr': 'Lire le mot du président', 'ar': 'قراءة كلمة الرئيس', 'en': 'Read the president’s word'}
 # Sub-navigation shown under the page title on every page of the À propos rubric, like McKinsey's About Us
 SUBNAV = {'keys': ['apropos', 'mission', 'histoire', 'gouvernance', 'engagements', 'medias', 'contact'],
  'fr': {'aria': 'Pages de la rubrique À propos', 'apropos': 'Vue d’ensemble', 'mission': 'Mission et valeurs', 'histoire': 'Histoire', 'gouvernance': 'Gouvernance', 'engagements': 'Nos engagements', 'medias': 'Médias', 'contact': 'Contact'},

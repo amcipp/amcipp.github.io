@@ -77,7 +77,11 @@
     var btn = item.querySelector('.nav-rub'), panel = item.querySelector('.mega');
     btn.setAttribute('aria-expanded', on ? 'true' : 'false');
     panel.hidden = !on;
-    if (on) { panel.classList.remove('enter'); void panel.offsetWidth; panel.classList.add('enter'); }
+    if (on) {
+      panel.classList.remove('enter'); void panel.offsetWidth; panel.classList.add('enter');
+      var here = panel.querySelector('.dd-item.here');   // À propos opens on the page being read, its parts already to the side
+      if (here && hoverable.matches) here.classList.add('open');
+    }
     else [].forEach.call(panel.querySelectorAll('.dd-item.open'), function (d) { d.classList.remove('open'); });
   }
   // Domaines: the group under the pointer opens its committees to the side; a short pause lets the pointer cross the other group on its way there
@@ -92,6 +96,7 @@
         else openRow(it);
       });
       it.addEventListener('mouseleave', function () { clearTimeout(ddTimer); });
+      it.addEventListener('focusin', function () { clearTimeout(ddTimer); openRow(it); });   // from the keyboard, the row in focus is the only one open
     });
   });
   function openPanel(item) {
