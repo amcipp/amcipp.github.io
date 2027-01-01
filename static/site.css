@@ -708,7 +708,7 @@ html:has(dialog.bio[open]){overflow:hidden}
 .soon-art .s-k{stroke-width:2}
 .soon-art .s-r{stroke:#aeb4b9;stroke-width:1}
 .soon-art .s-pen{fill:var(--head)}
-.soon .soon-lead{margin:0;max-width:30em;font:500 22px/31px var(--display);color:var(--head)}
+.soon .soon-lead{margin:0;max-width:30em;font:500 22px/31px var(--display);color:var(--head);text-wrap:balance}
 [dir=rtl] .soon .soon-lead{font-size:21px;line-height:37px}
 .soon .soon-more{margin:12px 0 0;max-width:36em;font-size:16px;line-height:26px;color:var(--text);text-wrap:balance}
 [dir=rtl] .soon .soon-more{font-size:17px;line-height:30px}

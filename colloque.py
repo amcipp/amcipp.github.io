@@ -666,12 +666,12 @@ def pages():
         'After the conference, the full papers will undergo a second double-blind review with a view to publication in an edited volume or in partner journals, to be announced soon. The edited volume is published in English and contains only original papers, neither published nor submitted elsewhere. The timetable for this stage will be sent to the selected authors.'], 'more': ('colloque-preparer', 'Preparing the full paper')}]),
     }
     C['colloque-conferenciers'] = {
-     'fr': pg('fr', 'Conférenciers invités', 'Les conférences plénières du colloque.', [
-      {'id': 'pleniere', 'h2': 'Conférences plénières', 'soon': {'kind': 'list', 'lead': 'Les conférenciers invités seront annoncés sur cette page.'}}]),
-     'ar': pg('ar', 'المحاضرون المدعوون', 'المحاضرات العامة للندوة.', [
-      {'id': 'pleniere', 'h2': 'المحاضرات العامة', 'soon': {'kind': 'list', 'lead': 'سيُعلَن عن المحاضرين المدعوّين في هذه الصفحة.'}}]),
-     'en': pg('en', 'Keynote speakers', 'The conference’s keynote lectures.', [
-      {'id': 'pleniere', 'h2': 'Keynote lectures', 'soon': {'kind': 'list', 'lead': 'The invited speakers will be announced on this page.'}}]),
+     'fr': pg('fr', 'Conférenciers invités', 'Les chercheurs invités à donner les conférences plénières du colloque.', [
+      {'id': 'pleniere', 'h2': 'Conférences plénières', 'soon': {'kind': 'list', 'lead': 'Les conférenciers invités seront annoncés sur cette page.', 'more': 'Ils figureront au plus tard dans le programme définitif, publié le lundi 26 avril 2027.'}}]),
+     'ar': pg('ar', 'المحاضرون المدعوون', 'الباحثون المدعوّون لإلقاء المحاضرات العامة للندوة.', [
+      {'id': 'pleniere', 'h2': 'المحاضرات العامة', 'soon': {'kind': 'list', 'lead': 'سيُعلَن عن المحاضرين المدعوّين في هذه الصفحة.', 'more': 'وسيرد ذكرهم على أبعد تقدير في البرنامج النهائي الذي يُنشر يوم الاثنين 26 أبريل 2027.'}}]),
+     'en': pg('en', 'Keynote speakers', 'The researchers invited to give the conference’s keynote lectures.', [
+      {'id': 'pleniere', 'h2': 'Keynote lectures', 'soon': {'kind': 'list', 'lead': 'The invited speakers will be announced on this page.', 'more': 'They will appear at the latest in the final programme, published on Monday 26 April 2027.'}}]),
     }
     C['colloque-pratique'] = {
      'fr': pg('fr', 'Informations pratiques', 'Le lieu, les langues du colloque, l’accès à Rabat et le contact.', [
