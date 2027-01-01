@@ -1343,6 +1343,8 @@ main:has(>.une)::after,main:has(>.post)::after{content:"";position:absolute;z-in
  .org-g>.org-conseil{grid-column:1;grid-row:9}
  .org-n{padding:13px 14px 14px}.org-t{font-size:16.5px;line-height:22px}.org-d{font-size:13.5px;line-height:19px}
  .org-l{font-size:13px;line-height:18px}}
+/* Médias: the association's names are what a journalist copies, so they read as text, not as notes */
+#nom-logo .defs dd{font-size:16px;line-height:25px;color:var(--text)}
 /* the articles a section rests on, under its text */
 .psec-body>p.arts{margin-top:18px;font-size:14px;line-height:22px;color:var(--muted);text-align:start}
 /* Between phone and wide screens the ribbons shrink with the window and fade out on the text's side, and the title and its summary

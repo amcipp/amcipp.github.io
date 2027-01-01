@@ -1045,8 +1045,6 @@ def render_sections(lang, frm, key, secs):
                      f'<span class="jx-d">{JBLURB[x][lang]}</span>{CHEV_R}</a></li>' for x in s['index']) + '</ul>')
         if s.get('orgchart'):
             body += org_chart(lang, frm)
-        if s.get('articles'):   # the articles a section rests on, in one line under its text
-            body += f'<p class="arts">{ORG_REFS[lang]}{s["articles"]}</p>'
         if s.get('pindex'):   # the section's other pages, in the journal's ruled list: the page's name, its summary line
             sn = SUBNAVS['apropos'][lang]
             body += ('<ul class="jx">' + ''.join(f'<li><a href="{href(lang, frm, x)}"><span class="jx-t">{sn[x]}</span>'
@@ -1086,6 +1084,8 @@ def render_sections(lang, frm, key, secs):
                      f'<figure class="dark"><img src="{a}img/logo-white.png" alt="{alt[1]}" width="900" height="230" loading="lazy" decoding="async"></figure></div>')
         if s.get('email'):
             body += f'<p class="mail"><a class="link" href="mailto:{CONTACT}">{CONTACT}</a></p>' + social(lang, 'named')
+        if s.get('articles'):   # the articles a section rests on, in one line at the end of its text
+            body += f'<p class="arts">{ORG_REFS[lang]}{s["articles"]}</p>'
         if s.get('more') and s['more'][0] != s.get('next'):
             body += f'<p><a class="link" href="{href(lang, frm, s["more"][0])}">{s["more"][1]}</a></p>'
         if s.get('next'):   # the call's pages read in order, as in the PDF: each ends on a signpost to the next one, which replaces its own last link when that link already leads there

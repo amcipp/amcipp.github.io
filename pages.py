@@ -1691,49 +1691,49 @@ P['gouvernance'] = {
 
 P['engagements'] = {
  'fr': {'label': 'À propos', 'title': 'Nos engagements', 'dek': 'Les règles que l’AMCIPP s’impose pour la qualité de ses travaux, l’ouverture de ses données et la formation de la relève.', 'sections': [
-  {'id': 'qualite', 'h2': 'Qualité scientifique', 'paras': [
-    'Pour les évaluations d’impact quantitatives, un plan d’analyse est rédigé avant l’accès aux données de résultat, chaque fois que le calendrier le permet. Les traitements sont documentés de façon reproductible, avec le code, les données intermédiaires et le journal des choix méthodologiques (règlement intérieur, article 32).',
-    'Aucun livrable n’est transmis avant sa validation par le relecteur désigné, et le conseil scientifique et d’éthique organise la relecture des livrables par les pairs (articles 24 et 32).']},
-  {'id': 'donnees', 'h2': 'Données ouvertes et réplication', 'paras': [
-    'Les données anonymisées et le code de chaque projet sont archivés pendant au moins cinq ans après sa clôture, et peuvent être partagés à des fins de réplication lorsque le contrat le permet (article 51). Une commission transversale est consacrée aux données et aux données ouvertes (article 21).',
-    'L’association encourage la publication des résultats, y compris non concluants, afin de limiter les biais de publication (article 52).']},
-  {'id': 'integrite', 'h2': 'Intégrité scientifique', 'paras': [
-    'La fabrication ou la falsification de données, le plagiat et la manipulation de résultats constituent des fautes graves, tout comme l’omission volontaire d’un conflit d’intérêts. Ils exposent leur auteur à une procédure disciplinaire, dont la sanction la plus lourde est la révocation (articles 12, 47 et 49).']},
-  {'id': 'neutralite', 'h2': 'Neutralité', 'paras': [
-    'L’association est indépendante de toute organisation politique, syndicale ou confessionnelle. Ses travaux et ses prises de position publiques ne peuvent servir à soutenir un parti ou un candidat, et ceux de ses membres qui exercent des responsabilités politiques s’expriment à titre personnel (article 48).']},
-  {'id': 'releve', 'h2': 'Relève et parité', 'paras': [
-    'Les doctorants, les titulaires d’un master et les étudiants de master peuvent adhérer comme membres juniors. Ils votent à l’assemblée générale ; les doctorants peuvent être élus au bureau et les étudiants de master siéger dans les commissions (article 5).',
-    'Lorsque le projet le permet, chaque équipe associe au moins un membre junior, afin de renforcer les capacités nationales en évaluation (article 28). La parité entre femmes et hommes est recherchée dans la composition du bureau, tout comme la présence de membres juniors de moins de trente ans, deux au moins dans la mesure du possible (articles 15 et 17).']},
+  {'id': 'qualite', 'articles': 'Règlement intérieur, articles 24 et 32.', 'h2': 'Qualité scientifique', 'paras': [
+    'Pour les évaluations d’impact quantitatives, un plan d’analyse est rédigé avant l’accès aux données de résultat, chaque fois que le calendrier le permet. Les traitements sont documentés de façon reproductible, avec le code, les données intermédiaires et le journal des choix méthodologiques.',
+    'Aucun livrable n’est transmis avant sa validation par le relecteur désigné, et le conseil scientifique et d’éthique organise la relecture des livrables par les pairs.']},
+  {'id': 'donnees', 'articles': 'Règlement intérieur, articles 21, 51 et 52.', 'h2': 'Données ouvertes et réplication', 'paras': [
+    'Les données anonymisées et le code de chaque projet sont archivés pendant au moins cinq ans après sa clôture, et peuvent être partagés à des fins de réplication lorsque le contrat le permet. Une commission transversale est consacrée aux données et aux données ouvertes.',
+    'L’association encourage la publication des résultats, y compris non concluants, afin de limiter les biais de publication.']},
+  {'id': 'integrite', 'articles': 'Règlement intérieur, articles 12, 47 et 49.', 'h2': 'Intégrité scientifique', 'paras': [
+    'La fabrication ou la falsification de données, le plagiat et la manipulation de résultats constituent des fautes graves, tout comme l’omission volontaire d’un conflit d’intérêts. Ils exposent leur auteur à une procédure disciplinaire, dont la sanction la plus lourde est la révocation.']},
+  {'id': 'neutralite', 'articles': 'Règlement intérieur, article 48.', 'h2': 'Neutralité', 'paras': [
+    'L’association est indépendante de toute organisation politique, syndicale ou confessionnelle. Ses travaux et ses prises de position publiques ne peuvent servir à soutenir un parti ou un candidat, et ceux de ses membres qui exercent des responsabilités politiques s’expriment à titre personnel.']},
+  {'id': 'releve', 'articles': 'Règlement intérieur, articles 5, 15, 17 et 28.', 'h2': 'Relève et parité', 'paras': [
+    'Les doctorants, les titulaires d’un master et les étudiants de master peuvent adhérer comme membres juniors. Ils votent à l’assemblée générale ; les doctorants peuvent être élus au bureau et les étudiants de master siéger dans les commissions.',
+    'Lorsque le projet le permet, chaque équipe associe au moins un membre junior, afin de renforcer les capacités nationales en évaluation. La parité entre femmes et hommes est recherchée dans la composition du bureau, tout comme la présence de membres juniors de moins de trente ans, deux au moins dans la mesure du possible.']},
  ]},
  'ar': {'label': 'عن الجمعية', 'title': 'التزاماتنا', 'dek': 'القواعد التي تلتزم بها الجمعية لضمان جودة أعمالها وانفتاح معطياتها وتكوين الخلف.', 'sections': [
-  {'id': 'qualite', 'h2': 'الجودة العلمية', 'paras': [
-    'في تقييمات الأثر الكمية، تُحرَّر خطة التحليل قبل الاطلاع على معطيات النتائج كلما سمح الجدول الزمني بذلك. وتوثَّق المعالجات بطريقة قابلة لإعادة الإنتاج، تشمل الشفرة البرمجية والمعطيات الوسيطة وسجل الاختيارات المنهجية (النظام الداخلي، المادة 32).',
-    'ولا يُسلَّم أي مُخرَج قبل مصادقة المراجع المعيَّن عليه، وينظم المجلس العلمي والأخلاقي مراجعة المخرجات من طرف الأقران (المادتان 24 و32).']},
-  {'id': 'donnees', 'h2': 'المعطيات المفتوحة وإعادة الإنتاج', 'paras': [
-    'تُحفظ المعطيات المجهولة الهوية والشفرة البرمجية لكل مشروع مدة خمس سنوات على الأقل بعد اختتامه، ويمكن تقاسمها لأغراض إعادة الإنتاج إذا سمح العقد بذلك (المادة 51). وتختص لجنة أفقية بالمعطيات والمعطيات المفتوحة (المادة 21).',
-    'وتشجع الجمعية على نشر النتائج، بما فيها غير الحاسمة، للحد من تحيز النشر (المادة 52).']},
-  {'id': 'integrite', 'h2': 'النزاهة العلمية', 'paras': [
-    'يُعد اختلاق المعطيات أو تزويرها والانتحال والتلاعب بالنتائج أخطاء جسيمة، شأنها شأن الإغفال المتعمد لتضارب المصالح، وتعرّض مرتكبها لمسطرة تأديبية أشد عقوباتها الإقالة (المواد 12 و47 و49).']},
-  {'id': 'neutralite', 'h2': 'الحياد', 'paras': [
-    'الجمعية مستقلة عن كل تنظيم سياسي أو نقابي أو ديني. ولا يجوز أن تُستعمل أعمالها ومواقفها العلنية لدعم حزب أو مرشح، ويعبّر أعضاؤها الذين يتحملون مسؤوليات سياسية عن آرائهم بصفتهم الشخصية (المادة 48).']},
-  {'id': 'releve', 'h2': 'الخلف والمناصفة', 'paras': [
-    'يمكن لطلبة الدكتوراه وحاملي الماستر وطلبته الانخراط بصفة أعضاء شباب. ويصوّتون في الجمع العام، ويحق لطلبة الدكتوراه الترشح لعضوية المكتب، ولطلبة الماستر العضوية في اللجان (المادة 5).',
-    'وحين يسمح المشروع بذلك، يضم كل فريق عضوًا شابًا على الأقل، تعزيزًا للقدرات الوطنية في مجال التقييم (المادة 28). ويُسعى إلى المناصفة بين النساء والرجال في تشكيلة المكتب، وإلى حضور عضوين شابين على الأقل دون الثلاثين من العمر كلما أمكن ذلك (المادتان 15 و17).']},
+  {'id': 'qualite', 'articles': 'النظام الداخلي، المادتان 24 و32.', 'h2': 'الجودة العلمية', 'paras': [
+    'في تقييمات الأثر الكمية، تُحرَّر خطة التحليل قبل الاطلاع على معطيات النتائج كلما سمح الجدول الزمني بذلك. وتوثَّق المعالجات بطريقة قابلة لإعادة الإنتاج، تشمل الشفرة البرمجية والمعطيات الوسيطة وسجل الاختيارات المنهجية.',
+    'ولا يُسلَّم أي مُخرَج قبل مصادقة المراجع المعيَّن عليه، وينظم المجلس العلمي والأخلاقي مراجعة المخرجات من طرف الأقران.']},
+  {'id': 'donnees', 'articles': 'النظام الداخلي، المواد 21 و51 و52.', 'h2': 'المعطيات المفتوحة وإعادة الإنتاج', 'paras': [
+    'تُحفظ المعطيات المجهولة الهوية والشفرة البرمجية لكل مشروع مدة خمس سنوات على الأقل بعد اختتامه، ويمكن تقاسمها لأغراض إعادة الإنتاج إذا سمح العقد بذلك. وتختص لجنة أفقية بالمعطيات والمعطيات المفتوحة.',
+    'وتشجع الجمعية على نشر النتائج، بما فيها غير الحاسمة، للحد من تحيز النشر.']},
+  {'id': 'integrite', 'articles': 'النظام الداخلي، المواد 12 و47 و49.', 'h2': 'النزاهة العلمية', 'paras': [
+    'يُعد اختلاق المعطيات أو تزويرها والانتحال والتلاعب بالنتائج أخطاء جسيمة، شأنها شأن الإغفال المتعمد لتضارب المصالح، وتعرّض مرتكبها لمسطرة تأديبية أشد عقوباتها الإقالة.']},
+  {'id': 'neutralite', 'articles': 'النظام الداخلي، المادة 48.', 'h2': 'الحياد', 'paras': [
+    'الجمعية مستقلة عن كل تنظيم سياسي أو نقابي أو ديني. ولا يجوز أن تُستعمل أعمالها ومواقفها العلنية لدعم حزب أو مرشح، ويعبّر أعضاؤها الذين يتحملون مسؤوليات سياسية عن آرائهم بصفتهم الشخصية.']},
+  {'id': 'releve', 'articles': 'النظام الداخلي، المواد 5 و15 و17 و28.', 'h2': 'الخلف والمناصفة', 'paras': [
+    'يمكن لطلبة الدكتوراه وحاملي الماستر وطلبته الانخراط بصفة أعضاء شباب. ويصوّتون في الجمع العام، ويحق لطلبة الدكتوراه الترشح لعضوية المكتب، ولطلبة الماستر العضوية في اللجان.',
+    'وحين يسمح المشروع بذلك، يضم كل فريق عضوًا شابًا على الأقل، تعزيزًا للقدرات الوطنية في مجال التقييم. ويُسعى إلى المناصفة بين النساء والرجال في تشكيلة المكتب، وإلى حضور عضوين شابين على الأقل دون الثلاثين من العمر كلما أمكن ذلك.']},
  ]},
  'en': {'label': 'About us', 'title': 'Our commitments', 'dek': 'The rules AMCIPP sets itself for the quality of its work, the openness of its data and the training of the next generation.', 'sections': [
-  {'id': 'qualite', 'h2': 'Scientific quality', 'paras': [
-    'For quantitative impact evaluations, an analysis plan is written before the outcome data are accessed, whenever the timetable allows. Processing is documented so that it can be reproduced, with the code, the intermediate data and a log of methodological choices (internal rules, article 32).',
-    'No deliverable is released until the designated reviewer has approved it, and the scientific and ethics council organises peer review of deliverables (articles 24 and 32).']},
-  {'id': 'donnees', 'h2': 'Open data and replication', 'paras': [
-    'The anonymised data and code of each project are archived for at least five years after it closes, and may be shared for replication where the contract allows (article 51). One cross-cutting committee is devoted to data and open data (article 21).',
-    'The association encourages the publication of results, including inconclusive ones, to limit publication bias (article 52).']},
-  {'id': 'integrite', 'h2': 'Scientific integrity', 'paras': [
-    'Fabricating or falsifying data, plagiarism and the manipulation of results are serious misconduct, as is the deliberate failure to declare a conflict of interest. They expose those responsible to disciplinary proceedings, the heaviest sanction being expulsion (articles 12, 47 and 49).']},
-  {'id': 'neutralite', 'h2': 'Neutrality', 'paras': [
-    'The association is independent of any political, trade-union or religious organisation. Its work and public positions may not be used to support a party or a candidate, and members who hold political office speak in a personal capacity (article 48).']},
-  {'id': 'releve', 'h2': 'The next generation and parity', 'paras': [
-    'Doctoral students, master’s graduates and master’s students may join as junior members. They vote at the general assembly; doctoral students may stand for the board and master’s students may sit on committees (article 5).',
-    'Where the project allows, each team includes at least one junior member, to build national evaluation capacity (article 28). Gender parity is sought in the board’s composition, as is the presence of junior members under thirty, at least two where possible (articles 15 and 17).']},
+  {'id': 'qualite', 'articles': 'Internal rules, articles 24 and 32.', 'h2': 'Scientific quality', 'paras': [
+    'For quantitative impact evaluations, an analysis plan is written before the outcome data are accessed, whenever the timetable allows. Processing is documented so that it can be reproduced, with the code, the intermediate data and a log of methodological choices.',
+    'No deliverable is released until the designated reviewer has approved it, and the scientific and ethics council organises peer review of deliverables.']},
+  {'id': 'donnees', 'articles': 'Internal rules, articles 21, 51 and 52.', 'h2': 'Open data and replication', 'paras': [
+    'The anonymised data and code of each project are archived for at least five years after it closes, and may be shared for replication where the contract allows. One cross-cutting committee is devoted to data and open data.',
+    'The association encourages the publication of results, including inconclusive ones, to limit publication bias.']},
+  {'id': 'integrite', 'articles': 'Internal rules, articles 12, 47 and 49.', 'h2': 'Scientific integrity', 'paras': [
+    'Fabricating or falsifying data, plagiarism and the manipulation of results are serious misconduct, as is the deliberate failure to declare a conflict of interest. They expose those responsible to disciplinary proceedings, the heaviest sanction being expulsion.']},
+  {'id': 'neutralite', 'articles': 'Internal rules, article 48.', 'h2': 'Neutrality', 'paras': [
+    'The association is independent of any political, trade-union or religious organisation. Its work and public positions may not be used to support a party or a candidate, and members who hold political office speak in a personal capacity.']},
+  {'id': 'releve', 'articles': 'Internal rules, articles 5, 15, 17 and 28.', 'h2': 'The next generation and parity', 'paras': [
+    'Doctoral students, master’s graduates and master’s students may join as junior members. They vote at the general assembly; doctoral students may stand for the board and master’s students may sit on committees.',
+    'Where the project allows, each team includes at least one junior member, to build national evaluation capacity. Gender parity is sought in the board’s composition, as is the presence of junior members under thirty, at least two where possible.']},
  ]},
 }
 
@@ -1743,32 +1743,32 @@ _NAME = {'fr': 'Association marocaine des chercheurs en évaluation d’impact d
 _NAME_IN = lambda l, own: _NAME[l] if l == own else f'<span lang="{l}" dir="{"rtl" if l == "ar" else "ltr"}">{_NAME[l]}</span>'
 P['medias'] = {
  'fr': {'label': 'À propos', 'title': 'Médias', 'dek': 'Contact presse, présentation de l’association et usage de son nom et de son logo.', 'sections': [
-  {'id': 'presse', 'h2': 'Contact presse', 'paras': [
-    'Le président est le porte-parole de l’association (statuts, article 12). Les journalistes peuvent écrire à l’association à l’adresse ci-dessous.'], 'email': True},
+  {'id': 'presse', 'articles': 'Statuts, article 12.', 'h2': 'Contact presse', 'paras': [
+    'Le président est le porte-parole de l’association. Les journalistes peuvent écrire à l’association à l’adresse ci-dessous.'], 'email': True},
   {'id': 'en-bref', 'h2': 'L’AMCIPP en bref', 'paras': [
     'L’Association marocaine des chercheurs en évaluation d’impact des politiques et programmes de développement (AMCIPP) est une association scientifique à but non lucratif, créée en 2025 à Rabat par une quarantaine de chercheurs issus de plusieurs universités marocaines. Elle promeut la recherche en économie du développement et en évaluation d’impact, diffuse la culture des politiques fondées sur les preuves et renforce les capacités nationales, par la recherche, les études d’évaluation, la formation, l’expertise et l’organisation de manifestations scientifiques.']},
-  {'id': 'nom-logo', 'h2': 'Nom et logo', 'paras': [
-    'Le nom, le sigle et le logo de l’association ne peuvent être utilisés qu’avec l’autorisation du président (règlement intérieur, article 53). Les demandes sont adressées à l’association par courriel.'],
+  {'id': 'nom-logo', 'articles': 'Règlement intérieur, article 53.', 'h2': 'Nom et logo', 'paras': [
+    'Le nom, le sigle et le logo de l’association ne peuvent être utilisés qu’avec l’autorisation du président. Les demandes sont adressées à l’association par courriel.'],
    'items': [('nom-fr', 'Nom en français', _NAME_IN('fr', 'fr')), ('nom-ar', 'Nom en arabe', _NAME_IN('ar', 'fr')),
              ('nom-en', 'Nom en anglais', _NAME_IN('en', 'fr')), ('sigle', 'Sigle', 'AMCIPP')], 'logos': True},
  ]},
  'ar': {'label': 'عن الجمعية', 'title': 'الإعلام', 'dek': 'التواصل مع الصحافة، وتقديم الجمعية، واستعمال اسمها وشعارها.', 'sections': [
-  {'id': 'presse', 'h2': 'التواصل مع الصحافة', 'paras': [
-    'الرئيس هو الناطق الرسمي باسم الجمعية (القانون الأساسي، المادة 12)، ويمكن للصحفيين مراسلة الجمعية على العنوان التالي.'], 'email': True},
+  {'id': 'presse', 'articles': 'القانون الأساسي، المادة 12.', 'h2': 'التواصل مع الصحافة', 'paras': [
+    'الرئيس هو الناطق الرسمي باسم الجمعية، ويمكن للصحفيين مراسلة الجمعية على العنوان التالي.'], 'email': True},
   {'id': 'en-bref', 'h2': 'الجمعية في سطور', 'paras': [
     'الجمعية المغربية للباحثين في تقييم آثار السياسات وبرامج التنمية جمعية علمية لا تسعى إلى الربح، أسسها بالرباط سنة 2025 نحو أربعين باحثًا من عدة جامعات مغربية. وتعمل على تنمية البحث في اقتصاد التنمية وتقييم الأثر وتثمينه، ونشر ثقافة السياسات القائمة على الأدلة، وتعزيز القدرات الوطنية، من خلال البحث ودراسات التقييم والتكوين والخبرة وتنظيم التظاهرات العلمية.']},
-  {'id': 'nom-logo', 'h2': 'الاسم والشعار', 'paras': [
-    'لا يجوز استعمال اسم الجمعية أو مختصرها أو شعارها إلا بإذن من الرئيس (النظام الداخلي، المادة 53)، وتوجَّه الطلبات إلى الجمعية عبر البريد الإلكتروني.'],
+  {'id': 'nom-logo', 'articles': 'النظام الداخلي، المادة 53.', 'h2': 'الاسم والشعار', 'paras': [
+    'لا يجوز استعمال اسم الجمعية أو مختصرها أو شعارها إلا بإذن من الرئيس، وتوجَّه الطلبات إلى الجمعية عبر البريد الإلكتروني.'],
    'items': [('nom-ar', 'الاسم بالعربية', _NAME_IN('ar', 'ar')), ('nom-fr', 'الاسم بالفرنسية', _NAME_IN('fr', 'ar')),
              ('nom-en', 'الاسم بالإنجليزية', _NAME_IN('en', 'ar')), ('sigle', 'المختصر', '<span lang="fr" dir="ltr">AMCIPP</span>')], 'logos': True},
  ]},
  'en': {'label': 'About us', 'title': 'Media', 'dek': 'Press contact, a short presentation of the association and the use of its name and logo.', 'sections': [
-  {'id': 'presse', 'h2': 'Press contact', 'paras': [
-    'The president is the association’s spokesperson (statutes, article 12). Journalists can write to the association at the address below.'], 'email': True},
+  {'id': 'presse', 'articles': 'Statutes, article 12.', 'h2': 'Press contact', 'paras': [
+    'The president is the association’s spokesperson. Journalists can write to the association at the address below.'], 'email': True},
   {'id': 'en-bref', 'h2': 'AMCIPP in brief', 'paras': [
     'The Moroccan Association of Researchers in Impact Evaluation of Development Policies and Programmes (AMCIPP) is a non-profit scientific association, founded in Rabat in 2025 by some forty researchers from several Moroccan universities. It promotes research in development economics and impact evaluation, spreads the culture of evidence-based policy and builds national capacity, through research, evaluation studies, training, expertise and scientific events.']},
-  {'id': 'nom-logo', 'h2': 'Name and logo', 'paras': [
-    'The association’s name, acronym and logo may be used only with the president’s permission (internal rules, article 53). Requests are sent to the association by email.'],
+  {'id': 'nom-logo', 'articles': 'Internal rules, article 53.', 'h2': 'Name and logo', 'paras': [
+    'The association’s name, acronym and logo may be used only with the president’s permission. Requests are sent to the association by email.'],
    'items': [('nom-en', 'Name in English', _NAME_IN('en', 'en')), ('nom-fr', 'Name in French', _NAME_IN('fr', 'en')),
              ('nom-ar', 'Name in Arabic', _NAME_IN('ar', 'en')), ('sigle', 'Acronym', 'AMCIPP')], 'logos': True},
  ]},
