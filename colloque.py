@@ -451,8 +451,8 @@ def pages():
         'Les évaluateurs retiennent cinq critères.'], 'criteria': True, 'more': ('colloque-declarations', 'Anonymat et déclarations')},
       {'id': 'depot', 'h2': 'Déposer la proposition', 'platform': True,
        'soon': {'kind': 'text', 'lead': 'Le dépôt se fait sur la plateforme du colloque, dont le lien sera publié sur cette page.', 'more': 'Les propositions sont attendues au plus tard le lundi 8 février 2027.'}, 'more': ('colloque-verification', 'Avant le dépôt')},
-      {'id': 'texte-complet', 'h2': 'Après acceptation', 'paras': [
-        'Les auteurs retenus envoient leur texte complet, de 6 000 à 9 000 mots, références et annexes comprises, au plus tard le lundi 12 avril 2027. Après le colloque, les textes complets font l’objet d’une seconde évaluation en double aveugle en vue de leur publication.'], 'more': ('colloque-preparer', 'Préparer le texte')},
+      {'id': 'texte-complet', 'h2': 'Décision et texte complet', 'paras': [
+        'Les décisions sont notifiées aux auteurs le lundi 22 février 2027. Les auteurs retenus envoient leur texte complet, de 6 000 à 9 000 mots, références et annexes comprises, au plus tard le lundi 12 avril 2027. Après le colloque, les textes complets font l’objet d’une seconde évaluation en double aveugle en vue de leur publication.'], 'more': ('colloque-preparer', 'Préparer le texte')},
      ]},
      'ar': {'label': 'ندوة 2027', 'title': 'تقديم مقترح', 'colloque': True, 'dek': 'محتوى المقترح وطريقة تقييمه وكيفية إيداعه.', 'sections': [
       {'id': 'proposition', 'h2': 'المقترح', 'items': [
@@ -466,8 +466,8 @@ def pages():
         'ويعتمد المحكّمون خمسة معايير.'], 'criteria': True, 'more': ('colloque-declarations', 'السرية والتصريحات')},
       {'id': 'depot', 'h2': 'إيداع المقترح', 'platform': True,
        'soon': {'kind': 'text', 'lead': 'يتم الإيداع على منصة الندوة، وسيُنشر رابطها في هذه الصفحة.', 'more': 'تُقدَّم المقترحات في أجل أقصاه يوم الاثنين 8 فبراير 2027.'}, 'more': ('colloque-verification', 'قبل الإيداع')},
-      {'id': 'texte-complet', 'h2': 'بعد القبول', 'paras': [
-        'يرسل المؤلفون المقبولون نصوصهم الكاملة، من 6000 إلى 9000 كلمة بما فيها المراجع والملاحق، في أجل أقصاه يوم الاثنين 12 أبريل 2027. وبعد الندوة، تخضع النصوص الكاملة لتحكيم ثانٍ مزدوج السرية بهدف نشرها.'], 'more': ('colloque-preparer', 'إعداد النص')},
+      {'id': 'texte-complet', 'h2': 'القرار والنص الكامل', 'paras': [
+        'تُبلَّغ القرارات إلى المؤلفين يوم الاثنين 22 فبراير 2027. ويرسل المؤلفون المقبولون نصوصهم الكاملة، من 6000 إلى 9000 كلمة بما فيها المراجع والملاحق، في أجل أقصاه يوم الاثنين 12 أبريل 2027. وبعد الندوة، تخضع النصوص الكاملة لتحكيم ثانٍ مزدوج السرية بهدف نشرها.'], 'more': ('colloque-preparer', 'إعداد النص')},
      ]},
      'en': {'label': 'Conference 2027', 'title': 'Submitting a proposal', 'colloque': True, 'dek': 'What a proposal contains, how it is reviewed and how to submit it.', 'sections': [
       {'id': 'proposition', 'h2': 'The proposal', 'items': [
@@ -481,8 +481,8 @@ def pages():
         'Reviewers apply five criteria.'], 'criteria': True, 'more': ('colloque-declarations', 'Anonymity and declarations')},
       {'id': 'depot', 'h2': 'Submitting the file', 'platform': True,
        'soon': {'kind': 'text', 'lead': 'Proposals are deposited on the conference platform, whose link will be published on this page.', 'more': 'Proposals are due by Monday 8 February 2027.'}, 'more': ('colloque-verification', 'Submission checklist')},
-      {'id': 'texte-complet', 'h2': 'After acceptance', 'paras': [
-        'Selected authors send their full paper, of 6,000 to 9,000 words including references and appendices, by Monday 12 April 2027. After the conference, the full papers undergo a second double-blind review with a view to publication.'], 'more': ('colloque-preparer', 'Preparing the paper')},
+      {'id': 'texte-complet', 'h2': 'Decision and full paper', 'paras': [
+        'Authors are notified of the decision on Monday 22 February 2027. Selected authors send their full paper, of 6,000 to 9,000 words including references and appendices, by Monday 12 April 2027. After the conference, the full papers undergo a second double-blind review with a view to publication.'], 'more': ('colloque-preparer', 'Preparing the paper')},
      ]},
     }
     C['colloque-modeles'] = {
