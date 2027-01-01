@@ -322,6 +322,15 @@ def mega(lang, frm, rid, title, over, groups, featured):
             f'<div class="mega-feat dr-feat"><p class="dr-feat-h">{ui["featured"]}</p>{rub_featured(lang, frm, featured)}</div>'
             '</div></div>')
 
+def dd_panel(lang, frm, rid, groups):
+    """Domaines: a short list of the two groups of committees; each group links to the overview and opens its committees to the side."""
+    rows = []
+    for i, (h, targets) in enumerate(groups):
+        links = ''.join(f'<li><a href="{href(lang, frm, x)}">{label_of(lang, x)}</a></li>' for x in targets if live(x))
+        rows.append(f'<li class="dd-item"><a class="dd-link" href="{href(lang, frm, h)}"><span>{group_heading(lang, h)}</span>{CHEV_R}</a>'
+                    f'<div class="dd-fly"><ul aria-label="{group_heading(lang, h)}">{links}</ul></div></li>')
+    return f'<div class="mega dd" id="mm-{rid}" hidden><ul class="dd-list">{"".join(rows)}</ul></div>'
+
 def colloque_button(lang, frm, key, cls):
     """The conference's own button, green, right before Adhésion: in the bar (nav-col) and in the drawer (dr-col)."""
     if not COL.SHOW:
@@ -334,8 +343,9 @@ def header(lang, frm, key, cur=None, alt=None):
     items = []
     for rid, short, title, over, groups, featured in RUBRICS:
         here = ' aria-current="true"' if rid == cur else ''
-        items.append(f'<li class="nav-item"><button class="nav-rub" type="button" data-rubric="{rid}" aria-expanded="false" aria-controls="mm-{rid}"{here}>{short[lang]}{CHEV_D}</button>'
-                     f'{mega(lang, frm, rid, title, over, groups, featured)}</li>')
+        panel = dd_panel(lang, frm, rid, groups) if rid == 'domaines' else mega(lang, frm, rid, title, over, groups, featured)
+        items.append(f'<li class="nav-item{" nav-dd" if rid == "domaines" else ""}"><button class="nav-rub" type="button" data-rubric="{rid}" aria-expanded="false" aria-controls="mm-{rid}"{here}>{short[lang]}{CHEV_D}</button>'
+                     f'{panel}</li>')
     if COL.SHOW:
         items.append(f'<li class="nav-join-item nav-col-item">{colloque_button(lang, frm, key, "nav-col")}</li>')
     join_here = ' aria-current="page"' if key == 'adhesion' else ''

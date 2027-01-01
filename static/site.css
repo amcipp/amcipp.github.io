@@ -93,6 +93,28 @@ h1,h2,h3{color:var(--head)}
 .mega-feat::after{content:"";position:absolute;top:0;bottom:0;inset-inline-start:100%;width:100vw;background:var(--mist)}
 .mega.enter .mega-in{animation:mega-in .2s var(--ease) both}
 @keyframes mega-in{from{opacity:0;transform:translateY(-6px)}}
+/* Domaines: two groups of committees in a short list under the rubric; the group under the pointer opens its committees to the side */
+.nav-dd{position:relative}
+.mega.dd{inset-inline:-24px auto;top:calc(100% + 1px);width:330px;max-height:none;overflow:visible;border:1px solid var(--rule);border-top:0}
+.mega.dd.enter{animation:mega-in .2s var(--ease) both}
+.dd-list{list-style:none;margin:0;padding:10px 0}
+.dd-link{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 24px;font:500 17px/24px var(--display);color:var(--head);text-decoration:none}
+[dir=rtl] .dd-link{font-size:18px;line-height:28px}
+.dd-link .chev{flex:none;color:var(--muted);transition:transform .2s var(--ease)}
+[dir=rtl] .dd-link .chev{transform:scaleX(-1)}
+.dd-item.open>.dd-link,.dd-link:hover,.dd-link:focus-visible{background:var(--mist)}
+.dd-item.open>.dd-link .chev{color:var(--head);transform:translateX(3px)}
+[dir=rtl] .dd-item.open>.dd-link .chev{transform:scaleX(-1) translateX(3px)}
+.dd-fly{display:none;position:absolute;top:-1px;inset-inline-start:100%;width:400px;padding:14px 32px 20px;background:#fff;border:1px solid var(--rule);box-shadow:0 24px 40px rgba(17,18,20,.08)}
+.dd-item.open>.dd-fly,.dd-item:focus-within>.dd-fly{display:block;animation:dd-fly .16s var(--ease) both}
+@keyframes dd-fly{from{opacity:0;transform:translateX(-4px)}}
+[dir=rtl] .dd-item.open>.dd-fly,[dir=rtl] .dd-item:focus-within>.dd-fly{animation-name:dd-fly-rtl}
+@keyframes dd-fly-rtl{from{opacity:0;transform:translateX(4px)}}
+.dd-fly ul{list-style:none;margin:0;padding:0}
+.dd-fly a{display:block;padding:9px 0;font-size:16px;line-height:23px;color:var(--head);text-decoration:none}
+[dir=rtl] .dd-fly a{font-size:17px;line-height:28px}
+.dd-fly a:hover{text-decoration:underline;text-underline-offset:5px}
+.dd-fly li+li{border-top:1px solid var(--rule)}
 .util{grid-area:util;justify-self:end;align-self:end;font-size:14px;line-height:20px}
 .search-btn{grid-area:search;align-self:center;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;background:none;border:0;color:var(--head);cursor:pointer}
 .search-btn[aria-expanded=true]{box-shadow:inset 0 -2px 0 var(--head)}
@@ -643,7 +665,7 @@ html.intro .intro-layer:not(.on){animation:intro-off .45s 7s forwards}
 @media (prefers-reduced-motion:reduce){
  .search-panel,.dr-side,.dr-main,.dr-aside{transition:none}
  .dr-layer.enter .dr-title,.dr-layer.enter .dr-group,.mega.enter .mega-in{animation:none}
- .nav-rub .chev-d{transition:none}
+ .nav-rub .chev-d{transition:none}.mega.dd.enter,.dd-item.open>.dd-fly,.dd-item:focus-within>.dd-fly{animation:none}.dd-link .chev{transition:none}
  .card figure img{transition:none}
  .card:hover figure img{transform:none}
 }

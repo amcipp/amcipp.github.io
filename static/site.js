@@ -78,7 +78,22 @@
     btn.setAttribute('aria-expanded', on ? 'true' : 'false');
     panel.hidden = !on;
     if (on) { panel.classList.remove('enter'); void panel.offsetWidth; panel.classList.add('enter'); }
+    else [].forEach.call(panel.querySelectorAll('.dd-item.open'), function (d) { d.classList.remove('open'); });
   }
+  // Domaines: the group under the pointer opens its committees to the side; a short pause lets the pointer cross the other group on its way there
+  [].forEach.call(header.querySelectorAll('.dd'), function (dd) {
+    var rows = [].slice.call(dd.querySelectorAll('.dd-item')), ddTimer = null;
+    var openRow = function (it) { rows.forEach(function (d) { d.classList.toggle('open', d === it); }); };
+    rows.forEach(function (it) {
+      it.addEventListener('mouseenter', function () {
+        if (!hoverable.matches) return;
+        clearTimeout(ddTimer);
+        if (rows.some(function (d) { return d.classList.contains('open'); })) ddTimer = setTimeout(function () { openRow(it); }, 160);
+        else openRow(it);
+      });
+      it.addEventListener('mouseleave', function () { clearTimeout(ddTimer); });
+    });
+  });
   function openPanel(item) {
     clearTimeout(barClose);
     if (openItem === item) return;

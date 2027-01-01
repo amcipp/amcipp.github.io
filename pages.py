@@ -1267,6 +1267,7 @@ P['com-evenements'] = {
  ]},
 }
 
+_TRANSV = ['com-projets', 'com-formation', 'com-evenements', 'com-donnees']   # the cross-cutting committees' pages
 _DOMAINS = ['com-capital', 'com-pauvrete', 'com-climat',
             'com-secteurs', 'com-gouvernance', 'com-digital' if COM_DIGITAL_READY else 'commissions#digitalisation-ia']
 
@@ -1462,8 +1463,8 @@ RUBRICS = [
    ('explorer', ['actualites', 'adhesion', 'medias', 'apropos#contact'])],
   ['mission', 'apropos#histoire']),
  ('domaines', {'fr': 'Domaines', 'ar': 'المجالات', 'en': 'Fields'},
-  {'fr': 'Domaines d’évaluation', 'ar': 'مجالات التقييم', 'en': 'Fields of evaluation'}, 'commissions#sectorielles',
-  [(None, _DOMAINS)],
+  {'fr': 'Domaines d’évaluation', 'ar': 'مجالات التقييم', 'en': 'Fields of evaluation'}, 'commissions',
+  [('commissions#transversales', _TRANSV), ('commissions#sectorielles', _DOMAINS)],   # the bar shows only the two groups, each opening its committees to the side
   [('revue-apropos#champ', {'fr': 'Les domaines de la revue', 'ar': 'مجالات المجلة', 'en': 'The journal’s fields'}), 'veille#publications']),
  ('activites', {'fr': 'Activités', 'ar': 'الأنشطة', 'en': 'Activities'},
   {'fr': 'Activités', 'ar': 'الأنشطة', 'en': 'Activities'}, 'activites',
