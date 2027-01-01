@@ -589,38 +589,35 @@ def pages():
     }
     C['colloque-verification'] = {
      'fr': pg('fr', 'Avant le dépôt', 'Les points à vérifier avant de déposer une proposition.', [
-      {'id': 'liste', 'h2': 'Liste de vérification', 'paras': ['Avant de déposer une proposition, les auteurs vérifient les points suivants.'], 'list': [
+      {'id': 'liste', 'h2': 'Liste de vérification', 'then_platform': True, 'list': [
         'Le résumé étendu compte de 800 à 1 200 mots, hors références.', 'Il indique l’axe choisi, trois à six mots-clés et les codes JEL.',
-        'Il est rédigé en français ou en anglais.', 'Le fichier, en Word ou en PDF, est anonyme, jusque dans son nom et ses propriétés.',
+        'Il est rédigé en français ou en anglais.', 'Le fichier, en Word ou en PDF, est anonyme, jusque dans son nom et ses propriétés, et ne contient ni remerciements ni lien vers une page ou un dépôt au nom des auteurs.',
         'Les travaux antérieurs des auteurs sont cités à la troisième personne.',
         'Chaque citation figure dans la liste des références, au format APA, et chaque référence est citée.',
         'Les tableaux et les équations sont saisis comme du texte, non comme des images.',
-        'Le nom, l’affiliation, le statut et l’adresse électronique de chaque auteur, l’auteur correspondant, les financements et les liens d’intérêts sont prêts à être indiqués lors du dépôt.',
+        'Le nom, l’affiliation, le statut et l’adresse électronique de chaque auteur, l’auteur correspondant, les financements, les liens d’intérêts et les remerciements sont prêts à être indiqués lors du dépôt.',
         'Une déclaration sur l’usage de l’intelligence artificielle générative figure avant les références si de tels outils ont servi.',
-        'Le dépôt a lieu au plus tard le lundi 8 février 2027.'],
-       'more': ('colloque-soumettre', 'Soumettre une proposition')}]),
+        'Le dépôt a lieu au plus tard le lundi 8 février 2027.']}]),
      'ar': pg('ar', 'قبل الإيداع', 'النقاط التي ينبغي التحقق منها قبل إيداع المقترح.', [
-      {'id': 'liste', 'h2': 'قائمة التحقق', 'paras': ['قبل إيداع المقترح، يتحقق المؤلفون من النقاط الآتية.'], 'list': [
+      {'id': 'liste', 'h2': 'قائمة التحقق', 'then_platform': True, 'list': [
         'يتراوح الملخص الموسع بين 800 و1200 كلمة، دون احتساب المراجع.', 'يذكر المحور المختار، ومن ثلاث إلى ست كلمات مفتاحية، ورموز JEL.',
-        'يُكتب بالفرنسية أو الإنجليزية.', 'الملف، بصيغة Word أو PDF، مجهول الهوية، بما في ذلك اسمه وخصائصه.',
+        'يُكتب بالفرنسية أو الإنجليزية.', 'الملف، بصيغة Word أو PDF، مجهول الهوية، بما في ذلك اسمه وخصائصه، ولا يتضمن كلمات شكر ولا رابطًا إلى صفحة أو مستودع باسم المؤلفين.',
         'يُستشهد بالأعمال السابقة للمؤلفين بضمير الغائب.',
         'كل استشهاد يرد في قائمة المراجع وفق معايير APA، وكل مرجع في القائمة يُستشهد به.',
         'الجداول والمعادلات مكتوبة نصًّا لا صورًا.',
-        'اسم كل مؤلف وانتماؤه وصفته وعنوان بريده الإلكتروني، والمؤلف المراسل، ومصادر التمويل وتضارب المصالح، جاهزة للإدخال عند الإيداع.',
+        'اسم كل مؤلف وانتماؤه وصفته وعنوان بريده الإلكتروني، والمؤلف المراسل، ومصادر التمويل وتضارب المصالح وكلمات الشكر، جاهزة للإدخال عند الإيداع.',
         'يرد قبل المراجع تصريح باستعمال الذكاء الاصطناعي التوليدي إذا استُعملت أدواته.',
-        'يتم الإيداع في أجل أقصاه يوم الاثنين 8 فبراير 2027.'],
-       'more': ('colloque-soumettre', 'تقديم مقترح')}]),
+        'يتم الإيداع في أجل أقصاه يوم الاثنين 8 فبراير 2027.']}]),
      'en': pg('en', 'Submission checklist', 'What to check before submitting a proposal.', [
-      {'id': 'liste', 'h2': 'Checklist', 'paras': ['Before submitting a proposal, authors check the following points.'], 'list': [
+      {'id': 'liste', 'h2': 'Checklist', 'then_platform': True, 'list': [
         'The extended abstract is 800 to 1,200 words long, excluding references.', 'It states the chosen theme, three to six keywords and JEL codes.',
-        'It is written in French or English.', 'The file, in Word or PDF, is anonymous, down to its name and properties.',
+        'It is written in French or English.', 'The file, in Word or PDF, is anonymous, down to its name and properties, and contains no acknowledgements and no link to a page or repository in the authors’ names.',
         'The authors’ earlier work is cited in the third person.',
         'Every citation appears in the reference list, in APA style, and every reference is cited.',
         'Tables and equations are entered as text, not as images.',
-        'Each author’s name, affiliation, position and email address, the corresponding author, the funding and the competing interests are ready to be entered at submission.',
+        'Each author’s name, affiliation, position and email address, the corresponding author, the funding, the competing interests and the acknowledgements are ready to be entered at submission.',
         'A statement on the use of generative artificial intelligence appears before the references if such tools were used.',
-        'The proposal is submitted by Monday 8 February 2027.'],
-       'more': ('colloque-soumettre', 'Submitting a proposal')}]),
+        'The proposal is submitted by Monday 8 February 2027.']}]),
     }
     C['colloque-inscription'] = {
      'fr': {'label': 'Colloque 2027', 'title': 'Inscription', 'colloque': True, 'dek': 'S’inscrire pour participer au colloque.', 'sections': [

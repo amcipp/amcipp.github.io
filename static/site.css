@@ -1190,6 +1190,8 @@ main p.une-t,main .une-meta,main .meta,main .eyebrow,main .cm-when,main .cm-stat
 main .iq-l,main p.cta,main .soon-lead,main .soon-more,main .ics,main .mail,main .hub-d,main .ch-facts dd,main p.cnext{text-align:start;-webkit-hyphens:manual;hyphens:manual}
 /* the signpost that ends each page of the call, toward the next one: a rule, a small label, the page's name and the arrow */
 main p.cnext{margin:48px 0 0;padding-top:20px;border-top:1px solid var(--rule)}
+/* right under a ruled list, the list's last rule already separates them: no second rule */
+main :is(.rl,.cal,.axes,.ppl,.defs)+p.cnext{margin-top:36px;padding-top:0;border-top:0}
 .cnext a{display:inline-flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--head)}
 .cnext-k{font-size:14px;line-height:20px;color:var(--muted)}
 .cnext-t{font:500 22px/30px var(--display)}

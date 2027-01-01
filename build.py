@@ -984,6 +984,8 @@ def render_sections(lang, frm, key, secs):
             body += '<ul class="rl">' + ''.join(f'<li>{x}</li>' for x in COL.CRITERIA[lang]) + '</ul>'
         if s.get('list'):   # a plain list of points (the conference's submission checklist)
             body += '<ul class="rl">' + ''.join(f'<li>{x}</li>' for x in s['list']) + '</ul>'
+            if s.get('then_platform') and COL.PLATFORM:   # the checklist done, the way to the platform, once it is open
+                body += f'<p class="cta"><a class="btn" href="{COL.PLATFORM}" rel="noopener">{COL.UI[lang]["open"]}</a></p>'
         if s.get('people'):
             body += '<ul class="ppl">' + ''.join(f'<li><span class="ppl-n" lang="fr" dir="ltr">{g} {f}</span>' + (f'<span class="ppl-i">{COL.INST[i][lang]}</span>' if i else '') + '</li>'
                                                  for g, f, i in s['people']) + '</ul>'
