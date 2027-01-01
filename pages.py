@@ -7,10 +7,6 @@ P = {}
 # The president's word goes online once he has approved its text: until then it stays out of the page and the menu,
 # instead of standing on the site under his title with a note saying it is a draft.
 PRESIDENT_WORD_VALIDATED = True   # approved by the president (M. Laarabi, 1 Jan 2027)
-COM_DIGITAL_READY = True
-COM_FORMATION_READY = True   # picture enlarged from the 288-px copy; swap in the full-size Commons file if one is found
-COM_PROJETS_READY = True
-COM_EVENEMENTS_READY = True
 
 P['apropos'] = {
  'fr': {'label': 'À propos', 'title': 'Une association de chercheurs en évaluation d’impact',
@@ -116,9 +112,9 @@ P['commissions'] = {
         'dek': 'Les activités de l’AMCIPP sont portées par quatre commissions transversales et six commissions sectorielles.', 'sections': [
   {'id': 'transversales', 'h2': 'Commissions transversales', 'paras': [
     'Les commissions transversales sont permanentes. Elles sont créées dès l’adoption du règlement intérieur, dont l’article 21 fixe leurs attributions.'],
-   'items': [('projets-partenariats', 'Projets et partenariats', 'Veille sur les appels d’offres, montage des réponses, relations avec les commanditaires et les bailleurs. Coordination : Redouan Abdenour.' + (' [[com-projets|Page de la commission]]' if COM_PROJETS_READY else '')),
-             ('formation', 'Formation et développement des capacités', 'Écoles d’été, ateliers méthodologiques, séminaires de formation, parcours de développement et de certification des compétences. Coordination : Mohammed Bijou.' + (' [[com-formation|Page de la commission]]' if COM_FORMATION_READY else '')),
-             ('evenements-publications', 'Événements scientifiques, publications et communication', 'Colloques et conférences, cahiers de recherche, notes de politique, site internet, lettres d’information et communication institutionnelle. Coordination : Selma Sidki.' + (' [[com-evenements|Page de la commission]]' if COM_EVENEMENTS_READY else '')),
+   'items': [('projets-partenariats', 'Projets et partenariats', 'Veille sur les appels d’offres, montage des réponses, relations avec les commanditaires et les bailleurs. Coordination : Redouan Abdenour.' + ' [[com-projets|Page de la commission]]'),
+             ('formation', 'Formation et développement des capacités', 'Écoles d’été, ateliers méthodologiques, séminaires de formation, parcours de développement et de certification des compétences. Coordination : Mohammed Bijou.' + ' [[com-formation|Page de la commission]]'),
+             ('evenements-publications', 'Événements scientifiques, publications et communication', 'Colloques et conférences, cahiers de recherche, notes de politique, site internet, lettres d’information et communication institutionnelle. Coordination : Selma Sidki.' + ' [[com-evenements|Page de la commission]]'),
              ('donnees-ouvertes', 'Données et données ouvertes', 'Bases de données, éthique, collecte, traitement, documentation et reproduction, qualité et données ouvertes. Coordination : Rachid Maataoui. [[com-donnees|Page de la commission]]')]},
   {'id': 'sectorielles', 'h2': 'Commissions sectorielles', 'paras': [
     'Les commissions sectorielles reflètent les compétences et les domaines d’intérêt des membres. Elles développent les activités scientifiques et les travaux de recherche de leur domaine, en complémentarité avec les commissions transversales.'],
@@ -127,7 +123,7 @@ P['commissions'] = {
              ('climat-territoires', 'Climat, énergie et développement territorial', 'Coordination : Meryem Bouaoud. [[com-climat|Page de la commission]]'),
              ('secteurs-productifs', 'Secteurs productifs, investissements et politiques économiques', 'Coordination : Hicham Baddi. [[com-secteurs|Page de la commission]]'),
              ('gouvernance-institutions', 'Gouvernance et institutions', 'Coordination : Jalal Ktit. [[com-gouvernance|Page de la commission]]'),
-             ('digitalisation-ia', 'Digitalisation et intelligence artificielle', 'Coordination : Amina Nafid.' + (' [[com-digital|Page de la commission]]' if COM_DIGITAL_READY else ''))]},
+             ('digitalisation-ia', 'Digitalisation et intelligence artificielle', 'Coordination : Amina Nafid.' + ' [[com-digital|Page de la commission]]')]},
   {'id': 'fonctionnement', 'h2': 'Fonctionnement', 'paras': [
     'Le coordinateur de chaque commission est un membre actif ou un membre junior désigné par le bureau. Des experts extérieurs peuvent participer aux travaux, sans voix délibérative.',
     'Chaque commission adresse un rapport d’activité au bureau au moins tous les six mois. Lorsqu’une activité mobilise plusieurs commissions, le bureau coordonne leur collaboration.']},
@@ -136,9 +132,9 @@ P['commissions'] = {
         'dek': 'تتولى أربع لجان أفقية وست لجان قطاعية أنشطة الجمعية.', 'sections': [
   {'id': 'transversales', 'h2': 'اللجان الأفقية', 'paras': [
     'اللجان الأفقية لجان دائمة، أُحدثت بمجرد المصادقة على النظام الداخلي الذي تحدد مادته الحادية والعشرون اختصاصاتها.'],
-   'items': [('projets-partenariats', 'المشاريع والشراكات', 'رصد طلبات العروض، وإعداد الأجوبة عنها، والعلاقات مع الجهات صاحبة الطلب والجهات المانحة. التنسيق: Redouan Abdenour.' + (' [[com-projets|صفحة اللجنة]]' if COM_PROJETS_READY else '')),
-             ('formation', 'التكوين وتنمية القدرات', 'المدارس الصيفية والورشات المنهجية وحلقات التكوين ومسارات تطوير الكفاءات والإشهاد عليها. التنسيق: Mohammed Bijou.' + (' [[com-formation|صفحة اللجنة]]' if COM_FORMATION_READY else '')),
-             ('evenements-publications', 'التظاهرات العلمية والنشر والتواصل', 'الندوات والمؤتمرات، ودفاتر البحث، ومذكرات السياسات، والموقع الإلكتروني، والنشرات الإخبارية، والتواصل المؤسساتي. التنسيق: Selma Sidki.' + (' [[com-evenements|صفحة اللجنة]]' if COM_EVENEMENTS_READY else '')),
+   'items': [('projets-partenariats', 'المشاريع والشراكات', 'رصد طلبات العروض، وإعداد الأجوبة عنها، والعلاقات مع الجهات صاحبة الطلب والجهات المانحة. التنسيق: Redouan Abdenour.' + ' [[com-projets|صفحة اللجنة]]'),
+             ('formation', 'التكوين وتنمية القدرات', 'المدارس الصيفية والورشات المنهجية وحلقات التكوين ومسارات تطوير الكفاءات والإشهاد عليها. التنسيق: Mohammed Bijou.' + ' [[com-formation|صفحة اللجنة]]'),
+             ('evenements-publications', 'التظاهرات العلمية والنشر والتواصل', 'الندوات والمؤتمرات، ودفاتر البحث، ومذكرات السياسات، والموقع الإلكتروني، والنشرات الإخبارية، والتواصل المؤسساتي. التنسيق: Selma Sidki.' + ' [[com-evenements|صفحة اللجنة]]'),
              ('donnees-ouvertes', 'المعطيات والمعطيات المفتوحة', 'قواعد المعطيات، والأخلاقيات، والجمع والمعالجة، والتوثيق وإعادة الإنتاج، والجودة، والمعطيات المفتوحة. التنسيق: Rachid Maataoui. [[com-donnees|صفحة اللجنة]]')]},
   {'id': 'sectorielles', 'h2': 'اللجان القطاعية', 'paras': [
     'تعكس اللجان القطاعية كفاءات الأعضاء ومجالات اهتمامهم، وتطوّر الأنشطة العلمية وأعمال البحث في مجالاتها، في تكامل مع اللجان الأفقية.'],
@@ -147,7 +143,7 @@ P['commissions'] = {
              ('climat-territoires', 'المناخ والطاقة والتنمية الترابية', 'التنسيق: Meryem Bouaoud. [[com-climat|صفحة اللجنة]]'),
              ('secteurs-productifs', 'القطاعات الإنتاجية والاستثمار والسياسات الاقتصادية', 'التنسيق: Hicham Baddi. [[com-secteurs|صفحة اللجنة]]'),
              ('gouvernance-institutions', 'الحكامة والمؤسسات', 'التنسيق: Jalal Ktit. [[com-gouvernance|صفحة اللجنة]]'),
-             ('digitalisation-ia', 'الرقمنة والذكاء الاصطناعي', 'التنسيق: Amina Nafid.' + (' [[com-digital|صفحة اللجنة]]' if COM_DIGITAL_READY else ''))]},
+             ('digitalisation-ia', 'الرقمنة والذكاء الاصطناعي', 'التنسيق: Amina Nafid.' + ' [[com-digital|صفحة اللجنة]]')]},
   {'id': 'fonctionnement', 'h2': 'سير عمل اللجان', 'paras': [
     'ينسق كل لجنة عضو عامل أو عضو شاب يعيّنه المكتب، ويمكن لخبراء من خارج الجمعية المشاركة في أشغالها دون صوت تقريري.',
     'ترفع كل لجنة تقرير نشاط إلى المكتب مرة كل ستة أشهر على الأقل، وحين يتطلب نشاط ما تدخّل عدة لجان، يتولى المكتب تنسيق عملها المشترك.']},
@@ -156,9 +152,9 @@ P['commissions'] = {
         'dek': 'AMCIPP’s work is carried by four cross-cutting committees and six sectoral committees.', 'sections': [
   {'id': 'transversales', 'h2': 'Cross-cutting committees', 'paras': [
     'The cross-cutting committees are permanent. They were created on the adoption of the internal rules, whose article 21 sets out their remit.'],
-   'items': [('projets-partenariats', 'Projects and partnerships', 'Monitoring calls for tenders, preparing bids, and relations with commissioning bodies and funders. Coordinator: Redouan Abdenour.' + (' [[com-projets|The committee’s page]]' if COM_PROJETS_READY else '')),
-             ('formation', 'Training and capacity development', 'Summer schools, methods workshops, training seminars, and skills development and certification tracks. Coordinator: Mohammed Bijou.' + (' [[com-formation|The committee’s page]]' if COM_FORMATION_READY else '')),
-             ('evenements-publications', 'Scientific events, publications and communication', 'Conferences, research papers, policy briefs, the website, newsletters and institutional communication. Coordinator: Selma Sidki.' + (' [[com-evenements|The committee’s page]]' if COM_EVENEMENTS_READY else '')),
+   'items': [('projets-partenariats', 'Projects and partnerships', 'Monitoring calls for tenders, preparing bids, and relations with commissioning bodies and funders. Coordinator: Redouan Abdenour.' + ' [[com-projets|The committee’s page]]'),
+             ('formation', 'Training and capacity development', 'Summer schools, methods workshops, training seminars, and skills development and certification tracks. Coordinator: Mohammed Bijou.' + ' [[com-formation|The committee’s page]]'),
+             ('evenements-publications', 'Scientific events, publications and communication', 'Conferences, research papers, policy briefs, the website, newsletters and institutional communication. Coordinator: Selma Sidki.' + ' [[com-evenements|The committee’s page]]'),
              ('donnees-ouvertes', 'Data and open data', 'Databases, ethics, collection, processing, documentation and replication, quality and open data. Coordinator: Rachid Maataoui. [[com-donnees|The committee’s page]]')]},
   {'id': 'sectorielles', 'h2': 'Sectoral committees', 'paras': [
     'The sectoral committees reflect the members’ expertise and interests. They develop scientific activities and research in their fields, in step with the cross-cutting committees.'],
@@ -167,7 +163,7 @@ P['commissions'] = {
              ('climat-territoires', 'Climate, energy and territorial development', 'Coordinator: Meryem Bouaoud. [[com-climat|The committee’s page]]'),
              ('secteurs-productifs', 'Productive sectors, investment and economic policy', 'Coordinator: Hicham Baddi. [[com-secteurs|The committee’s page]]'),
              ('gouvernance-institutions', 'Governance and institutions', 'Coordinator: Jalal Ktit. [[com-gouvernance|The committee’s page]]'),
-             ('digitalisation-ia', 'Digitalisation and artificial intelligence', 'Coordinator: Amina Nafid.' + (' [[com-digital|The committee’s page]]' if COM_DIGITAL_READY else ''))]},
+             ('digitalisation-ia', 'Digitalisation and artificial intelligence', 'Coordinator: Amina Nafid.' + ' [[com-digital|The committee’s page]]')]},
   {'id': 'fonctionnement', 'h2': 'How committees work', 'paras': [
     'Each committee is coordinated by an active or junior member appointed by the executive board. Outside experts may take part in its work without a vote.',
     'Each committee reports to the executive board at least every six months. When an activity involves several committees, the board coordinates their work together.']},
@@ -1277,12 +1273,10 @@ for _l in ('fr', 'ar', 'en'):   # the overview shows each committee as a picture
             if _s['id'] == 'sectorielles':   # the order the president set on 1 Jan 2027
                 _s['cards'].sort(key=lambda c: _SECT.index(c[1]))
 _TRANSV = ['com-projets', 'com-formation', 'com-evenements', 'com-donnees']   # the cross-cutting committees' pages
-_DOMAINS = ['com-capital', 'com-pauvrete', 'com-climat',
-            'com-secteurs', 'com-gouvernance', 'com-digital' if COM_DIGITAL_READY else 'commissions#digitalisation-ia']
 
 # The journal: its own pages, masthead and sub-navigation (journal.py).
 from journal import pages as _journal_pages, UI as JUI, KEYS as JKEYS, BLURB as JBLURB
-P.update(_journal_pages(_DOMAINS))
+P.update(_journal_pages(_SECT))   # the journal's scope: the six sectoral committees, in the president's order
 
 P['mentions'] = {
  'fr': {'label': 'Informations légales', 'title': 'Mentions légales', 'review': True, 'dek': 'L’éditeur et l’hébergeur de ce site.', 'sections': [
@@ -1478,8 +1472,8 @@ RUBRICS = [
  ('activites', {'fr': 'Activités', 'ar': 'الأنشطة', 'en': 'Activities'},
   {'fr': 'Activités', 'ar': 'الأنشطة', 'en': 'Activities'}, 'activites',
   [('evaluer', ['commanditaires', 'commanditaires#deroulement']),
-   ('cooperer', ['projets#projets', 'projets#partenariats', 'com-formation' if COM_FORMATION_READY else 'commissions#formation']),
-   ('reunir', ['activites#colloque', 'activites#agenda', 'com-evenements' if COM_EVENEMENTS_READY else 'commissions#evenements-publications'])],
+   ('cooperer', ['projets#projets', 'projets#partenariats', 'com-formation']),
+   ('reunir', ['activites#colloque', 'activites#agenda', 'com-evenements'])],
   ['activites#colloque', 'commanditaires']),
  ('revue', {'fr': 'Revue', 'ar': 'المجلة', 'en': 'Journal'}, None, 'revue',
   [(None, JKEYS[1:])],
@@ -1727,22 +1721,6 @@ LOGO_ALT = {'fr': ('Logo de l’AMCIPP en couleurs', 'Logo de l’AMCIPP en blan
 DESC['com-pauvrete'] = {'fr': 'La commission Pauvreté, inégalités et inclusion de l’AMCIPP : son champ, ses thèmes de travail, des évaluations de référence dans le monde et au Maroc, et comment la rejoindre.',
                         'ar': 'لجنة الفقر والفوارق والإدماج بالجمعية: مجالها ومحاور عملها وتقييمات مرجعية في العالم وبالمغرب، وكيفية الانضمام إليها.',
                         'en': 'AMCIPP’s committee on poverty, inequality and inclusion: its scope, its themes, reference evaluations around the world and in Morocco, and how to join it.'}
-if not COM_DIGITAL_READY:   # held back from the build until its picture is approved
-    from content import SLUG as _SLUG
-    for _l in _SLUG:
-        _SLUG[_l].pop('com-digital', None)
-if not COM_FORMATION_READY:   # held back from the build until its picture is approved
-    from content import SLUG as _SLUG
-    for _l in _SLUG:
-        _SLUG[_l].pop('com-formation', None)
-if not COM_PROJETS_READY:   # held back from the build until its picture is approved
-    from content import SLUG as _SLUG
-    for _l in _SLUG:
-        _SLUG[_l].pop('com-projets', None)
-if not COM_EVENEMENTS_READY:   # held back from the build until its picture is approved
-    from content import SLUG as _SLUG
-    for _l in _SLUG:
-        _SLUG[_l].pop('com-evenements', None)
 DESC['com-evenements'] = {'fr': 'La commission Événements scientifiques, publications et communication de l’AMCIPP : son champ, ses missions, des textes de référence et comment la rejoindre.',
                           'ar': 'لجنة التظاهرات العلمية والنشر والتواصل بالجمعية: مجالها ومهامها ونصوص مرجعية وكيفية الانضمام إليها.',
                           'en': 'AMCIPP’s committee on scientific events, publications and communication: its scope, its tasks, reference texts and how to join it.'}
