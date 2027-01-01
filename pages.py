@@ -18,7 +18,7 @@ P['apropos'] = {
     'L’association ne défend aucune politique et n’appartient à aucun parti. Elle répond aux institutions qui veulent savoir ce que leurs programmes changent réellement, et elle tient à publier ses résultats, même lorsqu’ils déçoivent.',
     'L’AMCIPP est ouverte aux chercheurs comme aux praticiens de l’évaluation, et elle fait une place particulière à celles et ceux qui préparent une thèse ou un master dans ce domaine.'],
    'sign': ('Abdellatif Chatri', 'Président de l’AMCIPP'),
-   'img': ('apropos-president-300.jpg', 300, 375, 'Abdellatif Chatri, président de l’AMCIPP', 'apropos-president-600.jpg'),
+   'img': ('apropos-president-300.jpg', 300, 269, 'Abdellatif Chatri, président de l’AMCIPP', 'apropos-president-600.jpg'),
    'hold': not PRESIDENT_WORD_VALIDATED},
   {'id': 'presentation', 'h2': 'Membres', 'paras': [
     'Ouverte au-delà du monde académique, l’AMCIPP accueille les chercheurs comme les praticiens de l’évaluation, ainsi que des membres institutionnels liés par convention.',
@@ -40,7 +40,7 @@ P['apropos'] = {
     'لا تدافع الجمعية عن أي سياسة ولا تنتمي إلى أي حزب. وهي تستجيب للمؤسسات التي تريد أن تعرف ما تغيّره برامجها فعلًا، وتحرص على نشر نتائجها حتى حين تأتي مخيِّبة.',
     'والجمعية مفتوحة للباحثين ولممارسي التقييم، وتخصص مكانًا خاصًا لمن يُعدّون أطروحة أو ماستر في هذا المجال.'],
    'sign': ('عبد اللطيف الشطري', 'رئيس الجمعية'),
-   'img': ('apropos-president-300.jpg', 300, 375, 'عبد اللطيف الشطري، رئيس الجمعية', 'apropos-president-600.jpg'),
+   'img': ('apropos-president-300.jpg', 300, 269, 'عبد اللطيف الشطري، رئيس الجمعية', 'apropos-president-600.jpg'),
    'hold': not PRESIDENT_WORD_VALIDATED},
   {'id': 'presentation', 'h2': 'الأعضاء', 'paras': [
     'تنفتح الجمعية على ما هو أبعد من الوسط الأكاديمي، فهي تستقبل الباحثين وممارسي التقييم، وكذلك أعضاء مؤسساتيين تربطهم بها اتفاقيات.',
@@ -62,7 +62,7 @@ P['apropos'] = {
     'The association defends no policy and belongs to no party. It answers institutions that want to know what their programmes actually change, and it is committed to publishing its results, even when they disappoint.',
     'AMCIPP is open to researchers and evaluation practitioners alike, and it keeps a special place for those preparing a doctorate or a master’s degree in the field.'],
    'sign': ('Abdellatif Chatri', 'President of AMCIPP'),
-   'img': ('apropos-president-300.jpg', 300, 375, 'Abdellatif Chatri, President of AMCIPP', 'apropos-president-600.jpg'),
+   'img': ('apropos-president-300.jpg', 300, 269, 'Abdellatif Chatri, President of AMCIPP', 'apropos-president-600.jpg'),
    'hold': not PRESIDENT_WORD_VALIDATED},
   {'id': 'presentation', 'h2': 'Members', 'paras': [
     'AMCIPP reaches beyond academia. It welcomes researchers and evaluation practitioners alike, as well as institutional members bound to it by agreement.',
