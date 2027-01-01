@@ -113,7 +113,7 @@ P['histoire'] = {
 # Contact, a page of its own again (1 Jan 2027): the one address, and where each kind of request is answered
 P['contact'] = {
  'fr': {'label': 'À propos', 'title': 'Contact', 'dek': 'L’adresse à laquelle écrire à l’AMCIPP, et la page à consulter selon l’objet de la demande.', 'sections': [
-  {'id': 'ecrire', 'h2': 'Écrire à l’AMCIPP', 'paras': ['L’association reçoit toutes les demandes à une seule adresse.'], 'email': True},
+  {'id': 'ecrire', 'h2': 'Écrire à l’AMCIPP', 'paras': ['L’association reçoit les demandes à l’adresse suivante.'], 'email': True},
   {'id': 'demandes', 'h2': 'Selon la demande', 'items': [
     ('evaluation', 'Confier une évaluation', 'La démarche proposée aux institutions qui souhaitent faire évaluer une politique ou un programme est décrite sur la page [[commanditaires|Commanditaires]].'),
     ('presse', 'Presse', 'La page [[medias|Médias]] réunit le contact presse, une présentation de l’association et les règles d’usage de son nom et de son logo.'),
@@ -121,7 +121,7 @@ P['contact'] = {
     ('colloque', 'Colloque 2027', 'L’appel à contributions, les dates et les informations pratiques du colloque du 6 mai 2027 sont réunis sur [[colloque|la page du colloque]].')]},
  ]},
  'ar': {'label': 'عن الجمعية', 'title': 'اتصل بنا', 'dek': 'العنوان الذي تُراسَل عليه الجمعية، والصفحة التي يُرجع إليها حسب موضوع الطلب.', 'sections': [
-  {'id': 'ecrire', 'h2': 'مراسلة الجمعية', 'paras': ['تتلقى الجمعية جميع الطلبات على عنوان واحد.'], 'email': True},
+  {'id': 'ecrire', 'h2': 'مراسلة الجمعية', 'paras': ['تتلقى الجمعية الطلبات على العنوان التالي.'], 'email': True},
   {'id': 'demandes', 'h2': 'حسب الطلب', 'items': [
     ('evaluation', 'طلب تقييم', 'تُعرض المقاربة المقترحة على المؤسسات الراغبة في تقييم سياسة أو برنامج في صفحة [[commanditaires|الجهات صاحبة الطلب]].'),
     ('presse', 'الصحافة', 'تجمع صفحة [[medias|الإعلام]] التواصل الصحفي وتقديمًا للجمعية وقواعد استعمال اسمها وشعارها.'),
@@ -129,7 +129,7 @@ P['contact'] = {
     ('colloque', 'ندوة 2027', 'تجمع [[colloque|صفحة الندوة]] الدعوة إلى المساهمة والتواريخ والمعلومات العملية الخاصة بندوة 6 ماي 2027.')]},
  ]},
  'en': {'label': 'About us', 'title': 'Contact', 'dek': 'The address to write to AMCIPP, and the page to consult for each kind of request.', 'sections': [
-  {'id': 'ecrire', 'h2': 'Writing to AMCIPP', 'paras': ['The association receives all requests at a single address.'], 'email': True},
+  {'id': 'ecrire', 'h2': 'Writing to AMCIPP', 'paras': ['The association receives requests at the following address.'], 'email': True},
   {'id': 'demandes', 'h2': 'By request', 'items': [
     ('evaluation', 'Commissioning an evaluation', 'The approach offered to institutions that wish to have a policy or programme evaluated is set out on the [[commanditaires|Commissioning]] page.'),
     ('presse', 'Press', 'The [[medias|Media]] page brings together the press contact, a presentation of the association and the rules for using its name and logo.'),
