@@ -1,11 +1,19 @@
 {
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "news": [],
  "papers": [
   {
-   "title": "Development Effects of Electrification: Evidence from the Topographic Placement of Hydropower Plants in Brazil: Comment",
-   "url": "https://doi.org/10.1257/app.20230048",
-   "doi": "10.1257/app.20230048",
+   "title": "Landing on Water: Air Interdiction, Drug-Trafficking Displacement, and Violence in the Brazilian Amazon",
+   "url": "https://doi.org/10.1257/app.20240737",
+   "doi": "10.1257/app.20240737",
+   "source": "American Economic Journal: Applied Economics",
+   "date": "2027-01-01",
+   "lang": "en"
+  },
+  {
+   "title": "There Goes the Neighborhood? The Local Impacts of State Policies That Override Municipal Zoning",
+   "url": "https://doi.org/10.1257/app.20250044",
+   "doi": "10.1257/app.20250044",
    "source": "American Economic Journal: Applied Economics",
    "date": "2027-01-01",
    "lang": "en"
@@ -14,30 +22,6 @@
    "title": "Luck of the Draw: The Causal Effect of Physicians on Birth Outcomes",
    "url": "https://doi.org/10.1257/app.20240092",
    "doi": "10.1257/app.20240092",
-   "source": "American Economic Journal: Applied Economics",
-   "date": "2027-01-01",
-   "lang": "en"
-  },
-  {
-   "title": "Time Is Not Money: An Experiment with Community Contribution Requirements in Cash and Labor",
-   "url": "https://doi.org/10.1257/app.20240041",
-   "doi": "10.1257/app.20240041",
-   "source": "American Economic Journal: Applied Economics",
-   "date": "2027-01-01",
-   "lang": "en"
-  },
-  {
-   "title": "Quantifying the Role of Firms in Intergenerational Mobility",
-   "url": "https://doi.org/10.1257/app.20240450",
-   "doi": "10.1257/app.20240450",
-   "source": "American Economic Journal: Applied Economics",
-   "date": "2027-01-01",
-   "lang": "en"
-  },
-  {
-   "title": "Willingness to Pay for Workplace Amenities",
-   "url": "https://doi.org/10.1257/app.20250146",
-   "doi": "10.1257/app.20250146",
    "source": "American Economic Journal: Applied Economics",
    "date": "2027-01-01",
    "lang": "en"
@@ -59,30 +43,6 @@
    "lang": "en"
   },
   {
-   "title": "There Goes the Neighborhood? The Local Impacts of State Policies That Override Municipal Zoning",
-   "url": "https://doi.org/10.1257/app.20250044",
-   "doi": "10.1257/app.20250044",
-   "source": "American Economic Journal: Applied Economics",
-   "date": "2027-01-01",
-   "lang": "en"
-  },
-  {
-   "title": "Forward-Looking Labor Supply Responses to Changes in Pension Wealth: Evidence from Germany",
-   "url": "https://doi.org/10.1257/app.20240822",
-   "doi": "10.1257/app.20240822",
-   "source": "American Economic Journal: Applied Economics",
-   "date": "2027-01-01",
-   "lang": "en"
-  },
-  {
-   "title": "Landing on Water: Air Interdiction, Drug-Trafficking Displacement, and Violence in the Brazilian Amazon",
-   "url": "https://doi.org/10.1257/app.20240737",
-   "doi": "10.1257/app.20240737",
-   "source": "American Economic Journal: Applied Economics",
-   "date": "2027-01-01",
-   "lang": "en"
-  },
-  {
    "title": "Scars of War: The Legacy of WWI Deaths on Civic Capital and Combat Motivation",
    "url": "https://doi.org/10.1257/app.20250070",
    "doi": "10.1257/app.20250070",
@@ -94,6 +54,46 @@
    "title": "The Geography of Child Penalties and Gender Norms: A Pseudo-Event Study Approach",
    "url": "https://doi.org/10.1257/app.20240026",
    "doi": "10.1257/app.20240026",
+   "source": "American Economic Journal: Applied Economics",
+   "date": "2027-01-01",
+   "lang": "en"
+  },
+  {
+   "title": "Development Effects of Electrification: Evidence from the Topographic Placement of Hydropower Plants in Brazil: Comment",
+   "url": "https://doi.org/10.1257/app.20230048",
+   "doi": "10.1257/app.20230048",
+   "source": "American Economic Journal: Applied Economics",
+   "date": "2027-01-01",
+   "lang": "en"
+  },
+  {
+   "title": "Willingness to Pay for Workplace Amenities",
+   "url": "https://doi.org/10.1257/app.20250146",
+   "doi": "10.1257/app.20250146",
+   "source": "American Economic Journal: Applied Economics",
+   "date": "2027-01-01",
+   "lang": "en"
+  },
+  {
+   "title": "Quantifying the Role of Firms in Intergenerational Mobility",
+   "url": "https://doi.org/10.1257/app.20240450",
+   "doi": "10.1257/app.20240450",
+   "source": "American Economic Journal: Applied Economics",
+   "date": "2027-01-01",
+   "lang": "en"
+  },
+  {
+   "title": "Time Is Not Money: An Experiment with Community Contribution Requirements in Cash and Labor",
+   "url": "https://doi.org/10.1257/app.20240041",
+   "doi": "10.1257/app.20240041",
+   "source": "American Economic Journal: Applied Economics",
+   "date": "2027-01-01",
+   "lang": "en"
+  },
+  {
+   "title": "Forward-Looking Labor Supply Responses to Changes in Pension Wealth: Evidence from Germany",
+   "url": "https://doi.org/10.1257/app.20240822",
+   "doi": "10.1257/app.20240822",
    "source": "American Economic Journal: Applied Economics",
    "date": "2027-01-01",
    "lang": "en"
@@ -475,9 +475,9 @@
    "lang": "en"
   },
   {
-   "title": "Harmony on the airwaves? Evidence from peace radio at the Mali / Niger border",
-   "url": "https://doi.org/10.1080/19439342.2026.2720015",
-   "doi": "10.1080/19439342.2026.2720015",
+   "title": "Multilateral peacebuilding in practice: addressing farmer-herder disputes along the border of Sierra Leone and Guinea",
+   "url": "https://doi.org/10.1080/19439342.2026.2713143",
+   "doi": "10.1080/19439342.2026.2713143",
    "source": "Journal of Development Effectiveness",
    "date": "2026-09-29",
    "lang": "en"
@@ -558,5 +558,5 @@
   }
  ],
  "nobel": [],
- "daily": "2027-01-01"
+ "daily": "2027-01-02"
 }
